@@ -5,16 +5,14 @@ export const products: Product[] = [
     "id": "dp-01",
     "slug": "visiting-cards",
     "name": "Visiting Cards (300GSM Board)",
-    "shortDescription": "300gsm premium board · plain (under 500) · glossy, matt or velvet lamination (500+) · standard or rounded corners.",
-    "description": "Premium corporate visiting cards printed on 300GSM thick board. Under 500 cards are printed Plain (Non-Laminated). Orders of 500+ cards include premium Glossy, Matt, or Velvet Touch lamination. Available in single-sided (S/S) or double-sided (D/S). Standard 89mm x 51mm cut.",
+    "shortDescription": "300gsm premium board · plain, glossy or matt lamination · standard or rounded corners.",
+    "description": "Premium corporate visiting cards printed on 300GSM thick board. Available in single-sided (S/S) or double-sided (D/S) with optional protective Glossy or Matt lamination. Standard 89mm x 51mm cut.",
     "basePrice": 200,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/visiting-cards-studio-pro.jpg",
+    "image": "/images/products/business-cards.png",
     "gallery": [
-      "/images/products/visiting-cards-studio-pro.jpg",
-      "/fastprintsweb_photos/Modern Gold Accented Business Cards.png",
-      "/fastprintsweb_photos/Minimal Wave Business Card Mockup-1.png",
-      "/fastprintsweb_photos/Elegant Navy and Gold Business Cards-4.png"
+      "/images/products/business-cards.png",
+      "/images/products/300gsm-boards.jpg"
     ],
     "category": "business-essentials",
     "popular": true,
@@ -24,9 +22,9 @@ export const products: Product[] = [
     "reviewCount": 1895,
     "highlights": [
       "300GSM Heavy Cardstock",
-      "Under 500 Qty: Plain (Non-Laminated)",
-      "500+ Qty: Protective Matt / Gloss / Velvet Lamination Included",
-      "Square or Rounded Die-cut Corners"
+      "Square or Rounded Die-cut Corners",
+      "Matt or Gloss Lamination",
+      "Bulk discounts up to 1000+"
     ],
     "options": {
       "sizes": [
@@ -57,13 +55,10 @@ export const products: Product[] = [
     "description": "Corporate letterheads on 100GSM Bond Paper in standard A4 size. Digital print for small runs (100–500) and multicolor offset print for bulk 1000+ quantities.",
     "basePrice": 850,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/letterheads-executive-pro.jpg",
+    "image": "/images/products/letterhead-stationery-desk-pro.jpg",
     "gallery": [
-      "/images/products/letterheads-executive-pro.jpg",
-      "/fastprintsweb_photos/Modern Blue and Gold Letterhead Mockup.png",
-      "/fastprintsweb_photos/Modern Blue and Gold Letterhead Mockup-2.png",
-      "/fastprintsweb_photos/Elegant Blue and Gold Letterhead Mockup.png",
-      "/fastprintsweb_photos/Elegant Branded Letterhead Office Mockup.png"
+      "/images/products/letterhead-stationery-desk-pro.jpg",
+      "/images/products/letter-heads.png"
     ],
     "category": "business-essentials",
     "popular": true,
@@ -100,11 +95,10 @@ export const products: Product[] = [
     "description": "Standard business mailing envelopes with peel-and-seal adhesive flap. Custom printed with company logo, sender details, and brand accents.",
     "basePrice": 750,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/envelopes-corporate-pro.jpg",
+    "image": "/images/products/envelopes-window-commercial-pro.jpg",
     "gallery": [
-      "/images/products/envelopes-corporate-pro.jpg",
-      "/fastprintsweb_photos/Elegant Branded Envelope Stationery.png",
-      "/images/products/envelopes-corporate-studio.jpg"
+      "/images/products/envelopes-window-commercial-pro.jpg",
+      "/images/products/presentation-envelopes-corporate-pro.jpg"
     ],
     "category": "packaging",
     "highlights": [
@@ -136,10 +130,10 @@ export const products: Product[] = [
     "description": "Bespoke invitation cards printed on imported Italian textured cardstocks, metallic pearl boards, and velvet cardstocks. Single flat cards or bi-fold cards with matching envelopes.",
     "basePrice": 400,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/invitations-wedding-pro.jpg",
+    "image": "/images/products/invitation-cards-watercolor-pro.jpg",
     "gallery": [
-      "/images/products/invitations-wedding-pro.jpg",
-      "/fastprintsweb_photos/Elegant Floral Wedding Invitation Mockup.png"
+      "/images/products/invitation-cards-watercolor-pro.jpg",
+      "/images/products/invitation-cards.png"
     ],
     "category": "events",
     "popular": true,
@@ -175,12 +169,10 @@ export const products: Product[] = [
     "description": "Vibrant marketing flyers and pamphlets for store launches, real estate promotions, and events. Printed on high-sheen 130GSM or 170GSM art paper with sharp text and bold photography.",
     "basePrice": 450,
     "turnaround": "24 hrs (Digital) / 3 Days (Offset)",
-    "image": "/fastprintsweb_photos/tri-fold-brochure-innovation.png",
+    "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
-      "/fastprintsweb_photos/tri-fold-brochure-innovation.png",
-      "/images/products/brochures-trifold-pro.jpg",
-      "/fastprintsweb_photos/Modern Tri-Fold Business Brochure Mockup.png",
-      "/images/products/pamphlets-flyers-studio.jpg"
+      "/images/products/brochures-trifold-explore.jpg",
+      "/images/products/tri-fold-brouchers.jpg"
     ],
     "category": "marketing-materials",
     "bestseller": true,
@@ -216,11 +208,10 @@ export const products: Product[] = [
     "description": "Multi-panel brochures engineered for high sales conversions. Available in 4-panel bi-fold or 6-panel tri-fold on 170GSM or 250GSM art paper with optional protective lamination.",
     "basePrice": 1500,
     "turnaround": "2–3 days",
-    "image": "/images/products/brochures-trifold-pro.jpg",
+    "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
-      "/images/products/brochures-trifold-pro.jpg",
-      "/fastprintsweb_photos/Modern Tri-Fold Business Brochure Mockup.png",
-      "/fastprintsweb_photos/tri-fold-brochure-innovation.png"
+      "/images/products/brochures-trifold-explore.jpg",
+      "/images/products/tri-fold-brouchers.jpg"
     ],
     "category": "marketing-materials",
     "popular": true,
@@ -255,12 +246,10 @@ export const products: Product[] = [
     "description": "Eye-catching promotional posters for retail windows, notices, concerts, and campaigns. High-saturation digital print with razor-sharp detail on 170GSM or 300GSM art card.",
     "basePrice": 60,
     "turnaround": "Same-day",
-    "image": "/images/products/wall-posters-dream-bigger.jpg",
+    "image": "/images/products/posters.png",
     "gallery": [
-      "/images/products/wall-posters-dream-bigger.jpg",
-      "/images/products/wall-posters-dreambig-pro.jpg",
-      "/fastprintsweb_photos/wallposters.png",
-      "/fastprintsweb_photos/Chic Summer Sale Poster Display.png"
+      "/images/products/posters.png",
+      "/images/products/wall-posters-dreambig-mountains.jpg"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -295,10 +284,9 @@ export const products: Product[] = [
     "description": "Formal certificates of appreciation, course completion, merit awards, and sports championships. Printed on heavyweight 300GSM archival textured board with optional embossed gold foil seals.",
     "basePrice": 350,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/certificates-gold.jpg",
+    "image": "/images/products/certificate.png",
     "gallery": [
-      "/images/products/certificates-gold.jpg",
-      "/fastprintsweb_photos/certificate.png"
+      "/images/products/certificate.png"
     ],
     "category": "business-essentials",
     "highlights": [
@@ -332,10 +320,10 @@ export const products: Product[] = [
     "description": "Double-sided self-standing tabletop tent cards. Pre-creased and scored on stiff 350GSM board with protective matt or gloss lamination for QR menus, table numbers, and promotions.",
     "basePrice": 450,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/tent-cards-thank-you.jpg",
+    "image": "/images/products/qr-code-table-stand.jpg",
     "gallery": [
-      "/images/products/tent-cards-thank-you.jpg",
-      "/fastprintsweb_photos/table-tent-card-display.png"
+      "/images/products/qr-code-table-stand.jpg",
+      "/images/products/promo-table-stand.jpg"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -368,10 +356,9 @@ export const products: Product[] = [
     "description": "Professional saddle-stitched (center-stapled) magazines, corporate annual reports, quarterly bulletins, and event brochures with crystal-clear full-color interior pages.",
     "basePrice": 1800,
     "turnaround": "3–4 days",
-    "image": "/images/products/magazines-living-better.jpg",
+    "image": "/images/products/magazines.png",
     "gallery": [
-      "/images/products/magazines-living-better.jpg",
-      "/fastprintsweb_photos/magazine.png"
+      "/images/products/magazines.png"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -406,10 +393,9 @@ export const products: Product[] = [
     "description": "High-visibility ceiling danglers for supermarkets, retail showrooms, trade shows, and store sales. 350GSM heavy board with double-sided printing and die-cut shapes.",
     "basePrice": 350,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/danglers-special-offer.jpg",
+    "image": "/images/products/danglers.jpg",
     "gallery": [
-      "/images/products/danglers-special-offer.jpg",
-      "/fastprintsweb_photos/danglers.png"
+      "/images/products/danglers.jpg"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -443,10 +429,9 @@ export const products: Product[] = [
     "description": "Showcase your entire inventory with high-resolution photographic product catalogues. Printed with accurate color fidelity on archival coated paper with durable binding.",
     "basePrice": 2200,
     "turnaround": "3–5 days",
-    "image": "/images/products/product-catalogue-armchair.jpg",
+    "image": "/images/products/magazines.png",
     "gallery": [
-      "/images/products/product-catalogue-armchair.jpg",
-      "/fastprintsweb_photos/productcatalogue.png"
+      "/images/products/magazines.png"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -480,11 +465,10 @@ export const products: Product[] = [
     "description": "High-definition wall posters for office interior decor, motivational brand values, retail showrooms, and home decor. Printed up to 13x19 inches on heavy non-glare satin photo card.",
     "basePrice": 120,
     "turnaround": "Same-day",
-    "image": "/images/products/wall-posters-dreambig-pro.jpg",
+    "image": "/images/products/wall-posters-dreambig-mountains.jpg",
     "gallery": [
-      "/images/products/wall-posters-dreambig-pro.jpg",
-      "/images/products/wall-posters-dream-bigger.jpg",
-      "/fastprintsweb_photos/wallposters.png"
+      "/images/products/wall-posters-dreambig-mountains.jpg",
+      "/images/products/posters.png"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -519,12 +503,10 @@ export const products: Product[] = [
     "description": "Exquisite presentation envelopes crafted for corporate awards, wedding shagun, VIP passes, and gift vouchers in 7x4 inch size on 100GSM sunshine white or royal textured paper.",
     "basePrice": 599,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/presentation-envelopes-wax-seal.jpg",
+    "image": "/images/products/presentation-envelopes-corporate-pro.jpg",
     "gallery": [
-      "/images/products/presentation-envelopes-wax-seal.jpg",
-      "/fastprintsweb_photos/Elegant Forest Green and Gold Envelope.png",
-      "/images/products/design-bag-white.jpg",
-      "/images/products/envelopes-corporate-pro.jpg"
+      "/images/products/presentation-envelopes-corporate-pro.jpg",
+      "/images/products/envelopes-window-commercial-pro.jpg"
     ],
     "category": "packaging",
     "highlights": [
@@ -557,11 +539,9 @@ export const products: Product[] = [
     "description": "Cost-effective, high-tack paper stickers on 13x19 inch mirror-coat sheets. Pre-cut for easy peeling into round, square, or custom contour shapes.",
     "basePrice": 30,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/stickers-diecut-pro.jpg",
+    "image": "/images/products/stickers-good-vibes-diecut.jpg",
     "gallery": [
-      "/images/products/stickers-diecut-pro.jpg",
-      "/images/products/vinyl-stickers-sheet.jpg",
-      "/fastprintsweb_photos/Elegant Blush Thank You Sticker Set.png"
+      "/images/products/stickers-good-vibes-diecut.jpg"
     ],
     "category": "packaging",
     "highlights": [
@@ -594,11 +574,9 @@ export const products: Product[] = [
     "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners.",
     "basePrice": 25,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/barcode-stickers-sheet.jpg",
+    "image": "/images/products/barcode-stickers.jpg",
     "gallery": [
-      "/images/products/barcode-stickers-sheet.jpg",
-      "/fastprintsweb_photos/Minimal barcode label on white background.png",
-      "/fastprintsweb_photos/Minimal Product ID Barcode Label.png"
+      "/images/products/barcode-stickers.jpg"
     ],
     "category": "packaging",
     "highlights": [
@@ -633,11 +611,9 @@ export const products: Product[] = [
     "description": "Official retail MRP compliance labels for packaged goods, food containers, cosmetics, and garments. Pre-cut labels ready to peel and stick onto jars, boxes, and pouches.",
     "basePrice": 25,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/mrp-labels-shelf-499.jpg",
+    "image": "/images/products/mrp-labels.jpg",
     "gallery": [
-      "/images/products/mrp-labels-shelf-499.jpg",
-      "/fastprintsweb_photos/Bold MRP 499.00 Price Label.png",
-      "/fastprintsweb_photos/MRP ₹499 Label Roll.png"
+      "/images/products/mrp-labels.jpg"
     ],
     "category": "packaging",
     "highlights": [
@@ -675,8 +651,7 @@ export const products: Product[] = [
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/non-tearable-pvc-stickers.jpg",
     "gallery": [
-      "/images/products/non-tearable-pvc-stickers.jpg",
-      "/fastprintsweb_photos/pvsstickerslabel.png"
+      "/images/products/non-tearable-pvc-stickers.jpg"
     ],
     "category": "packaging",
     "popular": true,
@@ -715,7 +690,7 @@ export const products: Product[] = [
     "image": "/fastprintsweb_photos/golsstickersingle.png",
     "gallery": [
       "/fastprintsweb_photos/golsstickersingle.png",
-      "/fastprintsweb_photos/goldenstickerlabels.png"
+      "/images/products/gold-stickers.jpg"
     ],
     "category": "packaging",
     "popular": true,
@@ -751,11 +726,9 @@ export const products: Product[] = [
     "description": "Stunning chrome silver metallic stickers with ultra-smooth reflection. Widely used on electronic appliances, machinery rating plates, artisan goods, and luxury packaging.",
     "basePrice": 70,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/silver-stickers-foil-sheet.jpg",
+    "image": "/images/products/silver-stickers.jpg",
     "gallery": [
-      "/images/products/silver-stickers-foil-sheet.jpg",
-      "/fastprintsweb_photos/silverstickersingle.png",
-      "/fastprintsweb_photos/silversticker label.png"
+      "/images/products/silver-stickers.jpg"
     ],
     "category": "packaging",
     "highlights": [
@@ -790,11 +763,9 @@ export const products: Product[] = [
     "description": "Invisible-edge transparent clear stickers that look directly printed onto glass jars, clear cosmetic bottles, plastic containers, and envelopes. Clean water-clear finish.",
     "basePrice": 60,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/transparent-stickers-stay-positive.jpg",
+    "image": "/images/products/transparent-logo.jpg",
     "gallery": [
-      "/images/products/transparent-stickers-stay-positive.jpg",
-      "/fastprintsweb_photos/Transparentstickers.png",
-      "/fastprintsweb_photos/Transparentbundle.png"
+      "/images/products/transparent-logo.jpg"
     ],
     "category": "packaging",
     "highlights": [
@@ -828,13 +799,11 @@ export const products: Product[] = [
     "description": "Full commercial 13 x 19 inch (330mm x 483mm) digital press prints. The industry workhorse for graphic designers, printers, and corporate publishers for short runs from 1 to 500+ sheets.",
     "basePrice": 25,
     "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/board-350-gsm.jpg",
+    "image": "/images/products/300gsm-boards.jpg",
     "gallery": [
-      "/images/products/board-350-gsm.jpg",
-      "/images/products/paper-130-gsm-stack.jpg",
-      "/images/products/paper-170-gsm-stack.jpg",
-      "/images/products/board-300-gsm-stack.jpg",
-      "/fastprintsweb_photos/Modern Print Shop Product Showcase.png"
+      "/images/products/300gsm-boards.jpg",
+      "/images/products/130gsm-papers.jpg",
+      "/images/products/170gsm-papers.jpg"
     ],
     "category": "digital-prints",
     "popular": true,
@@ -874,17 +843,9 @@ export const products: Product[] = [
     "description": "Architectural and luxury imported 13x19 inch texture boards including Classic Linen White, Lenin Cream, Kriss Cross, Needle Texture, Velentino, Toyle Moyne, Design Bag White, and HB Pearl/Ice White Metallic boards.",
     "basePrice": 75,
     "turnaround": "Same-day",
-    "image": "/images/products/needle-texture-board.jpg",
+    "image": "/images/products/170gsm-papers.jpg",
     "gallery": [
-      "/images/products/needle-texture-board.jpg",
-      "/images/products/linen-texture-board.jpg",
-      "/images/products/linen-cream-texture-board.jpg",
-      "/images/products/kriss-cross-texture-board.jpg",
-      "/images/products/classic-linen-white.jpg",
-      "/images/products/valentino-white.jpg",
-      "/images/products/toyle-moyne-white.jpg",
-      "/images/products/hb-pearl-white-metallic.jpg",
-      "/images/products/hb-ice-white-metallic.jpg"
+      "/images/products/170gsm-papers.jpg"
     ],
     "category": "digital-prints",
     "highlights": [
@@ -926,11 +887,9 @@ export const products: Product[] = [
     "description": "Protective thermal lamination for 13 x 19 inch digital prints, A3, A4 certificates, menus, and posters. Shields against moisture, dust, fading, and tearing with high optical clarity.",
     "basePrice": 20,
     "turnaround": "Instant while you wait",
-    "image": "/images/products/glossy-lamination-sheet.jpg",
+    "image": "/images/products/300gsm-boards.jpg",
     "gallery": [
-      "/images/products/glossy-lamination-sheet.jpg",
-      "/images/products/matte-lamination-sheet.jpg",
-      "/images/products/document-lamination.jpg"
+      "/images/products/300gsm-boards.jpg"
     ],
     "category": "digital-prints",
     "highlights": [
@@ -967,13 +926,9 @@ export const products: Product[] = [
     "description": "Customized business invoice and receipt bill books. Printed on carbonless NCR paper (White top + Pink duplicate + Yellow triplicate) with machine perforation and red sequential numbering.",
     "basePrice": 180,
     "turnaround": "2–3 days",
-    "image": "/images/products/bill-books-1-6th.jpg",
+    "image": "/images/products/bill-book-1-6-size.jpg",
     "gallery": [
-      "/images/products/bill-books-1-6th.jpg",
-      "/images/products/bill-book-a5-yellow.jpg",
-      "/images/products/bill-book-a4-yellow.jpg",
-      "/images/products/bill-book-1-5th-pink.jpg",
-      "/images/products/bill-books-invoice-pro.jpg"
+      "/images/products/bill-book-1-6-size.jpg"
     ],
     "category": "stationery",
     "bestseller": true,
@@ -1011,11 +966,9 @@ export const products: Product[] = [
     "description": "Accountant and administrative payment voucher books. Standard A5 size with perforated receipt tear-off and hardboard binding for daily office bookkeeping.",
     "basePrice": 160,
     "turnaround": "2–3 days",
-    "image": "/images/products/voucher-books-a5.jpg",
+    "image": "/images/products/voucher-book-a5-size.jpg",
     "gallery": [
-      "/images/products/voucher-books-a5.jpg",
-      "/images/products/bill-book-a5-yellow.jpg",
-      "/images/products/bill-books-invoice-pro.jpg"
+      "/images/products/voucher-book-a5-size.jpg"
     ],
     "category": "stationery",
     "highlights": [
@@ -1047,11 +1000,9 @@ export const products: Product[] = [
     "description": "Triplicate delivery challan books for warehouse dispatch, logistics, and proof of customer delivery. 1+1 or 1+2 NCR carbonless format.",
     "basePrice": 180,
     "turnaround": "2–3 days",
-    "image": "/images/products/delivery-challans-book.jpg",
+    "image": "/images/products/delivery-challan-book.jpg",
     "gallery": [
-      "/images/products/delivery-challans-book.jpg",
-      "/fastprintsweb_photos/Professional Blue Bill Book Invoice Pad.png",
-      "/fastprintsweb_photos/Professional Navy and Gold Bill Book Mockup-5.png"
+      "/images/products/delivery-challan-book.jpg"
     ],
     "category": "stationery",
     "highlights": [
@@ -1084,10 +1035,9 @@ export const products: Product[] = [
     "description": "Hardcover bound office register books for security visitor logs, staff daily attendance, asset tracking, and manufacturing inventory registers.",
     "basePrice": 250,
     "turnaround": "2–3 days",
-    "image": "/images/products/register-book-hardbound.jpg",
+    "image": "/images/products/register-book.jpg",
     "gallery": [
-      "/images/products/register-book-hardbound.jpg",
-      "/fastprintsweb_photos/hardbound-register-books-stack.png"
+      "/images/products/register-book.jpg"
     ],
     "category": "stationery",
     "highlights": [
@@ -1121,12 +1071,10 @@ export const products: Product[] = [
     "description": "Official company and school identity cards printed on standard CR80 rigid PVC. Crisp photo quality, microtext security, barcodes, and employee details that never peel or smudge.",
     "basePrice": 60,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/id-cards-pvc-pair.jpg",
+    "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
     "gallery": [
-      "/images/products/id-cards-pvc-pair.jpg",
-      "/fastprintsweb_photos/idcard.png",
-      "/fastprintsweb_photos/idcardbundle.png",
-      "/images/products/id-cards-lanyard-pro.jpg"
+      "/images/products/id-cards-pvc-lanyard-pro.jpg",
+      "/images/products/card-holders.jpg"
     ],
     "category": "business-essentials",
     "popular": true,
@@ -1165,10 +1113,7 @@ export const products: Product[] = [
     "image": "/images/products/lanyard-tags-20mm.jpg",
     "gallery": [
       "/images/products/lanyard-tags-20mm.jpg",
-      "/fastprintsweb_photos/lanyard.png",
-      "/fastprintsweb_photos/lanyardbundle.png",
-      "/fastprintsweb_photos/Corporate ID Badges and Colourful Lanyards.png",
-      "/fastprintsweb_photos/printed-lanyard-single.png"
+      "/images/products/id-cards-pvc-lanyard-pro.jpg"
     ],
     "category": "business-essentials",
     "popular": true,
@@ -1203,11 +1148,9 @@ export const products: Product[] = [
     "description": "Protective badge holders for employee cards and access keycards. Available in rigid crystal clear polycarbonate or soft flexible waterproof PVC vinyl in portrait or landscape orientations.",
     "basePrice": 15,
     "turnaround": "Same-day",
-    "image": "/images/products/card-holders-horizontal.jpg",
+    "image": "/images/products/card-holders.jpg",
     "gallery": [
-      "/images/products/card-holders-horizontal.jpg",
-      "/fastprintsweb_photos/tags.png",
-      "/fastprintsweb_photos/tagsbundle.png"
+      "/images/products/card-holders.jpg"
     ],
     "category": "business-essentials",
     "highlights": [
@@ -1241,11 +1184,9 @@ export const products: Product[] = [
     "description": "Retractable badge reels (Yoyo clips) allowing effortless tapping of RFID swipe access cards at office turnstiles. Includes belt clip and custom domed logo branding.",
     "basePrice": 25,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/yoyo-badge-reels-multi.jpg",
+    "image": "/images/products/yoyo-badge-reel.jpg",
     "gallery": [
-      "/images/products/yoyo-badge-reels-multi.jpg",
-      "/fastprintsweb_photos/Retractable ID Card Holder_bundle.png",
-      "/fastprintsweb_photos/Gemini_Generated_Image_thf99athf99athf9.png"
+      "/images/products/yoyo-badge-reel.jpg"
     ],
     "category": "business-essentials",
     "highlights": [
@@ -1279,12 +1220,9 @@ export const products: Product[] = [
     "description": "Classic durable rubber stamps mounted on seasoned wooden or acrylic handles. Laser engraved for ultra-sharp letterforms, signatures, proprietor seals, and company address impressions.",
     "basePrice": 120,
     "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/rubber-stamps-wooden.jpg",
+    "image": "/images/products/rubber-stamp.jpg",
     "gallery": [
-      "/images/products/rubber-stamps-wooden.jpg",
-      "/fastprintsweb_photos/Wooden Rubber Stamp.png",
-      "/fastprintsweb_photos/Wooden Rubber Stamp_bundle.png",
-      "/fastprintsweb_photos/rubber-stamps-wooden-handle.png"
+      "/images/products/rubber-stamp.jpg"
     ],
     "category": "business-essentials",
     "highlights": [
@@ -1319,12 +1257,10 @@ export const products: Product[] = [
     "description": "Modern automatic self-inking stamps with integrated ink pad (Shiny / Trodat mechanism). Clean, fast stamping without a messy separate ink pad. Available in Blue, Black, and Violet ink.",
     "basePrice": 280,
     "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/self-ink-stamp-box.jpg",
+    "image": "/images/products/self-ink-seal.jpg",
     "gallery": [
-      "/images/products/self-ink-stamp-box.jpg",
-      "/images/products/stamp-seals-round.jpg",
-      "/fastprintsweb_photos/self-inking-stamp-single.png",
-      "/fastprintsweb_photos/self-inking-stamp-single-group.png"
+      "/images/products/self-ink-seal.jpg",
+      "/images/products/stamp-seals.jpg"
     ],
     "category": "business-essentials",
     "popular": true,
@@ -1361,12 +1297,11 @@ export const products: Product[] = [
     "description": "High-durability outdoor promotional banners. Printed on tear-resistant Normal Flex or heavy-gauge glossy Star Flex with solvent/latex inks and reinforced hemmed edges with brass eyelets.",
     "basePrice": 15,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/star-flex-banner.jpg",
+    "image": "/images/products/banner-flex-billboard-pro.jpg",
     "gallery": [
-      "/images/products/star-flex-banner.jpg",
-      "/images/products/normal-flex-banner.jpg",
-      "/images/products/flex-banners-outdoor-pro.jpg",
-      "/fastprintsweb_photos/banner-flex-floating-angle.png"
+      "/images/products/banner-flex-billboard-pro.jpg",
+      "/images/products/flex-banners.jpg",
+      "/images/products/normal-flex-banner.jpg"
     ],
     "category": "large-format",
     "popular": true,
@@ -1405,10 +1340,9 @@ export const products: Product[] = [
     "description": "Wide-format self-adhesive vinyl graphics for shop shutters, counter wraps, wall murals, and promotional vehicle panels with glossy or matte anti-scratch UV lamination.",
     "basePrice": 35,
     "turnaround": "Same-day / 24 hrs",
-    "image": "/images/products/vinyl-stickers-sheet.jpg",
+    "image": "/images/products/vinyl-sticker.jpg",
     "gallery": [
-      "/images/products/vinyl-stickers-sheet.jpg",
-      "/fastprintsweb_photos/vinyl-sticker-sheet-peel.png"
+      "/images/products/vinyl-sticker.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1440,11 +1374,9 @@ export const products: Product[] = [
     "description": "Elegant frosted window film providing conference room and cabin privacy while allowing natural light through. Custom computerized plotter cut with brand logo, geometric bands, or gradients.",
     "basePrice": 45,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/frosted-stickers-glass.jpg",
+    "image": "/images/products/frosted-sticker.jpg",
     "gallery": [
-      "/images/products/frosted-stickers-glass.jpg",
-      "/fastprintsweb_photos/frosted-glass-etched-stand.png",
-      "/fastprintsweb_photos/frosted-vinyl-film-roll.png"
+      "/images/products/frosted-sticker.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1477,11 +1409,11 @@ export const products: Product[] = [
     "description": "Lightweight, rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and promotional menus. Available in 3mm and 5mm thickness.",
     "basePrice": 65,
     "turnaround": "24 hrs",
-    "image": "/images/products/sunboard-3mm-landscape.jpg",
+    "image": "/images/products/sun-board.jpg",
     "gallery": [
-      "/images/products/sunboard-3mm-landscape.jpg",
-      "/images/products/sunboard-prints-5mm.jpg",
-      "/fastprintsweb_photos/foam-sunboard-stack.png"
+      "/images/products/sun-board.jpg",
+      "/images/products/sun-board-3mm.jpg",
+      "/images/products/sun-board-5mm.jpg"
     ],
     "category": "large-format",
     "popular": true,
@@ -1519,10 +1451,9 @@ export const products: Product[] = [
     "description": "Waterproof fluted plastic sheets widely used for street pole advertisements, tuition posters, real estate directional signs, and event announcements. Direct UV printed for rain resistance.",
     "basePrice": 25,
     "turnaround": "24 hrs",
-    "image": "/images/products/sunpack-3mm-fluted.jpg",
+    "image": "/images/products/sun-pack-3mm.jpg",
     "gallery": [
-      "/images/products/sunpack-3mm-fluted.jpg",
-      "/fastprintsweb_photos/foam-sunboard-stack.png"
+      "/images/products/sun-pack-3mm.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1557,11 +1488,9 @@ export const products: Product[] = [
     "description": "Perforated one-way vision window vinyl. Displays high-impact full-color graphics to passersby outside while occupants inside maintain complete exterior visibility and shade.",
     "basePrice": 55,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/one-way-vision-window-perforated.jpg",
+    "image": "/images/products/one-way-vision-sticker.jpg",
     "gallery": [
-      "/images/products/one-way-vision-window-perforated.jpg",
-      "/images/products/frosted-stickers-glass.jpg",
-      "/fastprintsweb_photos/frosted-vinyl-film-roll.png"
+      "/images/products/one-way-vision-sticker.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1592,11 +1521,10 @@ export const products: Product[] = [
     "description": "Executive acrylic door nameplates and reception logo boards. 5mm or 8mm optical grade acrylic with beveled polished edges, reverse UV printing, and premium architectural mounting studs.",
     "basePrice": 650,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/acrylic-office-name-board-gold.jpg",
+    "image": "/images/products/acrylic-office-name-board.jpg",
     "gallery": [
-      "/images/products/acrylic-office-name-board-gold.jpg",
-      "/images/products/uv-print-acrylic-splash.jpg",
-      "/fastprintsweb_photos/acrylic-panels-stack.png"
+      "/images/products/acrylic-office-name-board.jpg",
+      "/images/products/uv-print-acrylic.jpg"
     ],
     "category": "large-format",
     "popular": true,
@@ -1631,10 +1559,9 @@ export const products: Product[] = [
     "description": "Classic artist tripod easel stands in natural pine wood or black metal. Sturdily supports foam board event welcome signs, portrait canvases, and restaurant chalkboard menus.",
     "basePrice": 650,
     "turnaround": "Same-day",
-    "image": "/images/products/easel-stand-wood-tripod.jpg",
+    "image": "/images/products/easel-stand.jpg",
     "gallery": [
-      "/images/products/easel-stand-wood-tripod.jpg",
-      "/fastprintsweb_photos/sunboard-easel-stand.png"
+      "/images/products/easel-stand.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1666,11 +1593,10 @@ export const products: Product[] = [
     "description": "All-weather outdoor pop-up promotional gazebos for field sales, marketing activations, and brand campaigns. Hex-steel collapsible accordion frame with heavy waterproof PVC canopy roof.",
     "basePrice": 3500,
     "turnaround": "2–3 days",
-    "image": "/images/products/canopy-tent-6x6ft-blue.jpg",
+    "image": "/images/products/canopy-tent-6-6-7.jpg",
     "gallery": [
-      "/images/products/canopy-tent-6x6ft-blue.jpg",
-      "/images/products/canopy-tent-4x4ft-red.jpg",
-      "/images/products/flex-banners-outdoor-pro.jpg"
+      "/images/products/canopy-tent-6-6-7.jpg",
+      "/images/products/canopy-tent-4ft-4ft-7ft.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1703,10 +1629,10 @@ export const products: Product[] = [
     "description": "Portable demonstration and promotion counter tables for product tasting, leafleting, and registration. Durable plastic construction with printed front, sides, and top header signboard.",
     "basePrice": 2200,
     "turnaround": "2–3 days",
-    "image": "/images/products/promo-table-stand-curve.jpg",
+    "image": "/images/products/promo-table-stand.jpg",
     "gallery": [
-      "/images/products/promo-table-stand-curve.jpg",
-      "/images/products/rollup-standees-pro.jpg"
+      "/images/products/promo-table-stand.jpg",
+      "/images/products/qr-code-table-stand.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1736,12 +1662,11 @@ export const products: Product[] = [
     "description": "The quintessential exhibition display. Pulls up smoothly from a weighted aluminum cassette base and locks into place with an aluminum tension pole. Includes padded zip carry bag.",
     "basePrice": 1250,
     "turnaround": "Same-day (Under 4 hrs)",
-    "image": "/images/products/rollup-standy-6x3ft-blue.jpg",
+    "image": "/images/products/rollup-standees-twin-pro.jpg",
     "gallery": [
-      "/images/products/rollup-standy-6x3ft-blue.jpg",
-      "/images/products/rollup-standy-5x2ft-green.jpg",
-      "/images/products/rollup-standees-pro.jpg",
-      "/fastprintsweb_photos/printedrollerbanner.png"
+      "/images/products/rollup-standees-twin-pro.jpg",
+      "/images/products/roll-up-standy.jpg",
+      "/images/products/roll-up-stand-5ft.jpg"
     ],
     "category": "large-format",
     "popular": true,
@@ -1777,11 +1702,10 @@ export const products: Product[] = [
     "description": "Ultra-sleek teardrop chrome-plated aluminum cassette standee. Offers superior floor stability without protruding stabilizer feet, ideal for luxury automotive, real estate, and hotel lobbies.",
     "basePrice": 1850,
     "turnaround": "24 hrs",
-    "image": "/images/products/luxury-rollup-standy-gold.jpg",
+    "image": "/images/products/luxury-rollup-standy.jpg",
     "gallery": [
-      "/images/products/luxury-rollup-standy-gold.jpg",
-      "/images/products/rollup-standy-6x3ft-blue.jpg",
-      "/fastprintsweb_photos/printedrollerbanner.png"
+      "/images/products/luxury-rollup-standy.jpg",
+      "/images/products/rollup-standees-twin-pro.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1812,11 +1736,9 @@ export const products: Product[] = [
     "description": "High-precision computer-controlled laser engraving service for corporate gifts, wooden mementos, acrylic trophies, leatherette journals, and metal plaques.",
     "basePrice": 250,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/laser-engraving-acrylic-tree.jpg",
+    "image": "/images/products/engraving.jpg",
     "gallery": [
-      "/images/products/laser-engraving-acrylic-tree.jpg",
-      "/images/products/uv-print-acrylic-splash.jpg",
-      "/fastprintsweb_photos/wood-mounted-print-standing.png"
+      "/images/products/engraving.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1852,10 +1774,9 @@ export const products: Product[] = [
     "description": "High-impact 3D illuminated letters for storefronts, building facades, and showroom interiors. Fabricated with acrylic face, aluminum/SS returns, and waterproof LED modules.",
     "basePrice": 1500,
     "turnaround": "3–5 days (Site inspection available)",
-    "image": "/images/products/3d-boards-open-led.jpg",
+    "image": "/images/products/3d-boards.jpg",
     "gallery": [
-      "/images/products/3d-boards-open-led.jpg",
-      "/images/products/acrylic-led-signage-studio.jpg"
+      "/images/products/3d-boards.jpg"
     ],
     "category": "large-format",
     "popular": true,
@@ -1887,10 +1808,9 @@ export const products: Product[] = [
     "description": "Cost-effective 2D flat illuminated storefront signs. Welded MS tubular frame with translucent Star Flex banner or acrylic sheet face and high-efficiency LED tubes.",
     "basePrice": 450,
     "turnaround": "2–4 days",
-    "image": "/images/products/2d-boards-welcome-frame.jpg",
+    "image": "/images/products/2d-boards.jpg",
     "gallery": [
-      "/images/products/2d-boards-welcome-frame.jpg",
-      "/images/products/acrylic-led-signage-studio.jpg"
+      "/images/products/2d-boards.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1923,12 +1843,11 @@ export const products: Product[] = [
     "description": "Optically clear cast acrylic tabletop displays in standard A4, A5, and A6 paper sizes. Double-sided T-shape or slanted L-shape for restaurant menus, counter QR codes, and bank desks.",
     "basePrice": 180,
     "turnaround": "Same-day",
-    "image": "/images/products/acrylic-stand-a4.jpg",
+    "image": "/images/products/a4-acrylic-stand.jpg",
     "gallery": [
-      "/images/products/acrylic-stand-a4.jpg",
-      "/images/products/acrylic-stand-a5.jpg",
-      "/images/products/acrylic-stand-a6.jpg",
-      "/images/products/acrylic-stands-qr-pro.jpg"
+      "/images/products/a4-acrylic-stand.jpg",
+      "/images/products/a5-acrylic-stand.jpg",
+      "/images/products/a6-acrylic-stand.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -1963,11 +1882,9 @@ export const products: Product[] = [
     "description": "12-month desktop calendars customized with company logos, team photos, and brand milestones. Rigid 350GSM triangular tent stand with twin-loop wiro spiral binding.",
     "basePrice": 150,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/table-calendar-jan2025.jpg",
+    "image": "/images/products/table-calender.jpg",
     "gallery": [
-      "/images/products/table-calendar-jan2025.jpg",
-      "/images/products/table-calendars-tent-pro.jpg",
-      "/images/hero/fastprints-2027-desk-calendar.jpg"
+      "/images/products/table-calender.jpg"
     ],
     "category": "stationery",
     "popular": true,
@@ -2004,10 +1921,9 @@ export const products: Product[] = [
     "description": "Single-sheet large format or 12-page monthly hanging wall calendars. Features company contact info, product photo grid, and clear daily date cells.",
     "basePrice": 120,
     "turnaround": "2–3 days",
-    "image": "/images/products/wall-calendar-hanging.jpg",
+    "image": "/images/products/wall-calendars.jpg",
     "gallery": [
-      "/images/products/wall-calendar-hanging.jpg",
-      "/images/hero/fastprints-2027-desk-calendar.jpg"
+      "/images/products/wall-calendars.jpg"
     ],
     "category": "stationery",
     "highlights": [
@@ -2042,10 +1958,9 @@ export const products: Product[] = [
     "description": "Luxury executive daily planners in midnight navy, matte black, and warm cognac brown. Features custom gold/silver foil debossed logo on cover, bookmark ribbon, and pen loop.",
     "basePrice": 280,
     "turnaround": "2–3 days",
-    "image": "/images/products/executive-diary-gold-leaf.jpg",
+    "image": "/images/products/diary.jpg",
     "gallery": [
-      "/images/products/executive-diary-gold-leaf.jpg",
-      "/images/hero/fastprints-2027-executive-diaries.jpg"
+      "/images/products/diary.jpg"
     ],
     "category": "stationery",
     "popular": true,
@@ -2081,10 +1996,9 @@ export const products: Product[] = [
     "description": "Corporate promotional ballpoint and rollerball pens customized with company name, website, and phone number. Smooth writing German refill ink.",
     "basePrice": 25,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/printed-pen-executive.jpg",
+    "image": "/images/products/printed-pen.jpg",
     "gallery": [
-      "/images/products/printed-pen-executive.jpg",
-      "/images/hero/fastprints-2027-corporate-gifts.jpg"
+      "/images/products/printed-pen.jpg"
     ],
     "category": "business-essentials",
     "highlights": [
@@ -2117,11 +2031,9 @@ export const products: Product[] = [
     "description": "Microwave and dishwasher safe 11oz AAA grade ceramic mugs. Upload personal photos, corporate logos, or quotes. Magic mug reveals hidden photo when hot coffee/tea is poured in!",
     "basePrice": 180,
     "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/ceramic-mug-color-wave.jpg",
+    "image": "/images/products/ceramic-mug.jpg",
     "gallery": [
-      "/images/products/ceramic-mug-color-wave.jpg",
-      "/images/products/ceramic-mugs-pro.jpg",
-      "/images/products/ceramic-magic-mugs.jpg"
+      "/images/products/ceramic-mug.jpg"
     ],
     "category": "photo-gifts",
     "popular": true,
@@ -2157,10 +2069,9 @@ export const products: Product[] = [
     "description": "Custom branded corporate and event t-shirts. 180-220 GSM breathable combed cotton with high-stretch Direct-to-Film (DTF) full-color prints that never crack or fade in laundry.",
     "basePrice": 250,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/printed-tshirt-white.jpg",
+    "image": "/images/products/printed-t-shirt.jpg",
     "gallery": [
-      "/images/products/printed-tshirt-white.jpg",
-      "/images/products/tshirt-printing-pro.jpg"
+      "/images/products/printed-t-shirt.jpg"
     ],
     "category": "apparel",
     "popular": true,
@@ -2198,10 +2109,9 @@ export const products: Product[] = [
     "description": "Structured 5-panel and 6-panel cotton baseball caps. Features adjustable brass buckle strap and high-density 3D embroidery or vinyl transfer logo on front.",
     "basePrice": 180,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/printed-cap-navy.jpg",
+    "image": "/images/products/printed-cap.jpg",
     "gallery": [
-      "/images/products/printed-cap-navy.jpg",
-      "/images/hero/hero-corporate-kit.jpg"
+      "/images/products/printed-cap.jpg"
     ],
     "category": "apparel",
     "highlights": [
@@ -2235,13 +2145,13 @@ export const products: Product[] = [
     "description": "Modern photo frames for family portraits, office memories, and certificates. Includes 1-inch matte black synthetic wood beeding, high-definition photo print, and table/wall mounts.",
     "basePrice": 250,
     "turnaround": "24 hrs",
-    "image": "/images/products/photo-frame-4x4-black.jpg",
+    "image": "/images/products/photo-frames.jpg",
     "gallery": [
-      "/images/products/photo-frame-4x4-black.jpg",
-      "/images/products/photo-frame-6x4-wood.jpg",
-      "/images/products/photo-frame-a4-black.jpg",
-      "/images/products/photo-frame-12x18-black.jpg",
-      "/images/products/photo-frames-black-pro.jpg"
+      "/images/products/photo-frames.jpg",
+      "/images/products/photo-frame-4-4.jpg",
+      "/images/products/copy-of-photo-frame-6-4.jpg",
+      "/images/products/photo-frame-12-18.jpg",
+      "/images/products/photo-frame-a4.jpg"
     ],
     "category": "photo-gifts",
     "popular": true,
@@ -2279,10 +2189,9 @@ export const products: Product[] = [
     "description": "Double-sided full color satin fabric keychains. Soft on motorcycle and car ignitions, highly durable, and washable with vivid photographic branding.",
     "basePrice": 45,
     "turnaround": "24 hrs",
-    "image": "/images/products/satin-keychain-swivel.jpg",
+    "image": "/images/products/satin-keychain.jpg",
     "gallery": [
-      "/images/products/satin-keychain-swivel.jpg",
-      "/fastprintsweb_photos/Corporate ID Badges and Colourful Lanyards.png"
+      "/images/products/satin-keychain.jpg"
     ],
     "category": "photo-gifts",
     "highlights": [
@@ -2315,12 +2224,11 @@ export const products: Product[] = [
     "description": "High-shine button badges with stainless steel safety pin back. Available in 44mm, 58mm, and 70mm diameter with waterproof mylar protective film.",
     "basePrice": 25,
     "turnaround": "Same-day",
-    "image": "/images/products/round-badge-58mm-good-vibes.jpg",
+    "image": "/images/products/round-badge-58mm.jpg",
     "gallery": [
-      "/images/products/round-badge-58mm-good-vibes.jpg",
-      "/images/products/round-badge-44mm-gold-leaf.jpg",
-      "/images/products/round-badge-70mm-rainbow.jpg",
-      "/fastprintsweb_photos/button-badge-pair.png"
+      "/images/products/round-badge-58mm.jpg",
+      "/images/products/round-badge-44mm.jpg",
+      "/images/products/round-badge-70mm.jpg"
     ],
     "category": "events",
     "bestseller": true,
@@ -2356,10 +2264,9 @@ export const products: Product[] = [
     "description": "Brushed gold or silver metal name badges for hotel staff, corporate executives, doctors, and bank employees. Magnetic backing prevents cloth tearing on formal shirts and blazers.",
     "basePrice": 120,
     "turnaround": "24 hrs",
-    "image": "/images/products/name-badge-john-smith.jpg",
+    "image": "/images/products/name-badge.jpg",
     "gallery": [
-      "/images/products/name-badge-john-smith.jpg",
-      "/fastprintsweb_photos/Modern Employee ID Badge Still Life.png"
+      "/images/products/name-badge.jpg"
     ],
     "category": "business-essentials",
     "highlights": [
@@ -2394,10 +2301,9 @@ export const products: Product[] = [
     "description": "Plush 16x16 inch square cushion pillows with edge-to-edge color sublimation photo print. Includes premium soft velvet/satin removable zip cover and hypoallergenic fiber filling.",
     "basePrice": 350,
     "turnaround": "24 hrs",
-    "image": "/images/products/printed-pillow-botanical.jpg",
+    "image": "/images/products/printed-pillow.jpg",
     "gallery": [
-      "/images/products/printed-pillow-botanical.jpg",
-      "/images/products/photo-frames-black-pro.jpg"
+      "/images/products/printed-pillow.jpg"
     ],
     "category": "photo-gifts",
     "highlights": [
@@ -2429,10 +2335,9 @@ export const products: Product[] = [
     "description": "Custom printed mousepads with company logo, calendars, shortcut keys, or custom artwork. 3mm thick non-slip vulcanized rubber base with micro-textured precision cloth surface.",
     "basePrice": 150,
     "turnaround": "24 hrs",
-    "image": "/images/products/printed-mouse-pad-autumn-lake.jpg",
+    "image": "/images/products/printed-mouse-pad.jpg",
     "gallery": [
-      "/images/products/printed-mouse-pad-autumn-lake.jpg",
-      "/images/hero/fastprints-2027-corporate-gifts.jpg"
+      "/images/products/printed-mouse-pad.jpg"
     ],
     "category": "photo-gifts",
     "highlights": [
