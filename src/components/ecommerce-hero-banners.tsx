@@ -14,22 +14,16 @@ interface HeroBannerSlide {
 
 const FULL_WIDTH_HERO_SLIDES: HeroBannerSlide[] = [
   {
-    id: "brand-packaging",
-    alt: "Printing that builds your brand - Fast Prints",
-    href: "/products",
-    image: "/images/banners/hero-brand-packaging.jpg",
-  },
-  {
-    id: "diaries",
-    alt: "2027 Diaries - Customised Just for You",
-    href: "/products/diaries-planners",
-    image: "/images/banners/hero-diaries.jpg",
-  },
-  {
     id: "calendars",
     alt: "2027 Calendars - Plan Your Year. Your Way.",
     href: "/products/table-calendars",
     image: "/images/banners/hero-calendars.jpg",
+  },
+  {
+    id: "diaries",
+    alt: "Premium 2027 Diaries - Plan. Organize. Achieve More.",
+    href: "/products/diaries-planners",
+    image: "/images/banners/hero-diaries.jpg",
   },
 ];
 
