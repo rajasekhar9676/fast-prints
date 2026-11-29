@@ -21,7 +21,6 @@ const DEPARTMENT_SHOWCASE = [
     name: "Digital Prints & Stationery",
     shortName: "Digital Prints",
     slug: "digital-prints",
-    productCount: 34,
     heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
     featured: [
       {
@@ -49,7 +48,6 @@ const DEPARTMENT_SHOWCASE = [
     name: "Banners & Signages",
     shortName: "Banners & Signs",
     slug: "banners-signages",
-    productCount: 16,
     heroImage: "/images/products/banner-flex-billboard-pro.jpg",
     featured: [
       {
@@ -77,7 +75,6 @@ const DEPARTMENT_SHOWCASE = [
     name: "Gifts & Merchandise",
     shortName: "Gifts & Merch",
     slug: "gifts-merchandise",
-    productCount: 13,
     heroImage: "/images/products/photo-frames.jpg",
     featured: [
       {
