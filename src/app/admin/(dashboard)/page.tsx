@@ -2,6 +2,9 @@ import { getCategories, getOrders, getProducts } from "@/lib/cms/queries";
 import { formatINR } from "@/lib/currency";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default async function AdminDashboardPage() {
   const [products, categories, orders] = await Promise.all([getProducts(), getCategories(), getOrders()]);
   const pendingOrders = orders.filter((o) => o.status === "pending").length;

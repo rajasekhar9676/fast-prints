@@ -146,6 +146,7 @@ export async function getSettings(): Promise<SiteSettings> {
 const memoryOrdersCache: Order[] = [];
 
 export async function getOrders(): Promise<Order[]> {
+  let dbOrders: Order[] = [];
   if (hasDb()) {
     try {
       await ensureDbSeeded();
@@ -153,21 +154,33 @@ export async function getOrders(): Promise<Order[]> {
         include: orderInclude,
         orderBy: { createdAt: "desc" },
       });
-      return rows.map(toOrder);
-    } catch {
+      dbOrders = rows.map(toOrder);
+    } catch (err) {
+      console.error("[getOrders] Database fetch error:", err);
       markDbFailed();
     }
   }
   const json = await readCmsJson<Order[]>(cmsFiles.orders);
   const fileOrders = json ?? [];
 
-  const combined = [...memoryOrdersCache];
-  for (const o of fileOrders) {
-    if (!combined.some((m) => m.id === o.id)) {
-      combined.push(o);
+  const map = new Map<string, Order>();
+  for (const o of dbOrders) {
+    map.set(o.id, o);
+  }
+  for (const o of memoryOrdersCache) {
+    if (!map.has(o.id)) {
+      map.set(o.id, o);
     }
   }
-  return combined;
+  for (const o of fileOrders) {
+    if (!map.has(o.id)) {
+      map.set(o.id, o);
+    }
+  }
+
+  return Array.from(map.values()).sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
 }
 
 export async function saveProducts(products: Product[]): Promise<void> {
@@ -379,13 +392,44 @@ export async function saveOrders(orders: Order[]): Promise<void> {
 }
 
 export async function addOrder(order: Order): Promise<void> {
-  memoryOrdersCache.unshift(order);
-  const existing = (await getOrders()) || [];
-  await writeCmsJson(cmsFiles.orders, existing);
+  const existingIdx = memoryOrdersCache.findIndex((o) => o.id === order.id);
+  if (existingIdx >= 0) {
+    memoryOrdersCache[existingIdx] = order;
+  } else {
+    memoryOrdersCache.unshift(order);
+  }
+
+  try {
+    const fileOrders = (await readCmsJson<Order[]>(cmsFiles.orders)) || [];
+    const updated = [order, ...fileOrders.filter((o) => o.id !== order.id)];
+    await writeCmsJson(cmsFiles.orders, updated);
+  } catch (err) {
+    console.error("[addOrder] Failed to save order to JSON fallback:", err);
+  }
+
   if (!hasDb()) return;
   try {
-    await prisma.order.create({ data: orderToDb(order) });
-  } catch {}
+    let validUserId: string | null = null;
+    if (order.userId) {
+      try {
+        const userExists = await prisma.user.findUnique({ where: { id: order.userId } });
+        if (userExists) {
+          validUserId = order.userId;
+        } else {
+          console.warn(`[addOrder] User ${order.userId} not found in DB. Setting null userId for foreign key integrity.`);
+        }
+      } catch {
+        validUserId = null;
+      }
+    }
+
+    const dbData = orderToDb({ ...order, userId: validUserId ?? undefined });
+    await prisma.order.create({ data: dbData });
+    console.log(`[addOrder] Successfully created order ${order.orderNumber} in database.`);
+  } catch (err) {
+    console.error("[addOrder] Failed to save order to database:", err);
+    markDbFailed();
+  }
 }
 
 export async function getOrderById(id: string): Promise<Order | undefined> {
@@ -403,8 +447,51 @@ export async function updateOrder(id: string, patch: Partial<Order>): Promise<Or
     ...patch,
     customer: patch.customer ? { ...all[index].customer, ...patch.customer } : all[index].customer,
   };
-  all[index] = updated;
-  await saveOrders(all);
+
+  const memIdx = memoryOrdersCache.findIndex((o) => o.id === id);
+  if (memIdx >= 0) {
+    memoryOrdersCache[memIdx] = updated;
+  } else {
+    memoryOrdersCache.unshift(updated);
+  }
+
+  try {
+    const fileOrders = (await readCmsJson<Order[]>(cmsFiles.orders)) || [];
+    const fIdx = fileOrders.findIndex((o) => o.id === id);
+    if (fIdx >= 0) {
+      fileOrders[fIdx] = updated;
+    } else {
+      fileOrders.unshift(updated);
+    }
+    await writeCmsJson(cmsFiles.orders, fileOrders);
+  } catch (err) {
+    console.error("[updateOrder] File write error:", err);
+  }
+
+  if (hasDb()) {
+    try {
+      await prisma.order.update({
+        where: { id },
+        data: {
+          status: updated.status,
+          paymentStatus: updated.paymentStatus,
+          razorpayOrderId: updated.razorpayOrderId ?? null,
+          razorpayPaymentId: updated.razorpayPaymentId ?? null,
+          paidAt: updated.paidAt ? new Date(updated.paidAt) : null,
+          customerName: updated.customer.name,
+          customerEmail: updated.customer.email,
+          customerPhone: updated.customer.phone,
+          customerAddress: updated.customer.address,
+          notes: updated.notes ?? null,
+          subtotal: updated.subtotal,
+        },
+      });
+      console.log(`[updateOrder] Order ${id} updated in database.`);
+    } catch (err) {
+      console.error(`[updateOrder] DB update error for order ${id}:`, err);
+    }
+  }
+
   return updated;
 }
 
@@ -444,13 +531,26 @@ export async function getUserByEmail(email: string): Promise<CustomerUser | unde
 }
 
 export async function createUser(user: CustomerUser): Promise<void> {
-  memoryUsersCache.unshift(user);
-  const all = await getUsers();
-  await writeCmsJson(cmsFiles.users, all);
+  const memIdx = memoryUsersCache.findIndex((u) => u.id === user.id);
+  if (memIdx >= 0) {
+    memoryUsersCache[memIdx] = user;
+  } else {
+    memoryUsersCache.unshift(user);
+  }
+
+  try {
+    const fileUsers = (await readCmsJson<CustomerUser[]>(cmsFiles.users)) || [];
+    const updated = [user, ...fileUsers.filter((u) => u.id !== user.id)];
+    await writeCmsJson(cmsFiles.users, updated);
+  } catch (err) {
+    console.error("[createUser] Failed to save user to JSON:", err);
+  }
+
   if (!hasDb()) return;
   try {
-    await prisma.user.create({
-      data: {
+    await prisma.user.upsert({
+      where: { id: user.id },
+      create: {
         id: user.id,
         name: user.name,
         email: user.email.toLowerCase(),
@@ -459,8 +559,16 @@ export async function createUser(user: CustomerUser): Promise<void> {
         passwordHash: user.passwordHash,
         createdAt: new Date(user.createdAt),
       },
+      update: {
+        name: user.name,
+        email: user.email.toLowerCase(),
+        phone: user.phone,
+        address: user.address,
+        passwordHash: user.passwordHash,
+      },
     });
-  } catch {
+  } catch (err) {
+    console.error("[createUser] DB upsert error:", err);
     markDbFailed();
   }
 }

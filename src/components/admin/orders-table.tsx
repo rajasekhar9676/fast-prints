@@ -3,7 +3,7 @@
 import type { Order, OrderItem, OrderStatus } from "@/types/admin";
 import { formatINR } from "@/lib/currency";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Calendar,
   CheckCircle2,
@@ -20,6 +20,7 @@ import {
   MessageCircle,
   Phone,
   Printer,
+  RefreshCw,
   Search,
   User,
   X,
@@ -83,7 +84,40 @@ export function extractArtworks(order: Order): ExtractedArtwork[] {
 
 export function OrdersTable({ orders }: { orders: Order[] }) {
   const router = useRouter();
+  const [orderList, setOrderList] = useState<Order[]>(orders);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setOrderList(orders);
+  }, [orders]);
+
+  const fetchFreshOrders = async () => {
+    setIsRefreshing(true);
+    try {
+      const res = await fetch("/api/admin/orders", {
+        headers: { "Cache-Control": "no-cache" },
+      });
+      if (res.ok) {
+        const fresh = (await res.json()) as Order[];
+        if (Array.isArray(fresh)) {
+          setOrderList(fresh);
+        }
+      }
+    } catch (err) {
+      console.error("Failed to fetch fresh orders:", err);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
+  // Poll for new orders every 25 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      fetchFreshOrders();
+    }, 25000);
+    return () => clearInterval(timer);
+  }, []);
 
   // Filter States
   const [dateFilter, setDateFilter] = useState<"all" | "today" | "yesterday" | "week" | "month" | "custom">("all");
@@ -97,18 +131,25 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
 
   async function updateStatus(id: string, status: OrderStatus) {
     setUpdatingId(id);
-    await fetch(`/api/admin/orders/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status }),
-    });
+    setOrderList((prev) =>
+      prev.map((o) => (o.id === id ? { ...o, status } : o))
+    );
+    try {
+      await fetch(`/api/admin/orders/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+    } catch (err) {
+      console.error("Status update error:", err);
+    }
     setUpdatingId(null);
     router.refresh();
   }
 
   // Filtered Orders Calculation
   const filteredOrders = useMemo(() => {
-    return orders.filter((order) => {
+    return orderList.filter((order) => {
       // 1. Status Filter
       if (statusFilter !== "all" && order.status !== statusFilter) {
         return false;
@@ -170,13 +211,13 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
 
       return true;
     });
-  }, [orders, statusFilter, searchQuery, dateFilter, customStart, customEnd]);
+  }, [orderList, statusFilter, searchQuery, dateFilter, customStart, customEnd]);
 
   // Today's orders count for quick badge
   const todayCount = useMemo(() => {
     const today = new Date().toISOString().slice(0, 10);
-    return orders.filter((o) => o.createdAt.slice(0, 10) === today).length;
-  }, [orders]);
+    return orderList.filter((o) => o.createdAt.slice(0, 10) === today).length;
+  }, [orderList]);
 
   // Excel / CSV Export
   const handleExportCSV = () => {
@@ -285,14 +326,25 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
             )}
           </div>
 
-          {/* Right Action: CSV Export & Stats */}
+          {/* Right Action: CSV Export, Refresh & Stats */}
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2 rounded-xl bg-ink-50 px-3 py-1.5 text-xs text-ink-700 font-semibold border border-ink-100">
               <span>Showing:</span>
-              <strong className="text-ink-950">{filteredOrders.length}</strong> of {orders.length} orders
+              <strong className="text-ink-950">{filteredOrders.length}</strong> of {orderList.length} orders
               <span className="text-ink-300">|</span>
               <span className="text-emerald-700 font-bold">{formatINR(totalFilteredRevenue)}</span>
             </div>
+
+            <button
+              type="button"
+              onClick={fetchFreshOrders}
+              disabled={isRefreshing}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 bg-white px-3.5 py-2 text-xs font-bold text-ink-700 hover:bg-ink-50 transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+              title="Refresh latest orders from server"
+            >
+              <RefreshCw className={`h-4 w-4 text-brand-600 ${isRefreshing ? "animate-spin" : ""}`} />
+              {isRefreshing ? "Refreshing..." : "Refresh"}
+            </button>
 
             <button
               type="button"
