@@ -96,14 +96,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     filtered = [...filtered].sort((a, b) => (b.bestseller ? 1 : 0) - (a.bestseller ? 1 : 0));
   }
 
-  // Count items per master category
-  const masterCounts: Record<string, number> = {};
-  for (const master of MASTER_CATEGORIES) {
-    masterCounts[master.slug] = allProducts.filter((p) =>
-      master.productSlugs.includes(p.slug)
-    ).length;
-  }
-
   return (
     <div className="w-full bg-[#fcfcfd] min-h-screen pb-16">
       {/* 1. Breadcrumbs Bar */}
@@ -128,15 +120,15 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 pt-6">
-        {/* 2. Page Title Header & Sort */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8 pt-4 sm:pt-6">
+        {/* 2. Page Title Header (Clean, No Product Count Number) */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 border-b border-slate-200 pb-4 sm:pb-5">
           <div>
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Full Printing Catalogue</span>
             </div>
-            <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
+            <h1 className="font-[family-name:var(--font-display)] text-xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
               {activeMaster ? activeMaster.name : "All Products"}
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-500 max-w-2xl">
@@ -146,13 +138,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-            <span className="text-xs font-bold text-slate-500">
-              {filtered.length} products
-            </span>
-
-            {/* Sort Options (Swipeable container on mobile) */}
-            <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs shadow-2xs max-w-full overflow-x-auto scrollbar-none whitespace-nowrap" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
+          {/* Desktop Sort Options (Hidden on Mobile) */}
+          <div className="hidden lg:flex items-center gap-3">
+            <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs shadow-2xs">
               <span className="text-slate-500 font-medium shrink-0">Sort:</span>
               <div className="flex items-center gap-1 shrink-0">
                 {[
@@ -188,88 +176,118 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
           </div>
         </div>
 
-        {/* 3. Main VistaPrint 2-Column Layout (Sidebar Filters + Products Grid) */}
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Column: Collapsible Filter Accordion on Mobile, Sticky Sidebar on Desktop */}
-          <aside className="lg:col-span-3">
-            {/* Mobile Filter Toggle Drawer */}
-            <details className="group lg:hidden rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs mb-4">
-              <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-xs text-slate-900">
-                <div className="flex items-center gap-2">
-                  <Filter className="h-4 w-4 text-amber-500" />
-                  <span>Filter Products ({activeCategory ? "Active Filter" : "All"})</span>
-                </div>
-                <span className="text-[11px] text-amber-600 font-bold group-open:hidden">Tap to Filter ▾</span>
-                <span className="text-[11px] text-slate-400 font-bold hidden group-open:inline">Hide Filters ▴</span>
-              </summary>
+        {/* 3. ALL-IN-ONE MOBILE BAR (Unified Category Pills & Sort, No Numbers, No Multi-line Lists) */}
+        <div className="lg:hidden mt-3 mb-4 space-y-2.5">
+          {/* Horizontal Swipeable Category Pills */}
+          <div
+            className="flex items-center gap-1.5 overflow-x-auto scrollbar-none whitespace-nowrap py-1"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            <Link
+              href={`/products${sort !== "featured" ? `?sort=${sort}` : ""}`}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all shrink-0 ${
+                !activeCategory
+                  ? "bg-slate-900 text-white shadow-xs"
+                  : "bg-white border border-slate-200 text-slate-700 active:bg-slate-100"
+              }`}
+            >
+              All
+            </Link>
+            {MASTER_CATEGORIES.map((m) => {
+              const isSelected = activeCategory === m.slug || activeCategory === m.id;
+              const href = `/products?${new URLSearchParams({
+                category: m.slug,
+                ...(sort !== "featured" ? { sort } : {}),
+                ...(speed ? { speed } : {}),
+              }).toString()}`;
+              return (
+                <Link
+                  key={m.id}
+                  href={href}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all shrink-0 ${
+                    isSelected
+                      ? "bg-slate-900 text-white shadow-xs"
+                      : "bg-white border border-slate-200 text-slate-700 active:bg-slate-100"
+                  }`}
+                >
+                  {m.name.split(" & ")[0]}
+                </Link>
+              );
+            })}
+            <Link
+              href={`/products?${new URLSearchParams({
+                ...(activeCategory ? { category: activeCategory } : {}),
+                speed: speed === "same-day" ? "" : "same-day",
+                ...(sort !== "featured" ? { sort } : {}),
+              }).toString()}`}
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition-all shrink-0 flex items-center gap-1 ${
+                speed === "same-day"
+                  ? "bg-amber-500 text-slate-950 font-black shadow-xs"
+                  : "bg-amber-50 text-amber-900 border border-amber-200"
+              }`}
+            >
+              <span>⚡ Same-Day</span>
+            </Link>
+          </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 space-y-4">
-                {/* Mobile Department Filters */}
-                <div>
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Departments</h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Link
-                      href="/products"
-                      className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
-                        !activeCategory ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
-                      }`}
-                    >
-                      All ({allProducts.length})
-                    </Link>
-                    {MASTER_CATEGORIES.map((m) => {
-                      const isSelected = activeCategory === m.slug || activeCategory === m.id;
-                      const count = masterCounts[m.slug] || 0;
-                      return (
-                        <Link
-                          key={m.id}
-                          href={`/products?category=${m.slug}`}
-                          className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
-                            isSelected ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          {m.name.split(" & ")[0]} ({count})
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
+          {/* Unified Active State & Compact Sort in ONE Row */}
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-xs shadow-2xs">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="font-bold text-slate-900 truncate text-[11px] sm:text-xs">
+                {activeMaster ? activeMaster.name : "All Products"}
+              </span>
+              {(activeCategory || speed || budget || query) && (
+                <Link
+                  href="/products"
+                  className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-600 hover:text-amber-800 shrink-0"
+                >
+                  Clear
+                </Link>
+              )}
+            </div>
 
-                {/* Mobile Turnaround Speed */}
-                <div>
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Speed</h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      { id: "all", label: "All Speeds", value: undefined },
-                      { id: "same-day", label: "⚡ Same-Day", value: "same-day" },
-                      { id: "standard", label: "24–48 hrs", value: "standard" },
-                    ].map((item) => {
-                      const isSelected = (!speed && !item.value) || speed === item.value;
-                      const href = `/products?${new URLSearchParams({
-                        ...(activeCategory ? { category: activeCategory } : {}),
-                        ...(query ? { q: query } : {}),
-                        ...(item.value ? { speed: item.value } : {}),
-                        ...(budget ? { budget } : {}),
-                        ...(sort !== "featured" ? { sort } : {}),
-                      }).toString()}`;
-                      return (
-                        <Link
-                          key={item.id}
-                          href={href}
-                          className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
-                            isSelected ? "bg-amber-100 text-amber-900 border border-amber-300 font-bold" : "bg-slate-100 text-slate-700"
-                          }`}
-                        >
-                          {item.label}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </details>
+            {/* Compact Sort Options */}
+            <div
+              className="flex items-center gap-1 overflow-x-auto scrollbar-none whitespace-nowrap shrink-0"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
+              {[
+                { id: "featured", label: "Featured" },
+                { id: "price-asc", label: "₹ Low" },
+                { id: "price-desc", label: "₹ High" },
+                { id: "popular", label: "Popular" },
+              ].map((s) => {
+                const href = `/products?${new URLSearchParams({
+                  ...(activeCategory ? { category: activeCategory } : {}),
+                  ...(query ? { q: query } : {}),
+                  ...(speed ? { speed } : {}),
+                  ...(budget ? { budget } : {}),
+                  sort: s.id,
+                }).toString()}`;
+                const isCurrent = sort === s.id;
+                return (
+                  <Link
+                    key={s.id}
+                    href={href}
+                    className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors shrink-0 ${
+                      isCurrent
+                        ? "bg-slate-900 text-white font-bold"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    }`}
+                  >
+                    {s.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
 
-            {/* Desktop Sticky Filters Sidebar */}
-            <div className="hidden lg:block rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-5">
+        {/* 4. Main Layout (Sidebar Filters for Desktop + Products Grid) */}
+        <div className="mt-4 sm:mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Desktop Sticky Filters Sidebar (Hidden on Mobile) */}
+          <aside className="hidden lg:block lg:col-span-3 space-y-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
                   <Filter className="h-4 w-4 text-amber-500" />
@@ -286,7 +304,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 )}
               </div>
 
-              {/* Department Filters */}
+              {/* Department Filters (No Count Numbers) */}
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
                   Departments
@@ -301,12 +319,10 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                     }`}
                   >
                     <span>All Products</span>
-                    <span className="text-[11px] opacity-75">{allProducts.length}</span>
                   </Link>
 
                   {MASTER_CATEGORIES.map((m) => {
                     const isSelected = activeCategory === m.slug || activeCategory === m.id;
-                    const count = masterCounts[m.slug] || 0;
                     return (
                       <Link
                         key={m.id}
@@ -318,7 +334,6 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                         }`}
                       >
                         <span className="truncate mr-1">{m.name}</span>
-                        <span className="text-[11px] opacity-75 shrink-0">{count}</span>
                       </Link>
                     );
                   })}
@@ -423,9 +438,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
 
           {/* Right Column: Products Grid */}
           <main className="lg:col-span-9">
-            {/* If a Master Category is selected: Show Subcategory Quick Links */}
+            {/* If a Master Category is selected: Show Subcategory Quick Links (Desktop Only) */}
             {activeMaster && activeMaster.subcategories.length > 0 && (
-              <div className="mb-6 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">
+              <div className="hidden lg:block mb-6 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-xs font-bold text-slate-500 uppercase mr-1">
                     Categories:
@@ -443,9 +458,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               </div>
             )}
 
-            {/* Active Filters Bar */}
+            {/* Active Filters Bar (Desktop Only) */}
             {(activeCategory || query || speed || budget) && (
-              <div className="mb-5 flex flex-wrap items-center gap-2 rounded-lg bg-slate-100/80 px-3.5 py-2 text-xs text-slate-700">
+              <div className="hidden lg:flex mb-5 flex-wrap items-center gap-2 rounded-lg bg-slate-100/80 px-3.5 py-2 text-xs text-slate-700">
                 <span className="font-bold text-slate-900">Active filters:</span>
                 {activeMaster && (
                   <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 font-semibold text-slate-800 shadow-2xs">

@@ -98,7 +98,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               <Sparkles className="h-3 w-3 text-brand-400" />
               {categoryBadge}
             </span>
-            <span className="text-[11px] sm:text-xs text-white/50">• {categoryProducts.length} Products</span>
           </div>
 
           <h1 className="font-[family-name:var(--font-display)] text-xl sm:text-4xl font-extrabold text-white">

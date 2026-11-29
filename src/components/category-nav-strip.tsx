@@ -106,12 +106,11 @@ export function CategoryNavStrip() {
           onClick={() => setActiveDropdown(null)}
         >
           <Grid className="h-3.5 w-3.5 text-amber-500" />
-          <span>All (63)</span>
+          <span>All</span>
         </Link>
 
         {MASTER_CATEGORIES.map((m) => {
           const Icon = iconMap[m.iconName] || Printer;
-          const count = categoryProductsMap.get(m.id)?.length || 0;
           return (
             <Link
               key={m.id}
@@ -121,7 +120,6 @@ export function CategoryNavStrip() {
             >
               <Icon className="h-3.5 w-3.5 text-amber-500" />
               <span>{m.name.split(" & ")[0]}</span>
-              <span className="text-[10px] text-neutral-400 font-bold">({count})</span>
             </Link>
           );
         })}

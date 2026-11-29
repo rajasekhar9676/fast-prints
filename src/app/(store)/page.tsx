@@ -231,9 +231,6 @@ export default async function Home() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
 
                   {/* Badges */}
-                  <span className="absolute top-3.5 left-3.5 rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-xs font-bold text-neutral-900 shadow-xs border border-neutral-200/80">
-                    {dept.productCount} Products
-                  </span>
                   <span className="absolute top-3.5 right-3.5 rounded-full bg-amber-400 text-neutral-950 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider shadow-xs">
                     Same-Day Available
                   </span>
@@ -317,7 +314,7 @@ export default async function Home() {
               href="/products"
               className="inline-flex items-center gap-2 rounded-xl bg-[#131110] hover:bg-neutral-800 text-white px-5 py-2.5 sm:px-7 sm:py-3 text-xs sm:text-sm font-bold shadow-sm transition-all"
             >
-              <span>Explore All 63 Products</span>
+              <span>Explore All Products</span>
               <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
           </div>
