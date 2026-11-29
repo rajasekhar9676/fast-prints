@@ -1,13 +1,43 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import type { ShopNeedItem } from "@/types/cms-content";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 export function ShopByNeedRail({ needs }: { needs: ShopNeedItem[] }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
   if (!needs || !needs.length) return null;
 
-  // Display the top 4 business solutions prominently as shown in reference
-  const displayedNeeds = needs.slice(0, 4);
+  const updateScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 10);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 10);
+  };
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    updateScroll();
+    el.addEventListener("scroll", updateScroll);
+    window.addEventListener("resize", updateScroll);
+    return () => {
+      el.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+    };
+  }, []);
+
+  const handleScroll = (dir: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const scrollAmount = dir === "left" ? -350 : 350;
+    el.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  };
 
   return (
     <section className="w-full">
@@ -27,40 +57,76 @@ export function ShopByNeedRail({ needs }: { needs: ShopNeedItem[] }) {
         </Link>
       </div>
 
-      {/* 4 Luxury Dark Cards Grid */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
-        {displayedNeeds.map((need) => (
-          <Link
-            key={need.id}
-            href={need.href}
-            className="group relative flex aspect-[3/4.2] flex-col justify-between overflow-hidden rounded-[26px] bg-[#141416] border border-neutral-800/90 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:border-neutral-700 hover:shadow-2xl ring-1 ring-white/5"
+      {/* Horizontal Carousel Rail with Floating Next/Prev Arrow Controls */}
+      <div className="relative group/rail">
+        {/* Scroll Left Button */}
+        {canScrollLeft && (
+          <button
+            type="button"
+            onClick={() => handleScroll("left")}
+            aria-label="Scroll left"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-neutral-900 shadow-xl border border-neutral-200 hover:bg-neutral-50 hover:scale-105 transition-all"
           >
-            {/* Top Artwork / Mockup Box (Dark Studio Container) */}
-            <div className="relative h-[66%] w-full bg-gradient-to-b from-[#221f1b] via-[#1a1815] to-[#141416] p-5 sm:p-6 flex items-center justify-center overflow-hidden">
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+        )}
+
+        {/* Scroll Right Button */}
+        {canScrollRight && (
+          <button
+            type="button"
+            onClick={() => handleScroll("right")}
+            aria-label="Scroll right"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-neutral-900 shadow-xl border border-neutral-200 hover:bg-neutral-50 hover:scale-105 transition-all"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        )}
+
+        {/* Horizontal Scrollable Row (Exact layout from Image 2) */}
+        <div
+          ref={scrollRef}
+          className="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth pb-4 pt-1 scrollbar-none snap-x snap-mandatory"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
+          {needs.map((need) => (
+            <Link
+              key={need.id}
+              href={need.href}
+              className="group relative flex-shrink-0 w-[185px] sm:w-[215px] md:w-[235px] aspect-[3/4.2] snap-start overflow-hidden rounded-[20px] bg-neutral-950 shadow-md border border-black/5 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 ring-1 ring-black/5"
+            >
+              {/* 1. Full-Bleed Edge-to-Edge Photographic Background (NO gap, 100% card coverage) */}
               <Image
                 src={need.image}
                 alt={need.title}
                 fill
-                className="object-contain p-3 drop-shadow-md transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                priority
+                className="object-cover object-center w-full h-full transition-transform duration-700 ease-out group-hover:scale-108"
+                sizes="(max-width: 640px) 185px, (max-width: 768px) 215px, 235px"
               />
-            </div>
 
-            {/* Bottom Content Area */}
-            <div className="relative z-10 flex flex-col justify-end p-5 sm:p-6 space-y-1.5 bg-gradient-to-t from-black via-black/80 to-transparent">
-              <span className="w-fit rounded px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider bg-amber-400 text-neutral-950">
-                {need.badge || "POPULAR"}
-              </span>
-              <h3 className="font-[family-name:var(--font-display)] text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug group-hover:text-amber-300 transition-colors">
-                {need.title}
-              </h3>
-              <p className="flex items-center gap-1 pt-0.5 text-xs sm:text-sm font-bold text-amber-400 group-hover:text-amber-300 transition-all">
-                <span>Explore products</span>
-                <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
-              </p>
-            </div>
-          </Link>
-        ))}
+              {/* 2. Top Dark Gradient Overlay with Title and Subtitle */}
+              <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/85 via-black/45 to-transparent px-3.5 sm:px-4 pt-3.5 sm:pt-4 pb-12 text-center pointer-events-none">
+                <h3 className="font-[family-name:var(--font-display)] text-[15px] sm:text-base md:text-[17px] font-bold text-white tracking-tight leading-snug drop-shadow-md">
+                  {need.title}
+                </h3>
+                {need.subtitle && (
+                  <p className="mt-1 text-[11px] sm:text-[11.5px] text-neutral-200/90 font-medium drop-shadow-xs leading-tight">
+                    {need.subtitle}
+                  </p>
+                )}
+              </div>
+
+              {/* 3. Bottom Gradient with Signature Orange Pill Button: Explore -> */}
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5 flex justify-center pointer-events-none bg-gradient-to-t from-black/60 via-black/20 to-transparent">
+                <span className="inline-flex items-center gap-1 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-lg bg-[#ff6600] group-hover:bg-[#e65c00] text-white text-xs font-bold shadow-md transition-all group-hover:scale-105 pointer-events-auto">
+                  <span>Explore</span>
+                  <span className="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

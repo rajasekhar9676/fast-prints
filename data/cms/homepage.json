@@ -125,46 +125,52 @@
   ],
   "shopNeeds": [
     {
-      "id": "education",
-      "title": "Education & Campus",
-      "href": "/products?category=stationery",
-      "image": "/images/products/certificates-pro.png",
-      "badge": "POPULAR"
-    },
-    {
       "id": "startup",
       "title": "Startup Branding",
+      "subtitle": "Cards · stamps · signage",
       "href": "/products/visiting-cards",
-      "image": "/images/products/business-cards.png",
+      "image": "/images/needs/need-startup.jpg",
       "badge": "POPULAR"
     },
     {
       "id": "events",
       "title": "Events & Promotions",
+      "subtitle": "Standees · flyers · merch",
       "href": "/category/banners-signages",
-      "image": "/images/products/rollup-standees-twin-pro.jpg",
+      "image": "/images/needs/need-events.jpg",
       "badge": "POPULAR"
     },
     {
-      "id": "retail",
-      "title": "Retail & Packaging",
-      "href": "/products/gold-stickers",
-      "image": "/fastprintsweb_photos/golsstickersingle.png",
+      "id": "cafe",
+      "title": "Cafe & Restaurant",
+      "subtitle": "Menus · labels · tents",
+      "href": "/products/brochures",
+      "image": "/images/needs/need-cafe.jpg",
+      "badge": "POPULAR"
+    },
+    {
+      "id": "schools",
+      "title": "Schools & Campus",
+      "subtitle": "IDs · certificates · books",
+      "href": "/products?category=stationery",
+      "image": "/images/needs/need-schools.jpg",
       "badge": "POPULAR"
     },
     {
       "id": "corporate",
-      "title": "Corporate Merch & Gifting",
+      "title": "Corporate & Business",
+      "subtitle": "Gifting · IDs · stationery",
       "href": "/category/photo-gifts",
-      "image": "/images/products/diary-executive-pro.jpg",
-      "badge": "NEW FOR 2025"
+      "image": "/images/needs/need-corporate.jpg",
+      "badge": "POPULAR"
     },
     {
-      "id": "id-kits",
-      "title": "Employee ID Kits",
-      "href": "/products/id-cards-pvc",
-      "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
-      "badge": "BESTSELLER"
+      "id": "ecommerce",
+      "title": "E-commerce & Packaging",
+      "subtitle": "Boxes · labels · mailers",
+      "href": "/products/gold-stickers",
+      "image": "/images/needs/need-ecommerce.jpg",
+      "badge": "POPULAR"
     }
   ],
   "budgetRanges": [

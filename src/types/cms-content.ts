@@ -39,6 +39,7 @@ export type PromiseItem = {
 export type ShopNeedItem = {
   id: string;
   title: string;
+  subtitle?: string;
   href: string;
   image: string;
   badge?: string;
