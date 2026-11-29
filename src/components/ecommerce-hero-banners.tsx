@@ -17,13 +17,13 @@ const FULL_WIDTH_HERO_SLIDES: HeroBannerSlide[] = [
     id: "calendars",
     alt: "2027 Calendars - Plan Your Year. Your Way.",
     href: "/products/table-calendars",
-    image: "/images/banners/hero-calendars.jpg",
+    image: "/images/banners/hero-calendars-hd.jpg",
   },
   {
     id: "diaries",
     alt: "Premium 2027 Diaries - Plan. Organize. Achieve More.",
     href: "/products/diaries-planners",
-    image: "/images/banners/hero-diaries.jpg",
+    image: "/images/banners/hero-diaries-hd.jpg",
   },
 ];
 
@@ -160,7 +160,7 @@ export function EcommerceHeroBanners() {
     <section className="relative w-full bg-white">
       {/* 1. FULL-WIDTH HERO BANNER SLIDER (Clean Image Banners - No Overlay Text) */}
       <div
-        className="relative w-full overflow-hidden bg-neutral-950 aspect-[1024/340] sm:aspect-[1600/532]"
+        className="relative w-full overflow-hidden bg-[#f6ede4] aspect-[1600/538]"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
