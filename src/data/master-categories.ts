@@ -35,7 +35,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "High-speed digital and offset printing for businesses. From 300GSM premium visiting cards and 100GSM letterheads to die-cut sticker sheets, duplicate bill books, and corporate ID lanyards.",
     badge: "Fast Turnaround · Same-Day",
     iconName: "Printer",
-    heroImage: "/images/products/visiting-card-liceria-front-studio.jpg",
+    heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
     accentBadgeColor: "bg-blue-500/15 text-blue-800 ring-blue-500/30",
     gradient: "from-blue-600 via-indigo-600 to-slate-900",
     subcategories: [
@@ -148,7 +148,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "Large format outdoor and indoor branding displays. Weather-resistant flex banners, exhibition roll-up standees, UV printed sunboards, acrylic office nameplates, and illuminated 2D/3D LED signage.",
     badge: "Large Format · Events & Retail",
     iconName: "Megaphone",
-    heroImage: "/images/signage-wall-mural.png",
+    heroImage: "/images/products/banner-flex-billboard-pro.jpg",
     accentBadgeColor: "bg-amber-500/15 text-amber-900 ring-amber-500/30",
     gradient: "from-amber-600 via-orange-600 to-stone-900",
     subcategories: [
@@ -219,7 +219,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "Personalized corporate merchandise and photo keepsakes. High-resolution ceramic and heat-magic mugs, framed photo prints, custom pin badges, desktop calendars, and curated executive gift kits.",
     badge: "Personalized · Corporate Gifting",
     iconName: "Gift",
-    heroImage: "/images/smart-keychains.png",
+    heroImage: "/images/products/photo-frames.jpg",
     accentBadgeColor: "bg-rose-500/15 text-rose-800 ring-rose-500/30",
     gradient: "from-rose-600 via-pink-600 to-zinc-900",
     subcategories: [

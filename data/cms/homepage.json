@@ -6,23 +6,23 @@
       "label": "Visiting Cards",
       "sub": "300gsm texture boards · From ₹499",
       "cta": "Design & order",
-      "image": "/images/visiting-cards.png"
+      "image": "/images/products/business-cards.png"
     },
     {
       "id": "photo-print",
-      "href": "/products/photo-print-with-frame",
+      "href": "/products/photo-frames",
       "label": "Photo Prints",
       "sub": "6\"×4\" to 12\"×18\" · Same-day pickup",
       "cta": "Print photos",
-      "image": "/images/photo-print.png"
+      "image": "/images/products/photo-frames.jpg"
     },
     {
       "id": "signage",
-      "href": "/products/banners-vinyl-stickers",
+      "href": "/products/flex-banners",
       "label": "Signages & Wall Graphics",
       "sub": "Indoor & outdoor branding",
       "cta": "Get a quote",
-      "image": "/images/signage-wall-mural.png"
+      "image": "/images/products/banner-flex-billboard-pro.jpg"
     }
   ],
   "perks": [
@@ -128,21 +128,21 @@
       "id": "education",
       "title": "Education & Campus",
       "href": "/products?category=stationery",
-      "image": "/images/products/certificates-gold.jpg",
+      "image": "/images/products/certificates-pro.png",
       "badge": "POPULAR"
     },
     {
       "id": "startup",
       "title": "Startup Branding",
       "href": "/products/visiting-cards",
-      "image": "/images/products/visiting-cards-studio-pro.jpg",
+      "image": "/images/products/business-cards.png",
       "badge": "POPULAR"
     },
     {
       "id": "events",
       "title": "Events & Promotions",
       "href": "/category/banners-signages",
-      "image": "/images/products/rollup-standy-6x3ft-blue.jpg",
+      "image": "/images/products/rollup-standees-twin-pro.jpg",
       "badge": "POPULAR"
     },
     {
@@ -156,14 +156,14 @@
       "id": "corporate",
       "title": "Corporate Merch & Gifting",
       "href": "/category/photo-gifts",
-      "image": "/images/products/executive-diary-gold-leaf.jpg",
+      "image": "/images/products/diary-executive-pro.jpg",
       "badge": "NEW FOR 2025"
     },
     {
       "id": "id-kits",
       "title": "Employee ID Kits",
       "href": "/products/id-cards-pvc",
-      "image": "/images/products/id-cards-pvc-pair.jpg",
+      "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
       "badge": "BESTSELLER"
     }
   ],
