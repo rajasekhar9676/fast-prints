@@ -143,28 +143,28 @@ export default async function Home() {
     .filter(Boolean) as typeof products;
 
   return (
-    <div className="w-full bg-white space-y-16 sm:space-y-20 pb-20">
+    <div className="w-full bg-white space-y-10 sm:space-y-16 md:space-y-20 pb-16 sm:pb-20 overflow-x-hidden">
       {/* 1. Fast Prints Polished Hero Stage + 3-Card Seasonal Feature + Category Carousel */}
       <EcommerceHeroBanners />
 
       {/* 2. Shop By Business Need (User's Popular Luxury Dark Cards Rail) */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
         <ShopByNeedRail needs={homepage.shopNeeds} />
       </div>
 
       {/* 3. Customer Favorites / Our Most Popular Products */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
         <section>
-          <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-neutral-200/80 pb-4">
+          <div className="mb-5 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 border-b border-neutral-200/80 pb-3 sm:pb-4">
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">
+              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Customer Favorites</span>
               </div>
-              <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-extrabold text-[#131110] tracking-tight">
+              <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl md:text-3xl font-extrabold text-[#131110] tracking-tight">
                 Our Most Popular Products
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
+              <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-neutral-500">
                 Explore the daily printing essentials businesses and creators rely on every day.
               </p>
             </div>
@@ -172,12 +172,12 @@ export default async function Home() {
               href="/products"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#131110] hover:text-amber-600 transition-colors shrink-0"
             >
-              <span>Explore all 63 products</span>
-              <ArrowRight className="h-4 w-4" />
+              <span>Explore all 63</span>
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
             {popularProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -186,18 +186,18 @@ export default async function Home() {
       </div>
 
       {/* 4. Shop by Department (Digital Prints, Banners, Merchandise) */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
         <section>
-          <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-neutral-200/80 pb-4">
+          <div className="mb-5 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 border-b border-neutral-200/80 pb-3 sm:pb-4">
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">
+              <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Production Wings</span>
               </div>
-              <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-extrabold text-[#131110] tracking-tight">
+              <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl md:text-3xl font-extrabold text-[#131110] tracking-tight">
                 Shop by Department
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
+              <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-neutral-500">
                 Commercial print facilities with same-day dispatch and counter pickup in Bengaluru.
               </p>
             </div>
@@ -206,7 +206,7 @@ export default async function Home() {
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#131110] hover:text-amber-600 transition-colors shrink-0"
             >
               <span>View all categories</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
           </div>
 
@@ -294,69 +294,69 @@ export default async function Home() {
         </section>
       </div>
 
-      {/* 5. Editorial Brand Craft Statement: Clean, spacious typography */}
-      <section className="border-y border-black/5 bg-[#f8f6f0] py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-6 text-center space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-neutral-800 border border-black/10 shadow-2xs">
+      {/* 5. Editorial Brand Craft Statement */}
+      <section className="border-y border-black/5 bg-[#f8f6f0] py-10 sm:py-16 md:py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 text-center space-y-4 sm:space-y-5">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] sm:text-xs font-bold text-neutral-800 border border-black/10 shadow-2xs">
             <span>Fast Prints Bengaluru · Est. 2018</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#131110]">
+          <h2 className="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#131110]">
             Think Printing… Think Fast Prints
           </h2>
 
-          <p className="text-sm sm:text-base leading-relaxed text-neutral-600">
+          <p className="text-xs sm:text-base leading-relaxed text-neutral-600">
             From sharp 350GSM visiting cards and carbonless duplicate bill books to large outdoor flex
             banners, roll-up standees, acrylic signs, and executive corporate gifts — we produce
             everything under one roof with calibrated color accuracy, precision die-cutting, and
             reliable same-day turnaround in Bengaluru.
           </p>
 
-          <div className="pt-2">
+          <div className="pt-1 sm:pt-2">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#131110] hover:bg-neutral-800 text-white px-7 py-3 text-sm font-bold shadow-sm transition-all"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#131110] hover:bg-neutral-800 text-white px-5 py-2.5 sm:px-7 sm:py-3 text-xs sm:text-sm font-bold shadow-sm transition-all"
             >
               <span>Explore All 63 Products</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* 6. What Our Customers Say (Real Reviews) */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
         <section>
-          <div className="mb-10 text-center">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#131110]">
+          <div className="mb-6 sm:mb-10 text-center">
+            <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight text-[#131110]">
               What Our Customers Say
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-neutral-500">
+            <p className="mt-1 text-[11px] sm:text-sm text-neutral-500">
               Real reviews from businesses, startups, and creators across Bengaluru.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-3">
             {CUSTOMER_REVIEWS.map((review) => (
               <div
                 key={review.name}
-                className="flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-6 sm:p-7 shadow-2xs hover:shadow-md transition-all"
+                className="flex flex-col justify-between rounded-2xl border border-neutral-200/90 bg-white p-4 sm:p-7 shadow-2xs hover:shadow-md transition-all"
               >
                 <div>
-                  <div className="mb-3.5 flex gap-1 text-amber-500">
+                  <div className="mb-2.5 sm:mb-3.5 flex gap-1 text-amber-500">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-amber-500" />
+                      <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-500" />
                     ))}
                   </div>
 
-                  <p className="mb-5 text-xs sm:text-sm leading-relaxed text-neutral-700 italic">
+                  <p className="mb-4 sm:mb-5 text-xs sm:text-sm leading-relaxed text-neutral-700 italic">
                     &ldquo;{review.text}&rdquo;
                   </p>
                 </div>
 
-                <div className="border-t border-neutral-100 pt-3">
-                  <p className="font-bold text-sm text-[#131110]">{review.name}</p>
-                  <p className="text-xs text-neutral-500">{review.role}</p>
+                <div className="border-t border-neutral-100 pt-2.5 sm:pt-3">
+                  <p className="font-bold text-xs sm:text-sm text-[#131110]">{review.name}</p>
+                  <p className="text-[11px] sm:text-xs text-neutral-500">{review.role}</p>
                 </div>
               </div>
             ))}
@@ -365,8 +365,8 @@ export default async function Home() {
       </div>
 
       {/* 7. The Fast Prints Guarantee */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        <section className="rounded-2xl border border-neutral-200/90 bg-[#f8f6f0] p-7 sm:p-12 shadow-2xs">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
+        <section className="rounded-2xl border border-neutral-200/90 bg-[#f8f6f0] p-5 sm:p-12 shadow-2xs">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-extrabold text-[#131110] tracking-tight">
               The Fast Prints Guarantee

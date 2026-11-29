@@ -146,15 +146,15 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             </p>
           </div>
 
-          <div className="flex items-center gap-3 self-start sm:self-end">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <span className="text-xs font-bold text-slate-500">
               {filtered.length} products
             </span>
 
-            {/* Sort Options */}
-            <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs shadow-2xs">
-              <span className="text-slate-500 font-medium">Sort:</span>
-              <div className="flex items-center gap-1">
+            {/* Sort Options (Swipeable container on mobile) */}
+            <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs shadow-2xs max-w-full overflow-x-auto scrollbar-none whitespace-nowrap" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
+              <span className="text-slate-500 font-medium shrink-0">Sort:</span>
+              <div className="flex items-center gap-1 shrink-0">
                 {[
                   { id: "featured", label: "Featured" },
                   { id: "price-asc", label: "Price: Low to High" },
@@ -173,7 +173,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                     <Link
                       key={s.id}
                       href={href}
-                      className={`rounded px-2 py-0.5 text-xs font-semibold transition-colors ${
+                      className={`rounded px-2 py-0.5 text-xs font-semibold transition-colors shrink-0 ${
                         isCurrent
                           ? "bg-slate-900 text-white"
                           : "text-slate-600 hover:bg-slate-100"
@@ -189,10 +189,87 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         </div>
 
         {/* 3. Main VistaPrint 2-Column Layout (Sidebar Filters + Products Grid) */}
-        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: VistaPrint Style Sticky Filters Sidebar */}
-          <aside className="lg:col-span-3 space-y-6">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-5">
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left Column: Collapsible Filter Accordion on Mobile, Sticky Sidebar on Desktop */}
+          <aside className="lg:col-span-3">
+            {/* Mobile Filter Toggle Drawer */}
+            <details className="group lg:hidden rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs mb-4">
+              <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-xs text-slate-900">
+                <div className="flex items-center gap-2">
+                  <Filter className="h-4 w-4 text-amber-500" />
+                  <span>Filter Products ({activeCategory ? "Active Filter" : "All"})</span>
+                </div>
+                <span className="text-[11px] text-amber-600 font-bold group-open:hidden">Tap to Filter ▾</span>
+                <span className="text-[11px] text-slate-400 font-bold hidden group-open:inline">Hide Filters ▴</span>
+              </summary>
+
+              <div className="mt-4 pt-3 border-t border-slate-100 space-y-4">
+                {/* Mobile Department Filters */}
+                <div>
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Departments</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    <Link
+                      href="/products"
+                      className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                        !activeCategory ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      All ({allProducts.length})
+                    </Link>
+                    {MASTER_CATEGORIES.map((m) => {
+                      const isSelected = activeCategory === m.slug || activeCategory === m.id;
+                      const count = masterCounts[m.slug] || 0;
+                      return (
+                        <Link
+                          key={m.id}
+                          href={`/products?category=${m.slug}`}
+                          className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
+                            isSelected ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"
+                          }`}
+                        >
+                          {m.name.split(" & ")[0]} ({count})
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Mobile Turnaround Speed */}
+                <div>
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Speed</h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { id: "all", label: "All Speeds", value: undefined },
+                      { id: "same-day", label: "⚡ Same-Day", value: "same-day" },
+                      { id: "standard", label: "24–48 hrs", value: "standard" },
+                    ].map((item) => {
+                      const isSelected = (!speed && !item.value) || speed === item.value;
+                      const href = `/products?${new URLSearchParams({
+                        ...(activeCategory ? { category: activeCategory } : {}),
+                        ...(query ? { q: query } : {}),
+                        ...(item.value ? { speed: item.value } : {}),
+                        ...(budget ? { budget } : {}),
+                        ...(sort !== "featured" ? { sort } : {}),
+                      }).toString()}`;
+                      return (
+                        <Link
+                          key={item.id}
+                          href={href}
+                          className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                            isSelected ? "bg-amber-100 text-amber-900 border border-amber-300 font-bold" : "bg-slate-100 text-slate-700"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            {/* Desktop Sticky Filters Sidebar */}
+            <div className="hidden lg:block rounded-xl border border-slate-200 bg-white p-5 shadow-2xs space-y-5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
                   <Filter className="h-4 w-4 text-amber-500" />

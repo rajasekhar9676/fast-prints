@@ -79,12 +79,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const masterList = getMasterCategories();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7 space-y-6 pb-12">
+    <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-7 space-y-5 sm:space-y-6 pb-12 overflow-x-hidden">
       {/* Category Hero Banner */}
-      <div className="relative overflow-hidden rounded-[1.8rem] bg-gradient-to-br from-[#181512] via-[#0f0d0b] to-[#1a1610] p-6 sm:p-8 text-white shadow-lg border border-brand-500/20">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-[1.8rem] bg-gradient-to-br from-[#181512] via-[#0f0d0b] to-[#1a1610] p-4 sm:p-8 text-white shadow-lg border border-brand-500/20">
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl" aria-hidden />
 
-        <div className="relative space-y-3">
+        <div className="relative space-y-2.5 sm:space-y-3">
           <Link
             href="/products"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-300 hover:text-white transition-colors mb-1"
@@ -94,34 +94,34 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/20 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-brand-300 ring-1 ring-brand-400/30">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/20 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-brand-300 ring-1 ring-brand-400/30">
               <Sparkles className="h-3 w-3 text-brand-400" />
               {categoryBadge}
             </span>
-            <span className="text-xs text-white/50">• {categoryProducts.length} Products Available</span>
+            <span className="text-[11px] sm:text-xs text-white/50">• {categoryProducts.length} Products</span>
           </div>
 
-          <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-4xl font-extrabold text-white">
+          <h1 className="font-[family-name:var(--font-display)] text-xl sm:text-4xl font-extrabold text-white">
             {categoryName}
           </h1>
 
-          <p className="max-w-2xl text-xs sm:text-sm text-white/75 leading-relaxed">
+          <p className="max-w-2xl text-[11px] sm:text-sm text-white/75 leading-relaxed">
             {categoryTagline ||
               `Browse our complete range of ${categoryName.toLowerCase()} printing options with custom sizes, finishes, and fast Bengaluru turnaround.`}
           </p>
 
           {/* If Master Category: Show Subcategory Shortcuts */}
           {master && master.subcategories.length > 0 && (
-            <div className="pt-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-white/60 mb-1.5">
+            <div className="pt-1 sm:pt-2">
+              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/60 mb-1.5">
                 Included in this department:
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1 sm:gap-1.5">
                 {master.subcategories.map((sub) => (
                   <Link
                     key={sub.id}
                     href={sub.href}
-                    className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/90 hover:bg-brand-500 hover:text-ink-950 transition"
+                    className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold text-white/90 hover:bg-brand-500 hover:text-ink-950 transition"
                   >
                     <CheckCircle2 className="h-2.5 w-2.5 text-brand-400" />
                     {sub.name}
@@ -134,10 +134,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       </div>
 
       {/* 3 Master Category Switcher Pills */}
-      <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-1">
+      <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1 scrollbar-none whitespace-nowrap" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
         <Link
           href="/products"
-          className="shrink-0 rounded-full border border-ink-200 bg-white px-4 py-2 text-xs font-bold text-ink-700 hover:border-brand-400 hover:text-ink-950 transition"
+          className="shrink-0 rounded-full border border-ink-200 bg-white px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-ink-700 hover:border-brand-400 hover:text-ink-950 transition"
         >
           All Products
         </Link>
@@ -146,7 +146,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <Link
             key={m.id}
             href={`/category/${m.slug}`}
-            className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
+            className={`shrink-0 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-bold transition ${
               resolvedSlug === m.slug || resolvedSlug === m.id
                 ? "bg-brand-500 text-ink-950 shadow-md shadow-brand-500/20"
                 : "border border-ink-200 bg-white text-ink-700 hover:border-brand-400 hover:text-ink-950"
@@ -169,7 +169,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </Link>
         </div>
       ) : (
-        <section className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+        <section className="grid grid-cols-2 gap-2.5 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {categoryProducts.map((product) => (
             <ProductCard
               key={product.id}

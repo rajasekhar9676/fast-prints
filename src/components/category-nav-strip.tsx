@@ -95,8 +95,48 @@ export function CategoryNavStrip() {
       aria-label="Product categories navigation"
       className="relative z-50 border-b border-neutral-200/90 bg-white text-neutral-900 shadow-2xs"
     >
-      {/* Centered Category Buttons Bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-center px-3 py-1.5 md:px-6">
+      {/* 1. Mobile Horizontal Swipeable Category Strip (Phones / Tablets < md) */}
+      <div
+        className="flex md:hidden items-center gap-1.5 overflow-x-auto scrollbar-none px-3 py-2 whitespace-nowrap bg-neutral-50/70"
+        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+      >
+        <Link
+          href="/products"
+          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-bold text-neutral-900 shadow-2xs shrink-0 active:bg-neutral-100"
+          onClick={() => setActiveDropdown(null)}
+        >
+          <Grid className="h-3.5 w-3.5 text-amber-500" />
+          <span>All (63)</span>
+        </Link>
+
+        {MASTER_CATEGORIES.map((m) => {
+          const Icon = iconMap[m.iconName] || Printer;
+          const count = categoryProductsMap.get(m.id)?.length || 0;
+          return (
+            <Link
+              key={m.id}
+              href={`/category/${m.slug}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 hover:text-amber-600 shadow-2xs shrink-0 active:bg-neutral-100"
+              onClick={() => setActiveDropdown(null)}
+            >
+              <Icon className="h-3.5 w-3.5 text-amber-500" />
+              <span>{m.name.split(" & ")[0]}</span>
+              <span className="text-[10px] text-neutral-400 font-bold">({count})</span>
+            </Link>
+          );
+        })}
+
+        <Link
+          href="/corporate"
+          className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 shadow-2xs shrink-0 active:bg-neutral-100"
+          onClick={() => setActiveDropdown(null)}
+        >
+          <span>Corporate & Bulk</span>
+        </Link>
+      </div>
+
+      {/* 2. Desktop Centered Category Buttons Bar (>= md) */}
+      <div className="hidden md:flex mx-auto max-w-7xl items-center justify-center px-3 py-1.5 md:px-6">
         <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 md:gap-6">
           {/* 1. All Products */}
           <Link

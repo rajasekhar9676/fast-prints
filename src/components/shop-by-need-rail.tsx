@@ -59,67 +59,67 @@ export function ShopByNeedRail({ needs }: { needs: ShopNeedItem[] }) {
 
       {/* Horizontal Carousel Rail with Floating Next/Prev Arrow Controls */}
       <div className="relative group/rail">
-        {/* Scroll Left Button */}
+        {/* Scroll Left Button (Desktop only to prevent horizontal overflow on mobile touch screens) */}
         {canScrollLeft && (
           <button
             type="button"
             onClick={() => handleScroll("left")}
             aria-label="Scroll left"
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-neutral-900 shadow-xl border border-neutral-200 hover:bg-neutral-50 hover:scale-105 transition-all"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-3 sm:-translate-x-4 z-20 hidden md:flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-neutral-900 shadow-xl border border-neutral-200 hover:bg-neutral-50 hover:scale-105 transition-all"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
         )}
 
-        {/* Scroll Right Button */}
+        {/* Scroll Right Button (Desktop only to prevent horizontal overflow on mobile touch screens) */}
         {canScrollRight && (
           <button
             type="button"
             onClick={() => handleScroll("right")}
             aria-label="Scroll right"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-neutral-900 shadow-xl border border-neutral-200 hover:bg-neutral-50 hover:scale-105 transition-all"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-3 sm:translate-x-4 z-20 hidden md:flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white text-neutral-900 shadow-xl border border-neutral-200 hover:bg-neutral-50 hover:scale-105 transition-all"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
         )}
 
-        {/* Horizontal Scrollable Row (Exact layout from Image 2) */}
+        {/* Horizontal Scrollable Row */}
         <div
           ref={scrollRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth pb-4 pt-1 scrollbar-none snap-x snap-mandatory"
+          className="flex gap-3 sm:gap-5 overflow-x-auto scroll-smooth pb-4 pt-1 scrollbar-none snap-x snap-mandatory"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {needs.map((need) => (
             <Link
               key={need.id}
               href={need.href}
-              className="group relative flex-shrink-0 w-[185px] sm:w-[215px] md:w-[235px] aspect-[3/4.2] snap-start overflow-hidden rounded-[20px] bg-neutral-950 shadow-md border border-black/5 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 ring-1 ring-black/5"
+              className="group relative flex-shrink-0 w-[155px] sm:w-[215px] md:w-[235px] aspect-[3/4.2] snap-start overflow-hidden rounded-[18px] sm:rounded-[20px] bg-neutral-950 shadow-md border border-black/5 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 ring-1 ring-black/5"
             >
-              {/* 1. Full-Bleed Edge-to-Edge Photographic Background (NO gap, 100% card coverage) */}
+              {/* 1. Full-Bleed Edge-to-Edge Photographic Background */}
               <Image
                 src={need.image}
                 alt={need.title}
                 fill
                 priority
                 className="object-cover object-center w-full h-full transition-transform duration-700 ease-out group-hover:scale-108"
-                sizes="(max-width: 640px) 185px, (max-width: 768px) 215px, 235px"
+                sizes="(max-width: 640px) 155px, (max-width: 768px) 215px, 235px"
               />
 
               {/* 2. Top Dark Gradient Overlay with Title and Subtitle */}
-              <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/85 via-black/45 to-transparent px-3.5 sm:px-4 pt-3.5 sm:pt-4 pb-12 text-center pointer-events-none">
-                <h3 className="font-[family-name:var(--font-display)] text-[15px] sm:text-base md:text-[17px] font-bold text-white tracking-tight leading-snug drop-shadow-md">
+              <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/85 via-black/45 to-transparent px-3 sm:px-4 pt-3 sm:pt-4 pb-12 text-center pointer-events-none">
+                <h3 className="font-[family-name:var(--font-display)] text-[13.5px] sm:text-base md:text-[17px] font-bold text-white tracking-tight leading-snug drop-shadow-md">
                   {need.title}
                 </h3>
                 {need.subtitle && (
-                  <p className="mt-1 text-[11px] sm:text-[11.5px] text-neutral-200/90 font-medium drop-shadow-xs leading-tight">
+                  <p className="mt-1 text-[10px] sm:text-[11.5px] text-neutral-200/90 font-medium drop-shadow-xs leading-tight">
                     {need.subtitle}
                   </p>
                 )}
               </div>
 
               {/* 3. Bottom Gradient with Signature Orange Pill Button: Explore -> */}
-              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5 flex justify-center pointer-events-none bg-gradient-to-t from-black/60 via-black/20 to-transparent">
-                <span className="inline-flex items-center gap-1 px-3.5 py-1 sm:px-4 sm:py-1.5 rounded-lg bg-[#ff6600] group-hover:bg-[#e65c00] text-white text-xs font-bold shadow-md transition-all group-hover:scale-105 pointer-events-auto">
+              <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3.5 flex justify-center pointer-events-none bg-gradient-to-t from-black/60 via-black/20 to-transparent">
+                <span className="inline-flex items-center gap-1 px-3 py-1 sm:px-4 sm:py-1.5 rounded-lg bg-[#ff6600] group-hover:bg-[#e65c00] text-white text-[11px] sm:text-xs font-bold shadow-md transition-all group-hover:scale-105 pointer-events-auto">
                   <span>Explore</span>
                   <span className="transition-transform group-hover:translate-x-0.5">&rarr;</span>
                 </span>

@@ -252,7 +252,7 @@ export async function saveSettings(settings: SiteSettings): Promise<void> {
       create: settingsToDb(settings),
       update: settingsToDb(settings),
     });
-  } catch {}
+  } catch { }
 }
 
 export async function getHomepageContent(): Promise<HomepageContent> {
@@ -388,7 +388,7 @@ export async function saveOrders(orders: Order[]): Promise<void> {
         }
       }
     });
-  } catch {}
+  } catch { }
 }
 
 export async function addOrder(order: Order): Promise<void> {
@@ -509,7 +509,7 @@ export async function getUsers(): Promise<CustomerUser[]> {
   }
   const json = await readCmsJson<CustomerUser[]>(cmsFiles.users);
   const fileUsers = json ?? [];
-  
+
   // Combine file users with memory cache for serverless environments
   const combined = [...memoryUsersCache];
   for (const u of fileUsers) {
