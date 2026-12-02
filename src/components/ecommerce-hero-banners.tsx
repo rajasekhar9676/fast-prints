@@ -31,8 +31,7 @@ interface CategoryCardItem {
   id: string;
   name: string;
   href: string;
-  image?: string;
-  isDealsCard?: boolean;
+  image: string;
 }
 
 const EXPLORE_CATEGORIES: CategoryCardItem[] = [
@@ -97,10 +96,10 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     image: "/images/products/printed-t-shirt.jpg",
   },
   {
-    id: "stamps-ink",
-    name: "Custom Stamps & Ink",
-    href: "/products/self-inking-seals",
-    image: "/images/products/self-ink-seal.jpg",
+    id: "banners",
+    name: "Banners",
+    href: "/products/flex-banners",
+    image: "/images/products/banner-flex-billboard-pro.jpg",
   },
   {
     id: "photo-frames",
@@ -109,28 +108,10 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     image: "/images/products/photo-frames.jpg",
   },
   {
-    id: "acrylic-displays",
-    name: "Acrylic Displays & Signs",
-    href: "/products/acrylic-stands",
-    image: "/images/products/a4-acrylic-stand.jpg",
-  },
-  {
-    id: "bill-books",
-    name: "Bill Books & Registers",
-    href: "/products/bill-books",
-    image: "/images/products/bill-book-1-6-size.jpg",
-  },
-  {
     id: "brochures",
     name: "Brochures & Flyers",
     href: "/products/brochures",
     image: "/images/products/brochures-trifold-explore.jpg",
-  },
-  {
-    id: "deals",
-    name: "Deals",
-    href: "/products",
-    isDealsCard: true,
   },
 ];
 
@@ -321,33 +302,16 @@ export function EcommerceHeroBanners() {
                   href={cat.href}
                   className="group flex-shrink-0 w-[145px] sm:w-[185px] md:w-[210px] snap-start flex flex-col rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-2xs hover:border-neutral-300 hover:shadow-md transition-all duration-200"
                 >
-                  {/* Upper Image Box (Beige Background / Red for Deals) */}
-                  {cat.isDealsCard ? (
-                    <div className="relative aspect-[4/3.8] w-full bg-[#9c182f] flex flex-col items-center justify-center text-white p-4 overflow-hidden rounded-t-2xl group-hover:brightness-95 transition-all">
-                      <div className="relative flex h-16 w-16 sm:h-24 sm:w-24 items-center justify-center rounded-2xl bg-white/10 group-hover:scale-105 transition-transform duration-300">
-                        <svg
-                          viewBox="0 0 64 64"
-                          className="h-11 w-11 sm:h-16 sm:w-16 fill-white"
-                          xmlns="http://www.w3.org/2000/svg"
-                          aria-hidden="true"
-                        >
-                          <path d="M28.5 6.2a4 4 0 0 0-2.8 1.2L6.8 26.3a4 4 0 0 0 0 5.6l25.3 25.3a4 4 0 0 0 5.6 0l18.9-18.9a4 4 0 0 0 1.2-2.8V10.2a4 4 0 0 0-4-4H28.5zm19.3 11.5a3.8 3.8 0 1 1 0-7.6 3.8 3.8 0 0 1 0 7.6zm-17.1 9.7a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm-8 15a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm11.5-16.5l-15 15a2 2 0 1 1-2.8-2.8l15-15a2 2 0 1 1 2.8 2.8z" />
-                        </svg>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="relative aspect-[4/3.8] w-full bg-[#f4efe8] flex items-center justify-center p-2.5 sm:p-4 overflow-hidden rounded-t-2xl group-hover:brightness-[0.98] transition-all">
-                      {cat.image && (
-                        <Image
-                          src={cat.image}
-                          alt={cat.name}
-                          fill
-                          className="object-contain p-2 sm:p-3 group-hover:scale-105 transition-transform duration-300"
-                          sizes="(max-width: 640px) 145px, (max-width: 768px) 185px, 210px"
-                        />
-                      )}
-                    </div>
-                  )}
+                  {/* Upper Image Box (Beige Background) */}
+                  <div className="relative aspect-[4/3.8] w-full bg-[#f4efe8] flex items-center justify-center p-2.5 sm:p-4 overflow-hidden rounded-t-2xl group-hover:brightness-[0.98] transition-all">
+                    <Image
+                      src={cat.image}
+                      alt={cat.name}
+                      fill
+                      className="object-contain p-2 sm:p-3 group-hover:scale-105 transition-transform duration-300"
+                      sizes="(max-width: 640px) 145px, (max-width: 768px) 185px, 210px"
+                    />
+                  </div>
 
                   {/* Lower Title Box (Outside the image container, clean white background) */}
                   <div className="bg-white px-3 py-2.5 sm:px-3.5 sm:py-3.5 min-h-[50px] sm:min-h-[64px] flex items-center border-t border-neutral-100 rounded-b-2xl">
