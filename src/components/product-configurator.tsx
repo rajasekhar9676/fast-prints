@@ -6,7 +6,6 @@ import { formatINR } from "@/lib/currency";
 import {
   calculateConfiguratorPrice,
   getVisitingCardsDeliveryCharge,
-  VISITING_CARDS_BANGALORE_DELIVERY,
 } from "@/lib/pricing-calculator";
 import type { Product } from "@/types/product";
 import {
@@ -351,7 +350,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   <option key={units} value={units}>
                     {units} units{" "}
                     {product.slug === "visiting-cards"
-                      ? `${units < 500 ? "— Plain (Non-Laminated)" : "— With Lamination Included"} · Bangalore Delivery ₹${getVisitingCardsDeliveryCharge(units)}`
+                      ? units < 500
+                        ? "— Plain (Non-Laminated)"
+                        : "— With Lamination Included"
                       : units === selectedUnits
                         ? `— ₹${priceDetails.unitPrice.toFixed(2)} per unit`
                         : ""}
@@ -402,19 +403,6 @@ export function ProductConfigurator({ product }: { product: Product }) {
                     BTM 2nd Stage · Free
                   </span>
                 </button>
-              </div>
-              <div className="rounded-xl border border-ink-100 bg-ink-50/70 px-3 py-2 text-[10px] sm:text-[11px] text-ink-600">
-                <span className="font-bold text-ink-800 block mb-1">Bangalore Delivery Charges (Visiting Cards):</span>
-                <div className="flex flex-wrap gap-x-2.5 gap-y-1">
-                  {Object.entries(VISITING_CARDS_BANGALORE_DELIVERY).map(([qty, fee]) => (
-                    <span
-                      key={qty}
-                      className={Number(qty) === selectedUnits ? "font-extrabold text-amber-800" : ""}
-                    >
-                      {qty}: ₹{fee}
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
           )}
