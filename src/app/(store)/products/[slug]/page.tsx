@@ -51,6 +51,8 @@ export default async function ProductDetailPage({
   };
 
   const categoryTitle = categoryTitles[product.category] || "Printing Services";
+  const turnaroundLower = (product.turnaround || "").toLowerCase();
+  const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -229,15 +231,26 @@ export default async function ProductDetailPage({
               {idealForMap[product.category] || "Startups, Businesses, Events & Personal Gifting"}
             </div>
 
-            {/* Same Day Delivery Notice (Exact before 12 / after 12 schedule) */}
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1 text-xs">
-              <p className="font-extrabold text-amber-950 flex items-center gap-1.5">
-                <Zap className="h-4 w-4 text-amber-600 fill-amber-500" /> Same Day Delivery in Bengaluru
-              </p>
-              <p className="text-amber-900/90 leading-relaxed">
-                <strong>Order before 12:00 Noon</strong> for same-day delivery within 4–6 hours across Bengaluru. Orders placed after 12:00 Noon will be delivered the next working day.
-              </p>
-            </div>
+            {/* Delivery Time Notice */}
+            {supportsSameDay ? (
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1 text-xs">
+                <p className="font-extrabold text-amber-950 flex items-center gap-1.5">
+                  <Zap className="h-4 w-4 text-amber-600 fill-amber-500" /> Same Day Delivery in Bengaluru
+                </p>
+                <p className="text-amber-900/90 leading-relaxed">
+                  <strong>Order before 12:00 Noon</strong> for same-day delivery within 4–6 hours across Bengaluru. Orders placed after 12:00 Noon will be delivered the next working day.
+                </p>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1 text-xs">
+                <p className="font-extrabold text-amber-950 flex items-center gap-1.5">
+                  <Clock className="h-4 w-4 text-amber-600" /> Delivery Time: {product.turnaround || "2–3 working days"}
+                </p>
+                <p className="text-amber-900/90 leading-relaxed">
+                  Custom production &amp; quality finishing takes <strong>{product.turnaround || "2–3 working days"}</strong> before dispatch or BTM 2nd Stage store pickup.
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Down Side: Clean Dropdown Configurator with Design Upload & Instant Total */}

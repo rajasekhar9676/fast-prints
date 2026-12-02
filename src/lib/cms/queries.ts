@@ -50,46 +50,91 @@ function hasDb() {
 
 const orderInclude = { items: true } as const;
 
+function normalizeCatalogProduct(product: Product): Product {
+  if (product.slug === "lanyard-tags") {
+    const quantities = (product.options.quantities || []).filter((q) => q >= 50);
+    const sizes = product.options.sizes?.some((s) => s.includes("20mm"))
+      ? product.options.sizes
+      : ["20mm Multicolor Print (Standard)", "16mm Multicolor Print (Slim)", "10mm Multicolor Print"];
+    return {
+      ...product,
+      turnaround:
+        !product.turnaround || product.turnaround.includes("24–48") || product.turnaround.includes("24-48")
+          ? "3 Days Delivery Time"
+          : product.turnaround,
+      options: {
+        ...product.options,
+        sizes,
+        quantities: quantities.length > 0 ? quantities : [50, 100, 250, 500, 1000],
+      },
+    };
+  }
+  if (product.slug === "id-card-holders") {
+    const quantities = (product.options.quantities || []).filter((q) => q >= 10);
+    return {
+      ...product,
+      options: {
+        ...product.options,
+        quantities: quantities.length > 0 ? quantities : [10, 25, 50, 100, 250],
+      },
+    };
+  }
+  if (product.slug === "table-calendars" || product.slug === "wall-calendars") {
+    return {
+      ...product,
+      turnaround:
+        !product.turnaround || product.turnaround.includes("24–48") || product.turnaround.includes("2–3")
+          ? "2 Days minimum"
+          : product.turnaround,
+    };
+  }
+  return product;
+}
+
 export async function getProducts(): Promise<Product[]> {
   if (hasDb()) {
     try {
       await ensureDbSeeded();
       const rows = await prisma.product.findMany({ orderBy: { name: "asc" } });
-      if (rows.length > 0) return rows.map(toProduct);
+      if (rows.length > 0) return rows.map((row) => normalizeCatalogProduct(toProduct(row)));
     } catch {
       markDbFailed();
       // fallback to JSON
     }
   }
   const json = await readCmsJson<Product[]>(cmsFiles.products);
-  return json ?? staticProducts;
+  return (json ?? staticProducts).map(normalizeCatalogProduct);
 }
 
 const PRODUCT_SLUG_ALIASES: Record<string, string> = {
-  "photo-print": "photo-print-with-frame",
-  "photo-prints": "photo-print-with-frame",
-  "wall-signage-printing": "custom-signages-led-boards",
-  "signage": "custom-signages-led-boards",
-  "id-card-lanyard-combo": "id-cards-lanyards",
-  "labels-packaging": "13x19-sticker-sheets",
-  "sticker-sheets": "13x19-sticker-sheets",
-  "stickers": "13x19-sticker-sheets",
-  "stickers-labels": "13x19-sticker-sheets",
-  "digital-print": "13x19-digital-print",
-  "bill-books": "single-color-bill-books",
-  "mugs": "ceramic-magic-mugs",
-  "magic-mugs": "ceramic-magic-mugs",
-  "badges": "button-badges",
-  "banners": "banners-vinyl-stickers",
-  "stamps": "seals-stamps",
-  "rubber-stamps": "seals-stamps",
-  "lamination": "document-lamination",
-  "calendars": "custom-2027-desk-calendars",
-  "desk-calendars": "custom-2027-desk-calendars",
-  "diaries": "corporate-diaries-executive-planners",
-  "corporate-diaries": "corporate-diaries-executive-planners",
-  "corporate-gifts": "corporate-welcome-gift-kits",
-  "gift-sets": "corporate-welcome-gift-kits",
+  "photo-print": "photo-frames",
+  "photo-prints": "photo-frames",
+  "wall-signage-printing": "3d-led-boards",
+  "signage": "3d-led-boards",
+  "id-card-lanyard-combo": "id-cards-pvc",
+  "lanyards": "lanyard-tags",
+  "tags": "lanyard-tags",
+  "holders": "id-card-holders",
+  "labels-packaging": "normal-stickers",
+  "sticker-sheets": "normal-stickers",
+  "stickers": "normal-stickers",
+  "stickers-labels": "normal-stickers",
+  "digital-print": "13x19-sheet-prints",
+  "bill-books": "bill-books",
+  "mugs": "ceramic-mug-print",
+  "magic-mugs": "ceramic-mug-print",
+  "badges": "round-pin-badges",
+  "banners": "flex-banners",
+  "stamps": "rubber-stamps",
+  "self-ink-stamps": "self-inking-seals",
+  "lamination": "lamination-13x19",
+  "calendars": "table-calendars",
+  "desk-calendars": "table-calendars",
+  "diaries": "diaries-planners",
+  "corporate-diaries": "diaries-planners",
+  "tshirts": "tshirt-printing",
+  "t-shirts": "tshirt-printing",
+  "rollup-standee": "rollup-standees",
 };
 
 export async function getProductBySlug(slug: string): Promise<Product | undefined> {

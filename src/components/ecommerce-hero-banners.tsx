@@ -37,28 +37,64 @@ interface CategoryCardItem {
 
 const EXPLORE_CATEGORIES: CategoryCardItem[] = [
   {
-    id: "deals",
-    name: "Deals",
-    href: "/products",
-    isDealsCard: true,
-  },
-  {
     id: "visiting-cards",
     name: "Visiting Cards",
     href: "/products/visiting-cards",
     image: "/images/products/business-cards.png",
   },
   {
-    id: "apparel",
-    name: "Custom T-Shirts & Apparel",
-    href: "/products/tshirt-printing",
-    image: "/images/products/printed-t-shirt.jpg",
+    id: "stickers",
+    name: "Stickers",
+    href: "/products/normal-stickers",
+    image: "/images/products/stickers-good-vibes-diecut.jpg",
   },
   {
-    id: "calendars-diaries",
-    name: "Calendars, Notebooks & Diaries",
-    href: "/category/stationery",
-    image: "/images/products/diary-executive-pro.jpg",
+    id: "standees",
+    name: "Roll-Up Standees",
+    href: "/products/rollup-standees",
+    image: "/images/products/rollup-standees-twin-pro.jpg",
+  },
+  {
+    id: "id-cards-pvc",
+    name: "ID Cards (PVC)",
+    href: "/products/id-cards-pvc",
+    image: "/images/products/id-cards-pvc-lanyard-pro.jpg",
+  },
+  {
+    id: "lanyard-tags",
+    name: "Lanyards (20mm Tags)",
+    href: "/products/lanyard-tags",
+    image: "/images/products/lanyard-tags-20mm.jpg",
+  },
+  {
+    id: "id-card-holders",
+    name: "ID Card Holders",
+    href: "/products/id-card-holders",
+    image: "/images/products/card-holders.jpg",
+  },
+  {
+    id: "invitations",
+    name: "Invitations",
+    href: "/products/invitations",
+    image: "/images/products/invitation-cards-watercolor-pro.jpg",
+  },
+  {
+    id: "calendars",
+    name: "Calendars",
+    href: "/products/table-calendars",
+    image: "/images/products/table-calender.jpg",
+  },
+  {
+    id: "diaries",
+    name: "Diaries",
+    href: "/products/diaries-planners",
+    image: "/images/products/diary.jpg",
+  },
+  {
+    id: "tshirts",
+    name: "T-Shirts",
+    href: "/products/tshirt-printing",
+    image: "/images/products/printed-t-shirt.jpg",
   },
   {
     id: "stamps-ink",
@@ -67,28 +103,10 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     image: "/images/products/self-ink-seal.jpg",
   },
   {
-    id: "standees",
-    name: "Roll-Up Standees & Banners",
-    href: "/products/rollup-standees",
-    image: "/images/products/rollup-standees-twin-pro.jpg",
-  },
-  {
-    id: "stickers",
-    name: "Stickers & Labels",
-    href: "/products/normal-stickers",
-    image: "/images/products/stickers-good-vibes-diecut.jpg",
-  },
-  {
     id: "photo-frames",
     name: "Photo Frames & Gifts",
     href: "/products/photo-frames",
     image: "/images/products/photo-frames.jpg",
-  },
-  {
-    id: "id-cards",
-    name: "ID Cards & Lanyards",
-    href: "/products/id-cards-pvc",
-    image: "/images/products/id-cards-pvc-lanyard-pro.jpg",
   },
   {
     id: "acrylic-displays",
@@ -107,6 +125,12 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     name: "Brochures & Flyers",
     href: "/products/brochures",
     image: "/images/products/brochures-trifold-explore.jpg",
+  },
+  {
+    id: "deals",
+    name: "Deals",
+    href: "/products",
+    isDealsCard: true,
   },
 ];
 
@@ -254,7 +278,7 @@ export function EcommerceHeroBanners() {
               href="/products"
               className="text-xs sm:text-sm font-bold text-neutral-800 hover:text-amber-600 inline-flex items-center gap-1.5 transition-colors"
             >
-              <span>View all 63</span>
+              <span>View all</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

@@ -169,7 +169,7 @@ export default async function Home() {
               href="/products"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#131110] hover:text-amber-600 transition-colors shrink-0"
             >
-              <span>Explore all 63</span>
+              <span>Explore all</span>
               <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
           </div>

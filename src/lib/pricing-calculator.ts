@@ -7,6 +7,7 @@ export type ConfiguratorInput = {
   selectedUnits: number;
   quantity: number; // repeat sets
   printSide?: "Single-Sided (S/S)" | "Double-Sided (D/S)";
+  basePrice?: number;
 };
 
 export function calculateConfiguratorPrice(input: ConfiguratorInput): {
@@ -110,15 +111,29 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Lanyard Tags
+  // ID Cards (PVC) — separated pricing
+  if (productSlug === "id-cards-pvc") {
+    const rate = isDoubleSided || selectedFinish.toLowerCase().includes("double") ? 100 : 60;
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // ID Card Holders — separated pricing (minimum 10)
+  if (productSlug === "id-card-holders") {
+    const rate = selectedFinish.toLowerCase().includes("rigid") ? 15 : 10;
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // Lanyard Tags (20mm / 16mm / 10mm) — 50 pcs minimum
   if (
     productSlug === "lanyards" ||
     productSlug === "id-cards-lanyards" ||
-    productSlug === "lanyard-tags" ||
-    productSlug === "id-cards-pvc" ||
-    productSlug === "id-card-holders"
+    productSlug === "lanyard-tags"
   ) {
-    let rate = 30;
+    let rate = 45;
     const width = selectedSize || selectedFinish;
     if (width.includes("20mm")) {
       if (selectedUnits >= 1000) rate = 26;
@@ -135,10 +150,6 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
       else if (selectedUnits >= 500) rate = 20;
       else if (selectedUnits >= 100) rate = 30;
       else rate = 40;
-    } else if (selectedFinish.includes("PVC ID")) {
-      rate = 100;
-    } else if (selectedFinish.includes("Holder")) {
-      rate = 10;
     }
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
@@ -282,12 +293,58 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Fallback to simple multiplier for default products
-  const estimatedUnitPrice = selectedUnits > 0 ? selectedUnits : 1;
-  const subtotal = estimatedUnitPrice * quantity;
+  // Roll-Up Standees & Luxury Roll-Up Standees
+  if (productSlug === "rollup-standees" || productSlug === "luxury-rollup-standees") {
+    let rate = productSlug === "luxury-rollup-standees" ? 1850 : 1250;
+    if (productSlug === "rollup-standees" && selectedSize.includes("5 x 2")) {
+      rate = 1100;
+    }
+    if (selectedFinish.toLowerCase().includes("pet")) {
+      rate += 200;
+    }
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // Invitations
+  if (productSlug === "invitations") {
+    let rate = 8;
+    if (selectedUnits >= 500) rate = 5;
+    else if (selectedUnits >= 200) rate = 6;
+    else if (selectedUnits >= 100) rate = 7;
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // Calendars & Diaries
+  if (productSlug === "table-calendars" || productSlug === "wall-calendars" || productSlug === "diaries-planners") {
+    const base = input.basePrice && input.basePrice > 0 ? input.basePrice : 150;
+    let rate = base;
+    if (selectedUnits >= 100) rate = Math.round(base * 0.85);
+    else if (selectedUnits >= 50) rate = Math.round(base * 0.9);
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // T-Shirts
+  if (productSlug === "tshirt-printing") {
+    let rate = selectedSize.toLowerCase().includes("polo") ? 350 : 250;
+    if (selectedUnits >= 50) rate = Math.round(rate * 0.85);
+    else if (selectedUnits >= 25) rate = Math.round(rate * 0.92);
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // Fallback to basePrice * units for any remaining products
+  const fallbackUnitPrice = input.basePrice && input.basePrice > 0 ? input.basePrice : 100;
+  const subtotal = fallbackUnitPrice * Math.max(1, selectedUnits) * quantity;
   const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
   return {
-    unitPrice: estimatedUnitPrice,
+    unitPrice: fallbackUnitPrice,
     subtotal,
     gstAmount,
     totalWithGst: subtotal + gstAmount,

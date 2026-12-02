@@ -1106,10 +1106,10 @@ export const products: Product[] = [
     "id": "os-02",
     "slug": "lanyard-tags",
     "name": "Lanyard Tags (20mm Multicolor Prints)",
-    "shortDescription": "Silky smooth 20mm satin lanyards with full-color continuous dye-sublimation branding.",
-    "description": "Custom printed corporate lanyards with company logos, brand name, and colors. Premium 20mm satin polyester with dog hook attachment and optional safety breakaway buckle.",
+    "shortDescription": "20mm multicolor printed satin lanyard (tag) · minimum order 50 pcs · 3 Days Delivery Time.",
+    "description": "Custom printed corporate lanyards (tags) with company logos, brand name, and colors. Premium 20mm multicolor dye-sublimation satin polyester with dog hook attachment and optional safety breakaway buckle. Minimum quantity 50 pcs.",
     "basePrice": 35,
-    "turnaround": "24–48 hrs",
+    "turnaround": "3 Days Delivery Time",
     "image": "/images/products/lanyard-tags-20mm.jpg",
     "gallery": [
       "/images/products/lanyard-tags-20mm.jpg",
@@ -1118,25 +1118,27 @@ export const products: Product[] = [
     "category": "business-essentials",
     "popular": true,
     "highlights": [
-      "20mm Wide Premium Satin Ribbon",
-      "Continuous Edge-to-Edge Multicolor Sublimation",
-      "Metal Dog Hook & Crocodile Clip"
+      "20mm Multicolor Print Lanyard (Tag)",
+      "Minimum Order Quantity: 50 Pcs",
+      "3 Days Delivery Time",
+      "Metal Dog Hook & Breakaway Clip Options"
     ],
     "options": {
       "sizes": [
-        "20mm Width (Standard)",
-        "16mm Width (Slim)"
+        "20mm Multicolor Print (Standard)",
+        "16mm Multicolor Print (Slim)",
+        "10mm Multicolor Print"
       ],
       "finishes": [
         "Metal Dog Hook",
         "Dog Hook with Safety Breakaway Release"
       ],
       "quantities": [
-        25,
         50,
         100,
         250,
-        500
+        500,
+        1000
       ]
     }
   },
@@ -1144,8 +1146,8 @@ export const products: Product[] = [
     "id": "os-03",
     "slug": "id-card-holders",
     "name": "ID Card Holders",
-    "shortDescription": "Rigid hard-plastic and soft transparent PVC badge holders (portrait & landscape).",
-    "description": "Protective badge holders for employee cards and access keycards. Available in rigid crystal clear polycarbonate or soft flexible waterproof PVC vinyl in portrait or landscape orientations.",
+    "shortDescription": "Rigid hard-plastic and soft transparent PVC badge holders (portrait & landscape) · Min. 10 pcs.",
+    "description": "Protective badge holders for employee cards and access keycards. Available in rigid crystal clear polycarbonate or soft flexible waterproof PVC vinyl in portrait or landscape orientations. Minimum order 10 pcs.",
     "basePrice": 15,
     "turnaround": "Same-day",
     "image": "/images/products/card-holders.jpg",
@@ -1154,9 +1156,9 @@ export const products: Product[] = [
     ],
     "category": "business-essentials",
     "highlights": [
+      "Minimum Order Quantity: 10 Pcs",
       "Hard Polycarbonate or Soft Vinyl",
-      "Fits Standard CR80 PVC Cards",
-      "Portrait & Landscape Slots"
+      "Fits Standard CR80 PVC Cards (Portrait & Landscape)"
     ],
     "options": {
       "sizes": [
@@ -1878,10 +1880,10 @@ export const products: Product[] = [
     "id": "gm-01",
     "slug": "table-calendars",
     "name": "Tabletop Desk Calendars",
-    "shortDescription": "Custom 2027 tabletop tent & wire-o spiral desk calendars with company branding.",
+    "shortDescription": "Custom 2027 tabletop tent & wire-o spiral desk calendars with company branding · 2 Days minimum.",
     "description": "12-month desktop calendars customized with company logos, team photos, and brand milestones. Rigid 350GSM triangular tent stand with twin-loop wiro spiral binding.",
     "basePrice": 150,
-    "turnaround": "24–48 hrs",
+    "turnaround": "2 Days minimum",
     "image": "/images/products/table-calender.jpg",
     "gallery": [
       "/images/products/table-calender.jpg"
@@ -1893,7 +1895,8 @@ export const products: Product[] = [
     "highlights": [
       "12 Months + Cover Sheet",
       "Rigid Triangular Hardboard Stand",
-      "Twin-Loop Wiro Spiral Binding"
+      "Twin-Loop Wiro Spiral Binding",
+      "Delivery Time: 2 Days Minimum"
     ],
     "options": {
       "sizes": [
@@ -1917,10 +1920,10 @@ export const products: Product[] = [
     "id": "gm-02",
     "slug": "wall-calendars",
     "name": "Wall Calendars",
-    "shortDescription": "Large format 2027 wall calendars · tin mounting or spiral wire hanger.",
+    "shortDescription": "Large format 2027 wall calendars · tin mounting or spiral wire hanger · 2 Days minimum.",
     "description": "Single-sheet large format or 12-page monthly hanging wall calendars. Features company contact info, product photo grid, and clear daily date cells.",
     "basePrice": 120,
-    "turnaround": "2–3 days",
+    "turnaround": "2 Days minimum",
     "image": "/images/products/wall-calendars.jpg",
     "gallery": [
       "/images/products/wall-calendars.jpg"

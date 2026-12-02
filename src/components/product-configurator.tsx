@@ -73,8 +73,13 @@ export function ProductConfigurator({ product }: { product: Product }) {
       selectedUnits,
       quantity: 1,
       printSide,
+      basePrice: product.basePrice,
     });
-  }, [product.slug, selectedSize, selectedFinish, selectedUnits, printSide]);
+  }, [product.slug, product.basePrice, selectedSize, selectedFinish, selectedUnits, printSide]);
+
+  const turnaroundLower = (product.turnaround || "").toLowerCase();
+  const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
+  const minQty = product.options.quantities?.[0] || 1;
 
   const hasBothSidesOption =
     product.slug === "visiting-cards" ||
@@ -314,7 +319,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
           <div className="space-y-1.5">
             <label htmlFor="select-qty" className="text-xs font-bold uppercase tracking-wider text-ink-700 flex justify-between">
               <span>Quantity (Units)</span>
-              <span className="text-emerald-700 font-bold text-xs">Bulk Discount Applied</span>
+              <span className="text-emerald-700 font-bold text-xs">
+                {minQty > 1 ? `Minimum ${minQty} units` : "Bulk Discount Applied"}
+              </span>
             </label>
             <div className="relative">
               <select
@@ -487,7 +494,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
               </span>
             </div>
             <p className="text-[11px] text-ink-500 mt-1">
-              ₹{priceDetails.unitPrice} per card · Official GST tax invoice included
+              ₹{priceDetails.unitPrice} per unit · Official GST tax invoice included
             </p>
           </div>
         </div>
@@ -521,7 +528,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> 100% Quality Print
           </span>
           <span className="flex items-center gap-1">
-            <Zap className="h-3.5 w-3.5 text-amber-500 fill-amber-400" /> Same-Day Available
+            <Zap className="h-3.5 w-3.5 text-amber-500 fill-amber-400" />{" "}
+            {supportsSameDay ? "Same-Day Available" : product.turnaround || "Fast Delivery"}
           </span>
           <span className="flex items-center gap-1">
             <Truck className="h-3.5 w-3.5 text-blue-600" /> BTM 2nd Stage
@@ -595,11 +603,19 @@ export function ProductConfigurator({ product }: { product: Product }) {
               </div>
             </div>
 
-            {/* Same Day Delivery Schedule Reminder */}
+            {/* Delivery Schedule Reminder */}
             <div className="rounded-xl bg-amber-50 border border-amber-200/80 p-2.5 text-[11px] text-amber-900 flex items-center gap-2">
               <Zap className="h-4 w-4 shrink-0 text-amber-600 fill-amber-500" />
               <span>
-                <strong>Bengaluru Delivery:</strong> Order before 12 Noon for same-day delivery within 4–6 hrs!
+                {supportsSameDay ? (
+                  <>
+                    <strong>Bengaluru Delivery:</strong> Order before 12 Noon for same-day delivery within 4–6 hrs!
+                  </>
+                ) : (
+                  <>
+                    <strong>Delivery Time:</strong> {product.turnaround || "2–3 working days"} across Bengaluru &amp; India.
+                  </>
+                )}
               </span>
             </div>
 
