@@ -2,11 +2,67 @@ import { ProductConfigurator } from "@/components/product-configurator";
 import { ProductImageGallery } from "@/components/product-image-gallery";
 import { formatINR } from "@/lib/currency";
 import { getProductBySlug } from "@/lib/cms/queries";
+import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
+import type { Metadata } from "next";
 import { CheckCircle2, ChevronRight, Clock, MapPin, ShieldCheck, Sparkles, Star, Truck, Zap } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+
+  if (!product) {
+    return {
+      title: "Product Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const title = `${product.name} Printing in Bengaluru | From ₹${product.basePrice}`;
+  const description = `${product.shortDescription} Order ${product.name} online from Fast Prints BTM 2nd Stage, Bengaluru. Turnaround: ${product.turnaround}.`;
+
+  return {
+    title,
+    description,
+    keywords: [
+      `${product.name} Bengaluru`,
+      `${product.name} Bangalore`,
+      `${product.name} BTM Layout`,
+      "Fast Prints Bengaluru",
+      "custom printing Bangalore",
+    ],
+    alternates: {
+      canonical: `/products/${product.slug}`,
+    },
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: `/products/${product.slug}`,
+      images: product.image
+        ? [
+            {
+              url: product.image,
+              alt: product.name,
+            },
+          ]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: product.image ? [product.image] : undefined,
+    },
+  };
+}
 
 export default async function ProductDetailPage({
   params,
@@ -54,8 +110,24 @@ export default async function ProductDetailPage({
   const turnaroundLower = (product.turnaround || "").toLowerCase();
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
 
+  const productJsonLd = buildProductJsonLd(product);
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: categoryTitle, path: `/category/${product.category}` },
+    { name: product.name, path: `/products/${product.slug}` },
+  ]);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* 1. Breadcrumbs */}
       <nav
         aria-label="Breadcrumb"

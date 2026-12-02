@@ -7,9 +7,12 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle, Star } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Customer Reviews",
+  title: "Customer Reviews & Testimonials",
   description:
     "Read what Bengaluru customers say about Fast Prints — visiting cards, signage, ID kits, pamphlets, and same-day print at BTM Layout.",
+  alternates: {
+    canonical: "/testimonials",
+  },
 };
 
 export default async function TestimonialsPage() {

@@ -1,6 +1,16 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getSettings } from "@/lib/cms/queries";
+
+export const metadata: Metadata = {
+  title: "Contact & Store Location — BTM 2nd Stage, Bengaluru",
+  description:
+    "Visit Fast Prints Bengaluru at Landmark 15, 20th Main Rd, opp. Metro Pillar 154, BTM 2nd Stage. Call or WhatsApp +91 63669 12357 for printing & urgent orders.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
 
 export default async function ContactPage() {
   const settings = await getSettings();

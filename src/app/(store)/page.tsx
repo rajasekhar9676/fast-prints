@@ -2,6 +2,7 @@ import { EcommerceHeroBanners } from "@/components/ecommerce-hero-banners";
 import { ProductCard } from "@/components/product-card";
 import { ShopByNeedRail } from "@/components/shop-by-need-rail";
 import { getHomepageContent, getProducts } from "@/lib/cms/queries";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,6 +15,15 @@ import {
   Star,
   Truck,
 } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Fast Prints Bengaluru | Visiting Cards, Stickers, Standees, Lanyards & Banners",
+  description:
+    "Order 300GSM visiting cards, die-cut stickers, roll-up standees, PVC ID cards, 20mm multicolor lanyards, holders, invitations, 2027 calendars, diaries, t-shirts & flex banners in Bengaluru.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const DEPARTMENT_SHOWCASE = [
   {

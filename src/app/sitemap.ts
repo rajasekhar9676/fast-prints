@@ -1,0 +1,50 @@
+import type { MetadataRoute } from "next";
+import { getCategories, getProducts } from "@/lib/cms/queries";
+import { MASTER_CATEGORIES } from "@/data/master-categories";
+import { absoluteUrl } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [products, categories] = await Promise.all([
+    getProducts(),
+    getCategories(),
+  ]);
+
+  const now = new Date();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("/"), lastModified: now, changeFrequency: "daily", priority: 1.0 },
+    { url: absoluteUrl("/products"), lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: absoluteUrl("/same-day-delivery"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/rate-card"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: absoluteUrl("/services"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/corporate"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: absoluteUrl("/testimonials"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: absoluteUrl("/contact"), lastModified: now, changeFrequency: "monthly", priority: 0.75 },
+  ];
+
+  const categorySlugs = new Set<string>();
+  for (const m of MASTER_CATEGORIES) {
+    categorySlugs.add(m.slug);
+  }
+  for (const c of categories) {
+    categorySlugs.add(c.id);
+  }
+
+  const categoryRoutes: MetadataRoute.Sitemap = Array.from(categorySlugs).map((slug) => ({
+    url: absoluteUrl(`/category/${slug}`),
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
+    url: absoluteUrl(`/products/${product.slug}`),
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: product.popular ? 0.9 : 0.8,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...productRoutes];
+}

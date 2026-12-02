@@ -5,6 +5,7 @@ import {
   getProducts,
 } from "@/lib/cms/queries";
 import { MASTER_CATEGORIES, getMasterCategory } from "@/data/master-categories";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -26,6 +27,41 @@ type ProductsPageProps = {
     sort?: string;
   }>;
 };
+
+export async function generateMetadata({ searchParams }: ProductsPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const activeMaster = params.category ? getMasterCategory(params.category) : undefined;
+  const query = params.q?.trim();
+
+  if (query) {
+    return {
+      title: `Search "${query}" — Printing Catalogue`,
+      description: `Search results for ${query} at Fast Prints Bengaluru. Visiting cards, stickers, lanyards, ID cards, banners, calendars, diaries & t-shirts.`,
+      alternates: { canonical: "/products" },
+      robots: { index: false, follow: true },
+    };
+  }
+
+  if (activeMaster) {
+    return {
+      title: `${activeMaster.name} Printing in Bengaluru`,
+      description: activeMaster.description,
+      alternates: { canonical: `/category/${activeMaster.slug}` },
+      openGraph: {
+        title: `${activeMaster.name} · Fast Prints Bengaluru`,
+        description: activeMaster.description,
+        images: activeMaster.heroImage ? [activeMaster.heroImage] : undefined,
+      },
+    };
+  }
+
+  return {
+    title: "All Printing Products & Merch Catalogue",
+    description:
+      "Browse all digital printing, signage, visiting cards, stickers, roll-up standees, PVC ID cards, 20mm lanyards, holders, invitations, calendars, diaries, t-shirts & corporate gifts in Bengaluru.",
+    alternates: { canonical: "/products" },
+  };
+}
 
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
   const params = await searchParams;

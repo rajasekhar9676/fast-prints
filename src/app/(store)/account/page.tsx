@@ -7,6 +7,7 @@ import { AccountLogoutButton } from "@/components/account-logout-button";
 
 export const metadata = {
   title: "My account",
+  robots: { index: false, follow: false },
 };
 
 export default async function AccountPage() {

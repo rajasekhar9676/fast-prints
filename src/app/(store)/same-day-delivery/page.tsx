@@ -5,9 +5,12 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Same Day Printing Bengaluru | Express Pickup & Delivery · Fast Prints",
+  title: "Same Day Printing Bengaluru | Express Pickup & Delivery",
   description: "Need urgent printing in Bengaluru? Order visiting cards, brochures, banners & stickers with same day delivery or BTM Stage 2 store pickup.",
   keywords: ["same day printing Bengaluru", "express printing BTM", "urgent print shop Bangalore", "Fast Prints express"],
+  alternates: {
+    canonical: "/same-day-delivery",
+  },
 };
 
 export default async function SameDayDeliveryPage() {

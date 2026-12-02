@@ -9,6 +9,7 @@ import {
   getMasterCategory,
   isProductInMasterCategory,
 } from "@/data/master-categories";
+import { buildBreadcrumbJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,11 +48,27 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
   const titleName = master ? master.name : category?.name;
   const tagline = master ? master.tagline : category?.tagline;
+  const canonicalPath = `/category/${resolvedSlug}`;
+  const ogImage = master?.heroImage || category?.image;
 
   return {
-    title: `${titleName} Printing Bengaluru | Fast Prints BTM`,
-    description: `${tagline || titleName} — Order ${titleName?.toLowerCase()} in Bengaluru with high quality print finish and express delivery.`,
-    keywords: [`${titleName} printing Bengaluru`, `BTM ${titleName}`, `Fast Prints ${titleName}`],
+    title: `${titleName} Printing Bengaluru`,
+    description: `${tagline || titleName} — Order ${titleName?.toLowerCase()} in Bengaluru with high quality print finish and fast turnaround from BTM 2nd Stage.`,
+    keywords: [
+      `${titleName} printing Bengaluru`,
+      `${titleName} printing Bangalore`,
+      `BTM ${titleName}`,
+      `Fast Prints ${titleName}`,
+    ],
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${titleName} Printing Bengaluru · Fast Prints`,
+      description: `${tagline || titleName} — Fast Prints BTM 2nd Stage, Bengaluru.`,
+      url: canonicalPath,
+      images: ogImage ? [{ url: ogImage, alt: titleName || "Fast Prints" }] : undefined,
+    },
   };
 }
 
@@ -77,9 +94,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     : products.filter((p) => p.category === resolvedSlug);
 
   const masterList = getMasterCategories();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: categoryName, path: `/category/${resolvedSlug}` },
+  ]);
 
   return (
     <div className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-7 space-y-5 sm:space-y-6 pb-12 overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       {/* Category Hero Banner */}
       <div className="relative overflow-hidden rounded-2xl sm:rounded-[1.8rem] bg-gradient-to-br from-[#181512] via-[#0f0d0b] to-[#1a1610] p-4 sm:p-8 text-white shadow-lg border border-brand-500/20">
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand-500/20 blur-3xl" aria-hidden />

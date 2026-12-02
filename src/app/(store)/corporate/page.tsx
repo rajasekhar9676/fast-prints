@@ -13,6 +13,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BarChart3, Building2, CheckCircle2, Gift, Phone, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Corporate & Bulk Printing Solutions Bengaluru",
+  description:
+    "Wholesale & corporate printing in Bengaluru with GST invoices: bulk visiting cards, 20mm employee lanyards, PVC ID cards, custom diaries, calendars, t-shirts & event standees.",
+  alternates: {
+    canonical: "/corporate",
+  },
+};
 
 const corporateCategoryIds = new Set(["business-essentials", "stationery", "marketing-materials", "large-format"]);
 
