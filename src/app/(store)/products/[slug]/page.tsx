@@ -182,7 +182,7 @@ export default async function ProductDetailPage({
                     <span>
                       <strong>Stock &amp; Finish:</strong>{" "}
                       {product.slug === "visiting-cards"
-                        ? "Under 500 cards: Plain (Non-Laminated) · 500+ cards: Glossy, Matt, or Velvet Touch Lamination Included"
+                        ? "No Lamination (Plain 300GSM Board) or With Lamination (Matt, Glossy, Velvet Touch)"
                         : product.options.finishes.join(", ")}
                     </span>
                   </li>

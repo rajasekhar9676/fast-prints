@@ -14,7 +14,6 @@ import {
   ChevronDown,
   ExternalLink,
   FileCheck2,
-  Info,
   Loader2,
   MessageCircle,
   PackageCheck,
@@ -34,24 +33,27 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const { gate, loading } = useRequireCustomerLogin();
 
   const [selectedSize, setSelectedSize] = useState(product.options.sizes[0] || "");
-  const [selectedFinish, setSelectedFinish] = useState(product.options.finishes[0] || "");
+  const [wantsLamination, setWantsLamination] = useState(false);
+  const [selectedFinish, setSelectedFinish] = useState(
+    product.slug === "visiting-cards" ? "No Lamination (Plain)" : product.options.finishes[0] || ""
+  );
   const [selectedUnits, setSelectedUnits] = useState(product.options.quantities[0] || 100);
   const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">("Single-Sided (S/S)");
   const [cornerStyle, setCornerStyle] = useState<"Standard (Square Corners)" | "Rounded Corners">("Standard (Square Corners)");
   const [deliveryMode, setDeliveryMode] = useState<"bangalore" | "pickup">("bangalore");
 
-  // Visiting Cards specific rule: Under 500 cards -> Plain only; 500+ cards -> Lamination only
+  // Visiting Cards lamination is optional: only apply lamination when the customer chooses "With Lamination"
   const availableFinishes = useMemo(() => {
     if (product.slug === "visiting-cards") {
-      if (selectedUnits < 500) {
-        return ["Plain (Non-Laminated)"];
+      if (!wantsLamination) {
+        return ["No Lamination (Plain)"];
       }
       return ["Matt Lamination", "Glossy Lamination", "Velvet Touch Lamination"];
     }
     return product.options.finishes;
-  }, [product.slug, product.options.finishes, selectedUnits]);
+  }, [product.slug, product.options.finishes, wantsLamination]);
 
-  // Synchronize selectedFinish when available options change based on quantity
+  // Synchronize selectedFinish when available options change
   useEffect(() => {
     if (availableFinishes.length > 0 && !availableFinishes.includes(selectedFinish)) {
       setSelectedFinish(availableFinishes[0]);
@@ -259,54 +261,89 @@ export function ProductConfigurator({ product }: { product: Product }) {
             </div>
           )}
 
-          {/* 2. Paper Stock & Finish Dropdown */}
-          {availableFinishes?.length > 0 && (
-            <div className="space-y-1.5">
-              <label htmlFor="select-finish" className="text-xs font-bold uppercase tracking-wider text-ink-700 flex justify-between">
-                <span>Material &amp; Finish</span>
+          {/* 2. Lamination Choice (Visiting Cards) & Material / Finish Dropdown */}
+          {product.slug === "visiting-cards" ? (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
+                <span>Lamination</span>
                 <span className="text-brand-600 font-extrabold normal-case text-xs">
-                  {product.slug === "visiting-cards"
-                    ? selectedUnits < 500
-                      ? "Non-Laminated (< 500)"
-                      : "Lamination Included (500+)"
-                    : "Premium Quality"}
+                  {wantsLamination ? "With Lamination" : "No Lamination"}
                 </span>
-              </label>
-              <div className="relative">
-                <select
-                  id="select-finish"
-                  value={selectedFinish}
-                  onChange={(e) => setSelectedFinish(e.target.value)}
-                  className="w-full appearance-none rounded-xl border border-ink-200 bg-ink-50/70 px-4 py-3 pr-10 text-xs sm:text-sm font-semibold text-ink-950 transition-colors focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/25 cursor-pointer shadow-2xs"
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setWantsLamination(false)}
+                  className={`rounded-xl border px-3 py-2.5 text-left transition-all ${
+                    !wantsLamination
+                      ? "border-brand-500 bg-brand-50/70 text-ink-950 ring-1 ring-brand-500/30"
+                      : "border-ink-200 bg-white text-ink-600 hover:bg-ink-50"
+                  }`}
                 >
-                  {availableFinishes.map((finish) => (
-                    <option key={finish} value={finish}>
-                      {finish}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-500" />
+                  <span className="block font-extrabold">No Lamination</span>
+                  <span className="text-[11px] font-medium text-ink-500">Plain 300GSM Board</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWantsLamination(true)}
+                  className={`rounded-xl border px-3 py-2.5 text-left transition-all ${
+                    wantsLamination
+                      ? "border-brand-500 bg-brand-50/70 text-ink-950 ring-1 ring-brand-500/30"
+                      : "border-ink-200 bg-white text-ink-600 hover:bg-ink-50"
+                  }`}
+                >
+                  <span className="block font-extrabold">With Lamination</span>
+                  <span className="text-[11px] font-medium text-ink-500">Matt, Glossy or Velvet</span>
+                </button>
               </div>
 
-              {/* Visiting Cards Special Quantity-Lamination Badge Notice */}
-              {product.slug === "visiting-cards" && selectedUnits < 500 && (
-                <div className="flex items-center gap-2 rounded-xl bg-amber-50/90 border border-amber-200/90 px-3.5 py-2.5 text-xs text-amber-900 animate-in fade-in duration-200">
-                  <Info className="h-4 w-4 shrink-0 text-amber-600" />
-                  <div>
-                    <span className="font-bold">Quantity Rule:</span> Orders under 500 cards are printed <strong>Plain (Non-Laminated)</strong>. Lamination is provided exclusively on orders of <strong>500+ cards</strong>.
-                  </div>
-                </div>
-              )}
-
-              {product.slug === "visiting-cards" && selectedUnits >= 500 && (
-                <div className="flex items-center gap-2 rounded-xl bg-emerald-50/90 border border-emerald-200/90 px-3.5 py-2.5 text-xs text-emerald-900 animate-in fade-in duration-200">
-                  <Sparkles className="h-4 w-4 shrink-0 text-emerald-600" />
-                  <div>
-                    <span className="font-bold">Lamination Included:</span> All orders of 500+ cards include premium protective lamination — select <strong>Matt</strong>, <strong>Glossy</strong>, or <strong>Velvet Touch</strong>.
+              {wantsLamination && (
+                <div className="space-y-1.5">
+                  <label htmlFor="select-finish" className="text-xs font-bold uppercase tracking-wider text-ink-700 flex justify-between">
+                    <span>Lamination Finish</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="select-finish"
+                      value={selectedFinish}
+                      onChange={(e) => setSelectedFinish(e.target.value)}
+                      className="w-full appearance-none rounded-xl border border-ink-200 bg-ink-50/70 px-4 py-3 pr-10 text-xs sm:text-sm font-semibold text-ink-950 transition-colors focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/25 cursor-pointer shadow-2xs"
+                    >
+                      {availableFinishes.map((finish) => (
+                        <option key={finish} value={finish}>
+                          {finish}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-500" />
                   </div>
                 </div>
               )}
             </div>
+          ) : (
+            availableFinishes?.length > 0 && (
+              <div className="space-y-1.5">
+                <label htmlFor="select-finish" className="text-xs font-bold uppercase tracking-wider text-ink-700 flex justify-between">
+                  <span>Material &amp; Finish</span>
+                  <span className="text-brand-600 font-extrabold normal-case text-xs">Premium Quality</span>
+                </label>
+                <div className="relative">
+                  <select
+                    id="select-finish"
+                    value={selectedFinish}
+                    onChange={(e) => setSelectedFinish(e.target.value)}
+                    className="w-full appearance-none rounded-xl border border-ink-200 bg-ink-50/70 px-4 py-3 pr-10 text-xs sm:text-sm font-semibold text-ink-950 transition-colors focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/25 cursor-pointer shadow-2xs"
+                  >
+                    {availableFinishes.map((finish) => (
+                      <option key={finish} value={finish}>
+                        {finish}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-500" />
+                </div>
+              </div>
+            )
           )}
 
           {/* 3. Print Sides Dropdown */}
@@ -349,13 +386,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 {product.options.quantities.map((units) => (
                   <option key={units} value={units}>
                     {units} units{" "}
-                    {product.slug === "visiting-cards"
-                      ? units < 500
-                        ? "— Plain (Non-Laminated)"
-                        : "— With Lamination Included"
-                      : units === selectedUnits
-                        ? `— ₹${priceDetails.unitPrice.toFixed(2)} per unit`
-                        : ""}
+                    {units === selectedUnits
+                      ? `— ₹${priceDetails.unitPrice.toFixed(2)} per unit`
+                      : ""}
                   </option>
                 ))}
               </select>

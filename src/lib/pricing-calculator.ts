@@ -71,20 +71,22 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     selectedFinish.includes("Double") ||
     selectedSize.includes("Duplex");
 
-  // Visiting Cards specific logic (includes Bangalore delivery charge when deliveryMode !== "pickup")
+  // Visiting Cards specific logic (With Lamination vs No Lamination + Bangalore delivery charge)
   if (productSlug === "visiting-cards") {
-    const isLaminated = selectedFinish.toLowerCase().includes("lamination");
+    const finishLower = selectedFinish.toLowerCase();
+    const isLaminated =
+      finishLower.includes("lamination") && !finishLower.includes("no lamination") && !finishLower.includes("non-laminated");
     let rate = 1.5;
     if (isLaminated && selectedUnits >= 1000) {
       rate = isDoubleSided ? 2.0 : 1.5;
     } else if (selectedUnits >= 1000) {
       rate = isDoubleSided ? 1.25 : 1.0;
     } else if (selectedUnits >= 600) {
-      rate = isDoubleSided ? 1.9 : 1.4;
+      rate = (isDoubleSided ? 1.9 : 1.4) + (isLaminated ? 0.5 : 0);
     } else if (selectedUnits >= 200) {
-      rate = isDoubleSided ? 2.0 : 1.5;
+      rate = (isDoubleSided ? 2.0 : 1.5) + (isLaminated ? 0.5 : 0);
     } else {
-      rate = isDoubleSided ? 3.0 : 2.0;
+      rate = (isDoubleSided ? 3.0 : 2.0) + (isLaminated ? 0.5 : 0);
     }
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
