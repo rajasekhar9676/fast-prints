@@ -51,6 +51,18 @@ function hasDb() {
 const orderInclude = { items: true } as const;
 
 function normalizeCatalogProduct(product: Product): Product {
+  if (product.slug === "visiting-cards") {
+    const requiredQuantities = [100, 200, 300, 400, 500, 1000, 1500, 2000];
+    const existing = new Set(product.options.quantities || []);
+    const merged = Array.from(new Set([...requiredQuantities, ...existing])).sort((a, b) => a - b);
+    return {
+      ...product,
+      options: {
+        ...product.options,
+        quantities: merged,
+      },
+    };
+  }
   if (product.slug === "lanyard-tags") {
     const quantities = (product.options.quantities || []).filter((q) => q >= 50);
     const sizes = product.options.sizes?.some((s) => s.includes("20mm"))

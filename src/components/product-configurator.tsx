@@ -3,7 +3,11 @@
 import { useCart } from "@/context/cart-context";
 import { useRequireCustomerLogin } from "@/context/customer-auth-context";
 import { formatINR } from "@/lib/currency";
-import { calculateConfiguratorPrice } from "@/lib/pricing-calculator";
+import {
+  calculateConfiguratorPrice,
+  getVisitingCardsDeliveryCharge,
+  VISITING_CARDS_BANGALORE_DELIVERY,
+} from "@/lib/pricing-calculator";
 import type { Product } from "@/types/product";
 import {
   Check,
@@ -35,6 +39,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const [selectedUnits, setSelectedUnits] = useState(product.options.quantities[0] || 100);
   const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">("Single-Sided (S/S)");
   const [cornerStyle, setCornerStyle] = useState<"Standard (Square Corners)" | "Rounded Corners">("Standard (Square Corners)");
+  const [deliveryMode, setDeliveryMode] = useState<"bangalore" | "pickup">("bangalore");
 
   // Visiting Cards specific rule: Under 500 cards -> Plain only; 500+ cards -> Lamination only
   const availableFinishes = useMemo(() => {
@@ -74,8 +79,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
       quantity: 1,
       printSide,
       basePrice: product.basePrice,
+      deliveryMode: product.slug === "visiting-cards" ? deliveryMode : "pickup",
     });
-  }, [product.slug, product.basePrice, selectedSize, selectedFinish, selectedUnits, printSide]);
+  }, [product.slug, product.basePrice, selectedSize, selectedFinish, selectedUnits, printSide, deliveryMode]);
 
   const turnaroundLower = (product.turnaround || "").toLowerCase();
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
@@ -130,15 +136,23 @@ export function ProductConfigurator({ product }: { product: Product }) {
 
   const handleAddToCart = () => {
     gate(`/products/${product.slug}`, () => {
+      const deliveryTag =
+        product.slug === "visiting-cards"
+          ? deliveryMode === "bangalore"
+            ? ` · Bangalore Delivery (₹${priceDetails.deliveryCharge})`
+            : " · Store Pickup (Free)"
+          : "";
       addToCart({
         product: {
           ...product,
-          basePrice: priceDetails.totalWithGst,
+          basePrice: priceDetails.grandTotal,
         },
         quantity: 1,
         selectedSize,
-        selectedFinish: `${selectedFinish}${hasBothSidesOption ? ` (${printSide === "Double-Sided (D/S)" ? "Double-Sided" : "Single-Sided"})` : ""}${product.slug === "visiting-cards" ? ` · ${cornerStyle}` : ""}`,
+        selectedFinish: `${selectedFinish}${hasBothSidesOption ? ` (${printSide === "Double-Sided (D/S)" ? "Double-Sided" : "Single-Sided"})` : ""}${product.slug === "visiting-cards" ? ` · ${cornerStyle}` : ""}${deliveryTag}`,
         selectedUnits,
+        unitPrice: priceDetails.grandTotal,
+        deliveryCharge: priceDetails.deliveryCharge,
         designFileName: designFile ? designFile.name : uploadMethod === "whatsapp" ? "Submitting on WhatsApp" : undefined,
         designFileUrl: designFileUrl || undefined,
       });
@@ -156,12 +170,15 @@ export function ProductConfigurator({ product }: { product: Product }) {
       `• Finish / Material: ${selectedFinish}\n` +
       (hasBothSidesOption ? `• Print Sides: ${printSide === "Double-Sided (D/S)" ? "Double-Sided (Front & Back)" : "Single-Sided (Front Only)"}\n` : "") +
       `• Quantity: ${selectedUnits} units\n` +
-      `• Estimated Price: ${formatINR(priceDetails.totalWithGst)} (inclusive of 18% GST)\n` +
+      (product.slug === "visiting-cards"
+        ? `• Delivery: ${deliveryMode === "bangalore" ? `Bangalore Delivery (+₹${priceDetails.deliveryCharge})` : "Store Pickup BTM (Free)"}\n`
+        : "") +
+      `• Estimated Price: ${formatINR(priceDetails.grandTotal)} (inclusive of 18% GST${priceDetails.deliveryCharge > 0 ? " & delivery" : ""})\n` +
       `• Artwork: ${designFile ? `Uploaded ${designFile.name}` : "Sharing file directly on WhatsApp"}\n` +
       `Please confirm soft proof & delivery!`
     );
     return `https://wa.me/916366912357?text=${text}`;
-  }, [product.name, selectedSize, cornerStyle, selectedFinish, hasBothSidesOption, printSide, selectedUnits, designFile, priceDetails.totalWithGst]);
+  }, [product.name, product.slug, selectedSize, cornerStyle, selectedFinish, hasBothSidesOption, printSide, selectedUnits, deliveryMode, designFile, priceDetails.grandTotal, priceDetails.deliveryCharge]);
 
   return (
     <div className="space-y-5">
@@ -332,13 +349,75 @@ export function ProductConfigurator({ product }: { product: Product }) {
               >
                 {product.options.quantities.map((units) => (
                   <option key={units} value={units}>
-                    {units} units {product.slug === "visiting-cards" ? (units < 500 ? "— Plain (Non-Laminated)" : "— With Lamination Included") : (units === selectedUnits ? `— ₹${priceDetails.unitPrice.toFixed(2)} per unit` : "")}
+                    {units} units{" "}
+                    {product.slug === "visiting-cards"
+                      ? `${units < 500 ? "— Plain (Non-Laminated)" : "— With Lamination Included"} · Bangalore Delivery ₹${getVisitingCardsDeliveryCharge(units)}`
+                      : units === selectedUnits
+                        ? `— ₹${priceDetails.unitPrice.toFixed(2)} per unit`
+                        : ""}
                   </option>
                 ))}
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-500" />
             </div>
           </div>
+
+          {/* 5. Visiting Cards Bangalore Delivery Option & Rate Table */}
+          {product.slug === "visiting-cards" && (
+            <div className="space-y-2.5 pt-1">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
+                <span>Delivery Option</span>
+                <span className="text-brand-600 normal-case font-extrabold">
+                  {deliveryMode === "bangalore"
+                    ? `Bangalore Delivery: ₹${getVisitingCardsDeliveryCharge(selectedUnits)}`
+                    : "BTM Store Pickup: Free"}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs font-bold">
+                <button
+                  type="button"
+                  onClick={() => setDeliveryMode("bangalore")}
+                  className={`rounded-xl border px-3 py-2.5 text-left transition-all ${
+                    deliveryMode === "bangalore"
+                      ? "border-brand-500 bg-brand-50/70 text-ink-950 ring-1 ring-brand-500/30"
+                      : "border-ink-200 bg-white text-ink-600 hover:bg-ink-50"
+                  }`}
+                >
+                  <span className="block font-extrabold">Bangalore Delivery</span>
+                  <span className="text-[11px] font-semibold text-amber-700">
+                    +{formatINR(getVisitingCardsDeliveryCharge(selectedUnits))} for {selectedUnits} cards
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDeliveryMode("pickup")}
+                  className={`rounded-xl border px-3 py-2.5 text-left transition-all ${
+                    deliveryMode === "pickup"
+                      ? "border-brand-500 bg-brand-50/70 text-ink-950 ring-1 ring-brand-500/30"
+                      : "border-ink-200 bg-white text-ink-600 hover:bg-ink-50"
+                  }`}
+                >
+                  <span className="block font-extrabold">Store Pickup</span>
+                  <span className="text-[11px] font-semibold text-emerald-700">
+                    BTM 2nd Stage · Free
+                  </span>
+                </button>
+              </div>
+              <div className="rounded-xl border border-ink-100 bg-ink-50/70 px-3 py-2 text-[10px] sm:text-[11px] text-ink-600">
+                <span className="font-bold text-ink-800 block mb-1">Bangalore Delivery Charges (Visiting Cards):</span>
+                <div className="flex flex-wrap gap-x-2.5 gap-y-1">
+                  {Object.entries(VISITING_CARDS_BANGALORE_DELIVERY).map(([qty, fee]) => (
+                    <span
+                      key={qty}
+                      className={Number(qty) === selectedUnits ? "font-extrabold text-amber-800" : ""}
+                    >
+                      {qty}: ₹{fee}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -483,18 +562,26 @@ export function ProductConfigurator({ product }: { product: Product }) {
       <div className="rounded-2xl border border-ink-100 bg-white p-5 sm:p-6 shadow-xs space-y-4">
         {/* Price Row (VistaPrint & Printo Style) */}
         <div className="flex items-baseline justify-between">
-          <div>
+          <div className="w-full">
             <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">Total Payable Amount</p>
-            <div className="flex items-baseline gap-2 mt-0.5">
+            <div className="flex flex-wrap items-baseline gap-2 mt-0.5">
               <span className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-black text-ink-950">
-                {formatINR(priceDetails.totalWithGst)}
+                {formatINR(priceDetails.grandTotal)}
               </span>
               <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                 Incl. 18% GST ({formatINR(priceDetails.gstAmount)})
               </span>
+              {priceDetails.deliveryCharge > 0 && (
+                <span className="text-xs font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                  + ₹{priceDetails.deliveryCharge} Delivery
+                </span>
+              )}
             </div>
             <p className="text-[11px] text-ink-500 mt-1">
-              ₹{priceDetails.unitPrice} per unit · Official GST tax invoice included
+              ₹{priceDetails.unitPrice} per unit
+              {priceDetails.deliveryCharge > 0
+                ? ` · Print ${formatINR(priceDetails.totalWithGst)} + Bangalore Delivery ${formatINR(priceDetails.deliveryCharge)}`
+                : " · Official GST tax invoice included"}
             </p>
           </div>
         </div>
@@ -508,7 +595,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
             className="flex w-full items-center justify-center gap-2 rounded-xl py-3.5 px-4 font-extrabold text-sm sm:text-base text-ink-950 bg-brand-500 hover:bg-brand-400 transition-all active:scale-[0.99] shadow-md"
           >
             <ShoppingCart className="h-5 w-5" />
-            Add to Cart — {formatINR(priceDetails.totalWithGst)}
+            Add to Cart — {formatINR(priceDetails.grandTotal)}
           </button>
 
           <a
@@ -583,10 +670,18 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   </span>
                 </div>
                 {product.slug === "visiting-cards" && (
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-ink-400 block">Corner Style</span>
-                    <span className="font-semibold text-ink-900">{cornerStyle}</span>
-                  </div>
+                  <>
+                    <div>
+                      <span className="text-[10px] font-bold uppercase text-ink-400 block">Corner Style</span>
+                      <span className="font-semibold text-ink-900">{cornerStyle}</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold uppercase text-ink-400 block">Bangalore Delivery</span>
+                      <span className="font-semibold text-ink-900">
+                        {priceDetails.deliveryCharge > 0 ? formatINR(priceDetails.deliveryCharge) : "Store Pickup (Free)"}
+                      </span>
+                    </div>
+                  </>
                 )}
                 <div className="col-span-2 border-t border-ink-200/50 pt-1.5 flex items-center justify-between">
                   <div>
@@ -597,7 +692,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] font-bold uppercase text-ink-400 block">Total Payable</span>
-                    <span className="font-black text-base text-ink-950">{formatINR(priceDetails.totalWithGst)}</span>
+                    <span className="font-black text-base text-ink-950">{formatINR(priceDetails.grandTotal)}</span>
                   </div>
                 </div>
               </div>
@@ -626,7 +721,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 className="flex w-full items-center justify-center gap-2 rounded-xl py-3 px-4 font-extrabold text-sm text-ink-950 bg-brand-500 hover:bg-brand-400 transition-all shadow-sm"
               >
                 <ShoppingCart className="h-4 w-4" />
-                View Cart &amp; Checkout ({formatINR(priceDetails.totalWithGst)})
+                View Cart &amp; Checkout ({formatINR(priceDetails.grandTotal)})
               </Link>
 
               <button

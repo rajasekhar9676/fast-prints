@@ -11,6 +11,7 @@ export type CartItem = {
   selectedFinish: string;
   selectedUnits: number;
   unitPrice: number;
+  deliveryCharge?: number;
   designFileName?: string;
   designFileUrl?: string;
 };
@@ -21,6 +22,8 @@ export type AddToCartPayload = {
   selectedSize: string;
   selectedFinish: string;
   selectedUnits: number;
+  unitPrice?: number;
+  deliveryCharge?: number;
   designFileName?: string;
   designFileUrl?: string;
 };
@@ -65,10 +68,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     selectedSize,
     selectedFinish,
     selectedUnits,
+    unitPrice: explicitUnitPrice,
+    deliveryCharge,
     designFileName,
     designFileUrl,
   }: AddToCartPayload) => {
-    const unitPrice = product.basePrice * (selectedUnits / product.options.quantities[0]);
+    const unitPrice =
+      typeof explicitUnitPrice === "number" && explicitUnitPrice > 0
+        ? explicitUnitPrice
+        : product.basePrice * (selectedUnits / (product.options.quantities[0] || 1));
 
     setCartItems((prev) => [
       ...prev,
@@ -80,6 +88,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         selectedFinish,
         selectedUnits,
         unitPrice,
+        deliveryCharge: deliveryCharge ?? 0,
         designFileName,
         designFileUrl,
       },

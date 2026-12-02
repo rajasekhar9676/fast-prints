@@ -44,6 +44,10 @@ function loadRazorpayScript() {
 export default function CheckoutPage() {
   const { cartItems, subtotal, clearCart } = useCart();
   const { user } = useCustomerAuth();
+  const totalDelivery = cartItems.reduce(
+    (sum, item) => sum + (item.deliveryCharge ?? 0) * item.quantity,
+    0,
+  );
   const [placed, setPlaced] = useState(false);
   const [orderNumber, setOrderNumber] = useState("");
   const [whatsappUrl, setWhatsappUrl] = useState("");
@@ -294,6 +298,18 @@ export default function CheckoutPage() {
             ))}
             {cartItems.length === 0 ? (
               <p className="text-sm text-white/50">Your cart is empty — add products before checkout.</p>
+            ) : null}
+            {totalDelivery > 0 ? (
+              <div className="space-y-1.5 border-b border-white/10 pb-3 text-sm text-white/80">
+                <div className="flex items-center justify-between">
+                  <span>Print Subtotal (incl. GST)</span>
+                  <span>{formatINR(subtotal - totalDelivery)}</span>
+                </div>
+                <div className="flex items-center justify-between text-brand-300 font-semibold">
+                  <span>Bangalore Delivery</span>
+                  <span>{formatINR(totalDelivery)}</span>
+                </div>
+              </div>
             ) : null}
             <div className="flex items-center justify-between pt-2 font-[family-name:var(--font-display)] text-xl font-extrabold text-white">
               <span>Total</span>

@@ -49,6 +49,11 @@ export default function CartPage() {
                   <p className="text-sm text-ink-500">
                     Size: {item.selectedSize} · Finish: {item.selectedFinish} · Units: {item.selectedUnits}
                   </p>
+                  {item.deliveryCharge && item.deliveryCharge > 0 ? (
+                    <p className="text-xs font-semibold text-amber-700">
+                      Includes Bangalore Delivery Charge: {formatINR(item.deliveryCharge)}
+                    </p>
+                  ) : null}
                   <p className="text-sm font-semibold text-ink-700">Lines: {item.quantity}</p>
                   </div>
                 </div>

@@ -1,5 +1,30 @@
 import { rateCardData, RateItem } from "@/data/rate-card";
 
+export const VISITING_CARDS_BANGALORE_DELIVERY: Record<number, number> = {
+  100: 50,
+  200: 90,
+  300: 135,
+  400: 170,
+  500: 200,
+  1000: 250,
+  1500: 300,
+  2000: 350,
+};
+
+export function getVisitingCardsDeliveryCharge(units: number): number {
+  if (VISITING_CARDS_BANGALORE_DELIVERY[units] !== undefined) {
+    return VISITING_CARDS_BANGALORE_DELIVERY[units];
+  }
+  if (units >= 2000) return 350;
+  if (units >= 1500) return 300;
+  if (units >= 1000) return 250;
+  if (units >= 500) return 200;
+  if (units >= 400) return 170;
+  if (units >= 300) return 135;
+  if (units >= 200) return 90;
+  return 50;
+}
+
 export type ConfiguratorInput = {
   productSlug: string;
   selectedSize: string;
@@ -8,6 +33,7 @@ export type ConfiguratorInput = {
   quantity: number; // repeat sets
   printSide?: "Single-Sided (S/S)" | "Double-Sided (D/S)";
   basePrice?: number;
+  deliveryMode?: "bangalore" | "pickup";
 };
 
 export function calculateConfiguratorPrice(input: ConfiguratorInput): {
@@ -15,6 +41,26 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
   subtotal: number;
   gstAmount: number;
   totalWithGst: number;
+  deliveryCharge: number;
+  grandTotal: number;
+  matchedRate?: RateItem;
+} {
+  const raw = computeBaseConfiguratorPrice(input);
+  const deliveryCharge = raw.deliveryCharge ?? 0;
+  return {
+    ...raw,
+    deliveryCharge,
+    grandTotal: raw.grandTotal ?? raw.totalWithGst + deliveryCharge,
+  };
+}
+
+function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
+  unitPrice: number;
+  subtotal: number;
+  gstAmount: number;
+  totalWithGst: number;
+  deliveryCharge?: number;
+  grandTotal?: number;
   matchedRate?: RateItem;
 } {
   const { productSlug, selectedSize, selectedFinish, selectedUnits, quantity } = input;
@@ -25,7 +71,7 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
     selectedFinish.includes("Double") ||
     selectedSize.includes("Duplex");
 
-  // Visiting Cards specific logic
+  // Visiting Cards specific logic (includes Bangalore delivery charge when deliveryMode !== "pickup")
   if (productSlug === "visiting-cards") {
     const isLaminated = selectedFinish.toLowerCase().includes("lamination");
     let rate = 1.5;
@@ -42,11 +88,16 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
     }
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    const totalWithGst = subtotal + gstAmount;
+    const deliveryCharge =
+      input.deliveryMode === "pickup" ? 0 : getVisitingCardsDeliveryCharge(selectedUnits) * Math.max(1, quantity);
     return {
       unitPrice: rate,
       subtotal,
       gstAmount,
-      totalWithGst: subtotal + gstAmount,
+      totalWithGst,
+      deliveryCharge,
+      grandTotal: totalWithGst + deliveryCharge,
     };
   }
 
