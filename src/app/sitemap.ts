@@ -20,8 +20,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/rate-card"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
     { url: absoluteUrl("/services"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/corporate"), lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: absoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/faq"), lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: absoluteUrl("/shipping"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/testimonials"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
-    { url: absoluteUrl("/contact"), lastModified: now, changeFrequency: "monthly", priority: 0.75 },
+    { url: absoluteUrl("/contact"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/terms"), lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: absoluteUrl("/privacy"), lastModified: now, changeFrequency: "yearly", priority: 0.4 },
   ];
 
   const categorySlugs = new Set<string>();

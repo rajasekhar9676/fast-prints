@@ -1,7 +1,9 @@
 import { EcommerceHeroBanners } from "@/components/ecommerce-hero-banners";
+import { HomeFaq } from "@/components/home-faq";
 import { ProductCard } from "@/components/product-card";
 import { ShopByNeedRail } from "@/components/shop-by-need-rail";
 import { getHomepageContent, getProducts } from "@/lib/cms/queries";
+import { buildFaqJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +11,7 @@ import {
   ArrowRight,
   Award,
   Clock,
+  MapPin,
   Printer,
   ShieldCheck,
   Sparkles,
@@ -17,9 +20,10 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Fast Prints Bengaluru | Visiting Cards, Stickers, Standees, Lanyards & Banners",
+  title:
+    "Best Print Shop in BTM Layout, Bangalore | Visiting Cards, Lanyards, Stickers & Banners",
   description:
-    "Order 300GSM visiting cards, die-cut stickers, roll-up standees, PVC ID cards, 20mm multicolor lanyards, holders, invitations, 2027 calendars, diaries, t-shirts & flex banners in Bengaluru.",
+    "Fast Prints is a top-rated digital & offset print shop in BTM 2nd Stage, Bengaluru (opp. Metro Pillar 154). Order 300GSM visiting cards, stickers, roll-up standees, PVC ID cards, 20mm lanyards, holders, invitations, calendars, diaries, t-shirts & flex banners with same-day pickup or Bangalore delivery.",
   alternates: {
     canonical: "/",
   },
@@ -149,8 +153,30 @@ export default async function Home() {
     .map((slug) => products.find((p) => p.slug === slug))
     .filter(Boolean) as typeof products;
 
+  const localFaqs = [
+    ...(homepage.faqs || []),
+    {
+      id: "btm-location",
+      question: "Where is Fast Prints located in BTM Layout, Bengaluru?",
+      answer:
+        "Fast Prints is located at Landmark 15, 20th Main Road, below Canara Bank, opposite Metro Pillar 154, BTM 2nd Stage, Bengaluru 560076 — easily accessible from Koramangala, HSR Layout, JP Nagar, Jayanagar, and Silk Board.",
+    },
+    {
+      id: "bangalore-delivery",
+      question: "Do you deliver visiting cards, lanyards, and bulk prints across Bangalore?",
+      answer:
+        "Yes! We provide direct delivery across Bangalore (including Koramangala, HSR Layout, Indiranagar, Electronic City, Whitefield, JP Nagar & Jayanagar) as well as express walk-in counter pickup from BTM 2nd Stage Monday to Saturday, 10 AM – 7 PM.",
+    },
+  ];
+
+  const faqJsonLd = buildFaqJsonLd(localFaqs);
+
   return (
     <div className="w-full bg-white space-y-10 sm:space-y-16 md:space-y-20 pb-16 sm:pb-20 overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* 1. Fast Prints Polished Hero Stage + 3-Card Seasonal Feature + Category Carousel */}
       <EcommerceHeroBanners />
 
@@ -298,31 +324,42 @@ export default async function Home() {
         </section>
       </div>
 
-      {/* 5. Editorial Brand Craft Statement */}
+      {/* 5. Editorial Brand Craft & BTM Layout Local SEO Statement */}
       <section className="border-y border-black/5 bg-[#f8f6f0] py-10 sm:py-16 md:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 text-center space-y-4 sm:space-y-5">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center space-y-4 sm:space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] sm:text-xs font-bold text-neutral-800 border border-black/10 shadow-2xs">
-            <span>Fast Prints Bengaluru · Est. 2018</span>
+            <MapPin className="h-3.5 w-3.5 text-amber-600" aria-hidden />
+            <span>BTM 2nd Stage, Bengaluru · Opp. Metro Pillar 154 · Est. 2018</span>
           </div>
 
-          <h2 className="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#131110]">
-            Think Printing… Think Fast Prints
-          </h2>
+          <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#131110]">
+            Fast Prints — Your Trusted Print Shop in BTM Layout, Bangalore
+          </h1>
 
           <p className="text-xs sm:text-base leading-relaxed text-neutral-600">
-            From sharp 350GSM visiting cards and carbonless duplicate bill books to large outdoor flex
-            banners, roll-up standees, acrylic signs, and executive corporate gifts — we produce
-            everything under one roof with calibrated color accuracy, precision die-cutting, and
-            reliable same-day turnaround in Bengaluru.
+            Located on 20th Main Road in BTM 2nd Stage, Fast Prints is Bengaluru&apos;s one-stop
+            digital, offset, and large-format printing hub. From crisp 300GSM visiting cards,
+            die-cut stickers, roll-up standees, PVC ID cards, and 20mm multicolor lanyards to
+            invitations, 2027 calendars, corporate diaries, custom t-shirts, and flex banners — we
+            serve startups, retail stores, schools, and businesses across BTM Layout, Koramangala,
+            HSR Layout, JP Nagar, Jayanagar, and all of Bangalore with GST invoicing and fast
+            turnaround.
           </p>
 
-          <div className="pt-1 sm:pt-2">
+          <div className="pt-1 sm:pt-2 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/products"
               className="inline-flex items-center gap-2 rounded-xl bg-[#131110] hover:bg-neutral-800 text-white px-5 py-2.5 sm:px-7 sm:py-3 text-xs sm:text-sm font-bold shadow-sm transition-all"
             >
               <span>Explore All Products</span>
               <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-50 text-[#131110] px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold shadow-2xs transition-all"
+            >
+              <MapPin className="h-3.5 w-3.5 text-amber-600" />
+              <span>Visit BTM Store</span>
             </Link>
           </div>
         </div>
@@ -422,6 +459,11 @@ export default async function Home() {
             </div>
           </div>
         </section>
+      </div>
+
+      {/* 8. Local Printing FAQs (SEO & Customer Answers) */}
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
+        <HomeFaq faqs={localFaqs} />
       </div>
     </div>
   );

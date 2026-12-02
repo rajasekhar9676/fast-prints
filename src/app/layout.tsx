@@ -23,24 +23,29 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Fast Prints Bengaluru | Digital Printing, Visiting Cards, Lanyards & Signage",
+    default:
+      "Fast Prints Bengaluru | Best Print Shop in BTM Layout & Bangalore",
     template: "%s · Fast Prints Bengaluru",
   },
   description:
-    "Fast Prints Bengaluru (BTM 2nd Stage) — 300GSM visiting cards, die-cut stickers, roll-up standees, PVC ID cards, 20mm multicolor lanyards, holders, invitations, 2027 calendars, diaries, t-shirts & flex banners with fast Bangalore delivery.",
+    "Looking for the best printer shop in BTM Layout or Bangalore? Fast Prints (BTM 2nd Stage, opp. Metro Pillar 154) prints 300GSM visiting cards, stickers, roll-up standees, PVC ID cards, 20mm lanyards, invitations, 2027 calendars, diaries, t-shirts & flex banners with fast Bangalore delivery.",
   keywords: [
-    "printing Bengaluru",
-    "print shop Bangalore",
-    "BTM Layout printing",
+    "best print shop in BTM",
+    "best printer shop in BTM Layout",
+    "best print shop in Bangalore",
+    "best printer shop in Bangalore",
+    "print shop near me BTM 2nd Stage",
+    "printing shop BTM Layout Bengaluru",
+    "digital printing Bangalore",
+    "visiting cards printing BTM Layout",
     "visiting cards printing Bangalore",
-    "business cards Bengaluru",
     "20mm multicolor lanyard tags Bangalore",
     "PVC ID card printing Bengaluru",
     "roll up standee printing Bangalore",
-    "stickers printing Bengaluru",
-    "flex banners printing Bangalore",
-    "custom calendars diaries Bangalore",
-    "custom t-shirt printing Bengaluru",
+    "sticker printing BTM Layout",
+    "flex banner printing Bangalore",
+    "custom calendars diaries Bengaluru",
+    "custom t-shirt printing Bangalore",
     "same day printing Bengaluru",
     "Fast Prints Bengaluru",
   ],
@@ -55,23 +60,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Fast Prints Bengaluru | Commercial Digital Printing & Signage",
+    title: "Fast Prints Bengaluru | Best Digital Print Shop in BTM Layout & Bangalore",
     description:
-      "Order visiting cards, stickers, roll-up standees, PVC ID cards, lanyards, invitations, calendars, diaries, t-shirts & banners online from BTM 2nd Stage, Bengaluru.",
+      "Commercial digital & offset printing in BTM 2nd Stage, Bengaluru — visiting cards, stickers, roll-up standees, PVC ID cards, 20mm lanyards, calendars, diaries, t-shirts & flex banners.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
         width: 1600,
         height: 538,
-        alt: "Fast Prints Bengaluru — Printing, Signage & Corporate Merchandise",
+        alt: "Fast Prints Bengaluru — Best Print Shop in BTM Layout & Bangalore",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fast Prints Bengaluru | Printing, Signage & Merchandise",
+    title: "Fast Prints Bengaluru | Best Print Shop in BTM Layout & Bangalore",
     description:
-      "Commercial digital printing, visiting cards, lanyards, ID cards, standees, banners & custom corporate gifting in Bengaluru.",
+      "Visiting cards, stickers, lanyards, ID cards, standees, calendars, diaries, t-shirts & flex banners in BTM 2nd Stage, Bengaluru.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {
