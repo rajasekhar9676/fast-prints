@@ -39,12 +39,20 @@ export function buildOwnerCustomerReplyMessage(order: Order) {
 
 export function buildOwnerNewOrderAlert(order: Order) {
   const items = order.items.map((item) => `• ${item.productName} × ${item.quantity}`).join("\n");
+  const gstLines = order.customer.wantsGstBill
+    ? [
+        `GST Bill: Yes`,
+        order.customer.companyName ? `Company: ${order.customer.companyName}` : null,
+        order.customer.gstNumber ? `GSTIN: ${order.customer.gstNumber}` : null,
+      ].filter((line): line is string => Boolean(line))
+    : [];
 
   return [
     `*New paid order ${order.orderNumber}*`,
     `Customer: ${order.customer.name}`,
     `Phone: ${order.customer.phone}`,
     `Email: ${order.customer.email}`,
+    ...gstLines,
     `Total: ${formatINR(order.subtotal)}`,
     ``,
     items,

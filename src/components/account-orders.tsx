@@ -48,7 +48,14 @@ export function AccountOrders({ orders }: { orders: Order[] }) {
               </li>
             ))}
           </ul>
-          <p className="font-bold text-ink-950">Total: {formatINR(order.subtotal)}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-bold text-ink-950">Total: {formatINR(order.subtotal)}</p>
+            {order.customer.wantsGstBill && order.customer.gstNumber ? (
+              <span className="rounded-lg bg-brand-50 px-2.5 py-1 font-mono text-xs font-bold text-brand-800 border border-brand-200">
+                GSTIN: {order.customer.gstNumber}
+              </span>
+            ) : null}
+          </div>
         </article>
       ))}
     </div>

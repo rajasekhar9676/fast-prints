@@ -162,7 +162,9 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
         const matchesCustomer =
           order.customer.name.toLowerCase().includes(query) ||
           order.customer.phone.toLowerCase().includes(query) ||
-          order.customer.email.toLowerCase().includes(query);
+          order.customer.email.toLowerCase().includes(query) ||
+          (order.customer.gstNumber?.toLowerCase().includes(query) ?? false) ||
+          (order.customer.companyName?.toLowerCase().includes(query) ?? false);
         const matchesAddress = order.customer.address.toLowerCase().includes(query);
         const matchesItems = order.items.some(
           (item) =>
@@ -229,6 +231,9 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
       "Customer Name",
       "Phone",
       "Email",
+      "GST Bill Requested",
+      "Billing Company",
+      "Customer GSTIN",
       "Shipping Address",
       "Items & Specifications",
       "Artwork File Names",
@@ -273,6 +278,9 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
         escapeCsv(order.customer.name),
         escapeCsv(order.customer.phone),
         escapeCsv(order.customer.email),
+        escapeCsv(order.customer.wantsGstBill ? "Yes" : "No"),
+        escapeCsv(order.customer.companyName || ""),
+        escapeCsv(order.customer.gstNumber || ""),
         escapeCsv(order.customer.address),
         escapeCsv(itemsList),
         escapeCsv(artNames || "None"),
@@ -565,6 +573,21 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
                       {order.customer.address}
                     </p>
                   </div>
+                  {order.customer.wantsGstBill ? (
+                    <div className="pt-1.5 border-t border-ink-200/50 space-y-0.5">
+                      <span className="inline-block rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800 border border-emerald-200">
+                        GST Tax Invoice Requested
+                      </span>
+                      {order.customer.companyName ? (
+                        <p className="text-[11px] font-bold text-ink-800">{order.customer.companyName}</p>
+                      ) : null}
+                      {order.customer.gstNumber ? (
+                        <p className="font-mono text-[11px] font-extrabold text-brand-700">
+                          GSTIN: {order.customer.gstNumber}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
                   {order.notes ? (
                     <div className="pt-1.5 border-t border-ink-200/50">
                       <p className="text-[10px] font-bold uppercase text-ink-400">Order Notes:</p>
@@ -807,6 +830,17 @@ export function OrdersTable({ orders }: { orders: Order[] }) {
                   <p className="font-bold text-sm text-black mt-0.5">{activePrintOrder.customer.name}</p>
                   <p className="text-gray-700 mt-1">Phone: <strong>{activePrintOrder.customer.phone}</strong></p>
                   <p className="text-gray-700">Email: {activePrintOrder.customer.email}</p>
+                  {activePrintOrder.customer.wantsGstBill ? (
+                    <div className="mt-1.5 rounded border border-black/30 bg-gray-50 px-2 py-1 text-[11px]">
+                      <span className="font-black uppercase">GST Bill: YES</span>
+                      {activePrintOrder.customer.companyName ? (
+                        <span className="block font-semibold">{activePrintOrder.customer.companyName}</span>
+                      ) : null}
+                      {activePrintOrder.customer.gstNumber ? (
+                        <span className="block font-mono font-bold">GSTIN: {activePrintOrder.customer.gstNumber}</span>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
                 <div>
                   <p className="font-bold text-gray-500 uppercase tracking-wider text-[10px]">SHIPPING / DELIVERY ADDRESS</p>

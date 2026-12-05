@@ -1,6 +1,6 @@
 import { getCustomerIdFromSession } from "@/lib/auth/customer";
 import { addOrder, getUserById, updateUser } from "@/lib/cms/queries";
-import { buildPendingOrder } from "@/lib/orders/helpers";
+import { buildPendingOrder, isValidGstNumber } from "@/lib/orders/helpers";
 import { sendOrderNotifications } from "@/lib/notifications/order-notifications";
 import { createRazorpayOrder, getRazorpayKeyId } from "@/lib/razorpay";
 import type { CreateOrderPayload } from "@/types/admin";
@@ -21,6 +21,13 @@ export async function POST(request: Request) {
 
   if (!body.customer?.name || !body.customer.email || !body.customer.phone || !body.customer.address) {
     return NextResponse.json({ error: "Customer details are required" }, { status: 400 });
+  }
+
+  if (body.customer.wantsGstBill && !isValidGstNumber(body.customer.gstNumber ?? "")) {
+    return NextResponse.json(
+      { error: "Please enter a valid 15-character GSTIN (e.g. 29AABCF1234F1Z5) for a GST invoice" },
+      { status: 400 },
+    );
   }
 
   if (body.customer.email.trim().toLowerCase() !== user.email.toLowerCase()) {

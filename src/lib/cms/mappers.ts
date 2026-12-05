@@ -2,6 +2,7 @@ import type { Order, OrderItem, OrderStatus, PaymentStatus, SiteSettings } from 
 import type { CorporateContent, HomepageContent, TestimonialsContent } from "@/types/cms-content";
 import type { Product, ProductCategory, Service } from "@/types/product";
 import type { CustomerUser } from "@/types/user";
+import { parseGstBillingFromNotes } from "@/lib/orders/helpers";
 import { Prisma } from "@prisma/client";
 import type { Order as DbOrder, OrderItem as DbOrderItem, Product as DbProduct, User as DbUser } from "@prisma/client";
 
@@ -168,6 +169,7 @@ export function toOrderItem(row: DbOrderItem): OrderItem {
 }
 
 export function toOrder(row: DbOrderWithItems): Order {
+  const gstInfo = parseGstBillingFromNotes(row.notes);
   return {
     id: row.id,
     orderNumber: row.orderNumber,
@@ -183,6 +185,13 @@ export function toOrder(row: DbOrderWithItems): Order {
       email: row.customerEmail,
       phone: row.customerPhone,
       address: row.customerAddress,
+      ...(gstInfo.wantsGstBill
+        ? {
+            wantsGstBill: true,
+            companyName: gstInfo.companyName,
+            gstNumber: gstInfo.gstNumber,
+          }
+        : {}),
     },
     notes: row.notes ?? undefined,
     items: row.items.map(toOrderItem),

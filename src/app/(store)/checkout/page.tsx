@@ -4,10 +4,11 @@ import { SectionHeader } from "@/components/section-header";
 import { useCart } from "@/context/cart-context";
 import { useCustomerAuth } from "@/context/customer-auth-context";
 import { formatINR } from "@/lib/currency";
+import { isValidGstNumber, normalizeGstNumber } from "@/lib/orders/helpers";
 import { FormEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { CheckCircle2, FileText, MessageCircle } from "lucide-react";
 
 const inputClass =
   "w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900 shadow-inner transition focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-500/15";
@@ -53,11 +54,21 @@ export default function CheckoutPage() {
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [wantsGstBill, setWantsGstBill] = useState(false);
+  const [companyName, setCompanyName] = useState("");
+  const [gstNumber, setGstNumber] = useState("");
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitting(true);
     setError("");
+
+    const normalizedGst = normalizeGstNumber(gstNumber);
+    if (wantsGstBill && !isValidGstNumber(normalizedGst)) {
+      setError("Please enter a valid 15-character GSTIN (e.g. 29AABCF1234F1Z5) to generate a GST bill.");
+      return;
+    }
+
+    setSubmitting(true);
 
     const form = new FormData(event.currentTarget);
     const customer = {
@@ -65,6 +76,13 @@ export default function CheckoutPage() {
       email: String(form.get("email") ?? ""),
       phone: String(form.get("phone") ?? ""),
       address: String(form.get("address") ?? ""),
+      wantsGstBill,
+      ...(wantsGstBill
+        ? {
+            companyName: companyName.trim() || undefined,
+            gstNumber: normalizedGst,
+          }
+        : {}),
     };
     const notes = String(form.get("notes") ?? "");
 
@@ -244,6 +262,68 @@ export default function CheckoutPage() {
               defaultValue={user?.address ?? ""}
               className={`${inputClass} h-28`}
             />
+
+            {/* GST Billing Option */}
+            <div className="rounded-xl border border-ink-200 bg-ink-50/60 p-4 space-y-3">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-2">
+                  <FileText className="h-4 w-4 text-brand-600 shrink-0" aria-hidden />
+                  <div>
+                    <p className="text-sm font-bold text-ink-950">Need a GST Tax Invoice?</p>
+                    <p className="text-xs text-ink-500">Add your company GSTIN if you require a GST bill for input credit.</p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setWantsGstBill(false)}
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                      !wantsGstBill
+                        ? "border-brand-500 bg-brand-50 text-ink-950 ring-1 ring-brand-500/30"
+                        : "border-ink-200 bg-white text-ink-600 hover:bg-ink-50"
+                    }`}
+                  >
+                    No GST Bill
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWantsGstBill(true)}
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                      wantsGstBill
+                        ? "border-brand-500 bg-brand-50 text-ink-950 ring-1 ring-brand-500/30"
+                        : "border-ink-200 bg-white text-ink-600 hover:bg-ink-50"
+                    }`}
+                  >
+                    Yes, Need GST Bill
+                  </button>
+                </div>
+              </div>
+
+              {wantsGstBill ? (
+                <div className="grid gap-3 pt-1 sm:grid-cols-2">
+                  <input
+                    name="companyName"
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder="Business / Billing Name (optional)"
+                    className={inputClass}
+                  />
+                  <div>
+                    <input
+                      required
+                      name="gstNumber"
+                      value={gstNumber}
+                      onChange={(e) => setGstNumber(e.target.value.toUpperCase())}
+                      maxLength={15}
+                      placeholder="GSTIN * (e.g. 29AABCF1234F1Z5)"
+                      className={`${inputClass} font-mono uppercase`}
+                    />
+                    <p className="mt-1 text-[11px] text-ink-500">15-character GST number (e.g. 29AABCF1234F1Z5)</p>
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
             <textarea
               name="notes"
               placeholder="Order notes (design links, deadlines, branding instructions)"
