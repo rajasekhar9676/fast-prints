@@ -3,7 +3,7 @@ import type { FaqItem } from "@/types/cms-content";
 import type { Product } from "@/types/product";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.fastprintsdigital.in"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://fastprintsdigital.com"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "Fast Prints Bengaluru";

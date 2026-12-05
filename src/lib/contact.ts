@@ -15,7 +15,7 @@ export function whatsappHref(phone: string, message?: string) {
 }
 
 export function websiteHref(website: string) {
-  if (!website) return "https://www.fastprintsdigital.in";
+  if (!website) return "https://fastprintsdigital.com";
   if (website.startsWith("http://") || website.startsWith("https://")) return website;
   return `https://${website}`;
 }
