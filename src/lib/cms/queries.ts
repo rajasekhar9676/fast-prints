@@ -33,19 +33,73 @@ import { getMasterCategory, isProductInMasterCategory } from "@/data/master-cate
 
 let dbHealthy = true;
 let lastDbCheck = 0;
+let lastDbError: string | null = null;
 
-function markDbFailed() {
+function markDbFailed(err?: unknown) {
   dbHealthy = false;
   lastDbCheck = Date.now();
+  const msg = err instanceof Error ? err.message : err ? String(err) : "Unknown DB error";
+  lastDbError = msg;
+  console.error("[CMS DB ERROR]:", msg);
 }
 
 function hasDb() {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL;
   if (!url) return false;
-  if (!dbHealthy && Date.now() - lastDbCheck < 60000) {
+  if (!dbHealthy && Date.now() - lastDbCheck < 10000) {
     return false;
   }
   return true;
+}
+
+export type DbDiagnostics = {
+  connected: boolean;
+  hasEnvUrl: boolean;
+  maskedHost: string | null;
+  error: string | null;
+  counts?: {
+    products: number;
+    orders: number;
+    users: number;
+  };
+};
+
+export async function getDbDiagnostics(): Promise<DbDiagnostics> {
+  const rawUrl = process.env.DATABASE_URL || process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL;
+  if (!rawUrl) {
+    return {
+      connected: false,
+      hasEnvUrl: false,
+      maskedHost: null,
+      error: "DATABASE_URL environment variable is not set in this runtime environment.",
+    };
+  }
+  const maskedHost = rawUrl.replace(/^[^:]+:\/\/([^:@]+:)?[^@]+@/, "");
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    const [products, orders, users] = await Promise.all([
+      prisma.product.count(),
+      prisma.order.count(),
+      prisma.user.count(),
+    ]);
+    dbHealthy = true;
+    lastDbError = null;
+    return {
+      connected: true,
+      hasEnvUrl: true,
+      maskedHost,
+      error: null,
+      counts: { products, orders, users },
+    };
+  } catch (err) {
+    markDbFailed(err);
+    return {
+      connected: false,
+      hasEnvUrl: true,
+      maskedHost,
+      error: lastDbError,
+    };
+  }
 }
 
 const orderInclude = { items: true } as const;
@@ -109,8 +163,8 @@ export async function getProducts(): Promise<Product[]> {
       await ensureDbSeeded();
       const rows = await prisma.product.findMany({ orderBy: { name: "asc" } });
       if (rows.length > 0) return rows.map((row) => normalizeCatalogProduct(toProduct(row)));
-    } catch {
-      markDbFailed();
+    } catch (err) {
+      markDbFailed(err);
       // fallback to JSON
     }
   }
@@ -161,8 +215,8 @@ export async function getCategories(): Promise<ProductCategory[]> {
       await ensureDbSeeded();
       const rows = await prisma.category.findMany({ orderBy: { name: "asc" } });
       if (rows.length > 0) return rows.map(toCategory);
-    } catch {
-      markDbFailed();
+    } catch (err) {
+      markDbFailed(err);
       // fallback to JSON
     }
   }
@@ -176,8 +230,8 @@ export async function getServices(): Promise<Service[]> {
       await ensureDbSeeded();
       const rows = await prisma.service.findMany({ orderBy: { name: "asc" } });
       if (rows.length > 0) return rows.map(toService);
-    } catch {
-      markDbFailed();
+    } catch (err) {
+      markDbFailed(err);
       // fallback to JSON
     }
   }
@@ -191,8 +245,8 @@ export async function getSettings(): Promise<SiteSettings> {
       await ensureDbSeeded();
       const row = await prisma.siteSettings.findUnique({ where: { id: "default" } });
       if (row) return toSiteSettings(row);
-    } catch {
-      markDbFailed();
+    } catch (err) {
+      markDbFailed(err);
       // fallback to JSON
     }
   }
@@ -255,8 +309,8 @@ export async function saveProducts(products: Product[]): Promise<void> {
         });
       }
     });
-  } catch {
-    markDbFailed();
+  } catch (err) {
+      markDbFailed(err);
   }
 }
 
@@ -275,8 +329,8 @@ export async function saveCategories(categories: ProductCategory[]): Promise<voi
         });
       }
     });
-  } catch {
-    markDbFailed();
+  } catch (err) {
+      markDbFailed(err);
   }
 }
 
@@ -295,8 +349,8 @@ export async function saveServices(services: Service[]): Promise<void> {
         });
       }
     });
-  } catch {
-    markDbFailed();
+  } catch (err) {
+      markDbFailed(err);
   }
 }
 
@@ -318,8 +372,8 @@ export async function getHomepageContent(): Promise<HomepageContent> {
       await ensureDbSeeded();
       const doc = await prisma.cmsDocument.findUnique({ where: { id: "homepage" } });
       if (doc) return toHomepageContent(doc.content);
-    } catch {
-      markDbFailed();
+    } catch (err) {
+      markDbFailed(err);
     }
   }
   const json = await readCmsJson<HomepageContent>(cmsFiles.homepage);
@@ -335,8 +389,8 @@ export async function saveHomepageContent(content: HomepageContent): Promise<voi
       create: { id: "homepage", content },
       update: { content },
     });
-  } catch {
-    markDbFailed();
+  } catch (err) {
+      markDbFailed(err);
   }
 }
 
@@ -346,8 +400,8 @@ export async function getTestimonialsContent(): Promise<TestimonialsContent> {
       await ensureDbSeeded();
       const doc = await prisma.cmsDocument.findUnique({ where: { id: "testimonials" } });
       if (doc) return toTestimonialsContent(doc.content);
-    } catch {
-      markDbFailed();
+    } catch (err) {
+      markDbFailed(err);
     }
   }
   const json = await readCmsJson<TestimonialsContent>(cmsFiles.testimonials);
@@ -363,8 +417,8 @@ export async function saveTestimonialsContent(content: TestimonialsContent): Pro
       create: { id: "testimonials", content },
       update: { content },
     });
-  } catch {
-    markDbFailed();
+  } catch (err) {
+      markDbFailed(err);
   }
 }
 
@@ -374,8 +428,8 @@ export async function getCorporateContent(): Promise<CorporateContent> {
       await ensureDbSeeded();
       const doc = await prisma.cmsDocument.findUnique({ where: { id: "corporate" } });
       if (doc) return toCorporateContent(doc.content);
-    } catch {
-      markDbFailed();
+    } catch (err) {
+      markDbFailed(err);
     }
   }
   const json = await readCmsJson<CorporateContent>(cmsFiles.corporate);
@@ -391,8 +445,8 @@ export async function saveCorporateContent(content: CorporateContent): Promise<v
       create: { id: "corporate", content },
       update: { content },
     });
-  } catch {
-    markDbFailed();
+  } catch (err) {
+      markDbFailed(err);
   }
 }
 
@@ -560,8 +614,8 @@ export async function getUsers(): Promise<CustomerUser[]> {
       await ensureDbSeeded();
       const rows = await prisma.user.findMany({ orderBy: { createdAt: "desc" } });
       if (rows.length > 0) return rows.map(toUser);
-    } catch {
-      markDbFailed();
+    } catch (err) {
+      markDbFailed(err);
     }
   }
   const json = await readCmsJson<CustomerUser[]>(cmsFiles.users);
@@ -643,7 +697,26 @@ export async function updateUser(
     ...patch,
   };
   all[index] = updated;
+
+  const memIdx = memoryUsersCache.findIndex((u) => u.id === id);
+  if (memIdx >= 0) memoryUsersCache[memIdx] = updated;
+
   await writeCmsJson(cmsFiles.users, all);
+
+  if (hasDb()) {
+    try {
+      await prisma.user.update({
+        where: { id },
+        data: {
+          name: updated.name,
+          phone: updated.phone,
+          address: updated.address,
+        },
+      });
+    } catch (err) {
+      markDbFailed(err);
+    }
+  }
   return updated;
 }
 

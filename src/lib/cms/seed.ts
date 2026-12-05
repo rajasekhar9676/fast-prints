@@ -45,7 +45,10 @@ let seeding: Promise<void> | null = null;
 
 export async function ensureDbSeeded(): Promise<void> {
   if (!seeding) {
-    seeding = seedDatabaseIfEmpty();
+    seeding = seedDatabaseIfEmpty().catch((err) => {
+      seeding = null;
+      throw err;
+    });
   }
   await seeding;
 }
@@ -64,8 +67,9 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
   try {
     const productCount = await prisma.product.count();
     if (productCount > 0) return;
-  } catch {
-    return;
+  } catch (err) {
+    console.warn("[ensureDbSeeded] Pre-seed count check failed:", err instanceof Error ? err.message : err);
+    throw err;
   }
 
   const [
@@ -95,49 +99,68 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
   const seedServices = jsonServices ?? services;
   const seedSettings = jsonSettings ?? defaultSettings;
 
-  await prisma.$transaction(async (tx) => {
-    for (const category of seedCategories) {
-      await tx.category.create({ data: categoryToDb(category) });
-    }
+  await prisma.$transaction(
+    async (tx) => {
+      if (seedCategories.length > 0) {
+        await tx.category.createMany({
+          data: seedCategories.map(categoryToDb),
+          skipDuplicates: true,
+        });
+      }
 
-    for (const product of seedProducts) {
-      await tx.product.create({ data: productToDb(product) });
-    }
+      if (seedProducts.length > 0) {
+        await tx.product.createMany({
+          data: seedProducts.map(productToDb),
+          skipDuplicates: true,
+        });
+      }
 
-    for (const service of seedServices) {
-      await tx.service.create({ data: serviceToDb(service) });
-    }
+      if (seedServices.length > 0) {
+        await tx.service.createMany({
+          data: seedServices.map(serviceToDb),
+          skipDuplicates: true,
+        });
+      }
 
-    await tx.siteSettings.create({ data: settingsToDb(seedSettings) });
-
-    await tx.cmsDocument.create({
-      data: { id: "homepage", content: jsonHomepage ?? defaultHomepageContent },
-    });
-    await tx.cmsDocument.create({
-      data: { id: "testimonials", content: jsonTestimonials ?? defaultTestimonialsContent },
-    });
-    await tx.cmsDocument.create({
-      data: { id: "corporate", content: jsonCorporate ?? defaultCorporateContent },
-    });
-
-    for (const user of jsonUsers ?? []) {
-      await tx.user.create({
-        data: {
-          id: user.id,
-          name: user.name,
-          email: user.email.toLowerCase(),
-          phone: user.phone,
-          address: user.address,
-          passwordHash: user.passwordHash,
-          createdAt: new Date(user.createdAt),
-        },
+      await tx.siteSettings.upsert({
+        where: { id: "default" },
+        create: settingsToDb(seedSettings),
+        update: {},
       });
-    }
 
-    for (const order of jsonOrders ?? []) {
-      await tx.order.create({ data: orderToDb(order) });
-    }
-  });
+      await tx.cmsDocument.createMany({
+        data: [
+          { id: "homepage", content: jsonHomepage ?? defaultHomepageContent },
+          { id: "testimonials", content: jsonTestimonials ?? defaultTestimonialsContent },
+          { id: "corporate", content: jsonCorporate ?? defaultCorporateContent },
+        ],
+        skipDuplicates: true,
+      });
+
+      if (jsonUsers && jsonUsers.length > 0) {
+        await tx.user.createMany({
+          data: jsonUsers.map((user) => ({
+            id: user.id,
+            name: user.name,
+            email: user.email.toLowerCase(),
+            phone: user.phone,
+            address: user.address,
+            passwordHash: user.passwordHash,
+            createdAt: new Date(user.createdAt),
+          })),
+          skipDuplicates: true,
+        });
+      }
+
+      for (const order of jsonOrders ?? []) {
+        const exists = await tx.order.findUnique({ where: { id: order.id }, select: { id: true } });
+        if (!exists) {
+          await tx.order.create({ data: orderToDb(order) });
+        }
+      }
+    },
+    { maxWait: 10000, timeout: 60000 },
+  );
 }
 
 /** @deprecated use ensureDbSeeded */
