@@ -6,12 +6,14 @@ import { useState, useRef, useEffect, useMemo } from "react";
 import {
   ArrowRight,
   ChevronDown,
+  CreditCard,
   FileText,
   Gift,
   Grid,
   Megaphone,
   Package,
   Printer,
+  Shirt,
   X,
   Zap,
 } from "lucide-react";
@@ -19,8 +21,10 @@ import { MASTER_CATEGORIES } from "@/data/master-categories";
 import { products } from "@/data/products";
 
 const iconMap = {
+  CreditCard,
   Printer,
   Gift,
+  Shirt,
   Package,
   FileText,
   Megaphone,
@@ -145,25 +149,28 @@ export function CategoryNavStrip() {
         </Link>
       </div>
 
-      {/* 2. Desktop Printo-Style Category Navigation Bar (>= md) */}
-      <div className="hidden md:flex mx-auto max-w-7xl items-center justify-center px-3 py-1.5 md:px-6">
-        <div className="flex flex-wrap items-center justify-center gap-1 lg:gap-2">
-          <Link
-            href="/products"
-            className="group inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs lg:text-[13px] font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
-            onClick={() => setActiveDropdown(null)}
-          >
-            <Grid className="h-3.5 w-3.5 text-ink-400 group-hover:text-brand-600 transition-colors" />
-            <span>All Products</span>
-          </Link>
-
+      {/* 2. Desktop Single-Row Printo-Style Category Strip (>= md) */}
+      <div className="hidden md:block mx-auto max-w-7xl px-3 py-1.5 md:px-4 lg:px-6">
+        <div
+          className="flex items-center justify-start xl:justify-center gap-0.5 lg:gap-1 overflow-x-auto scrollbar-none whitespace-nowrap"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           <Link
             href="/same-day-delivery"
-            className="inline-flex items-center gap-1 rounded-xl bg-amber-50 border border-amber-200/80 px-2.5 py-1.5 text-xs lg:text-[13px] font-extrabold text-amber-900 transition hover:bg-amber-100"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-50 border border-amber-200/80 px-2.5 py-1.5 text-xs font-extrabold text-amber-900 transition hover:bg-amber-100"
             onClick={() => setActiveDropdown(null)}
           >
             <Zap className="h-3.5 w-3.5 text-amber-600" />
             <span>Same Day</span>
+          </Link>
+
+          <Link
+            href="/products"
+            className="group inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
+            onClick={() => setActiveDropdown(null)}
+          >
+            <Grid className="h-3.5 w-3.5 text-ink-400 group-hover:text-brand-600 transition-colors" />
+            <span>All</span>
           </Link>
 
           {MASTER_CATEGORIES.map((master) => {
@@ -173,7 +180,7 @@ export function CategoryNavStrip() {
             return (
               <div
                 key={master.id}
-                className="relative"
+                className="shrink-0"
                 onMouseEnter={() => handleMouseEnter(master.id)}
                 onMouseLeave={handleMouseLeave}
               >
@@ -181,7 +188,7 @@ export function CategoryNavStrip() {
                   type="button"
                   onClick={(e) => handleToggleClick(master.id, e)}
                   aria-expanded={isOpen}
-                  className={`group inline-flex items-center gap-1.5 rounded-xl px-2.5 lg:px-3 py-2 text-xs lg:text-[13px] font-semibold transition-all cursor-pointer ${
+                  className={`group inline-flex items-center gap-1 rounded-lg px-2 xl:px-2.5 py-1.5 text-xs xl:text-[13px] font-semibold transition-all cursor-pointer ${
                     isOpen
                       ? "bg-ink-900 text-white shadow-xs"
                       : "text-ink-800 hover:bg-ink-50 hover:text-brand-600"
@@ -194,7 +201,7 @@ export function CategoryNavStrip() {
                   />
                   <span>{master.shortName}</span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    className={`h-3 w-3 transition-transform duration-200 ${
                       isOpen ? "rotate-180 text-white" : "text-ink-400 group-hover:text-ink-700"
                     }`}
                   />
@@ -205,10 +212,10 @@ export function CategoryNavStrip() {
 
           <Link
             href="/corporate"
-            className="inline-flex items-center rounded-xl px-2.5 py-2 text-xs lg:text-[13px] font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
+            className="inline-flex shrink-0 items-center rounded-lg px-2 py-1.5 text-xs font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
             onClick={() => setActiveDropdown(null)}
           >
-            <span>Corporate &amp; Bulk</span>
+            <span>Corporate</span>
           </Link>
         </div>
       </div>

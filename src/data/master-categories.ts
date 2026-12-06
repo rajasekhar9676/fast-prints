@@ -16,8 +16,10 @@ export type MasterMenuGroup = {
 };
 
 export type MasterCategoryId =
+  | "visiting-cards"
   | "stationery"
   | "customised-gifts"
+  | "apparel"
   | "parcel-packaging"
   | "marketing-events"
   | "banners-signages";
@@ -30,7 +32,7 @@ export type MasterCategory = {
   tagline: string;
   description: string;
   badge: string;
-  iconName: "Printer" | "Gift" | "Package" | "FileText" | "Megaphone";
+  iconName: "CreditCard" | "Printer" | "Gift" | "Shirt" | "Package" | "FileText" | "Megaphone";
   heroImage: string;
   accentBadgeColor: string;
   gradient: string;
@@ -42,31 +44,83 @@ export type MasterCategory = {
 
 export const MASTER_CATEGORIES: MasterCategory[] = [
   {
+    id: "visiting-cards",
+    name: "Visiting Cards",
+    shortName: "Visiting Cards",
+    slug: "visiting-cards",
+    tagline: "300GSM Visiting Cards, Optional Lamination, Rounded Corners, Texture Boards & PVC IDs.",
+    description:
+      "Shop Bangalore's bestselling visiting cards from BTM 2nd Stage. Choose 300GSM plain or matt/gloss laminated cards, standard square or rounded die-cut corners, Italian texture cardstocks, and matching PVC ID cards with fast local delivery.",
+    badge: "Bestseller · Bangalore Delivery",
+    iconName: "CreditCard",
+    heroImage: "/images/products/visiting-cards-studio-pro.jpg",
+    accentBadgeColor: "bg-amber-500/15 text-amber-900 ring-amber-500/30",
+    gradient: "from-amber-600 via-yellow-600 to-stone-900",
+    subcategories: [
+      {
+        id: "standard-visiting-cards",
+        name: "300GSM Visiting Cards",
+        description: "Single or Double Sided · No Lamination or Matt/Gloss",
+        href: "/products/visiting-cards",
+      },
+      {
+        id: "rounded-visiting-cards",
+        name: "Rounded Corner Visiting Cards",
+        description: "Die-Cut Rounded Corners · 300GSM Heavy Stock",
+        href: "/products/visiting-cards",
+      },
+      {
+        id: "texture-cards",
+        name: "Textured & Metallic Cardstock",
+        description: "Linen, Needle, Kriss-Cross & Pearl Metallic Boards",
+        href: "/products/texture-board-prints",
+      },
+      {
+        id: "corporate-id-cards",
+        name: "PVC ID Cards & Name Badges",
+        description: "Fused Plastic Employee IDs & Magnetic Name Tags",
+        href: "/products/id-cards-pvc",
+      },
+    ],
+    menuGroups: [
+      {
+        id: "business-visiting-cards",
+        title: "Visiting Cards (300GSM & Finishes)",
+        href: "/products/visiting-cards",
+        productSlugs: ["visiting-cards", "texture-board-prints", "13x19-sheet-prints"],
+      },
+      {
+        id: "id-and-badges",
+        title: "ID Cards & Name Badges",
+        href: "/products/id-cards-pvc",
+        productSlugs: ["id-cards-pvc", "name-badges", "lanyard-tags", "id-card-holders"],
+      },
+    ],
+    matchingCategories: ["visiting-cards", "business-cards", "business-essentials"],
+    productSlugs: [
+      "visiting-cards",
+      "texture-board-prints",
+      "13x19-sheet-prints",
+      "id-cards-pvc",
+      "name-badges",
+      "lanyard-tags",
+      "id-card-holders",
+    ],
+  },
+  {
     id: "stationery",
-    name: "Stationery & Business",
+    name: "Stationery & Office",
     shortName: "Stationery",
     slug: "stationery",
-    tagline: "Visiting cards, ID cards, lanyards, bill books, letterheads, stamps & digital sheets.",
+    tagline: "Letterheads, Bill Books, Stamps & Seals, Lanyards, Certificates & 13x19 Sheets.",
     description:
-      "Complete office and commercial stationery printing in Bengaluru. 300GSM visiting cards, PVC ID cards with 20mm multicolor lanyards, 100GSM letterheads, carbonless bill books, rubber stamps, diaries, calendars, and 13x19 sheets.",
-    badge: "Business Essentials · Same-Day",
+      "Complete office and commercial stationery printing in Bengaluru. 100GSM bond letterheads, carbonless 1+1 and 1+2 bill books, voucher & challan books, rubber stamps, self-inking seals, ID lanyards, certificates & digital print sheets.",
+    badge: "Office Essentials · Same-Day",
     iconName: "Printer",
     heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
     accentBadgeColor: "bg-blue-500/15 text-blue-800 ring-blue-500/30",
     gradient: "from-blue-600 via-indigo-600 to-slate-900",
     subcategories: [
-      {
-        id: "visiting-cards",
-        name: "Visiting Cards",
-        description: "300GSM Board, Standard / Rounded Corners, Optional Lamination",
-        href: "/products/visiting-cards",
-      },
-      {
-        id: "id-cards-lanyards",
-        name: "ID Cards & Lanyards",
-        description: "PVC Color Cards, 20mm Multicolor Ribbon Tags & Holders",
-        href: "/products/id-cards-pvc",
-      },
       {
         id: "bill-books",
         name: "Bill & Challan Books",
@@ -86,35 +140,22 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         href: "/products/self-inking-seals",
       },
       {
-        id: "13x19-sheets",
-        name: "13 x 19 Digital Sheets",
-        description: "130–350GSM, Texture Boards & Matte/Gloss Lamination",
-        href: "/products/13x19-sheet-prints",
+        id: "id-cards-lanyards",
+        name: "ID Cards & 20mm Lanyards",
+        description: "PVC Color Cards, 20mm Multicolor Ribbon Tags & Yoyo Clips",
+        href: "/products/lanyard-tags",
       },
       {
-        id: "diaries-calendars",
-        name: "Diaries & Calendars",
-        description: "Executive Planners, Desk Tent Calendars & Wall Calendars",
-        href: "/products/diaries-planners",
+        id: "13x19-sheets",
+        name: "13 x 19 Digital Sheets & Lamination",
+        description: "130–350GSM Sheets, Texture Boards & Matte/Gloss Lamination",
+        href: "/products/13x19-sheet-prints",
       },
     ],
     menuGroups: [
       {
-        id: "cards-ids",
-        title: "Visiting Cards & IDs",
-        href: "/products/visiting-cards",
-        productSlugs: [
-          "visiting-cards",
-          "id-cards-pvc",
-          "lanyard-tags",
-          "id-card-holders",
-          "yoyo-badge-clips",
-          "name-badges",
-        ],
-      },
-      {
         id: "office-bills",
-        title: "Office Stationery & Bills",
+        title: "Bills, Letterheads & Books",
         href: "/products/bill-books",
         productSlugs: [
           "letterheads",
@@ -138,25 +179,20 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         ],
       },
       {
-        id: "calendars-diaries",
-        title: "Diaries, Calendars & Pens",
-        href: "/products/diaries-planners",
+        id: "ids-lanyards",
+        title: "ID Cards, Lanyards & Clips",
+        href: "/products/lanyard-tags",
         productSlugs: [
-          "diaries-planners",
-          "table-calendars",
-          "wall-calendars",
-          "pen-printing",
+          "id-cards-pvc",
+          "lanyard-tags",
+          "id-card-holders",
+          "yoyo-badge-clips",
+          "name-badges",
         ],
       },
     ],
-    matchingCategories: ["stationery", "business-essentials", "digital-prints"],
+    matchingCategories: ["stationery", "digital-prints"],
     productSlugs: [
-      "visiting-cards",
-      "id-cards-pvc",
-      "lanyard-tags",
-      "id-card-holders",
-      "yoyo-badge-clips",
-      "name-badges",
       "letterheads",
       "bill-books",
       "voucher-books",
@@ -168,10 +204,11 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "13x19-sheet-prints",
       "texture-board-prints",
       "lamination-13x19",
-      "diaries-planners",
-      "table-calendars",
-      "wall-calendars",
-      "pen-printing",
+      "id-cards-pvc",
+      "lanyard-tags",
+      "id-card-holders",
+      "yoyo-badge-clips",
+      "name-badges",
     ],
   },
   {
@@ -179,9 +216,9 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     name: "Customised Gifts",
     shortName: "Customised Gifts",
     slug: "customised-gifts",
-    tagline: "Photo frames, ceramic & magic mugs, custom t-shirts, caps, cushions & corporate gifts.",
+    tagline: "Photo frames, ceramic & magic mugs, cushions, diaries, calendars & desk gifts.",
     description:
-      "Personalized corporate gifting and custom keepsakes in Bengaluru. Framed photo prints, 11oz ceramic & magic mugs, custom round neck & polo t-shirts, embroidered caps, executive diaries, satin keychains, pillows & mousepads.",
+      "Personalized corporate gifting and custom keepsakes in Bengaluru. Framed photo prints, 11oz ceramic & magic mugs, printed cushions, satin keychains, executive diaries, 2027 desk & wall calendars, pens & custom mousepads.",
     badge: "Personalized · Corporate Gifting",
     iconName: "Gift",
     heroImage: "/images/products/ceramic-mugs-pro.jpg",
@@ -201,12 +238,6 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         href: "/products/ceramic-mug-print",
       },
       {
-        id: "custom-apparel",
-        name: "T-Shirts & Caps",
-        description: "Custom Corporate Polo/Round-Neck Tees & Branded Caps",
-        href: "/products/tshirt-printing",
-      },
-      {
         id: "keychains-pillows",
         name: "Cushions, Keychains & Mousepads",
         description: "Sublimation Pillows, Satin Keychains & Desk Mouse Pads",
@@ -218,17 +249,11 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         description: "Employee Onboarding Diaries, Pens & Desk Calendars",
         href: "/products/diaries-planners",
       },
-      {
-        id: "event-badges",
-        name: "Pin & Name Badges",
-        description: "44mm/58mm/70mm Button Badges & Magnetic Name Badges",
-        href: "/products/round-pin-badges",
-      },
     ],
     menuGroups: [
       {
         id: "photo-drinkware",
-        title: "Photo Gifts & Drinkware",
+        title: "Photo Frames & Drinkware",
         href: "/products/photo-frames",
         productSlugs: [
           "photo-frames",
@@ -238,47 +263,87 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         ],
       },
       {
-        id: "apparel-wearables",
-        title: "Custom Apparel & Wearables",
-        href: "/products/tshirt-printing",
-        productSlugs: ["tshirt-printing", "cap-printing"],
-      },
-      {
         id: "corporate-desk-gifts",
-        title: "Corporate Desk & Onboarding",
+        title: "Diaries, Calendars & Desk Gifts",
         href: "/products/diaries-planners",
         productSlugs: [
           "diaries-planners",
-          "pen-printing",
-          "mouse-pad-print",
           "table-calendars",
           "wall-calendars",
+          "pen-printing",
+          "mouse-pad-print",
           "round-pin-badges",
-          "name-badges",
         ],
       },
     ],
-    matchingCategories: ["customised-gifts", "gifts-merchandise", "photo-gifts", "apparel", "gifts", "merchandise"],
+    matchingCategories: ["customised-gifts", "gifts-merchandise", "photo-gifts", "gifts", "merchandise"],
     productSlugs: [
       "photo-frames",
       "ceramic-mug-print",
       "pillow-print",
       "satin-keychains",
-      "tshirt-printing",
-      "cap-printing",
       "diaries-planners",
-      "pen-printing",
-      "mouse-pad-print",
       "table-calendars",
       "wall-calendars",
+      "pen-printing",
+      "mouse-pad-print",
       "round-pin-badges",
-      "name-badges",
     ],
+  },
+  {
+    id: "apparel",
+    name: "Apparel & T-Shirts",
+    shortName: "Apparel",
+    slug: "apparel",
+    tagline: "Custom round-neck & polo T-shirts, corporate caps, lanyards & event badges.",
+    description:
+      "Branded apparel and wearable team merchandise in Bengaluru. DTF & screen-printed corporate T-shirts, polo uniforms, embroidered caps, event pin badges, and custom lanyards for startups, colleges, and events.",
+    badge: "Custom Wearables · Bulk Ready",
+    iconName: "Shirt",
+    heroImage: "/images/products/tshirt-printing-pro.jpg",
+    accentBadgeColor: "bg-sky-500/15 text-sky-800 ring-sky-500/30",
+    gradient: "from-sky-600 via-blue-700 to-slate-900",
+    subcategories: [
+      {
+        id: "custom-tshirts",
+        name: "Custom T-Shirt Printing",
+        description: "Cotton Round Neck & Polo Corporate T-Shirts",
+        href: "/products/tshirt-printing",
+      },
+      {
+        id: "custom-caps",
+        name: "Custom Cap Printing",
+        description: "Branded Promo Caps & Corporate Team Caps",
+        href: "/products/cap-printing",
+      },
+      {
+        id: "wearable-badges",
+        name: "Team Badges & Event Lanyards",
+        description: "Magnetic Name Badges, Pin Badges & 20mm Lanyards",
+        href: "/products/round-pin-badges",
+      },
+    ],
+    menuGroups: [
+      {
+        id: "tshirts-caps",
+        title: "Custom T-Shirts & Caps",
+        href: "/products/tshirt-printing",
+        productSlugs: ["tshirt-printing", "cap-printing"],
+      },
+      {
+        id: "wearable-accessories",
+        title: "Team Badges & Lanyards",
+        href: "/products/name-badges",
+        productSlugs: ["name-badges", "round-pin-badges", "lanyard-tags"],
+      },
+    ],
+    matchingCategories: ["apparel"],
+    productSlugs: ["tshirt-printing", "cap-printing", "name-badges", "round-pin-badges", "lanyard-tags"],
   },
   {
     id: "parcel-packaging",
     name: "Parcel & Packaging",
-    shortName: "Parcel & Stickers",
+    shortName: "Parcel & Labels",
     slug: "parcel-packaging",
     tagline: "Parcel labels, die-cut stickers, barcode & MRP stickers, envelopes & dispatch packs.",
     description:
@@ -337,11 +402,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         id: "parcel-mrp-labels",
         title: "Parcel, Barcode & MRP Labels",
         href: "/products/barcode-stickers",
-        productSlugs: [
-          "barcode-stickers",
-          "mrp-labels",
-          "delivery-challan-books",
-        ],
+        productSlugs: ["barcode-stickers", "mrp-labels", "delivery-challan-books"],
       },
       {
         id: "envelopes-folders",
@@ -402,46 +463,25 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         description: "Textured Board Invites, Greeting Cards & RSVP Envelopes",
         href: "/products/invitations",
       },
-      {
-        id: "event-passes",
-        name: "Event Lanyards & Badges",
-        description: "VIP Event ID Passes, 20mm Lanyards & Pin Badges",
-        href: "/products/lanyard-tags",
-      },
     ],
     menuGroups: [
       {
         id: "flyers-catalogues",
         title: "Flyers, Brochures & Books",
         href: "/products/pamphlets",
-        productSlugs: [
-          "pamphlets",
-          "brochures",
-          "product-catalogue",
-          "magazines",
-        ],
+        productSlugs: ["pamphlets", "brochures", "product-catalogue", "magazines"],
       },
       {
         id: "posters-retail",
         title: "Posters & In-Store Promo",
         href: "/products/posters",
-        productSlugs: [
-          "posters",
-          "wall-posters",
-          "tent-cards",
-          "danglers",
-        ],
+        productSlugs: ["posters", "wall-posters", "tent-cards", "danglers"],
       },
       {
         id: "events-invites",
         title: "Invitations & Event Passes",
         href: "/products/invitations",
-        productSlugs: [
-          "invitations",
-          "round-pin-badges",
-          "lanyard-tags",
-          "id-cards-pvc",
-        ],
+        productSlugs: ["invitations", "round-pin-badges", "lanyard-tags", "id-cards-pvc"],
       },
     ],
     matchingCategories: ["marketing-events", "marketing-materials", "events"],
@@ -503,12 +543,6 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         name: "Canopy Tents & Promo Tables",
         description: "6x6ft / 4x4ft Event Canopies & Portable Demo Counters",
         href: "/products/canopy-tents",
-      },
-      {
-        id: "window-films",
-        name: "Frosted & One-Way Glass Films",
-        description: "Office Glass Privacy Films & Perforated Storefront Vinyl",
-        href: "/products/frosted-stickers",
       },
     ],
     menuGroups: [

@@ -31,18 +31,46 @@ export const metadata: Metadata = {
 
 const DEPARTMENT_SHOWCASE = [
   {
+    id: "visiting-cards",
+    name: "Visiting Cards",
+    shortName: "Visiting Cards",
+    slug: "visiting-cards",
+    badge: "Bestseller · 300GSM",
+    heroImage: "/images/products/visiting-cards-studio-pro.jpg",
+    featured: [
+      {
+        name: "300GSM Cards",
+        price: "From ₹200",
+        href: "/products/visiting-cards",
+        image: "/images/products/business-cards.png",
+      },
+      {
+        name: "Texture Cards",
+        price: "From ₹350",
+        href: "/products/texture-board-prints",
+        image: "/images/products/linen-texture-board.jpg",
+      },
+      {
+        name: "PVC ID Cards",
+        price: "From ₹60",
+        href: "/products/id-cards-pvc",
+        image: "/images/products/id-cards-pvc-lanyard-pro.jpg",
+      },
+    ],
+  },
+  {
     id: "stationery",
-    name: "Stationery & Business",
+    name: "Stationery & Office",
     shortName: "Stationery",
     slug: "stationery",
     badge: "Same-Day Available",
     heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
     featured: [
       {
-        name: "Visiting Cards",
-        price: "From ₹200",
-        href: "/products/visiting-cards",
-        image: "/images/products/business-cards.png",
+        name: "Letterheads",
+        price: "From ₹850",
+        href: "/products/letterheads",
+        image: "/images/products/letterhead-stationery-desk-pro.jpg",
       },
       {
         name: "Bill Books",
@@ -51,10 +79,10 @@ const DEPARTMENT_SHOWCASE = [
         image: "/images/products/bill-book-1-6-size.jpg",
       },
       {
-        name: "PVC ID Cards",
-        price: "From ₹60",
-        href: "/products/id-cards-pvc",
-        image: "/images/products/id-cards-pvc-lanyard-pro.jpg",
+        name: "20mm Lanyards",
+        price: "From ₹45",
+        href: "/products/lanyard-tags",
+        image: "/images/products/lanyard-tags-20mm.jpg",
       },
     ],
   },
@@ -79,10 +107,38 @@ const DEPARTMENT_SHOWCASE = [
         image: "/images/products/ceramic-mug.jpg",
       },
       {
+        name: "Diaries & Calendars",
+        price: "From ₹180",
+        href: "/products/diaries-planners",
+        image: "/images/products/diary.jpg",
+      },
+    ],
+  },
+  {
+    id: "apparel",
+    name: "Apparel & T-Shirts",
+    shortName: "Apparel",
+    slug: "apparel",
+    badge: "Custom Wearables",
+    heroImage: "/images/products/tshirt-printing-pro.jpg",
+    featured: [
+      {
         name: "Custom T-Shirts",
         price: "From ₹299",
         href: "/products/tshirt-printing",
         image: "/images/products/printed-t-shirt.jpg",
+      },
+      {
+        name: "Custom Caps",
+        price: "From ₹180",
+        href: "/products/cap-printing",
+        image: "/images/products/printed-cap-navy.jpg",
+      },
+      {
+        name: "Name & Pin Badges",
+        price: "From ₹35",
+        href: "/products/name-badges",
+        image: "/images/products/name-badge.jpg",
       },
     ],
   },
@@ -115,34 +171,6 @@ const DEPARTMENT_SHOWCASE = [
     ],
   },
   {
-    id: "marketing-events",
-    name: "Marketing & Events",
-    shortName: "Marketing",
-    slug: "marketing-events",
-    badge: "Fast Turnaround",
-    heroImage: "/images/products/brochures-trifold-explore.jpg",
-    featured: [
-      {
-        name: "Pamphlets / Flyers",
-        price: "From ₹499",
-        href: "/products/pamphlets",
-        image: "/images/products/pamphlets-flyers-studio.jpg",
-      },
-      {
-        name: "Brochures",
-        price: "From ₹999",
-        href: "/products/brochures",
-        image: "/images/products/brochures-trifold-explore.jpg",
-      },
-      {
-        name: "Invitations",
-        price: "From ₹249",
-        href: "/products/invitations",
-        image: "/images/products/invitation-cards-watercolor-pro.jpg",
-      },
-    ],
-  },
-  {
     id: "banners-signages",
     name: "Banners & Signages",
     shortName: "Banners & Signs",
@@ -170,35 +198,17 @@ const DEPARTMENT_SHOWCASE = [
       },
     ],
   },
-  {
-    id: "corporate-same-day",
-    name: "Same-Day & Corporate Kits",
-    shortName: "Corporate Kits",
-    slug: "stationery",
-    hrefOverride: "/corporate",
-    badge: "Bulk & GST Credit",
-    heroImage: "/images/products/diary-executive-pro.jpg",
-    featured: [
-      {
-        name: "20mm Lanyards",
-        price: "From ₹45",
-        href: "/products/lanyard-tags",
-        image: "/images/products/lanyard-tags-20mm.jpg",
-      },
-      {
-        name: "Desk Calendars",
-        price: "From ₹180",
-        href: "/products/table-calendars",
-        image: "/images/products/table-calender.jpg",
-      },
-      {
-        name: "Diaries & Pens",
-        price: "From ₹350",
-        href: "/products/diaries-planners",
-        image: "/images/products/diary.jpg",
-      },
-    ],
-  },
+];
+
+const QUICK_CATEGORY_CHIPS = [
+  { label: "Visiting Cards", href: "/category/visiting-cards" },
+  { label: "Stationery & Office", href: "/category/stationery" },
+  { label: "Customised Gifts", href: "/category/customised-gifts" },
+  { label: "Apparel & T-Shirts", href: "/category/apparel" },
+  { label: "Parcel & Packaging", href: "/category/parcel-packaging" },
+  { label: "Marketing & Events", href: "/category/marketing-events" },
+  { label: "Banners & Signages", href: "/category/banners-signages" },
+  { label: "⚡ Same-Day Delivery", href: "/same-day-delivery", highlight: true },
 ];
 
 const CUSTOMER_REVIEWS = [
@@ -319,7 +329,7 @@ export default async function Home() {
                 Shop by Department
               </h2>
               <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-neutral-500">
-                Organized by Stationery, Customised Gifts, Parcel Packaging, Marketing &amp; Signages with fast Bengaluru dispatch.
+                Organized separately by Visiting Cards, Stationery, Customised Gifts, Apparel, Parcel Packaging, Marketing &amp; Signages.
               </p>
             </div>
             <Link
@@ -331,9 +341,25 @@ export default async function Home() {
             </Link>
           </div>
 
+          <div className="mb-6 flex flex-wrap gap-2">
+            {QUICK_CATEGORY_CHIPS.map((chip) => (
+              <Link
+                key={chip.href}
+                href={chip.href}
+                className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  chip.highlight
+                    ? "border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
+                    : "border border-neutral-200 bg-white text-neutral-800 hover:border-amber-400 hover:bg-neutral-50"
+                }`}
+              >
+                {chip.label}
+              </Link>
+            ))}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
             {DEPARTMENT_SHOWCASE.map((dept) => {
-              const targetHref = dept.hrefOverride ?? `/category/${dept.slug}`;
+              const targetHref = `/category/${dept.slug}`;
               return (
               <div
                 key={dept.id}
