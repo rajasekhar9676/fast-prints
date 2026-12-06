@@ -143,6 +143,7 @@ export function SiteHeader() {
           <nav className="flex flex-col gap-1">
             {[
               { href: "/same-day-delivery", label: "Same-Day Delivery" },
+              { href: "/products", label: "All Products" },
               { href: "/calendars-diaries", label: "Calendars & Diaries (Sale of the Month)" },
               { href: "/category/visiting-cards", label: "Visiting Cards" },
               { href: "/office-stationery", label: "Office Stationery" },
@@ -153,7 +154,6 @@ export function SiteHeader() {
               { href: "/bill-books-registers", label: "Bill Books & Registers" },
               { href: "/personalised-gifts", label: "Personalised Gifts" },
               { href: "/stamps", label: "Stamps & Seals" },
-              { href: "/products", label: "All Products" },
               { href: "/corporate", label: "Corporate & Bulk" },
               ...(user ? [{ href: "/account", label: "My Account" }] : [{ href: "/login", label: "Sign In" }]),
             ].map((link) => (

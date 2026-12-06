@@ -2,38 +2,15 @@
 
 import Link from "next/link";
 import { useState, useRef, useEffect, useMemo } from "react";
-import {
-  ArrowRight,
-  Calendar,
-  ChevronDown,
-  CreditCard,
-  FileText,
-  Gift,
-  Grid,
-  Megaphone,
-  Printer,
-  Tag,
-  X,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Grid, Zap } from "lucide-react";
 import { MASTER_CATEGORIES } from "@/data/master-categories";
 import { products } from "@/data/products";
 import { resolveCategoryHref } from "@/lib/seo";
 
-const iconMap = {
-  Calendar,
-  CreditCard,
-  Printer,
-  FileText,
-  Tag,
-  Megaphone,
-  Gift,
-};
-
 export function CategoryNavStrip() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const containerRef = useRef<HTMLElement>(null);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const productsBySlug = useMemo(() => {
     const map = new Map<string, (typeof products)[number]>();
@@ -57,13 +34,7 @@ export function CategoryNavStrip() {
     }
     timeoutRef.current = setTimeout(() => {
       setActiveDropdown(null);
-    }, 180);
-  };
-
-  const handleToggleClick = (categoryId: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setActiveDropdown((prev) => (prev === categoryId ? null : categoryId));
+    }, 150);
   };
 
   useEffect(() => {
@@ -86,29 +57,17 @@ export function CategoryNavStrip() {
     };
   }, []);
 
-  const activeMaster = activeDropdown
-    ? MASTER_CATEGORIES.find((m) => m.id === activeDropdown)
-    : null;
-  const ActiveIcon = activeMaster ? iconMap[activeMaster.iconName] || Printer : Printer;
-
-  const groupColsClass =
-    activeMaster && activeMaster.menuGroups.length >= 3
-      ? "grid-cols-2 lg:grid-cols-3"
-      : activeMaster && activeMaster.menuGroups.length === 2
-        ? "grid-cols-1 sm:grid-cols-2"
-        : "grid-cols-1";
-
   return (
     <nav
       ref={containerRef}
       aria-label="Product categories navigation"
-      className="relative z-50 border-b border-neutral-200/90 bg-white text-neutral-900 shadow-2xs"
+      className="relative z-40 border-b border-ink-200/80 bg-white text-ink-900"
     >
-      {/* 1. Mobile Horizontal Category Bar (< md): Same Day pinned on left + scrollable categories */}
-      <div className="flex md:hidden items-center gap-1.5 px-3 py-2 bg-neutral-50/70">
+      {/* 1. Mobile Horizontal Category Bar (< md): Same Day + All Products first, then scrollable categories */}
+      <div className="flex md:hidden items-center gap-1.5 px-3 py-2 bg-ink-50/60">
         <Link
           href="/same-day-delivery"
-          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink-950 px-3 py-1.5 text-xs font-extrabold text-amber-400 shadow-xs"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink-950 px-3 py-1.5 text-xs font-extrabold text-amber-400 shadow-2xs"
           onClick={() => setActiveDropdown(null)}
         >
           <Zap className="h-3 w-3 text-amber-400" />
@@ -119,14 +78,23 @@ export function CategoryNavStrip() {
           className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto scrollbar-none whitespace-nowrap"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-1 rounded-full border border-ink-200 bg-white px-3 py-1.5 text-xs font-bold text-ink-900 shadow-2xs shrink-0 active:bg-ink-100"
+            onClick={() => setActiveDropdown(null)}
+          >
+            <Grid className="h-3 w-3 text-amber-500" />
+            <span>All Products</span>
+          </Link>
+
           {MASTER_CATEGORIES.map((m) => (
             <Link
               key={m.id}
               href={resolveCategoryHref(m.slug)}
-              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-2xs shrink-0 active:bg-neutral-100 ${
+              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-2xs shrink-0 active:bg-ink-100 ${
                 m.highlightBadge
                   ? "border-amber-300 bg-amber-50 text-ink-950"
-                  : "border-neutral-200 bg-white text-neutral-800 hover:text-amber-600"
+                  : "border-ink-200 bg-white text-ink-800 hover:text-brand-700"
               }`}
               onClick={() => setActiveDropdown(null)}
             >
@@ -138,163 +106,157 @@ export function CategoryNavStrip() {
               ) : null}
             </Link>
           ))}
-
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-bold text-neutral-900 shadow-2xs shrink-0 active:bg-neutral-100"
-            onClick={() => setActiveDropdown(null)}
-          >
-            <Grid className="h-3.5 w-3.5 text-amber-500" />
-            <span>All Products</span>
-          </Link>
         </div>
       </div>
 
-      {/* 2. Desktop Printo-Style Category Bar (>= md): Same Day Delivery FIRST on left + compact categories */}
-      <div className="hidden md:flex mx-auto max-w-7xl items-center gap-2 px-4 py-2 lg:px-6">
-        {/* Pinned FIRST: Same Day Delivery */}
-        <Link
-          href="/same-day-delivery"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#131110] px-3 py-1.5 text-[11px] xl:text-xs font-extrabold text-amber-400 shadow-xs ring-1 ring-amber-400/30 transition hover:bg-neutral-800"
-          onClick={() => setActiveDropdown(null)}
-        >
-          <Zap className="h-3.5 w-3.5 text-amber-400 fill-amber-400/20" />
-          <span>Same Day Delivery</span>
-        </Link>
+      {/* 2. Desktop Single-Row Navigation Bar (>= md): Same Day Delivery -> All Products -> Clean Hover Categories */}
+      <div className="hidden md:flex mx-auto max-w-7xl items-center justify-between gap-2 px-4 lg:px-6 h-11">
+        <div className="flex items-center gap-1.5 lg:gap-2 shrink-0">
+          <Link
+            href="/same-day-delivery"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#131110] px-2.5 xl:px-3 py-1 text-[11px] xl:text-xs font-extrabold text-amber-400 shadow-2xs ring-1 ring-amber-400/25 transition hover:bg-ink-800"
+            onClick={() => setActiveDropdown(null)}
+          >
+            <Zap className="h-3 w-3 text-amber-400 fill-amber-400/20" />
+            <span>
+              Same Day<span className="hidden xl:inline"> Delivery</span>
+            </span>
+          </Link>
 
-        <div
-          className="flex min-w-0 flex-1 items-center justify-start gap-0.5 lg:gap-1 overflow-x-auto lg:overflow-visible scrollbar-none whitespace-nowrap"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          {MASTER_CATEGORIES.map((master) => {
+          <Link
+            href="/products"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-[11.5px] xl:text-[12.5px] font-bold text-ink-900 transition hover:bg-ink-50 hover:text-brand-700"
+            onClick={() => setActiveDropdown(null)}
+          >
+            <span>All Products</span>
+          </Link>
+
+          <span className="h-4 w-px bg-ink-200 shrink-0" aria-hidden="true" />
+        </div>
+
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-0.5 xl:gap-1 overflow-x-auto lg:overflow-visible scrollbar-none whitespace-nowrap">
+          {MASTER_CATEGORIES.map((master, index) => {
             const isOpen = activeDropdown === master.id;
+            const groupCount = master.menuGroups.length;
+            const alignRight = index >= MASTER_CATEGORIES.length - 2;
+            const alignLeft = index <= 1;
+
+            const popoverWidthClass =
+              groupCount >= 3
+                ? "w-[620px] max-w-[calc(100vw-2rem)] grid-cols-3"
+                : groupCount === 2
+                  ? "w-[440px] max-w-[calc(100vw-2rem)] grid-cols-2"
+                  : "w-[260px] grid-cols-1";
+
+            const popoverPositionClass = alignRight
+              ? "right-0"
+              : alignLeft
+                ? "left-0"
+                : "left-1/2 -translate-x-1/2";
 
             return (
               <div
                 key={master.id}
-                className="shrink-0"
+                className="relative shrink-0"
                 onMouseEnter={() => handleMouseEnter(master.id)}
                 onMouseLeave={handleMouseLeave}
+                onFocus={() => handleMouseEnter(master.id)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                    setActiveDropdown(null);
+                  }
+                }}
               >
-                <button
-                  type="button"
-                  onClick={(e) => handleToggleClick(master.id, e)}
-                  aria-expanded={isOpen}
-                  className={`group inline-flex items-center gap-1 rounded-lg px-1.5 xl:px-2.5 py-2 text-[11.5px] xl:text-[13px] font-semibold transition-all cursor-pointer ${
+                <Link
+                  href={resolveCategoryHref(master.slug)}
+                  onClick={() => setActiveDropdown(null)}
+                  className={`relative inline-flex items-center gap-1 rounded-lg px-1 xl:px-2 py-1.5 text-[11px] xl:text-[12.5px] font-semibold tracking-[-0.01em] transition-colors ${
                     isOpen
-                      ? "bg-ink-950 text-white shadow-xs"
-                      : "text-ink-800 hover:bg-ink-50 hover:text-brand-700"
+                      ? "text-brand-700 bg-amber-50/80"
+                      : "text-ink-800 hover:text-brand-700 hover:bg-ink-50/70"
                   }`}
                 >
                   <span>{master.shortName}</span>
                   {master.highlightBadge ? (
-                    <span className="rounded bg-amber-500 px-1.5 py-0.5 text-[9px] font-black uppercase leading-none text-ink-950">
+                    <span className="rounded bg-amber-500 px-1 py-0.5 text-[8.5px] font-black uppercase leading-none text-ink-950">
                       {master.highlightBadge}
                     </span>
                   ) : null}
-                  <ChevronDown
-                    className={`h-3 w-3 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-white" : "text-ink-400 group-hover:text-ink-700"
-                    }`}
-                  />
-                </button>
+                  {isOpen ? (
+                    <span
+                      className="absolute inset-x-2 -bottom-[9px] h-[2px] rounded-full bg-brand-600"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </Link>
+
+                {/* Anchored Floating Popover — zero wasted width, clean card per category */}
+                {isOpen && (
+                  <div
+                    role="menu"
+                    aria-label={`${master.name} submenu`}
+                    onMouseEnter={() => handleMouseEnter(master.id)}
+                    onMouseLeave={handleMouseLeave}
+                    className={`absolute top-full z-50 pt-2.5 ${popoverPositionClass}`}
+                  >
+                    <div className="rounded-2xl border border-ink-200/80 bg-white p-4 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.18)] ring-1 ring-black/5">
+                      <div className={`grid gap-5 ${popoverWidthClass}`}>
+                        {master.menuGroups.map((group) => {
+                          const groupItems = group.productSlugs
+                            .map((slug) => productsBySlug.get(slug))
+                            .filter((p): p is (typeof products)[number] => Boolean(p));
+
+                          return (
+                            <div key={group.id} className="min-w-0 space-y-2">
+                              <Link
+                                href={group.href}
+                                onClick={() => setActiveDropdown(null)}
+                                className="flex items-center justify-between border-b border-ink-100 pb-1.5 text-[10.5px] font-extrabold uppercase tracking-wider text-brand-700 transition-colors hover:text-ink-950"
+                              >
+                                <span className="truncate">{group.title}</span>
+                              </Link>
+                              <ul className="space-y-0.5">
+                                {groupItems.map((product) => (
+                                  <li key={product.slug}>
+                                    <Link
+                                      href={`/${product.slug}`}
+                                      onClick={() => setActiveDropdown(null)}
+                                      className="group flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-ink-800 transition hover:bg-amber-50/70 hover:text-ink-950"
+                                    >
+                                      <span className="truncate">{product.name}</span>
+                                      <ArrowRight className="h-3 w-3 shrink-0 text-ink-400 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-brand-600" />
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="mt-3 flex items-center justify-between border-t border-ink-100 pt-2.5">
+                        <span className="text-[11px] font-medium text-ink-500">
+                          {master.productSlugs.length}{" "}
+                          {master.productSlugs.length === 1 ? "product" : "products"} in{" "}
+                          {master.shortName}
+                        </span>
+                        <Link
+                          href={resolveCategoryHref(master.slug)}
+                          onClick={() => setActiveDropdown(null)}
+                          className="inline-flex items-center gap-1 text-[11.5px] font-bold text-brand-700 hover:text-ink-950 transition-colors"
+                        >
+                          <span>View all</span>
+                          <ArrowRight className="h-3 w-3" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
-
-          <Link
-            href="/products"
-            className="inline-flex shrink-0 items-center rounded-lg px-1.5 xl:px-2.5 py-2 text-[11.5px] xl:text-[13px] font-semibold text-ink-600 transition hover:bg-ink-50 hover:text-ink-950"
-            onClick={() => setActiveDropdown(null)}
-          >
-            All Products
-          </Link>
         </div>
       </div>
-
-      {/* FULL-WIDTH Printo-Style Grouped Mega-Menu */}
-      {activeMaster && (
-        <div
-          className="absolute left-0 right-0 top-full z-50 border-b border-ink-200/90 bg-white shadow-2xl animate-in fade-in slide-in-from-top-1 duration-150"
-          role="menu"
-          onMouseEnter={() => handleMouseEnter(activeMaster.id)}
-          onMouseLeave={handleMouseLeave}
-        >
-          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            {/* Mega-Menu Header Bar */}
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 pb-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                  <ActiveIcon className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <h3 className="text-base font-extrabold text-ink-950">{activeMaster.name}</h3>
-                    <span className="hidden sm:inline-block rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">
-                      {activeMaster.badge}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-xs text-ink-500">{activeMaster.tagline}</p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Link
-                  href={resolveCategoryHref(activeMaster.slug)}
-                  onClick={() => setActiveDropdown(null)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-ink-50 border border-ink-200 px-3.5 py-1.5 text-xs font-bold text-ink-900 transition hover:bg-brand-50 hover:border-brand-300 hover:text-brand-800"
-                >
-                  <span>View All {activeMaster.shortName}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setActiveDropdown(null)}
-                  className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 hover:text-ink-700 transition cursor-pointer"
-                  aria-label="Close menu"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Organized Subcategory Columns (Full Width, No Right-Side Image, No Bottom GST/Quote Bar) */}
-            <div className={`grid ${groupColsClass} gap-6`}>
-              {activeMaster.menuGroups.map((group) => {
-                const groupItems = group.productSlugs
-                  .map((slug) => productsBySlug.get(slug))
-                  .filter((p): p is (typeof products)[number] => Boolean(p));
-
-                return (
-                  <div key={group.id} className="space-y-2.5">
-                    <Link
-                      href={group.href}
-                      onClick={() => setActiveDropdown(null)}
-                      className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-brand-700 hover:text-ink-950 transition-colors border-b border-ink-100 pb-1.5 w-full"
-                    >
-                      <span>{group.title}</span>
-                    </Link>
-                    <ul className="space-y-1">
-                      {groupItems.map((product) => (
-                        <li key={product.slug}>
-                          <Link
-                            href={`/${product.slug}`}
-                            onClick={() => setActiveDropdown(null)}
-                            className="group flex items-center justify-between rounded-lg px-2 py-1 text-xs sm:text-[13px] font-medium text-ink-800 transition hover:bg-ink-50 hover:text-brand-700"
-                          >
-                            <span className="truncate">{product.name}</span>
-                            <ArrowRight className="h-3 w-3 shrink-0 text-ink-300 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-brand-600" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
     </nav>
   );
 }
