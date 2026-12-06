@@ -16,8 +16,8 @@ export function SiteHeader() {
   const [query, setQuery] = useState("");
 
   const shopHref = useMemo(() => {
-    const q = query.trim();
-    return q ? `/products?q=${encodeURIComponent(q)}` : "/products";
+    const q = query.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    return q ? `/search/${encodeURIComponent(q)}` : "/products";
   }, [query]);
 
   return (
@@ -143,16 +143,16 @@ export function SiteHeader() {
           <nav className="flex flex-col gap-1">
             {[
               { href: "/same-day-delivery", label: "Same-Day Delivery" },
-              { href: "/category/calendars-diaries", label: "Calendars & Diaries (Sale of the Month)" },
+              { href: "/calendars-diaries", label: "Calendars & Diaries (Sale of the Month)" },
               { href: "/category/visiting-cards", label: "Visiting Cards" },
-              { href: "/category/office-stationery", label: "Office Stationery" },
-              { href: "/category/flyers-brochures", label: "Flyers & Brochures" },
-              { href: "/category/stickers-labels", label: "Stickers & Labels" },
-              { href: "/category/banners-standees", label: "Banners & Standees" },
-              { href: "/category/boards-signs", label: "Boards & Signs" },
-              { href: "/category/bill-books-registers", label: "Bill Books & Registers" },
-              { href: "/category/personalised-gifts", label: "Personalised Gifts" },
-              { href: "/category/stamps", label: "Stamps & Seals" },
+              { href: "/office-stationery", label: "Office Stationery" },
+              { href: "/flyers-brochures", label: "Flyers & Brochures" },
+              { href: "/stickers-labels", label: "Stickers & Labels" },
+              { href: "/banners-standees", label: "Banners & Standees" },
+              { href: "/boards-signs", label: "Boards & Signs" },
+              { href: "/bill-books-registers", label: "Bill Books & Registers" },
+              { href: "/personalised-gifts", label: "Personalised Gifts" },
+              { href: "/stamps", label: "Stamps & Seals" },
               { href: "/products", label: "All Products" },
               { href: "/corporate", label: "Corporate & Bulk" },
               ...(user ? [{ href: "/account", label: "My Account" }] : [{ href: "/login", label: "Sign In" }]),

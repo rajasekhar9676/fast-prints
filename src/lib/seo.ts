@@ -15,6 +15,11 @@ export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+export function resolveCategoryHref(slug: string): string {
+  if (slug === "visiting-cards") return "/category/visiting-cards";
+  return `/${slug}`;
+}
+
 export function buildWebSiteJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -28,7 +33,7 @@ export function buildWebSiteJsonLd() {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/products?q={search_term_string}`,
+        urlTemplate: `${SITE_URL}/search/{search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },
@@ -139,7 +144,7 @@ export function buildLocalBusinessJsonLd(settings: SiteSettings) {
 
 export function buildProductJsonLd(product: Product) {
   const imageUrl = absoluteUrl(product.image || "/logo.png");
-  const productUrl = absoluteUrl(`/products/${product.slug}`);
+  const productUrl = absoluteUrl(`/${product.slug}`);
 
   return {
     "@context": "https://schema.org",

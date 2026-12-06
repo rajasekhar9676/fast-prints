@@ -18,7 +18,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <article className="group relative flex flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
       {/* Product Image Area */}
       <Link
-        href={`/products/${product.slug}`}
+        href={`/${product.slug}`}
         className="relative block aspect-[4/3] w-full overflow-hidden bg-[#f8f9fa]"
       >
         <Image
@@ -54,7 +54,7 @@ export function ProductCard({ product }: ProductCardProps) {
       {/* Product Information */}
       <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-4">
         <div>
-          <Link href={`/products/${product.slug}`}>
+          <Link href={`/${product.slug}`}>
             <h3 className="line-clamp-1 text-[13px] sm:text-base font-bold text-slate-900 transition-colors group-hover:text-brand-600">
               {product.name}
             </h3>
@@ -87,7 +87,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {/* Action Button */}
         <Link
-          href={`/products/${product.slug}`}
+          href={`/${product.slug}`}
           className="mt-2 sm:mt-3 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-slate-900 px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold text-white transition-colors hover:bg-brand-500 hover:text-slate-950 shadow-2xs"
         >
           <span className="sm:hidden">Customize</span>

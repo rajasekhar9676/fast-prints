@@ -6,7 +6,7 @@ import { Star } from "lucide-react";
 
 export function CompactProductCard({ product }: { product: Product }) {
   return (
-    <Link href={`/products/${product.slug}`} className="group w-[175px] shrink-0 sm:w-[215px]">
+    <Link href={`/${product.slug}`} className="group w-[175px] shrink-0 sm:w-[215px]">
       <article className="overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md">
         <div className="relative aspect-[4/3] w-full bg-[#f8f9fa]">
           <Image

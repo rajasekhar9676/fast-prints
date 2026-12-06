@@ -72,32 +72,32 @@ export function SiteFooter() {
           <h3 className="mb-4 text-lg font-semibold text-white">Shop</h3>
           <ul className="space-y-2 text-sm text-white/70">
             <li>
-              <Link href="/products/rollup-standees" className="hover:text-white transition-colors">
+              <Link href="/rollup-standees" className="hover:text-white transition-colors">
                 Promotional Display &amp; Standees
               </Link>
             </li>
             <li>
-              <Link href="/products" className="hover:text-white transition-colors">
-                Custom Boxes &amp; Packaging
+              <Link href="/stickers-labels" className="hover:text-white transition-colors">
+                Custom Stickers &amp; Packaging
               </Link>
             </li>
             <li>
-              <Link href="/products/table-calendars" className="hover:text-white transition-colors">
+              <Link href="/table-calendars" className="hover:text-white transition-colors">
                 Stationery &amp; Desk Calendars
               </Link>
             </li>
             <li>
-              <Link href="/products/brochures" className="hover:text-white transition-colors">
+              <Link href="/brochures" className="hover:text-white transition-colors">
                 Marketing Collateral &amp; Brochures
               </Link>
             </li>
             <li>
-              <Link href="/products/gold-stickers" className="hover:text-white transition-colors">
+              <Link href="/gold-stickers" className="hover:text-white transition-colors">
                 Gold Foil &amp; Die-Cut Stickers
               </Link>
             </li>
             <li>
-              <Link href="/products/photo-frames" className="hover:text-white transition-colors">
+              <Link href="/photo-frames" className="hover:text-white transition-colors">
                 Photo Frames &amp; Keepsakes
               </Link>
             </li>

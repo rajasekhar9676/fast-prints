@@ -17,7 +17,7 @@ export function ShopByBudget({ ranges }: { ranges: BudgetRangeItem[] }) {
         {ranges.map((item) => (
           <Link
             key={item.id}
-            href={`/products?budget=${item.range}`}
+            href="/products"
             className={`group rounded-2xl border bg-gradient-to-br p-4 transition hover:-translate-y-0.5 hover:shadow-lg md:p-5 ${item.tone}`}
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/80 text-brand-700 shadow-sm">

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getCategories, getProducts } from "@/lib/cms/queries";
 import { MASTER_CATEGORIES, STANDALONE_CATEGORY_VIEWS } from "@/data/master-categories";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, resolveCategoryHref } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -41,14 +41,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const categoryRoutes: MetadataRoute.Sitemap = Array.from(categorySlugs).map((slug) => ({
-    url: absoluteUrl(`/category/${slug}`),
+    url: absoluteUrl(resolveCategoryHref(slug)),
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
 
   const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
-    url: absoluteUrl(`/products/${product.slug}`),
+    url: absoluteUrl(`/${product.slug}`),
     lastModified: now,
     changeFrequency: "weekly",
     priority: product.popular ? 0.9 : 0.8,

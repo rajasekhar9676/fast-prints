@@ -136,7 +136,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   };
 
   const handleAddToCart = () => {
-    gate(`/products/${product.slug}`, () => {
+    gate(`/${product.slug}`, () => {
       const deliveryTag =
         product.slug === "visiting-cards"
           ? deliveryMode === "bangalore"

@@ -129,35 +129,35 @@ export const shopNeedImages = {
 
 export const heroBanners = [
   {
-    href: "/products/visiting-cards",
+    href: "/visiting-cards",
     label: "Visiting Cards",
     sub: "300gsm texture boards · From ₹200",
     cta: "Design & order",
     image: storeImages.visitingCards,
   },
   {
-    href: "/products/photo-frames",
+    href: "/photo-frames",
     label: "Photo Keepsakes",
     sub: "4x4, 6x4, A4 & 12x18 solid frame prints",
     cta: "Order framed print",
     image: storeImages.photoFrame4x4,
   },
   {
-    href: "/category/gifts-merchandise",
+    href: "/personalised-gifts",
     label: "Corporate Merch Kits",
     sub: "Diaries, desk calendars & engraved pens",
     cta: "Get bulk quote",
     image: storeImages.diaryGoldLeaf,
   },
   {
-    href: "/products/flex-banners",
+    href: "/flex-banners",
     label: "Banners & Standees",
     sub: "Star flex, roll-up standees & canopy tents",
     cta: "Explore large format",
     image: storeImages.starFlexBanner,
   },
   {
-    href: "/products/gold-stickers",
+    href: "/gold-stickers",
     label: "Die-Cut Stickers",
     sub: "Waterproof vinyl & gold metallic stickers",
     cta: "Shop stickers",

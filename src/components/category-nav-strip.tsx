@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { MASTER_CATEGORIES } from "@/data/master-categories";
 import { products } from "@/data/products";
+import { resolveCategoryHref } from "@/lib/seo";
 
 const iconMap = {
   Calendar,
@@ -120,7 +121,7 @@ export function CategoryNavStrip() {
           {MASTER_CATEGORIES.map((m) => (
             <Link
               key={m.id}
-              href={`/category/${m.slug}`}
+              href={resolveCategoryHref(m.slug)}
               className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-2xs shrink-0 active:bg-neutral-100 ${
                 m.highlightBadge
                   ? "border-amber-300 bg-amber-50 text-ink-950"
@@ -148,8 +149,18 @@ export function CategoryNavStrip() {
         </div>
       </div>
 
-      {/* 2. Desktop Printo-Style Category Bar (>= md): Categories on left + Same Day Delivery pinned on right */}
-      <div className="hidden md:flex mx-auto max-w-7xl items-center justify-between gap-2 px-4 py-1.5 lg:px-6">
+      {/* 2. Desktop Printo-Style Category Bar (>= md): Same Day Delivery FIRST on left + compact categories */}
+      <div className="hidden md:flex mx-auto max-w-7xl items-center gap-2 px-4 py-2 lg:px-6">
+        {/* Pinned FIRST: Same Day Delivery */}
+        <Link
+          href="/same-day-delivery"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#131110] px-3 py-1.5 text-[11px] xl:text-xs font-extrabold text-amber-400 shadow-xs ring-1 ring-amber-400/30 transition hover:bg-neutral-800"
+          onClick={() => setActiveDropdown(null)}
+        >
+          <Zap className="h-3.5 w-3.5 text-amber-400 fill-amber-400/20" />
+          <span>Same Day Delivery</span>
+        </Link>
+
         <div
           className="flex min-w-0 flex-1 items-center justify-start gap-0.5 lg:gap-1 overflow-x-auto lg:overflow-visible scrollbar-none whitespace-nowrap"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
@@ -198,16 +209,6 @@ export function CategoryNavStrip() {
             All Products
           </Link>
         </div>
-
-        {/* Pinned Same Day Delivery CTA — always visible on right, never clipped */}
-        <Link
-          href="/same-day-delivery"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink-950 px-3 py-1.5 text-[11px] xl:text-xs font-extrabold text-amber-400 shadow-xs transition hover:bg-ink-800"
-          onClick={() => setActiveDropdown(null)}
-        >
-          <Zap className="h-3.5 w-3.5 text-amber-400" />
-          <span>Same Day Delivery</span>
-        </Link>
       </div>
 
       {/* FULL-WIDTH Printo-Style Grouped Mega-Menu */}
@@ -238,7 +239,7 @@ export function CategoryNavStrip() {
 
               <div className="flex items-center gap-3">
                 <Link
-                  href={`/category/${activeMaster.slug}`}
+                  href={resolveCategoryHref(activeMaster.slug)}
                   onClick={() => setActiveDropdown(null)}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-ink-50 border border-ink-200 px-3.5 py-1.5 text-xs font-bold text-ink-900 transition hover:bg-brand-50 hover:border-brand-300 hover:text-brand-800"
                 >
@@ -277,7 +278,7 @@ export function CategoryNavStrip() {
                         {groupItems.map((product) => (
                           <li key={product.slug}>
                             <Link
-                              href={`/products/${product.slug}`}
+                              href={`/${product.slug}`}
                               onClick={() => setActiveDropdown(null)}
                               className="group flex items-center justify-between rounded-lg px-2 py-1 text-xs sm:text-[13px] font-medium text-ink-800 transition hover:bg-ink-50 hover:text-brand-700"
                             >
@@ -295,7 +296,7 @@ export function CategoryNavStrip() {
               {/* Department Featured Visual Card */}
               <div className="hidden lg:block lg:col-span-3">
                 <Link
-                  href={`/category/${activeMaster.slug}`}
+                  href={resolveCategoryHref(activeMaster.slug)}
                   onClick={() => setActiveDropdown(null)}
                   className="group block overflow-hidden rounded-2xl border border-ink-200 bg-ink-950 text-white shadow-sm"
                 >
@@ -334,7 +335,7 @@ export function CategoryNavStrip() {
                 </a>
               </p>
               <Link
-                href={`/category/${activeMaster.slug}`}
+                href={resolveCategoryHref(activeMaster.slug)}
                 onClick={() => setActiveDropdown(null)}
                 className="inline-flex items-center gap-2 rounded-xl bg-ink-950 px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-500 hover:text-ink-950"
               >

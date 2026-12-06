@@ -6,13 +6,13 @@ export type NavCategory = {
 
 export const navCategories: NavCategory[] = [
   { label: "Same Day Delivery", href: "/same-day-delivery", highlight: true },
-  { label: "Calendars & Diaries", href: "/category/calendars-diaries", highlight: true },
+  { label: "Calendars & Diaries", href: "/calendars-diaries", highlight: true },
   { label: "Visiting Cards", href: "/category/visiting-cards" },
-  { label: "Office Stationery", href: "/category/office-stationery" },
-  { label: "Flyers & Brochures", href: "/category/flyers-brochures" },
-  { label: "Stickers & Labels", href: "/category/stickers-labels" },
-  { label: "Banners & Signs", href: "/category/banners-signages" },
-  { label: "Personalised Gifts", href: "/category/personalised-gifts" },
+  { label: "Office Stationery", href: "/office-stationery" },
+  { label: "Flyers & Brochures", href: "/flyers-brochures" },
+  { label: "Stickers & Labels", href: "/stickers-labels" },
+  { label: "Banners & Signs", href: "/banners-signages" },
+  { label: "Personalised Gifts", href: "/personalised-gifts" },
   { label: "All Products", href: "/products" },
 ];
 

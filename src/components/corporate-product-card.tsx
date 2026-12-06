@@ -12,7 +12,7 @@ type CorporateProductCardProps = {
 export function CorporateProductCard({ product, categoryName }: CorporateProductCardProps) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-xs transition duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
-      <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-gradient-to-br from-ink-50 via-white to-amber-50/20">
+      <Link href={`/${product.slug}`} className="relative block aspect-square overflow-hidden bg-gradient-to-br from-ink-50 via-white to-amber-50/20">
         <div className="relative m-3 h-[calc(100%-1.5rem)] overflow-hidden rounded-xl bg-white p-2">
           <Image
             src={product.image}
@@ -33,7 +33,7 @@ export function CorporateProductCard({ product, categoryName }: CorporateProduct
         <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-600">
           {categoryName ?? product.category.replaceAll("-", " ")}
         </p>
-        <Link href={`/products/${product.slug}`}>
+        <Link href={`/${product.slug}`}>
           <h3 className="font-[family-name:var(--font-display)] text-base font-extrabold leading-tight text-ink-950 group-hover:text-brand-700 line-clamp-1">
             {product.name}
           </h3>
@@ -54,7 +54,7 @@ export function CorporateProductCard({ product, categoryName }: CorporateProduct
             Get Quote
           </Link>
           <Link
-            href={`/products/${product.slug}`}
+            href={`/${product.slug}`}
             className="inline-flex items-center justify-center gap-1 rounded-xl border border-ink-200 bg-white px-3 py-2 text-xs font-bold text-ink-800 transition hover:border-brand-300 hover:text-brand-700"
           >
             View

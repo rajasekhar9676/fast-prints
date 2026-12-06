@@ -35,25 +35,26 @@ const DEPARTMENT_SHOWCASE = [
     name: "Calendars & Diaries",
     shortName: "Calendars & Diaries",
     slug: "calendars-diaries",
+    href: "/calendars-diaries",
     badge: "Sale of the Month",
     heroImage: "/images/banners/hero-calendars-hd.jpg",
     featured: [
       {
         name: "Desk Calendars",
         price: "From ₹180",
-        href: "/products/table-calendars",
+        href: "/table-calendars",
         image: "/images/products/table-calender.jpg",
       },
       {
         name: "Wall Calendars",
         price: "From ₹220",
-        href: "/products/wall-calendars",
+        href: "/wall-calendars",
         image: "/images/products/wall-calendars.jpg",
       },
       {
         name: "Diaries & Planners",
         price: "From ₹350",
-        href: "/products/diaries-planners",
+        href: "/diaries-planners",
         image: "/images/products/diary.jpg",
       },
     ],
@@ -63,25 +64,26 @@ const DEPARTMENT_SHOWCASE = [
     name: "Visiting Cards",
     shortName: "Visiting Cards",
     slug: "visiting-cards",
+    href: "/category/visiting-cards",
     badge: "Bestseller · 300GSM",
     heroImage: "/images/products/visiting-cards-studio-pro.jpg",
     featured: [
       {
         name: "300GSM Cards",
         price: "From ₹200",
-        href: "/products/visiting-cards",
+        href: "/visiting-cards",
         image: "/images/products/business-cards.png",
       },
       {
         name: "Texture Cards",
         price: "From ₹350",
-        href: "/products/texture-board-prints",
+        href: "/texture-board-prints",
         image: "/images/products/linen-texture-board.jpg",
       },
       {
         name: "13x19 Card Sheets",
         price: "From ₹45",
-        href: "/products/13x19-sheet-prints",
+        href: "/13x19-sheet-prints",
         image: "/images/products/sheet-prints-13x19-studio.jpg",
       },
     ],
@@ -91,25 +93,26 @@ const DEPARTMENT_SHOWCASE = [
     name: "Office Stationery",
     shortName: "Office Stationery",
     slug: "office-stationery",
+    href: "/office-stationery",
     badge: "Same-Day Available",
     heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
     featured: [
       {
-        name: "Office Stationery",
+        name: "Letterheads",
         price: "From ₹850",
-        href: "/products/letterheads",
+        href: "/letterheads",
         image: "/images/products/letterhead-stationery-desk-pro.jpg",
       },
       {
         name: "Bill Books & Registers",
         price: "From ₹280",
-        href: "/category/bill-books-registers",
+        href: "/bill-books-registers",
         image: "/images/products/bill-book-1-6-size.jpg",
       },
       {
         name: "Stamps & Seals",
         price: "From ₹180",
-        href: "/category/stamps",
+        href: "/stamps",
         image: "/images/products/self-ink-stamp-box.jpg",
       },
     ],
@@ -119,25 +122,26 @@ const DEPARTMENT_SHOWCASE = [
     name: "Flyers & Brochures",
     shortName: "Flyers & Brochures",
     slug: "flyers-brochures",
+    href: "/flyers-brochures",
     badge: "Fast Turnaround",
     heroImage: "/images/products/brochures-trifold-explore.jpg",
     featured: [
       {
         name: "Pamphlets / Flyers",
         price: "From ₹499",
-        href: "/products/pamphlets",
+        href: "/pamphlets",
         image: "/images/products/pamphlets-flyers-studio.jpg",
       },
       {
         name: "Tri-Fold Brochures",
         price: "From ₹999",
-        href: "/products/brochures",
+        href: "/brochures",
         image: "/images/products/brochures-trifold-explore.jpg",
       },
       {
         name: "Invitations",
         price: "From ₹249",
-        href: "/products/invitations",
+        href: "/invitations",
         image: "/images/products/invitation-cards-watercolor-pro.jpg",
       },
     ],
@@ -147,25 +151,26 @@ const DEPARTMENT_SHOWCASE = [
     name: "Stickers & Labels",
     shortName: "Stickers & Labels",
     slug: "stickers-labels",
+    href: "/stickers-labels",
     badge: "Die-Cut & Retail",
     heroImage: "/images/products/stickers-good-vibes-diecut.jpg",
     featured: [
       {
         name: "Die-Cut Stickers",
         price: "From ₹150",
-        href: "/products/normal-stickers",
+        href: "/normal-stickers",
         image: "/images/products/stickers-good-vibes-diecut.jpg",
       },
       {
         name: "Gold Foil Stickers",
         price: "From ₹250",
-        href: "/products/gold-stickers",
+        href: "/gold-stickers",
         image: "/images/products/gold-stickers-foil-sheet.jpg",
       },
       {
         name: "Barcode & MRP",
         price: "From ₹150",
-        href: "/products/barcode-stickers",
+        href: "/barcode-stickers",
         image: "/images/products/barcode-stickers-sheet.jpg",
       },
     ],
@@ -175,25 +180,26 @@ const DEPARTMENT_SHOWCASE = [
     name: "Banners & Signs",
     shortName: "Banners & Signs",
     slug: "banners-signages",
+    href: "/banners-signages",
     badge: "Banners · Standees · Boards",
     heroImage: "/images/products/banner-flex-billboard-pro.jpg",
     featured: [
       {
         name: "Banners & Standees",
         price: "From ₹1,100",
-        href: "/category/banners-standees",
+        href: "/banners-standees",
         image: "/images/products/rollup-standees-twin-pro.jpg",
       },
       {
         name: "Boards & Signs",
         price: "From ₹220",
-        href: "/category/boards-signs",
+        href: "/boards-signs",
         image: "/images/products/acrylic-led-signage-studio.jpg",
       },
       {
         name: "Personalised Gifts",
         price: "From ₹150",
-        href: "/category/personalised-gifts",
+        href: "/personalised-gifts",
         image: "/images/products/ceramic-mugs-pro.jpg",
       },
     ],
@@ -202,16 +208,16 @@ const DEPARTMENT_SHOWCASE = [
 
 const QUICK_CATEGORY_CHIPS = [
   { label: "Same-Day Delivery", href: "/same-day-delivery", highlight: true },
-  { label: "Calendars & Diaries · Sale", href: "/category/calendars-diaries", highlight: true },
-  { label: "Visiting Cards", href: "/category/visiting-cards" },
-  { label: "Office Stationery", href: "/category/office-stationery" },
-  { label: "Flyers & Brochures", href: "/category/flyers-brochures" },
-  { label: "Stickers & Labels", href: "/category/stickers-labels" },
-  { label: "Banners & Standees", href: "/category/banners-standees" },
-  { label: "Boards & Signs", href: "/category/boards-signs" },
-  { label: "Bill Books & Registers", href: "/category/bill-books-registers" },
-  { label: "Personalised Gifts", href: "/category/personalised-gifts" },
-  { label: "Stamps & Seals", href: "/category/stamps" },
+  { label: "Calendars & Diaries · Sale", href: "/calendars-diaries", highlight: true },
+  { label: "Visiting Cards", href: "/visiting-cards" },
+  { label: "Office Stationery", href: "/office-stationery" },
+  { label: "Flyers & Brochures", href: "/flyers-brochures" },
+  { label: "Stickers & Labels", href: "/stickers-labels" },
+  { label: "Banners & Standees", href: "/banners-standees" },
+  { label: "Boards & Signs", href: "/boards-signs" },
+  { label: "Bill Books & Registers", href: "/bill-books-registers" },
+  { label: "Personalised Gifts", href: "/personalised-gifts" },
+  { label: "Stamps & Seals", href: "/stamps" },
 ];
 
 const CUSTOMER_REVIEWS = [
@@ -349,10 +355,10 @@ export default async function Home() {
               <Link
                 key={chip.href}
                 href={chip.href}
-                className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                className={`inline-flex items-center rounded-full px-4 py-2 text-xs font-bold transition-all shadow-2xs ${
                   chip.highlight
-                    ? "border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
-                    : "border border-neutral-200 bg-white text-neutral-800 hover:border-amber-400 hover:bg-neutral-50"
+                    ? "border border-amber-400/50 bg-[#131110] text-amber-400 hover:bg-neutral-800"
+                    : "border border-neutral-200 bg-white text-neutral-800 hover:border-amber-400 hover:bg-amber-50/40"
                 }`}
               >
                 {chip.label}
@@ -362,7 +368,7 @@ export default async function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
             {DEPARTMENT_SHOWCASE.map((dept) => {
-              const targetHref = `/category/${dept.slug}`;
+              const targetHref = dept.href;
               return (
               <div
                 key={dept.id}
