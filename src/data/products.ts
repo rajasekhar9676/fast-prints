@@ -55,10 +55,10 @@ export const products: Product[] = [
     "description": "Modern die-cut rounded corner visiting cards printed on 350GSM heavy board. Resists dog-earing in wallets and stands out cleanly in single or double-sided color print with optional lamination.",
     "basePrice": 400,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/visiting-card-liceria-duo.jpg",
+    "image": "/images/products/rounded-visiting-cards-studio.jpg",
     "gallery": [
-      "/images/products/visiting-card-liceria-duo.jpg",
-      "/images/products/visiting-card-liceria-front-studio.jpg"
+      "/images/products/rounded-visiting-cards-studio.jpg",
+      "/images/products/rounded-visiting-cards-trio.jpg"
     ],
     "category": "business-essentials",
     "popular": true,
@@ -101,11 +101,11 @@ export const products: Product[] = [
     "description": "Luxury executive visiting cards crafted on Needle, Linen White, Linen Cream, and Linenweave/Canvas texture boards, plus dazzling Gold and Silver Metallic cardstocks.",
     "basePrice": 350,
     "turnaround": "24–48 hrs",
-    "image": "/images/products/visiting-card-vajrankh-studio.jpg",
+    "image": "/images/products/premium-visiting-cards-studio.jpg",
     "gallery": [
-      "/images/products/visiting-card-vajrankh-studio.jpg",
-      "/images/products/linen-texture-board.jpg",
-      "/images/products/board-350-gsm.jpg"
+      "/images/products/premium-visiting-cards-studio.jpg",
+      "/images/products/premium-visiting-cards-navy-linen.jpg",
+      "/images/products/premium-visiting-cards-editorial-gold.jpg"
     ],
     "category": "business-essentials",
     "popular": true,
