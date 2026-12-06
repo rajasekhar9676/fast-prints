@@ -234,18 +234,13 @@ export function CategoryNavStrip() {
                         })}
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between border-t border-ink-100 pt-2.5">
-                        <span className="text-[11px] font-medium text-ink-500">
-                          {master.productSlugs.length}{" "}
-                          {master.productSlugs.length === 1 ? "product" : "products"} in{" "}
-                          {master.shortName}
-                        </span>
+                      <div className="mt-3 flex items-center justify-end border-t border-ink-100 pt-2.5">
                         <Link
                           href={resolveCategoryHref(master.slug)}
                           onClick={() => setActiveDropdown(null)}
                           className="inline-flex items-center gap-1 text-[11.5px] font-bold text-brand-700 hover:text-ink-950 transition-colors"
                         >
-                          <span>View all</span>
+                          <span>View all {master.shortName}</span>
                           <ArrowRight className="h-3 w-3" />
                         </Link>
                       </div>
