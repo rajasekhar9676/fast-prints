@@ -484,7 +484,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "Customised photo & corporate gifts printed in Bengaluru: Framed photo prints, 11oz white ceramic & heat magic mugs, custom T-shirts & embroidered caps, sublimation cushions, satin keychains, mousepads, pens & pin badges.",
     badge: "Customised · Photo & Apparel",
     iconName: "Gift",
-    heroImage: "/images/products/ceramic-mugs-pro.jpg",
+    heroImage: "/images/products/custom-mug-birthday.jpg",
     accentBadgeColor: "bg-rose-500/15 text-rose-800 ring-rose-500/30",
     gradient: "from-rose-600 via-pink-600 to-zinc-900",
     subcategories: [

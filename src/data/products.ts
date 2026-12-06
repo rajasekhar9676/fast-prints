@@ -1973,9 +1973,10 @@ export const products: Product[] = [
     "description": "Microwave and dishwasher safe 11oz AAA grade ceramic mugs. Upload personal photos, corporate logos, or quotes. Magic mug reveals hidden photo when hot coffee/tea is poured in!",
     "basePrice": 180,
     "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/ceramic-mug.jpg",
+    "image": "/images/products/custom-mug-birthday.jpg",
     "gallery": [
-      "/images/products/ceramic-mug.jpg"
+      "/images/products/custom-mug-birthday.jpg",
+      "/images/products/custom-mug-couple.jpg"
     ],
     "category": "photo-gifts",
     "popular": true,

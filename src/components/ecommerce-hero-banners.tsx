@@ -87,7 +87,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "personalised-gifts",
     name: "Personalised Gifts",
     href: "/personalised-gifts",
-    image: "/images/products/ceramic-mugs-pro.jpg",
+    image: "/images/products/custom-mug-birthday.jpg",
   },
   {
     id: "stamps",

@@ -29,22 +29,6 @@ export const metadata: Metadata = {
   },
 };
 
-const QUICK_CATEGORY_CHIPS = [
-  { label: "Same-Day Delivery", href: "/same-day-delivery", highlight: true },
-  { label: "Calendars & Diaries · Sale", href: "/calendars-diaries", highlight: true },
-  { label: "Standard Visiting Cards", href: "/visiting-cards" },
-  { label: "Rounded Cards", href: "/rounded-visiting-cards" },
-  { label: "Premium Cards", href: "/premium-visiting-cards" },
-  { label: "Office Stationery", href: "/office-stationery" },
-  { label: "Flyers & Brochures", href: "/flyers-brochures" },
-  { label: "Stickers & Labels", href: "/stickers-labels" },
-  { label: "Banners & Standees", href: "/banners-standees" },
-  { label: "Boards & Signs", href: "/boards-signs" },
-  { label: "Bill Books & Registers", href: "/bill-books-registers" },
-  { label: "Personalised Gifts", href: "/personalised-gifts" },
-  { label: "Stamps & Seals", href: "/stamps" },
-];
-
 const GIFT_TILES = [
   {
     name: "Custom T-Shirts",
@@ -220,7 +204,7 @@ export default async function Home() {
               className="group relative lg:col-span-6 min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-3xl bg-[#141210]"
             >
               <Image
-                src="/images/products/ceramic-mug.jpg"
+                src="/images/products/custom-mug-birthday.jpg"
                 alt="Custom Ceramic and Magic Mugs"
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -366,23 +350,6 @@ export default async function Home() {
                   <p className="text-xs text-ink-500 truncate">{row.meta}</p>
                 </div>
                 <ArrowRight className="h-4 w-4 shrink-0 text-ink-400 transition-transform group-hover:translate-x-1 group-hover:text-brand-700" />
-              </Link>
-            ))}
-          </div>
-
-          {/* Quick Category Pills */}
-          <div className="flex flex-wrap gap-2">
-            {QUICK_CATEGORY_CHIPS.map((chip) => (
-              <Link
-                key={chip.href}
-                href={chip.href}
-                className={`inline-flex items-center rounded-full px-4 py-2 text-xs font-bold transition-all shadow-2xs ${
-                  chip.highlight
-                    ? "border border-amber-400/50 bg-[#131110] text-amber-400 hover:bg-neutral-800"
-                    : "border border-neutral-200 bg-white text-neutral-800 hover:border-amber-400 hover:bg-amber-50/40"
-                }`}
-              >
-                {chip.label}
               </Link>
             ))}
           </div>

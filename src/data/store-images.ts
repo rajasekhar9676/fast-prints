@@ -71,7 +71,7 @@ export const storeImages = {
   wallCalendarHanging: "/images/products/wall-calendars.jpg",
   diaryGoldLeaf: "/images/products/diary-executive-pro.jpg",
   printedPenExecutive: "/images/products/printed-pen.jpg",
-  ceramicMugColorWave: "/images/products/ceramic-mug.jpg",
+  ceramicMugColorWave: "/images/products/custom-mug-birthday.jpg",
   printedTshirtWhite: "/images/products/printed-t-shirt.jpg",
   printedCapNavy: "/images/products/printed-cap.jpg",
   photoFrame4x4: "/images/products/photo-frame-4-4.jpg",
