@@ -242,6 +242,14 @@ function renderCustomerAndBillingHtml(order: Order): string {
           <td style="padding:2px 0;color:#6b7280;font-weight:600;vertical-align:top;">Delivery Address:</td>
           <td style="padding:2px 0;">${escapeHtml(order.customer.address).replace(/\n/g, "<br/>")}</td>
         </tr>
+        ${
+          companyName
+            ? `<tr>
+                <td style="padding:2px 0;color:#6b7280;font-weight:600;vertical-align:top;">Company Name:</td>
+                <td style="padding:2px 0;font-weight:700;color:#111827;">${escapeHtml(companyName)}</td>
+              </tr>`
+            : ""
+        }
         <tr>
           <td style="padding:6px 0 2px 0;color:#6b7280;font-weight:600;vertical-align:top;border-top:1px dashed #e5e7eb;">GST Tax Invoice:</td>
           <td style="padding:6px 0 2px 0;border-top:1px dashed #e5e7eb;">
@@ -252,14 +260,6 @@ function renderCustomerAndBillingHtml(order: Order): string {
             }
           </td>
         </tr>
-        ${
-          wantsGstBill && companyName
-            ? `<tr>
-                <td style="padding:2px 0;color:#6b7280;font-weight:600;vertical-align:top;">Billing Company:</td>
-                <td style="padding:2px 0;font-weight:700;color:#111827;">${escapeHtml(companyName)}</td>
-              </tr>`
-            : ""
-        }
         ${
           wantsGstBill && gstNumber
             ? `<tr>

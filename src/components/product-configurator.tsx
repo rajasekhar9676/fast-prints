@@ -42,7 +42,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const [selectedSize, setSelectedSize] = useState(product.options.sizes[0] || "");
   const [wantsLamination, setWantsLamination] = useState(false);
   const [selectedFinish, setSelectedFinish] = useState(
-    hasOptionalLamination ? "No Lamination (Plain)" : product.options.finishes[0] || ""
+    hasOptionalLamination ? "No Lamination (Plain 350GSM)" : product.options.finishes[0] || ""
   );
   const [selectedUnits, setSelectedUnits] = useState(product.options.quantities[0] || 100);
   const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">("Single-Sided (S/S)");
@@ -55,11 +55,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const availableFinishes = useMemo(() => {
     if (hasOptionalLamination) {
       if (!wantsLamination) {
-        return ["No Lamination (Plain)"];
+        return ["No Lamination (Plain 350GSM)"];
       }
-      return product.slug === "rounded-visiting-cards"
-        ? ["Matt Lamination", "Glossy Lamination", "Velvet Touch Lamination"]
-        : ["Matt Lamination", "Glossy Lamination"];
+      return ["Matt Lamination (350GSM)", "Glossy Lamination (350GSM)"];
     }
     return product.options.finishes;
   }, [hasOptionalLamination, product.slug, product.options.finishes, wantsLamination]);
@@ -288,7 +286,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   }`}
                 >
                   <span className="block font-extrabold">No Lamination</span>
-                  <span className="text-[11px] font-medium text-ink-500">Plain 300GSM Board</span>
+                  <span className="text-[11px] font-medium text-ink-500">Plain 350GSM Board</span>
                 </button>
                 <button
                   type="button"
@@ -607,6 +605,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
             </div>
             <p className="text-[11px] text-ink-500 mt-1">
               ₹{priceDetails.unitPrice} per unit
+              {priceDetails.compareAtUnitPrice ? (
+                <span className="ml-1.5 text-ink-400 line-through">
+                  ₹{priceDetails.compareAtUnitPrice}
+                </span>
+              ) : null}
               {priceDetails.deliveryCharge > 0
                 ? ` · Print ${formatINR(priceDetails.totalWithGst)} + Bangalore Delivery ${formatINR(priceDetails.deliveryCharge)}`
                 : " · Ready for digital & offset production"}

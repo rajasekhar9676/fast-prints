@@ -5,14 +5,14 @@ export const products: Product[] = [
     "id": "dp-01",
     "slug": "visiting-cards",
     "name": "Standard Visiting Cards",
-    "shortDescription": "300GSM board · optional plain, glossy or matt lamination · standard 89x51mm cut.",
-    "description": "Classic standard corporate visiting cards printed on 300GSM thick board. Available in single-sided (S/S) or double-sided (D/S) with No Lamination or protective Glossy/Matt lamination. Standard 89mm x 51mm cut.",
-    "basePrice": 200,
+    "shortDescription": "350GSM heavy board · optional glossy or matt lamination · 500 & 1,000 pack options.",
+    "description": "Classic standard corporate visiting cards printed on heavy 350GSM board. Available in single-sided (S/S) or double-sided (D/S) with No Lamination or protective Glossy/Matt lamination. Standard 89mm x 51mm cut.",
+    "basePrice": 350,
     "turnaround": "24–48 hrs",
     "image": "/images/products/business-cards.png",
     "gallery": [
       "/images/products/business-cards.png",
-      "/images/products/300gsm-boards.jpg"
+      "/images/products/board-350-gsm.jpg"
     ],
     "category": "business-essentials",
     "popular": true,
@@ -21,9 +21,9 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 1895,
     "highlights": [
-      "300GSM Heavy Cardstock",
-      "Standard 89 x 51 mm Square Corners",
-      "No Lamination or Matt / Gloss Lamination",
+      "350GSM Heavy Cardstock",
+      "From ₹2/card (1,000 S/S) & ₹3/card (500 S/S)",
+      "Optional Glossy or Matt Lamination (₹4/card 500 D/S)",
       "Bangalore Delivery & BTM Store Pickup"
     ],
     "options": {
@@ -31,9 +31,9 @@ export const products: Product[] = [
         "Standard (89 x 51 mm)"
       ],
       "finishes": [
-        "No Lamination (Plain)",
-        "Matt Lamination",
-        "Glossy Lamination"
+        "No Lamination (Plain 350GSM)",
+        "Matt Lamination (350GSM)",
+        "Glossy Lamination (350GSM)"
       ],
       "quantities": [
         100,
@@ -51,9 +51,9 @@ export const products: Product[] = [
     "id": "dp-01b",
     "slug": "rounded-visiting-cards",
     "name": "Rounded Visiting Cards",
-    "shortDescription": "Die-cut smooth rounded corners · 300GSM heavy board · optional lamination.",
-    "description": "Modern die-cut rounded corner visiting cards printed on 300GSM board. Resists dog-earing in wallets and stands out cleanly in single or double-sided color print.",
-    "basePrice": 220,
+    "shortDescription": "Die-cut smooth rounded corners · 350GSM board · ₹2.5 S/S & ₹3.5 D/S for 1,000.",
+    "description": "Modern die-cut rounded corner visiting cards printed on 350GSM heavy board. Resists dog-earing in wallets and stands out cleanly in single or double-sided color print with optional lamination.",
+    "basePrice": 400,
     "turnaround": "24–48 hrs",
     "image": "/images/products/visiting-card-liceria-duo.jpg",
     "gallery": [
@@ -66,9 +66,9 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 640,
     "highlights": [
-      "Smooth Die-Cut Rounded Corners",
-      "300GSM Heavy Art Cardstock",
-      "Optional Matt, Glossy or Velvet Lamination",
+      "Smooth Die-Cut Rounded Corners (350GSM)",
+      "1,000 Qty: ₹2.5/card (S/S) · ₹3.5/card (D/S)",
+      "Optional Matt or Glossy Lamination",
       "Bangalore Delivery & BTM Store Pickup"
     ],
     "options": {
@@ -77,10 +77,9 @@ export const products: Product[] = [
         "Rounded Mini Square (55 x 55 mm)"
       ],
       "finishes": [
-        "No Lamination (Plain)",
-        "Matt Lamination",
-        "Glossy Lamination",
-        "Velvet Touch Lamination"
+        "No Lamination (Plain 350GSM)",
+        "Matt Lamination (350GSM)",
+        "Glossy Lamination (350GSM)"
       ],
       "quantities": [
         100,
@@ -98,8 +97,8 @@ export const products: Product[] = [
     "id": "dp-01c",
     "slug": "premium-visiting-cards",
     "name": "Premium Visiting Cards",
-    "shortDescription": "Textured Linen, Pearl Metallic, Velvet Touch & 350GSM executive visiting cards.",
-    "description": "Luxury executive visiting cards crafted on imported Italian Linen, Pearl Metallic, Kriss-Cross texture stocks, and soft-touch Velvet laminated 350GSM heavy board.",
+    "shortDescription": "Needle, Linen White/Cream, Linenweave/Canvas textures & Gold/Silver Metallic cards.",
+    "description": "Luxury executive visiting cards crafted on Needle, Linen White, Linen Cream, and Linenweave/Canvas texture boards, plus dazzling Gold and Silver Metallic cardstocks.",
     "basePrice": 350,
     "turnaround": "24–48 hrs",
     "image": "/images/products/visiting-card-vajrankh-studio.jpg",
@@ -114,9 +113,9 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 510,
     "highlights": [
-      "Italian Linen, Pearl Metallic & Velvet Touch Finishes",
-      "Heavy 350GSM Luxury Cardstock",
-      "Single-Sided (S/S) & Double-Sided (D/S)",
+      "Needle, Linen White, Linen Cream & Linenweave/Canvas",
+      "Texture: 100 from ₹3.5 S/S · ₹4 D/S | 1,000 from ₹2.5 S/S · ₹3.5 D/S",
+      "Gold & Silver Metallic: 100 from ₹4 S/S · ₹5 D/S | 1,000 from ₹3.5 S/S · ₹4.5 D/S",
       "Bangalore Delivery & BTM Store Pickup"
     ],
     "options": {
@@ -126,10 +125,12 @@ export const products: Product[] = [
         "Square (55 x 55 mm)"
       ],
       "finishes": [
-        "Velvet Touch Lamination",
-        "Classic Linen White Texture",
-        "HB Pearl White Metallic",
-        "Matt Lamination (350GSM)"
+        "Needle Texture Board",
+        "Linen White Texture Board",
+        "Linen Cream Texture Board",
+        "Linenweave / Canvas Texture Board",
+        "Gold Metallic Card",
+        "Silver Metallic Card"
       ],
       "quantities": [
         100,
@@ -186,9 +187,9 @@ export const products: Product[] = [
   {
     "id": "dp-03",
     "slug": "envelopes",
-    "name": "Envelopes (9.5 x 4.5 inch)",
-    "shortDescription": "9.5\" x 4.5\" commercial envelopes · 100gsm sunshine paper · digital & offset print.",
-    "description": "Standard business mailing envelopes with peel-and-seal adhesive flap. Custom printed with company logo, sender details, and brand accents.",
+    "name": "Envelopes (9\"×4\", 5\"×7\", A4 / 10\"×12\")",
+    "shortDescription": "Commercial & document envelopes in 9\"×4\", 9.5\"×4.5\", 5\"×7\", and A4 / 10\"×12\" sizes.",
+    "description": "Custom branded business mailing, invite, and document envelopes with peel-and-seal flap. Printed on 100GSM Sunshine or Bond paper across standard 9\"×4\", 5\"×7\", and A4 / 10\"×12\" formats.",
     "basePrice": 750,
     "turnaround": "24–48 hrs",
     "image": "/images/products/envelopes-window-commercial-pro.jpg",
@@ -198,13 +199,16 @@ export const products: Product[] = [
     ],
     "category": "packaging",
     "highlights": [
-      "9.5\" x 4.5\" Standard Size",
+      "Sizes: 9\"×4\", 9.5\"×4.5\", 5\"×7\", and A4 / 10\"×12\"",
       "Self-Adhesive Peel & Seal Strip",
-      "100GSM Sunshine Paper"
+      "100GSM Sunshine & Executive Bond Paper"
     ],
     "options": {
       "sizes": [
-        "9.5 x 4.5 inch (Commercial)"
+        "9\" x 4\" (Commercial)",
+        "9.5\" x 4.5\" (Standard Office)",
+        "5\" x 7\" (Compact / Invite)",
+        "A4 / 10\" x 12\" (Document Envelope)"
       ],
       "finishes": [
         "100GSM Sunshine Paper",
@@ -261,8 +265,8 @@ export const products: Product[] = [
     "id": "dp-05",
     "slug": "pamphlets",
     "name": "Pamphlets / Flyers",
-    "shortDescription": "A5 & A4 art paper flyers · 130gsm / 170gsm gloss or matt · single or double-sided.",
-    "description": "Vibrant marketing flyers and pamphlets for store launches, real estate promotions, and events. Printed on high-sheen 130GSM or 170GSM art paper with sharp text and bold photography.",
+    "shortDescription": "A5 & A4 art paper flyers · 100gsm / 130gsm gloss or matt · single or double-sided.",
+    "description": "Vibrant marketing flyers and pamphlets for store launches, real estate promotions, and events. Printed on 100GSM or 130GSM art paper in single-sided (S/S) or double-sided (D/S) across bulk 1,000–2,000+ runs.",
     "basePrice": 450,
     "turnaround": "24 hrs (Digital) / 3 Days (Offset)",
     "image": "/images/products/brochures-trifold-explore.jpg",
@@ -274,7 +278,7 @@ export const products: Product[] = [
     "bestseller": true,
     "highlights": [
       "A5 & A4 Standard Formats",
-      "130GSM / 170GSM Gloss Art Paper",
+      "100GSM, 130GSM & 170GSM Art Paper",
       "Single-sided (S/S) or Double-sided (D/S)"
     ],
     "options": {
@@ -284,6 +288,7 @@ export const products: Product[] = [
         "DL (99 x 210 mm)"
       ],
       "finishes": [
+        "100GSM Art Paper",
         "130GSM Gloss Art Paper",
         "170GSM Premium Art Paper"
       ],
@@ -299,9 +304,9 @@ export const products: Product[] = [
   {
     "id": "dp-06",
     "slug": "brochures",
-    "name": "Brochures",
-    "shortDescription": "Bi-fold & tri-fold brochures · 170gsm/250gsm art paper · gloss or matte lamination.",
-    "description": "Multi-panel brochures engineered for high sales conversions. Available in 4-panel bi-fold or 6-panel tri-fold on 170GSM or 250GSM art paper with optional protective lamination.",
+    "name": "Brochures & Booklets",
+    "shortDescription": "4, 8 & 12-page booklets, bi-fold & tri-fold brochures · A5 / A4 / A3 · 180GSM / 300GSM cover.",
+    "description": "Multi-panel brochures and stitched booklets engineered for high sales conversions. Choose 4, 8, or 12-page layouts in A5, A4, or A3 cover formats with 180GSM inner stock and 300GSM laminated covers.",
     "basePrice": 1500,
     "turnaround": "2–3 days",
     "image": "/images/products/brochures-trifold-explore.jpg",
@@ -312,25 +317,28 @@ export const products: Product[] = [
     "category": "marketing-materials",
     "popular": true,
     "highlights": [
-      "Bi-fold (4 Panels) & Tri-fold (6 Panels)",
-      "Machine Pre-Scored Crisp Folds",
-      "170GSM / 250GSM Art Paper"
+      "4, 8 & 12-Page Booklets + Bi-Fold & Tri-Fold",
+      "A5, A4 & A3 Cover Sizes",
+      "180GSM Inside Pages & 300GSM Cover Options"
     ],
     "options": {
       "sizes": [
-        "A4 Tri-Fold (6 Panels)",
-        "A4 Bi-Fold (A3 folded - 4 Panels)"
+        "A5 Size (Closed)",
+        "A4 Size (Closed)",
+        "A3 Cover / Bi-Fold",
+        "A4 Tri-Fold (6 Panels)"
       ],
       "finishes": [
-        "170GSM Art Paper (No Lamination)",
-        "250GSM Board with Matte Lamination",
-        "250GSM Board with Gloss Lamination"
+        "4 Pages · 180GSM Art Paper",
+        "8 Pages · 180GSM + 300GSM Cover",
+        "12 Pages · 180GSM + 300GSM Cover",
+        "250GSM Board with Matte / Gloss Lamination"
       ],
       "quantities": [
-        100,
-        250,
         500,
-        1000
+        1000,
+        2000,
+        4000
       ]
     }
   },
@@ -465,19 +473,23 @@ export const products: Product[] = [
     "options": {
       "sizes": [
         "A4 Size (Closed)",
-        "A5 Size (Closed)"
+        "A5 Size (Closed)",
+        "A3 Cover"
       ],
       "finishes": [
         "8 Pages (Cover + 4 Inner)",
+        "12 Pages (Cover + 8 Inner)",
         "16 Pages (Cover + 12 Inner)",
         "24 Pages (Cover + 20 Inner)",
         "32 Pages (Cover + 28 Inner)"
       ],
       "quantities": [
-        50,
         100,
         250,
-        500
+        500,
+        1000,
+        2000,
+        4000
       ]
     }
   },
@@ -631,9 +643,9 @@ export const products: Product[] = [
     "id": "st-01",
     "slug": "normal-stickers",
     "name": "Normal Paper Stickers",
-    "shortDescription": "Mirror coat paper sheet stickers · custom kiss-cut or die-cut shapes.",
-    "description": "Cost-effective, high-tack paper stickers on 13x19 inch mirror-coat sheets. Pre-cut for easy peeling into round, square, or custom contour shapes.",
-    "basePrice": 30,
+    "shortDescription": "Mirror coat paper stickers & labeling stickers in 1\"×1\" to 6\"×6\" custom cut shapes.",
+    "description": "Cost-effective, high-tack normal paper stickers with glossy or matte finish. Precision kiss-cut or die-cut in standard labeling sizes from 1\"×1\" up to 6\"×6\" for boxes, jars, pouches, and retail packaging.",
+    "basePrice": 200,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/stickers-good-vibes-diecut.jpg",
     "gallery": [
@@ -641,24 +653,31 @@ export const products: Product[] = [
     ],
     "category": "packaging",
     "highlights": [
-      "Mirror Coat High Gloss Paper",
-      "Precision Computer Kiss-Cutting",
+      "Mirror Coat High Gloss & Matte Paper",
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\"",
       "Strong permanent self-adhesive"
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet (Multiple labels per sheet)"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Glossy Mirror Coat",
+        "Glossy Mirror Coat Paper",
         "Matte Paper"
       ],
       "quantities": [
-        5,
-        10,
-        20,
-        50,
-        100
+        100,
+        250,
+        500,
+        1000,
+        2000,
+        5000
       ]
     }
   },
@@ -666,9 +685,9 @@ export const products: Product[] = [
     "id": "st-02",
     "slug": "barcode-stickers",
     "name": "Barcode Stickers",
-    "shortDescription": "High-contrast 1D & 2D QR code / Barcode labels for inventory & retail scanning.",
-    "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners.",
-    "basePrice": 25,
+    "shortDescription": "High-contrast 1D & 2D QR code / Barcode labels in 1\"×1\" to 6\"×6\" & retail sizes.",
+    "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners across standard retail and 1\"×1\"–6\"×6\" label formats.",
+    "basePrice": 200,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/barcode-stickers.jpg",
     "gallery": [
@@ -678,17 +697,20 @@ export const products: Product[] = [
     "highlights": [
       "100% Optical Scanner Scannable",
       "Sequential Barcode Serial Numbers supported",
-      "Smudge-proof thermal/digital print"
+      "Normal Paper & N.T. Poly Waterproof options"
     ],
     "options": {
       "sizes": [
         "50 x 25 mm Labels",
         "38 x 25 mm Labels",
-        "13 x 19 Sheet Format"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\""
       ],
       "finishes": [
-        "Semi-Gloss Paper",
-        "Water-Resistant Poly"
+        "Normal Paper Sticker",
+        "N.T. Water-Resistant Poly"
       ],
       "quantities": [
         100,
@@ -703,9 +725,9 @@ export const products: Product[] = [
     "id": "st-03",
     "slug": "mrp-labels",
     "name": "MRP Labels",
-    "shortDescription": "Retail package pricing stickers with MRP, Batch No., Mfg Date & Net Qty.",
-    "description": "Official retail MRP compliance labels for packaged goods, food containers, cosmetics, and garments. Pre-cut labels ready to peel and stick onto jars, boxes, and pouches.",
-    "basePrice": 25,
+    "shortDescription": "Retail package pricing stickers (Normal Sticker) with MRP, Batch No., Mfg Date & Net Qty.",
+    "description": "Official retail MRP compliance labels on high-tack Normal Sticker paper for packaged goods, food containers, cosmetics, and garments. Pre-cut from compact MRP tags up to 6\"×6\" product labels.",
+    "basePrice": 200,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/mrp-labels.jpg",
     "gallery": [
@@ -714,19 +736,23 @@ export const products: Product[] = [
     "category": "packaging",
     "highlights": [
       "Compliant with retail packaging laws",
-      "High-tack adhesive sticks to glass, plastic & cardboard",
-      "Pre-cut for quick assembly line application"
+      "High-tack Normal Sticker adhesive for glass, plastic & cartons",
+      "Pre-cut for fast assembly line application"
     ],
     "options": {
       "sizes": [
         "40 x 20 mm",
         "50 x 30 mm",
-        "13 x 19 Sheet (Custom Grid)"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\""
       ],
       "finishes": [
-        "Standard Mirror Coat",
-        "Removable Adhesive",
-        "Waterproof PVC"
+        "Normal Paper Sticker",
+        "Removable Adhesive Paper",
+        "N.T. Waterproof PVC"
       ],
       "quantities": [
         100,
@@ -740,10 +766,10 @@ export const products: Product[] = [
   {
     "id": "st-04",
     "slug": "non-tearable-stickers-pvc",
-    "name": "Non-Tearable Stickers (PVC)",
-    "shortDescription": "100% waterproof, oil-proof & tear-proof synthetic PVC vinyl stickers.",
-    "description": "Industrial grade non-tearable PVC vinyl stickers engineered for shampoo bottles, frozen foods, cosmetics, outdoor equipment, and vehicle branding. 100% water and grease proof.",
-    "basePrice": 55,
+    "name": "N.T. White PVC Stickers",
+    "shortDescription": "Non-Tearable (N.T.) 100% waterproof, oil-proof & tear-proof white PVC stickers.",
+    "description": "Industrial grade Non-Tearable (N.T.) White PVC stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Pre-cut across 1\"×1\" to 6\"×6\" labeling sizes.",
+    "basePrice": 300,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/non-tearable-pvc-stickers.jpg",
     "gallery": [
@@ -753,35 +779,41 @@ export const products: Product[] = [
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "100% Tear-Proof Synthetic Polymer",
-      "Waterproof & Freezer-Grade Adhesive",
-      "Indoor & Outdoor Durable"
+      "N.T. (Non-Tearable) 100% Synthetic White PVC",
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\"",
+      "Waterproof, Oil-Proof & Freezer-Grade Adhesive"
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet (Kiss-Cut)",
-        "Custom Individual Cut"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Gloss White PVC",
-        "Matte White PVC"
+        "N.T. Gloss White PVC",
+        "N.T. Matte White PVC"
       ],
       "quantities": [
-        5,
-        10,
-        20,
-        50,
-        100
+        100,
+        250,
+        500,
+        1000,
+        2000,
+        5000
       ]
     }
   },
   {
     "id": "st-05",
     "slug": "gold-stickers",
-    "name": "Gold Metallic Stickers",
-    "shortDescription": "Mirror reflective metallic gold stickers for luxury packaging & seal of quality.",
-    "description": "Reflective gold metallic stickers that give products an instant luxury appearance. Perfect for perfume bottles, premium confectionery, gift boxes, and wedding favors.",
-    "basePrice": 70,
+    "name": "N.T. Gold Metallic Stickers",
+    "shortDescription": "Non-Tearable (N.T.) reflective metallic gold stickers in 1\"×1\" to 6\"×6\" custom shapes.",
+    "description": "Waterproof Non-Tearable (N.T.) gold metallic stickers that give products an instant luxury appearance. Precision cut in 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", and 6\"×6\" sizes.",
+    "basePrice": 350,
     "turnaround": "Same-day / 24 hrs",
     "image": "/fastprintsweb_photos/golsstickersingle.png",
     "gallery": [
@@ -791,36 +823,40 @@ export const products: Product[] = [
     "category": "packaging",
     "popular": true,
     "highlights": [
-      "Mirror Gold Foil Metallic Surface",
+      "N.T. Non-Tearable Gold Metallic Film",
       "Water & Scratch Resistant",
-      "Round, Oval or Custom Contour Cut"
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet Format",
-        "2 inch Round Labels",
-        "1.5 inch Round Labels"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Mirror Shiny Gold",
-        "Brushed Matte Gold"
+        "N.T. Mirror Shiny Gold",
+        "N.T. Brushed Matte Gold"
       ],
       "quantities": [
-        5,
-        10,
-        20,
-        50,
-        100
+        100,
+        250,
+        500,
+        1000,
+        2000
       ]
     }
   },
   {
     "id": "st-06",
     "slug": "silver-stickers",
-    "name": "Silver Metallic Stickers",
-    "shortDescription": "Sleek mirror chrome silver metallic stickers for electronics & modern branding.",
-    "description": "Stunning chrome silver metallic stickers with ultra-smooth reflection. Widely used on electronic appliances, machinery rating plates, artisan goods, and luxury packaging.",
-    "basePrice": 70,
+    "name": "N.T. Silver Metallic Stickers",
+    "shortDescription": "Non-Tearable (N.T.) chrome silver metallic stickers in 1\"×1\" to 6\"×6\" custom sizes.",
+    "description": "Stunning Non-Tearable (N.T.) silver metallic stickers with ultra-smooth reflection. Widely used on electronics, appliances, artisan jars, and luxury packaging across 1\"×1\" to 6\"×6\" sizes.",
+    "basePrice": 350,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/silver-stickers.jpg",
     "gallery": [
@@ -828,36 +864,40 @@ export const products: Product[] = [
     ],
     "category": "packaging",
     "highlights": [
-      "Mirror Chrome Silver Reflective Sheen",
+      "N.T. Non-Tearable Chrome Silver Film",
       "High-Bond Synthetic Adhesive",
-      "Tear-Proof & Weather-Resistant"
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet Format",
-        "2 inch Round Labels",
-        "Custom Shape"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Mirror Shiny Silver",
-        "Brushed Matte Silver"
+        "N.T. Mirror Shiny Silver",
+        "N.T. Brushed Matte Silver"
       ],
       "quantities": [
-        5,
-        10,
-        20,
-        50,
-        100
+        100,
+        250,
+        500,
+        1000,
+        2000
       ]
     }
   },
   {
     "id": "st-07",
     "slug": "transparent-stickers",
-    "name": "Transparent Stickers",
-    "shortDescription": "Crystal clear transparent vinyl stickers with seamless see-through background.",
-    "description": "Invisible-edge transparent clear stickers that look directly printed onto glass jars, clear cosmetic bottles, plastic containers, and envelopes. Clean water-clear finish.",
-    "basePrice": 60,
+    "name": "N.T. Transparent Stickers",
+    "shortDescription": "Non-Tearable (N.T.) crystal clear transparent stickers in 1\"×1\" to 6\"×6\" labeling sizes.",
+    "description": "Invisible-edge Non-Tearable (N.T.) transparent clear stickers that look directly printed onto glass jars, cosmetic bottles, and plastic containers across 1\"×1\" to 6\"×6\" labeling sizes.",
+    "basePrice": 320,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/transparent-logo.jpg",
     "gallery": [
@@ -865,35 +905,40 @@ export const products: Product[] = [
     ],
     "category": "packaging",
     "highlights": [
-      "100% Optical Clarity Clear Vinyl",
+      "N.T. 100% Tear-Proof Clear Vinyl",
       "Seamless No-Label Look",
-      "Waterproof & Oil-Resistant"
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet Format",
-        "Custom Die-Cut Shape"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Clear Gloss Vinyl",
-        "Frosted Clear"
+        "N.T. Clear Gloss Vinyl",
+        "N.T. Frosted Clear"
       ],
       "quantities": [
-        5,
-        10,
-        20,
-        50,
-        100
+        100,
+        250,
+        500,
+        1000,
+        2000
       ]
     }
   },
   {
     "id": "bb-01",
     "slug": "bill-books",
-    "name": "Bill Books",
-    "shortDescription": "A5 & A4 size carbonless duplicate/triplicate bill books (White + Pink + Yellow).",
-    "description": "Customized business invoice and receipt bill books. Printed on carbonless NCR paper (White top + Pink duplicate + Yellow triplicate) with machine perforation and red sequential numbering.",
-    "basePrice": 180,
+    "name": "Bill Books & Receipt Books",
+    "shortDescription": "1/4, 1/8, A4 & A5 1+1 duplicate bill books & receipt books (10-book lots).",
+    "description": "Customized business invoice, cash memo, and receipt books. Printed on carbonless NCR paper (1+1 White + Pink duplicate or 1+2 triplicate) in 1/4, 1/8, A4, and A5 sizes with sequential numbering and perforation.",
+    "basePrice": 200,
     "turnaround": "2–3 days",
     "image": "/images/products/bill-book-1-6-size.jpg",
     "gallery": [
@@ -902,24 +947,23 @@ export const products: Product[] = [
     "category": "stationery",
     "bestseller": true,
     "highlights": [
-      "A5 & A4 Standard Sizes",
-      "1+1 Duplicate, 1+2 Triplicate, 1+3 Quadruplicate",
-      "Serial Numbering & Perforation included"
+      "1/4 Size, 1/8 Size, A4 & A5 Formats",
+      "1+1 Duplicate Sets (per 10 Books) & 1+2 Triplicate",
+      "Serial Numbering & Machine Perforation included"
     ],
     "options": {
       "sizes": [
-        "A5 Size (148 x 210 mm)",
+        "1/4 Size (Standard Bill Book)",
+        "1/8 Size (Compact Receipt / Cash Book)",
         "A4 Size (210 x 297 mm)",
-        "1/5th Size (Compact)",
-        "1/6th Size (Pocket)"
+        "A5 Size (148 x 210 mm)"
       ],
       "finishes": [
         "1+1 (Duplicate: White + Pink)",
         "1+2 (Triplicate: White + Pink + Yellow)",
-        "1+3 (Quadruplicate)"
+        "Single Copy (100 Leaves)"
       ],
       "quantities": [
-        5,
         10,
         20,
         50,
@@ -930,9 +974,9 @@ export const products: Product[] = [
   {
     "id": "bb-02",
     "slug": "voucher-books",
-    "name": "Voucher Books (A5 Size)",
-    "shortDescription": "Payment, petty cash, and debit/credit vouchers in A5 size with counterfoil.",
-    "description": "Accountant and administrative payment voucher books. Standard A5 size with perforated receipt tear-off and hardboard binding for daily office bookkeeping.",
+    "name": "Voucher & Receipt Books (A5 / 1/8)",
+    "shortDescription": "Payment, receipt, petty cash & debit/credit vouchers with single-copy or 1+1 sets.",
+    "description": "Accountant and administrative payment voucher and receipt books in A5 and 1/8 sizes. Available in single-copy (100 leaves) or 1+1 carbonless duplicate sets with counterfoil and hardboard binding.",
     "basePrice": 160,
     "turnaround": "2–3 days",
     "image": "/images/products/voucher-book-a5-size.jpg",
@@ -941,20 +985,20 @@ export const products: Product[] = [
     ],
     "category": "stationery",
     "highlights": [
-      "A5 Standard Format",
-      "50 or 100 Sets per Book",
-      "Pre-Printed Signature Fields"
+      "A5 & 1/8 Standard Formats",
+      "Single-Copy (100 Leaves) or 1+1 Duplicate (50 Sets)",
+      "Pre-Printed Signature & Receipt Fields"
     ],
     "options": {
       "sizes": [
-        "A5 Size (148 x 210 mm)"
+        "A5 Size (148 x 210 mm)",
+        "1/8 Size (Compact)"
       ],
       "finishes": [
-        "Single Sheet Book (100 leaves)",
+        "Single Copy Book (100 leaves)",
         "Duplicate 1+1 (50 sets)"
       ],
       "quantities": [
-        5,
         10,
         20,
         50
@@ -1772,9 +1816,9 @@ export const products: Product[] = [
     "id": "gm-01",
     "slug": "table-calendars",
     "name": "Tabletop Desk Calendars",
-    "shortDescription": "Custom 2027 tabletop tent & wire-o spiral desk calendars with company branding · 2 Days minimum.",
-    "description": "12-month desktop calendars customized with company logos, team photos, and brand milestones. Rigid 350GSM triangular tent stand with twin-loop wiro spiral binding.",
-    "basePrice": 150,
+    "shortDescription": "Custom A5 6-page & 12-page desk calendars · 300GSM (₹300 + ₹50 stand) & Texture Board (₹500+).",
+    "description": "Custom A5 tabletop desk calendars in 6-page or 12-page/leaf layouts. Choose crisp 300GSM Art Card with rigid stand (₹300 + ₹50 stand) or premium Texture Board editions (₹500 6-page / ₹500 + ₹200 12-page deluxe).",
+    "basePrice": 350,
     "turnaround": "2 Days minimum",
     "image": "/images/products/table-calender.jpg",
     "gallery": [
@@ -1785,19 +1829,21 @@ export const products: Product[] = [
     "bestseller": true,
     "badge": "New 2027",
     "highlights": [
-      "12 Months + Cover Sheet",
-      "Rigid Triangular Hardboard Stand",
-      "Twin-Loop Wiro Spiral Binding",
-      "Delivery Time: 2 Days Minimum"
+      "A5 Size (6-Page or 12-Page / Leaf Layouts)",
+      "300GSM Art Card + Rigid Stand (₹300 + ₹50 Stand)",
+      "Texture Board (₹500 6-Page / ₹700 12-Page Deluxe)",
+      "Twin-Loop Wiro Spiral Binding · 2 Days Minimum"
     ],
     "options": {
       "sizes": [
-        "8.5 x 5.5 inch (Standard Desk)",
-        "6 x 8 inch Portrait"
+        "A5 Size (6-Page / Leaf)",
+        "A5 Size (12-Page / Leaf)",
+        "8.5\" x 5.5\" Standard Desk"
       ],
       "finishes": [
-        "300GSM Art Paper with Wiro",
-        "Texture Paper Deluxe Edition"
+        "300GSM Art Paper + Rigid Stand",
+        "Texture Board (6-Page Deluxe)",
+        "Texture Board + Premium Stand (12-Page)"
       ],
       "quantities": [
         10,
@@ -1812,9 +1858,9 @@ export const products: Product[] = [
     "id": "gm-02",
     "slug": "wall-calendars",
     "name": "Wall Calendars",
-    "shortDescription": "Large format 2027 wall calendars · tin mounting or spiral wire hanger · 2 Days minimum.",
-    "description": "Single-sheet large format or 12-page monthly hanging wall calendars. Features company contact info, product photo grid, and clear daily date cells.",
-    "basePrice": 120,
+    "shortDescription": "12\"×18\" 1-Leaf (₹99), 18\"×24\" 1-Leaf (₹149) & 3\"×6\" (₹199) custom wall calendars.",
+    "description": "Custom hanging wall calendars in 12\"×18\" 1-leaf (₹99), 18\"×24\" 1-leaf (₹149), and 3\"×6\" (₹199) formats, with single-sided (S/S), multi-leaf, and premium texture board finishes.",
+    "basePrice": 99,
     "turnaround": "2 Days minimum",
     "image": "/images/products/wall-calendars.jpg",
     "gallery": [
@@ -1822,19 +1868,20 @@ export const products: Product[] = [
     ],
     "category": "stationery",
     "highlights": [
-      "12x18 inch & 17x22 inch",
-      "Top Metal Tin Rim or Spiral Wire Hanger",
-      "High-Visibility Large Date Digits"
+      "12\"×18\" 1-Leaf (₹99) · 18\"×24\" 1-Leaf (₹149) · 3\"×6\" (₹199)",
+      "Single-Leaf S/S & Multi-Leaf Layouts",
+      "300GSM Art Card, Texture Board & Metal Tin Rim Options"
     ],
     "options": {
       "sizes": [
-        "12 x 18 inch Single Sheet",
-        "12 x 18 inch (6 Sheets Double-Sided)",
-        "17 x 22 inch Jumbo"
+        "12\" x 18\" (1-Leaf · ₹99)",
+        "18\" x 24\" (1-Leaf · ₹149)",
+        "3\" x 6\" (₹199)",
+        "12\" x 18\" (Multi-Leaf 6 Sheets)"
       ],
       "finishes": [
-        "Metal Tin Rim Top",
-        "Spiral Hanger Binding"
+        "300GSM Art Card (S/S) · Metal Rim",
+        "Texture Board Deluxe · Spiral Hanger"
       ],
       "quantities": [
         25,

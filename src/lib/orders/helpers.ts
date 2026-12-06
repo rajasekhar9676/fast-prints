@@ -30,15 +30,19 @@ export function parseGstBillingFromNotes(notes?: string | null): {
   const remainingLines: string[] = [];
 
   for (const line of notes.split(/\r?\n/)) {
-    const match = line.match(
+    const gstMatch = line.match(
       /^\[GST Invoice\]:\s*Yes\s*\|\s*Company:\s*(.*?)\s*\|\s*GSTIN:\s*([A-Z0-9]*)\s*$/i,
     );
-    if (match) {
+    const companyMatch = line.match(/^\[Company Name\]:\s*(.+)$/i);
+    if (gstMatch) {
       wantsGstBill = true;
-      const parsedCompany = match[1]?.trim();
-      const parsedGst = match[2]?.trim().toUpperCase();
+      const parsedCompany = gstMatch[1]?.trim();
+      const parsedGst = gstMatch[2]?.trim().toUpperCase();
       if (parsedCompany && parsedCompany !== "N/A") companyName = parsedCompany;
       if (parsedGst) gstNumber = parsedGst;
+    } else if (companyMatch) {
+      const parsedCompany = companyMatch[1]?.trim();
+      if (parsedCompany && parsedCompany !== "N/A") companyName = companyMatch[1].trim();
     } else {
       remainingLines.push(line);
     }
@@ -76,9 +80,18 @@ export function buildPendingOrder(body: CreateOrderPayload, userId?: string): Or
   const wantsGstBill = Boolean(body.customer.wantsGstBill);
   const normalizedGst =
     wantsGstBill && body.customer.gstNumber ? normalizeGstNumber(body.customer.gstNumber) : undefined;
-  const companyName = wantsGstBill ? body.customer.companyName?.trim() || undefined : undefined;
+  const companyName = body.customer.companyName?.trim() || undefined;
+  const postcode = body.customer.postcode?.trim() || undefined;
+  const baseAddress = body.customer.address.trim();
+  const fullAddress =
+    postcode && !baseAddress.includes(postcode) ? `${baseAddress}\nPIN: ${postcode}` : baseAddress;
 
-  const gstNote = wantsGstBill && normalizedGst ? formatGstBillingNote(companyName, normalizedGst) : undefined;
+  const gstNote =
+    wantsGstBill && normalizedGst
+      ? formatGstBillingNote(companyName, normalizedGst)
+      : companyName
+        ? `[Company Name]: ${companyName}`
+        : undefined;
 
   // Compile artwork files into notes if available for legacy/external integrations
   const artworkNotes = items
@@ -101,11 +114,12 @@ export function buildPendingOrder(body: CreateOrderPayload, userId?: string): Or
       name: body.customer.name.trim(),
       email: body.customer.email.trim(),
       phone: body.customer.phone.trim(),
-      address: body.customer.address.trim(),
+      address: fullAddress,
+      ...(postcode ? { postcode } : {}),
+      ...(companyName ? { companyName } : {}),
       ...(wantsGstBill
         ? {
             wantsGstBill: true,
-            companyName,
             gstNumber: normalizedGst,
           }
         : {}),

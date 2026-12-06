@@ -125,7 +125,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     slug: "visiting-cards",
     tagline: "Standard, Rounded Corner & Premium Velvet/Textured Visiting Cards.",
     description:
-      "Shop Bangalore's bestselling visiting cards from BTM 2nd Stage. Choose 300GSM Standard Visiting Cards, Rounded Corner Cards, or Premium Velvet, Linen & Textured Cardstocks with Bangalore delivery.",
+      "Shop Bangalore's bestselling visiting cards from BTM 2nd Stage. Choose 350GSM Standard Visiting Cards, Rounded Corner Cards, or Premium Texture & Metallic Cardstocks with Bangalore delivery.",
     badge: "Bestseller · Bangalore Delivery",
     iconName: "CreditCard",
     heroImage: "/images/products/visiting-cards-studio-pro.jpg",
@@ -135,19 +135,19 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       {
         id: "standard-visiting-cards",
         name: "Standard Visiting Cards",
-        description: "300GSM Crisp Classic Cards · Optional Lamination · Single or Double Sided",
+        description: "350GSM Crisp Classic Cards · Optional Lamination · Single or Double Sided",
         href: "/visiting-cards",
       },
       {
         id: "rounded-visiting-cards",
         name: "Rounded Visiting Cards",
-        description: "300GSM Smooth Die-Cut Rounded Corners · Optional Lamination · Single or Double Sided",
+        description: "350GSM Smooth Die-Cut Rounded Corners · Optional Lamination · Single or Double Sided",
         href: "/rounded-visiting-cards",
       },
       {
         id: "premium-visiting-cards",
         name: "Premium Visiting Cards",
-        description: "350GSM–400GSM Velvet, Textured Linen, Metallic & Spot-Finish Cards",
+        description: "Needle, Linen White/Cream, Linenweave/Canvas & Gold/Silver Metallic Cards",
         href: "/premium-visiting-cards",
       },
     ],

@@ -254,7 +254,7 @@ export function ProductDetailView({ product }: { product: Product }) {
                     <span>
                       <strong>Stock &amp; Finish:</strong>{" "}
                       {product.slug === "visiting-cards" || product.slug === "rounded-visiting-cards"
-                        ? "No Lamination (Plain 300GSM Board) or With Lamination (Matt / Glossy)"
+                        ? "No Lamination (Plain 350GSM Board) or With Lamination (Matt / Glossy)"
                         : product.options.finishes.join(", ")}
                     </span>
                   </li>

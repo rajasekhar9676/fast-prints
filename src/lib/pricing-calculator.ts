@@ -38,6 +38,7 @@ export type ConfiguratorInput = {
 
 export function calculateConfiguratorPrice(input: ConfiguratorInput): {
   unitPrice: number;
+  compareAtUnitPrice?: number;
   subtotal: number;
   gstAmount: number;
   totalWithGst: number;
@@ -56,6 +57,7 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
 
 function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
   unitPrice: number;
+  compareAtUnitPrice?: number;
   subtotal: number;
   gstAmount: number;
   totalWithGst: number;
@@ -64,14 +66,13 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
   matchedRate?: RateItem;
 } {
   const { productSlug, selectedSize, selectedFinish, selectedUnits, quantity } = input;
-  const totalQty = selectedUnits * Math.max(1, quantity);
   const isDoubleSided =
     input.printSide === "Double-Sided (D/S)" ||
     selectedFinish.includes("D/S") ||
     selectedFinish.includes("Double") ||
     selectedSize.includes("Duplex");
 
-  // Visiting Cards specific logic (Standard, Rounded, Premium + Lamination + Bangalore delivery charge)
+  // Visiting Cards specific logic (Standard 350GSM, Rounded, Premium Textures & Gold/Silver Metallic)
   if (
     productSlug === "visiting-cards" ||
     productSlug === "rounded-visiting-cards" ||
@@ -79,23 +80,55 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
   ) {
     const finishLower = selectedFinish.toLowerCase();
     const isLaminated =
-      productSlug === "premium-visiting-cards" ||
-      (finishLower.includes("lamination") && !finishLower.includes("no lamination") && !finishLower.includes("non-laminated"));
-    const premiumAddon =
-      productSlug === "premium-visiting-cards" ? 1.5 : productSlug === "rounded-visiting-cards" ? 0.2 : 0;
+      finishLower.includes("lamination") &&
+      !finishLower.includes("no lamination") &&
+      !finishLower.includes("non-laminated");
 
-    let rate = 1.5;
-    if (isLaminated && selectedUnits >= 1000) {
-      rate = (isDoubleSided ? 2.0 : 1.5) + premiumAddon;
-    } else if (selectedUnits >= 1000) {
-      rate = (isDoubleSided ? 1.25 : 1.0) + premiumAddon;
-    } else if (selectedUnits >= 600) {
-      rate = (isDoubleSided ? 1.9 : 1.4) + (isLaminated ? 0.5 : 0) + premiumAddon;
-    } else if (selectedUnits >= 200) {
-      rate = (isDoubleSided ? 2.0 : 1.5) + (isLaminated ? 0.5 : 0) + premiumAddon;
+    let rate = 2.0;
+    let compareAtUnitPrice: number | undefined;
+
+    if (productSlug === "premium-visiting-cards") {
+      const isMetallic = finishLower.includes("gold") || finishLower.includes("silver");
+      if (isMetallic) {
+        if (selectedUnits >= 1000) rate = isDoubleSided ? 4.5 : 3.5;
+        else if (selectedUnits >= 500) rate = isDoubleSided ? 4.75 : 3.75;
+        else rate = isDoubleSided ? 5.0 : 4.0;
+
+        if (selectedUnits >= 200 && selectedUnits <= 500) {
+          compareAtUnitPrice = isDoubleSided ? 5.5 : 4.5;
+        }
+      } else {
+        // Texture boards: Needle, Linen White, Linen Cream, Linenweave / Canvas
+        if (selectedUnits >= 1000) rate = isDoubleSided ? 3.5 : 2.5;
+        else if (selectedUnits >= 500) rate = isDoubleSided ? 3.75 : 3.0;
+        else rate = isDoubleSided ? 4.0 : 3.5;
+
+        if (selectedUnits >= 200 && selectedUnits <= 500) {
+          compareAtUnitPrice = isDoubleSided ? 4.5 : 4.0;
+        }
+      }
+    } else if (productSlug === "rounded-visiting-cards") {
+      const lamAddon = isLaminated ? 0.5 : 0;
+      if (selectedUnits >= 1000) {
+        rate = (isDoubleSided ? 3.5 : 2.5) + lamAddon;
+      } else if (selectedUnits >= 500) {
+        rate = (isDoubleSided ? 4.0 : 3.25) + lamAddon;
+      } else {
+        rate = (isDoubleSided ? 4.5 : 3.75) + lamAddon;
+      }
     } else {
-      rate = (isDoubleSided ? 3.0 : 2.0) + (isLaminated ? 0.5 : 0) + premiumAddon;
+      // Standard / 350GSM visiting cards
+      if (isLaminated) {
+        if (selectedUnits >= 1000) rate = isDoubleSided ? 3.25 : 2.5;
+        else if (selectedUnits >= 500) rate = isDoubleSided ? 4.0 : 3.5;
+        else rate = isDoubleSided ? 4.5 : 4.0;
+      } else {
+        if (selectedUnits >= 1000) rate = isDoubleSided ? 2.75 : 2.0;
+        else if (selectedUnits >= 500) rate = isDoubleSided ? 3.5 : 3.0;
+        else rate = isDoubleSided ? 4.0 : 3.5;
+      }
     }
+
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     const totalWithGst = Math.round((subtotal + gstAmount) * 100) / 100;
@@ -103,6 +136,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       input.deliveryMode === "pickup" ? 0 : getVisitingCardsDeliveryCharge(selectedUnits) * Math.max(1, quantity);
     return {
       unitPrice: rate,
+      compareAtUnitPrice,
       subtotal,
       gstAmount,
       totalWithGst,
@@ -137,9 +171,8 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // 13x19 Sticker Sheets
+  // Stickers & Labels (1"x1" to 6"x6" & Barcode / MRP labels)
   if (
-    productSlug === "13x19-sticker-sheets" ||
     productSlug === "normal-stickers" ||
     productSlug === "barcode-stickers" ||
     productSlug === "mrp-labels" ||
@@ -148,28 +181,36 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     productSlug === "silver-stickers" ||
     productSlug === "transparent-stickers"
   ) {
-    let rate = 30;
-    const isNonTearableSticker = selectedFinish.toLowerCase().includes("non-tearable");
-    const isRoundCut = selectedFinish.toLowerCase().includes("round");
-    const isHalfCut = selectedFinish.toLowerCase().includes("half cut");
+    const finishLower = selectedFinish.toLowerCase();
+    const isMetallic =
+      productSlug === "gold-stickers" ||
+      productSlug === "silver-stickers" ||
+      finishLower.includes("gold") ||
+      finishLower.includes("silver");
+    const isNonTearable =
+      productSlug === "non-tearable-stickers-pvc" ||
+      productSlug === "transparent-stickers" ||
+      finishLower.includes("n.t.") ||
+      finishLower.includes("pvc") ||
+      finishLower.includes("non-tearable");
 
-    if (isRoundCut) {
-      rate = 50;
-    } else if (isHalfCut) {
-      rate = 20;
-    } else if (isNonTearableSticker) {
-      if (selectedUnits >= 21) rate = 30;
-      else if (selectedUnits >= 2) rate = 40;
-      else rate = 50;
-    } else {
-      // Normal sticker
-      if (selectedUnits >= 21) rate = 20;
-      else if (selectedUnits >= 2) rate = 30;
-      else rate = 50;
-    }
-    const subtotal = rate * selectedUnits * quantity;
+    let basePerLabel = 2.0;
+    if (selectedSize.includes('6"')) basePerLabel = 16;
+    else if (selectedSize.includes('5"')) basePerLabel = 12;
+    else if (selectedSize.includes('4"')) basePerLabel = 8;
+    else if (selectedSize.includes('2" x 3"')) basePerLabel = 4;
+    else if (selectedSize.includes('2" x 2"')) basePerLabel = 3;
+    else if (selectedSize.includes('1.5"')) basePerLabel = 2.25;
+    else basePerLabel = 1.75; // 1"x1", 50x25mm, 40x20mm, 38x25mm
+
+    const materialMultiplier = isMetallic ? 1.55 : isNonTearable ? 1.35 : 1.0;
+    const volumeDiscount =
+      selectedUnits >= 2000 ? 0.65 : selectedUnits >= 1000 ? 0.75 : selectedUnits >= 500 ? 0.85 : 1.0;
+
+    const rate = Math.round(basePerLabel * materialMultiplier * volumeDiscount * 100) / 100;
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
   // ID Cards (PVC) — separated pricing
@@ -294,20 +335,26 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Single Color Bill Books
+  // Bill Books, Receipt Books, Vouchers, Delivery Challans & Registers
   if (
     productSlug === "single-color-bill-books" ||
     productSlug === "bill-books" ||
     productSlug === "voucher-books" ||
-    productSlug === "delivery-challans" ||
+    productSlug === "delivery-challan-books" ||
     productSlug === "register-books"
   ) {
     let rate = 200;
     if (selectedSize.includes("A4")) rate = 350;
+    else if (selectedSize.includes("1/4")) rate = 260;
     else if (selectedSize.includes("A5")) rate = 200;
+    else if (selectedSize.includes("1/8")) rate = 160;
     else if (selectedSize.includes("1/5th")) rate = 300;
     else if (selectedSize.includes("1/6th")) rate = 280;
     else if (selectedSize.includes("1/16th")) rate = 120;
+
+    if (selectedFinish.includes("1+2")) rate += 60;
+    else if (selectedFinish.toLowerCase().includes("single")) rate = Math.max(120, rate - 30);
+
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
@@ -379,9 +426,52 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Calendars & Diaries
-  if (productSlug === "table-calendars" || productSlug === "wall-calendars" || productSlug === "diaries-planners") {
-    const base = input.basePrice && input.basePrice > 0 ? input.basePrice : 150;
+  // Table Calendars (A5 6-Page / 12-Page + 300GSM / Texture Board)
+  if (productSlug === "table-calendars") {
+    const finishLower = selectedFinish.toLowerCase();
+    const isTexture = finishLower.includes("texture");
+    const is12Page = selectedSize.includes("12-Page") || finishLower.includes("12-page");
+
+    let rate = 350; // 300GSM ₹300 + ₹50 stand
+    if (isTexture && is12Page) {
+      rate = 700; // ₹500 + ₹200
+    } else if (isTexture) {
+      rate = 500; // Texture board 6-page
+    } else if (is12Page) {
+      rate = 500; // 300GSM 12-page + stand
+    }
+
+    if (selectedUnits >= 100) rate = Math.round(rate * 0.85);
+    else if (selectedUnits >= 50) rate = Math.round(rate * 0.9);
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // Wall Calendars (12x18 1-leaf ₹99, 18x24 1-leaf ₹149, 3x6 / Multi-leaf ₹199)
+  if (productSlug === "wall-calendars") {
+    const finishLower = selectedFinish.toLowerCase();
+    const isTexture = finishLower.includes("texture");
+    let rate = 99;
+    if (selectedSize.includes('3" x 6"') || selectedSize.includes("Multi-Leaf") || selectedSize.includes("6 Sheets")) {
+      rate = 199;
+    } else if (selectedSize.includes('18" x 24"')) {
+      rate = 149;
+    } else {
+      rate = 99;
+    }
+    if (isTexture) rate += 25;
+
+    if (selectedUnits >= 100) rate = Math.round(rate * 0.85);
+    else if (selectedUnits >= 50) rate = Math.round(rate * 0.9);
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // Diaries & Planners
+  if (productSlug === "diaries-planners") {
+    const base = input.basePrice && input.basePrice > 0 ? input.basePrice : 280;
     let rate = base;
     if (selectedUnits >= 100) rate = Math.round(base * 0.85);
     else if (selectedUnits >= 50) rate = Math.round(base * 0.9);

@@ -71,15 +71,17 @@ export default function CheckoutPage() {
     setSubmitting(true);
 
     const form = new FormData(event.currentTarget);
+    const postcode = String(form.get("postcode") ?? "").trim();
     const customer = {
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
       phone: String(form.get("phone") ?? ""),
       address: String(form.get("address") ?? ""),
+      postcode: postcode || undefined,
+      companyName: companyName.trim() || undefined,
       wantsGstBill,
       ...(wantsGstBill
         ? {
-            companyName: companyName.trim() || undefined,
             gstNumber: normalizedGst,
           }
         : {}),
@@ -244,24 +246,46 @@ export default function CheckoutPage() {
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <section className="panel-light p-6 md:p-8">
           <form className="space-y-4" onSubmit={onSubmit}>
-            <input required name="name" placeholder="Full name" defaultValue={user?.name ?? ""} className={inputClass} />
-            <input
-              required
-              name="email"
-              placeholder="Email address"
-              type="email"
-              defaultValue={user?.email ?? ""}
-              readOnly={!!user}
-              className={`${inputClass}${user ? " bg-ink-50 text-ink-600" : ""}`}
-            />
-            <input required name="phone" placeholder="Phone number" defaultValue={user?.phone ?? ""} className={inputClass} />
-            <textarea
-              required
-              name="address"
-              placeholder="Delivery address"
-              defaultValue={user?.address ?? ""}
-              className={`${inputClass} h-28`}
-            />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <input required name="name" placeholder="Full name *" defaultValue={user?.name ?? ""} className={inputClass} />
+              <input
+                name="companyName"
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
+                placeholder="Company Name (Optional)"
+                className={inputClass}
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <input
+                required
+                name="email"
+                placeholder="Email address *"
+                type="email"
+                defaultValue={user?.email ?? ""}
+                readOnly={!!user}
+                className={`${inputClass}${user ? " bg-ink-50 text-ink-600" : ""}`}
+              />
+              <input required name="phone" placeholder="Phone number *" defaultValue={user?.phone ?? ""} className={inputClass} />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-[1fr_180px]">
+              <textarea
+                required
+                name="address"
+                placeholder="Delivery address (Street, Area, Landmark) *"
+                defaultValue={user?.address ?? ""}
+                className={`${inputClass} h-24`}
+              />
+              <input
+                required
+                name="postcode"
+                maxLength={10}
+                placeholder="Postcode / PIN *"
+                className={`${inputClass} h-fit`}
+              />
+            </div>
 
             {/* GST Billing Option */}
             <div className="rounded-xl border border-ink-200 bg-ink-50/60 p-4 space-y-3">
@@ -300,26 +324,17 @@ export default function CheckoutPage() {
               </div>
 
               {wantsGstBill ? (
-                <div className="grid gap-3 pt-1 sm:grid-cols-2">
+                <div className="pt-1">
                   <input
-                    name="companyName"
-                    value={companyName}
-                    onChange={(e) => setCompanyName(e.target.value)}
-                    placeholder="Business / Billing Name (optional)"
-                    className={inputClass}
+                    required
+                    name="gstNumber"
+                    value={gstNumber}
+                    onChange={(e) => setGstNumber(e.target.value.toUpperCase())}
+                    maxLength={15}
+                    placeholder="GSTIN * (e.g. 29AABCF1234F1Z5)"
+                    className={`${inputClass} font-mono uppercase`}
                   />
-                  <div>
-                    <input
-                      required
-                      name="gstNumber"
-                      value={gstNumber}
-                      onChange={(e) => setGstNumber(e.target.value.toUpperCase())}
-                      maxLength={15}
-                      placeholder="GSTIN * (e.g. 29AABCF1234F1Z5)"
-                      className={`${inputClass} font-mono uppercase`}
-                    />
-                    <p className="mt-1 text-[11px] text-ink-500">15-character GST number (e.g. 29AABCF1234F1Z5)</p>
-                  </div>
+                  <p className="mt-1 text-[11px] text-ink-500">15-character GST number (e.g. 29AABCF1234F1Z5)</p>
                 </div>
               ) : null}
             </div>

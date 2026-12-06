@@ -40,6 +40,7 @@ export type Order = {
     email: string;
     phone: string;
     address: string;
+    postcode?: string;
     wantsGstBill?: boolean;
     companyName?: string;
     gstNumber?: string;

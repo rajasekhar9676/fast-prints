@@ -39,10 +39,10 @@ export function buildOwnerCustomerReplyMessage(order: Order) {
 
 export function buildOwnerNewOrderAlert(order: Order) {
   const items = order.items.map((item) => `• ${item.productName} × ${item.quantity}`).join("\n");
+  const companyLine = order.customer.companyName ? `Company: ${order.customer.companyName}` : null;
   const gstLines = order.customer.wantsGstBill
     ? [
         `GST Bill: Yes`,
-        order.customer.companyName ? `Company: ${order.customer.companyName}` : null,
         order.customer.gstNumber ? `GSTIN: ${order.customer.gstNumber}` : null,
       ].filter((line): line is string => Boolean(line))
     : [];
@@ -50,6 +50,7 @@ export function buildOwnerNewOrderAlert(order: Order) {
   return [
     `*New paid order ${order.orderNumber}*`,
     `Customer: ${order.customer.name}`,
+    ...(companyLine ? [companyLine] : []),
     `Phone: ${order.customer.phone}`,
     `Email: ${order.customer.email}`,
     ...gstLines,
