@@ -1,8 +1,8 @@
 import { EcommerceHeroBanners } from "@/components/ecommerce-hero-banners";
 import { HomeFaq } from "@/components/home-faq";
-import { ProductCard } from "@/components/product-card";
+import { Press3dShowcase } from "@/components/press-3d-showcase";
 import { ShopByNeedRail } from "@/components/shop-by-need-rail";
-import { getHomepageContent, getProducts } from "@/lib/cms/queries";
+import { getHomepageContent } from "@/lib/cms/queries";
 import { buildFaqJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -10,7 +10,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
-  Clock,
+  Gift,
   MapPin,
   Printer,
   ShieldCheck,
@@ -23,193 +23,18 @@ export const metadata: Metadata = {
   title:
     "Best Print Shop in BTM Layout, Bangalore | Visiting Cards, Lanyards, Stickers & Banners",
   description:
-    "Fast Prints is a top-rated digital & offset print shop in BTM 2nd Stage, Bengaluru (opp. Metro Pillar 154). Order 300GSM visiting cards, stickers, roll-up standees, PVC ID cards, 20mm lanyards, holders, invitations, calendars, diaries, t-shirts & flex banners with same-day pickup or Bangalore delivery.",
+    "Fast Prints is a top-rated digital & offset print shop in BTM 2nd Stage, Bengaluru (opp. Metro Pillar 154). Order 350GSM visiting cards, rounded cards, stickers, roll-up standees, PVC ID cards, 20mm lanyards, invitations, calendars, diaries, personalised gifts & flex banners with same-day pickup or Bangalore delivery.",
   alternates: {
     canonical: "/",
   },
 };
 
-const DEPARTMENT_SHOWCASE = [
-  {
-    id: "calendars-diaries",
-    name: "Calendars & Diaries",
-    shortName: "Calendars & Diaries",
-    slug: "calendars-diaries",
-    href: "/calendars-diaries",
-    badge: "Sale of the Month",
-    heroImage: "/images/banners/hero-calendars-hd.jpg",
-    featured: [
-      {
-        name: "Desk Calendars",
-        price: "From ₹180",
-        href: "/table-calendars",
-        image: "/images/products/table-calender.jpg",
-      },
-      {
-        name: "Wall Calendars",
-        price: "From ₹220",
-        href: "/wall-calendars",
-        image: "/images/products/wall-calendars.jpg",
-      },
-      {
-        name: "Diaries & Planners",
-        price: "From ₹350",
-        href: "/diaries-planners",
-        image: "/images/products/diary.jpg",
-      },
-    ],
-  },
-  {
-    id: "visiting-cards",
-    name: "Visiting Cards",
-    shortName: "Visiting Cards",
-    slug: "visiting-cards",
-    href: "/category/visiting-cards",
-    badge: "Standard · Rounded · Premium",
-    heroImage: "/images/products/premium-visiting-cards-studio.jpg",
-    featured: [
-      {
-        name: "Standard Cards",
-        price: "From ₹350",
-        href: "/visiting-cards",
-        image: "/images/products/business-cards.png",
-      },
-      {
-        name: "Rounded Cards",
-        price: "From ₹400",
-        href: "/rounded-visiting-cards",
-        image: "/images/products/rounded-visiting-cards-studio.jpg",
-      },
-      {
-        name: "Premium Cards",
-        price: "From ₹350",
-        href: "/premium-visiting-cards",
-        image: "/images/products/premium-visiting-cards-studio.jpg",
-      },
-    ],
-  },
-  {
-    id: "office-stationery",
-    name: "Office Stationery",
-    shortName: "Office Stationery",
-    slug: "office-stationery",
-    href: "/office-stationery",
-    badge: "Same-Day Available",
-    heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
-    featured: [
-      {
-        name: "Letterheads",
-        price: "From ₹850",
-        href: "/letterheads",
-        image: "/images/products/letterhead-stationery-desk-pro.jpg",
-      },
-      {
-        name: "Bill Books & Registers",
-        price: "From ₹280",
-        href: "/bill-books-registers",
-        image: "/images/products/bill-book-1-6-size.jpg",
-      },
-      {
-        name: "Stamps & Seals",
-        price: "From ₹180",
-        href: "/stamps",
-        image: "/images/products/self-ink-stamp-box.jpg",
-      },
-    ],
-  },
-  {
-    id: "flyers-brochures",
-    name: "Flyers & Brochures",
-    shortName: "Flyers & Brochures",
-    slug: "flyers-brochures",
-    href: "/flyers-brochures",
-    badge: "Fast Turnaround",
-    heroImage: "/images/products/brochures-trifold-explore.jpg",
-    featured: [
-      {
-        name: "Pamphlets / Flyers",
-        price: "From ₹499",
-        href: "/pamphlets",
-        image: "/images/products/pamphlets-flyers-studio.jpg",
-      },
-      {
-        name: "Tri-Fold Brochures",
-        price: "From ₹999",
-        href: "/brochures",
-        image: "/images/products/brochures-trifold-explore.jpg",
-      },
-      {
-        name: "Invitations",
-        price: "From ₹249",
-        href: "/invitations",
-        image: "/images/products/invitation-cards-watercolor-pro.jpg",
-      },
-    ],
-  },
-  {
-    id: "stickers-labels",
-    name: "Stickers & Labels",
-    shortName: "Stickers & Labels",
-    slug: "stickers-labels",
-    href: "/stickers-labels",
-    badge: "Die-Cut & Retail",
-    heroImage: "/images/products/stickers-good-vibes-diecut.jpg",
-    featured: [
-      {
-        name: "Die-Cut Stickers",
-        price: "From ₹150",
-        href: "/normal-stickers",
-        image: "/images/products/stickers-good-vibes-diecut.jpg",
-      },
-      {
-        name: "Gold Foil Stickers",
-        price: "From ₹250",
-        href: "/gold-stickers",
-        image: "/images/products/gold-stickers-foil-sheet.jpg",
-      },
-      {
-        name: "Barcode & MRP",
-        price: "From ₹150",
-        href: "/barcode-stickers",
-        image: "/images/products/barcode-stickers-sheet.jpg",
-      },
-    ],
-  },
-  {
-    id: "banners-signages",
-    name: "Banners & Signs",
-    shortName: "Banners & Signs",
-    slug: "banners-signages",
-    href: "/banners-signages",
-    badge: "Banners · Standees · Boards",
-    heroImage: "/images/products/banner-flex-billboard-pro.jpg",
-    featured: [
-      {
-        name: "Banners & Standees",
-        price: "From ₹1,100",
-        href: "/banners-standees",
-        image: "/images/products/rollup-standees-twin-pro.jpg",
-      },
-      {
-        name: "Boards & Signs",
-        price: "From ₹220",
-        href: "/boards-signs",
-        image: "/images/products/sun-board.jpg",
-      },
-      {
-        name: "Personalised Gifts",
-        price: "From ₹150",
-        href: "/personalised-gifts",
-        image: "/images/products/ceramic-mugs-pro.jpg",
-      },
-    ],
-  },
-];
-
 const QUICK_CATEGORY_CHIPS = [
   { label: "Same-Day Delivery", href: "/same-day-delivery", highlight: true },
   { label: "Calendars & Diaries · Sale", href: "/calendars-diaries", highlight: true },
-  { label: "Visiting Cards", href: "/visiting-cards" },
+  { label: "Standard Visiting Cards", href: "/visiting-cards" },
+  { label: "Rounded Cards", href: "/rounded-visiting-cards" },
+  { label: "Premium Cards", href: "/premium-visiting-cards" },
   { label: "Office Stationery", href: "/office-stationery" },
   { label: "Flyers & Brochures", href: "/flyers-brochures" },
   { label: "Stickers & Labels", href: "/stickers-labels" },
@@ -218,6 +43,95 @@ const QUICK_CATEGORY_CHIPS = [
   { label: "Bill Books & Registers", href: "/bill-books-registers" },
   { label: "Personalised Gifts", href: "/personalised-gifts" },
   { label: "Stamps & Seals", href: "/stamps" },
+];
+
+const GIFT_TILES = [
+  {
+    name: "Custom T-Shirts",
+    tag: "Cotton & Polo · Events",
+    price: "From ₹250",
+    href: "/tshirt-printing",
+    image: "/images/products/printed-t-shirt.jpg",
+  },
+  {
+    name: "Printed Caps",
+    tag: "Corporate & Promotions",
+    price: "From ₹180",
+    href: "/cap-printing",
+    image: "/images/products/printed-cap.jpg",
+  },
+  {
+    name: "Photo Cushions",
+    tag: "Full-Color Pillow Print",
+    price: "From ₹350",
+    href: "/pillow-print",
+    image: "/images/products/printed-pillow.jpg",
+  },
+  {
+    name: "Mouse Pads & Gifts",
+    tag: "Desk & Keychain Merch",
+    price: "From ₹150",
+    href: "/mouse-pad-print",
+    image: "/images/products/printed-mouse-pad.jpg",
+  },
+];
+
+const DEPARTMENT_RUNWAY = [
+  {
+    name: "Visiting Cards Studio",
+    subtitle: "Standard 350GSM · Smooth Rounded · Needle, Linen & Gold/Silver Metallic",
+    href: "/category/visiting-cards",
+    badge: "Bestseller",
+    image: "/images/products/premium-visiting-cards-studio.jpg",
+  },
+  {
+    name: "Stationery, Bills & Stamps",
+    subtitle: "Letterheads, 9×4 & A4 Envelopes, 1/4 & 1/8 Bill Books, IDs & Seals",
+    href: "/office-stationery",
+    badge: "Same-Day",
+    image: "/images/products/letterhead-stationery-desk-pro.jpg",
+  },
+  {
+    name: "N.T. Stickers & Brochures",
+    subtitle: "White PVC, Transparent, Gold/Silver N.T. Labels (1×1 to 6×6) & Booklets",
+    href: "/stickers-labels",
+    badge: "Precision Cut",
+    image: "/images/products/non-tearable-pvc-stickers.jpg",
+  },
+  {
+    name: "Banners, Standees & Boards",
+    subtitle: "Flex Banners, 6×3ft Roll-Up Standees, Sunboards & 2D/3D Illuminated Signs",
+    href: "/banners-signages",
+    badge: "Large Format",
+    image: "/images/products/rollup-standees-twin-pro.jpg",
+  },
+];
+
+const FEATURED_HIGHLIGHT_ROWS = [
+  {
+    title: "Rounded Corner Visiting Cards",
+    meta: "350GSM Die-Cut Smooth Corners · Matt, Glossy or Plain · ₹2.5 S/S (1,000)",
+    href: "/rounded-visiting-cards",
+    image: "/images/products/rounded-visiting-cards-studio.jpg",
+  },
+  {
+    title: "Premium Texture & Metallic Cards",
+    meta: "Needle, Linen White/Cream, Canvas & Gold/Silver Foil Cards",
+    href: "/premium-visiting-cards",
+    image: "/images/products/premium-visiting-cards-navy-linen.jpg",
+  },
+  {
+    title: "2027 Desk & Wall Calendars",
+    meta: "A5 6/12-Page Table Calendars & 12×18 / 18×24 Wall Calendars · Sale of the Month",
+    href: "/calendars-diaries",
+    image: "/images/products/table-calender.jpg",
+  },
+  {
+    title: "Photo Frames & Corporate Merch",
+    meta: "Custom Framing, Satin Keychains, Diaries & Branded Pens",
+    href: "/photo-frames",
+    image: "/images/products/photo-frames.jpg",
+  },
 ];
 
 const CUSTOMER_REVIEWS = [
@@ -239,26 +153,7 @@ const CUSTOMER_REVIEWS = [
 ];
 
 export default async function Home() {
-  const [products, homepage] = await Promise.all([
-    getProducts(),
-    getHomepageContent(),
-  ]);
-
-  // Fast Prints customer favorite products
-  const popularSlugs = [
-    "visiting-cards",
-    "flex-banners",
-    "rollup-standees",
-    "id-cards-pvc",
-    "lanyard-tags",
-    "rubber-stamps",
-    "self-inking-seals",
-    "gold-stickers",
-  ];
-
-  const popularProducts = popularSlugs
-    .map((slug) => products.find((p) => p.slug === slug))
-    .filter(Boolean) as typeof products;
+  const homepage = await getHomepageContent();
 
   const localFaqs = [
     ...(homepage.faqs || []),
@@ -279,66 +174,129 @@ export default async function Home() {
   const faqJsonLd = buildFaqJsonLd(localFaqs);
 
   return (
-    <div className="w-full bg-white space-y-10 sm:space-y-16 md:space-y-20 pb-16 sm:pb-20 overflow-x-hidden">
+    <div className="w-full bg-white space-y-12 sm:space-y-16 md:space-y-20 pb-16 sm:pb-20 overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      {/* 1. Fast Prints Polished Hero Stage + 3-Card Seasonal Feature + Category Carousel */}
+
+      {/* 1. Hero Showcase */}
       <EcommerceHeroBanners />
 
-      {/* 2. Shop By Business Need (User's Popular Luxury Dark Cards Rail) */}
+      {/* 2. Shop By Business Need (Luxury Dark Cards Rail) */}
       <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
         <ShopByNeedRail needs={homepage.shopNeeds} />
       </div>
 
-      {/* 3. Customer Favorites / Our Most Popular Products */}
+      {/* 3. Personalised Gifts & Custom Merchandise — Clean Editorial Bento Showcase */}
       <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
         <section>
-          <div className="mb-5 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 border-b border-neutral-200/80 pb-3 sm:pb-4">
+          <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-ink-200/80 pb-4">
             <div>
               <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Customer Favorites</span>
+                <Gift className="h-3.5 w-3.5" aria-hidden />
+                <span>Customised Keepsakes &amp; Corporate Merch</span>
               </div>
-              <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl md:text-3xl font-extrabold text-[#131110] tracking-tight">
-                Our Most Popular Products
+              <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-extrabold text-[#131110] tracking-tight">
+                Personalised Gifts Studio
               </h2>
-              <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-neutral-500">
-                Explore the daily printing essentials businesses and creators rely on every day.
+              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
+                Custom printed ceramic &amp; magic mugs, photo frames, corporate t-shirts, caps, cushions, and desk accessories.
               </p>
             </div>
             <Link
-              href="/products"
+              href="/personalised-gifts"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#131110] hover:text-amber-600 transition-colors shrink-0"
             >
-              <span>Explore all</span>
-              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <span>Shop Personalised Gifts</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-            {popularProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+            {/* Hero Spotlight Tile */}
+            <Link
+              href="/ceramic-mug-print"
+              className="group relative lg:col-span-6 min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-3xl bg-[#141210]"
+            >
+              <Image
+                src="/images/products/ceramic-mug.jpg"
+                alt="Custom Ceramic and Magic Mugs"
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+              <span className="absolute top-4 left-4 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-ink-950">
+                Most Gifted · Same-Day Ready
+              </span>
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                <div>
+                  <h3 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-extrabold text-white">
+                    Ceramic Mugs &amp; Photo Gifts
+                  </h3>
+                  <p className="mt-1 text-xs sm:text-sm text-neutral-200">
+                    Sublimation crisp photo wrap mugs, magic color-reveal mugs &amp; custom wall frames starting at ₹180.
+                  </p>
+                </div>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-ink-950 transition-transform group-hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Right 2x2 Full-Bleed Photography Grid (Zero Nested Boxes) */}
+            <div className="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-5">
+              {GIFT_TILES.map((gift) => (
+                <Link
+                  key={gift.href}
+                  href={gift.href}
+                  className="group relative min-h-[165px] sm:min-h-[180px] overflow-hidden rounded-2xl bg-[#181614]"
+                >
+                  <Image
+                    src={gift.image}
+                    alt={gift.name}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300 truncate">
+                        {gift.tag}
+                      </p>
+                      <h3 className="text-sm sm:text-base font-extrabold text-white truncate">
+                        {gift.name}
+                      </h3>
+                      <p className="text-[11px] font-semibold text-neutral-300">{gift.price}</p>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-white/80 transition-transform group-hover:translate-x-1 group-hover:text-amber-300" />
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       </div>
 
-      {/* 4. Shop by Category Department (Stationery, Customised Gifts, Parcel & Packaging, Marketing, Signages, Corporate) */}
+      {/* Creative Interactive 3D Section — Live Digital Press Machine */}
+      <Press3dShowcase />
+
+      {/* 4. Explore Printing Solutions — Clean Runway Showcase (No Cluttered Nested Boxes) */}
       <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
-        <section>
-          <div className="mb-5 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 border-b border-neutral-200/80 pb-3 sm:pb-4">
+        <section className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-ink-200/80 pb-4">
             <div>
               <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Print Categories</span>
+                <Sparkles className="h-3.5 w-3.5" aria-hidden />
+                <span>Curated Print Solutions</span>
               </div>
-              <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl md:text-3xl font-extrabold text-[#131110] tracking-tight">
-                Shop by Department
+              <h2 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-extrabold text-[#131110] tracking-tight">
+                Everything Your Business Prints
               </h2>
-              <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-neutral-500">
-                Calendars &amp; Diaries Sale of the Month first, plus Visiting Cards, Office Stationery, Flyers, Stickers, Banners, Boards, Bill Books, Personalised Gifts &amp; Stamps.
+              <p className="mt-1 text-xs sm:text-sm text-neutral-500">
+                Jump straight to clean, calibrated printing across visiting cards, office stationery, stickers, calendars &amp; signage.
               </p>
             </div>
             <Link
@@ -346,11 +304,74 @@ export default async function Home() {
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#131110] hover:text-amber-600 transition-colors shrink-0"
             >
               <span>View all categories</span>
-              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="mb-6 flex flex-wrap gap-2">
+          {/* 4 Full-Bleed Vertical Editorial Runway Tiles */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {DEPARTMENT_RUNWAY.map((dept) => (
+              <Link
+                key={dept.href}
+                href={dept.href}
+                className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#141210]"
+              >
+                <Image
+                  src={dept.image}
+                  alt={dept.name}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10" />
+                <span className="absolute top-3.5 left-3.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-ink-950 backdrop-blur-xs">
+                  {dept.badge}
+                </span>
+                <div className="absolute bottom-4 left-4 right-4 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-[family-name:var(--font-display)] text-lg sm:text-xl font-extrabold text-white">
+                      {dept.name}
+                    </h3>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-amber-400 transition-transform group-hover:translate-x-1" />
+                  </div>
+                  <p className="text-[11px] sm:text-xs text-neutral-300 leading-snug line-clamp-2">
+                    {dept.subtitle}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* Clean Spec Directory Strip (Zero Heavy Cards) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 border-t border-b border-ink-200/80 py-3">
+            {FEATURED_HIGHLIGHT_ROWS.map((row) => (
+              <Link
+                key={row.href}
+                href={row.href}
+                className="group flex items-center gap-4 rounded-2xl p-2.5 transition hover:bg-[#faf8f4]"
+              >
+                <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-xl bg-ink-100">
+                  <Image
+                    src={row.image}
+                    alt={row.title}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    sizes="64px"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h4 className="text-sm font-bold text-ink-950 group-hover:text-brand-700 transition-colors truncate">
+                    {row.title}
+                  </h4>
+                  <p className="text-xs text-ink-500 truncate">{row.meta}</p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-ink-400 transition-transform group-hover:translate-x-1 group-hover:text-brand-700" />
+              </Link>
+            ))}
+          </div>
+
+          {/* Quick Category Pills */}
+          <div className="flex flex-wrap gap-2">
             {QUICK_CATEGORY_CHIPS.map((chip) => (
               <Link
                 key={chip.href}
@@ -364,88 +385,6 @@ export default async function Home() {
                 {chip.label}
               </Link>
             ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {DEPARTMENT_SHOWCASE.map((dept) => {
-              const targetHref = dept.href;
-              return (
-              <div
-                key={dept.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg"
-              >
-                {/* Photographic Hero Banner */}
-                <Link
-                  href={targetHref}
-                  className="relative aspect-[16/9] w-full bg-[#f8f7f5] overflow-hidden block"
-                >
-                  <Image
-                    src={dept.heroImage}
-                    alt={dept.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
-
-                  {/* Badges */}
-                  <span className="absolute top-3.5 right-3.5 rounded-full bg-amber-400 text-neutral-950 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider shadow-xs">
-                    {dept.badge}
-                  </span>
-
-                  {/* Title overlay */}
-                  <div className="absolute bottom-3.5 left-4 right-4">
-                    <h3 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-bold text-white drop-shadow-md">
-                      {dept.name}
-                    </h3>
-                  </div>
-                </Link>
-
-                {/* Bottom Body: Visual Mini-Grid of Featured Products */}
-                <div className="p-5 sm:p-6 space-y-4 flex flex-col justify-between flex-1">
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 block mb-2.5">
-                      Popular in {dept.shortName}
-                    </span>
-
-                    <div className="grid grid-cols-3 gap-2.5">
-                      {dept.featured.map((item) => (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          className="group/item flex flex-col items-center text-center p-2 rounded-xl bg-neutral-50 hover:bg-neutral-100 transition-colors border border-neutral-100"
-                        >
-                          <div className="relative aspect-square w-full rounded-lg bg-white overflow-hidden mb-1.5 border border-neutral-200/60 flex items-center justify-center p-1">
-                            <Image
-                              src={item.image}
-                              alt={item.name}
-                              fill
-                              className="object-contain p-1 group-hover/item:scale-105 transition-transform"
-                              sizes="80px"
-                            />
-                          </div>
-                          <span className="text-[11px] font-bold text-neutral-900 line-clamp-1 group-hover/item:text-amber-600 transition-colors">
-                            {item.name}
-                          </span>
-                          <span className="text-[10px] font-bold text-neutral-500">
-                            {item.price}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
-                  <Link
-                    href={targetHref}
-                    className="w-full py-2.5 px-4 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-2xs mt-2"
-                  >
-                    <span>Browse {dept.shortName}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-              );
-            })}
           </div>
         </section>
       </div>
@@ -464,8 +403,8 @@ export default async function Home() {
 
           <p className="text-xs sm:text-base leading-relaxed text-neutral-600">
             Located on 20th Main Road in BTM 2nd Stage, Fast Prints is Bengaluru&apos;s one-stop
-            digital, offset, and large-format printing hub. From crisp 300GSM visiting cards,
-            die-cut stickers, roll-up standees, PVC ID cards, and 20mm multicolor lanyards to
+            digital, offset, and large-format printing hub. From crisp 350GSM visiting cards,
+            rounded corner cards, N.T. stickers, roll-up standees, PVC ID cards, and 20mm lanyards to
             invitations, 2027 calendars, corporate diaries, custom t-shirts, and flex banners — we
             serve startups, retail stores, schools, and businesses across BTM Layout, Koramangala,
             HSR Layout, JP Nagar, Jayanagar, and all of Bangalore with GST invoicing and fast
@@ -491,7 +430,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 6. What Our Customers Say (Real Reviews) */}
+      {/* 6. What Our Customers Say */}
       <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
         <section>
           <div className="mb-6 sm:mb-10 text-center">
@@ -560,7 +499,7 @@ export default async function Home() {
               </span>
               <h4 className="font-bold text-sm text-[#131110]">100% Quality Assurance</h4>
               <p className="mt-1 text-xs text-neutral-500 leading-relaxed">
-                Premium 300/350GSM card stocks, calibrated color profiles, and razor-sharp cuts.
+                Premium 350GSM card stocks, calibrated color profiles, and razor-sharp cuts.
               </p>
             </div>
 
@@ -587,7 +526,7 @@ export default async function Home() {
         </section>
       </div>
 
-      {/* 8. Local Printing FAQs (SEO & Customer Answers) */}
+      {/* 8. Local Printing FAQs */}
       <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
         <HomeFaq faqs={localFaqs} />
       </div>

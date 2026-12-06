@@ -388,14 +388,95 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Seals & Stamps
-  if (productSlug === "seals-stamps") {
-    let rate = 200;
-    if (selectedFinish.includes("Round")) rate = 200;
-    else if (selectedFinish.includes("Address")) rate = 250;
-    else if (selectedFinish.includes("Small")) rate = 450;
-    else if (selectedFinish.includes("Medium")) rate = 650;
-    else if (selectedFinish.includes("Large")) rate = 750;
+  // Stamps & Seals (Rubber Stamps & Self-Inking Seals)
+  if (productSlug === "seals-stamps" || productSlug === "rubber-stamps" || productSlug === "self-inking-seals") {
+    let rate = productSlug === "self-inking-seals" ? 280 : 120;
+    const f = selectedFinish.toLowerCase();
+    const s = selectedSize.toLowerCase();
+    if (f.includes("round") || s.includes("round")) rate = productSlug === "self-inking-seals" ? 450 : 200;
+    else if (f.includes("address") || s.includes("address")) rate = 250;
+    else if (f.includes("small") || s.includes("small")) rate = 450;
+    else if (f.includes("medium") || s.includes("medium")) rate = 650;
+    else if (f.includes("large") || s.includes("large")) rate = 750;
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // Envelopes (9"x4", 9.5"x4.5", 5"x7", A4 / 10"x12") & Presentation Envelopes
+  if (productSlug === "envelopes" || productSlug === "presentation-envelopes") {
+    let rate = 12;
+    if (productSlug === "presentation-envelopes") {
+      rate = selectedUnits >= 500 ? 10 : selectedUnits >= 200 ? 12 : selectedUnits >= 100 ? 14 : 16;
+    } else if (selectedSize.includes("A4") || selectedSize.includes('10" x 12"')) {
+      rate = selectedUnits >= 1000 ? 11 : selectedUnits >= 500 ? 14 : selectedUnits >= 250 ? 16 : 20;
+    } else if (selectedSize.includes('5" x 7"')) {
+      rate = selectedUnits >= 1000 ? 8.5 : selectedUnits >= 500 ? 10 : selectedUnits >= 250 ? 11.5 : 14;
+    } else {
+      // 9" x 4" & 9.5" x 4.5" Commercial (rate card: 100: 12, 500: 9, 1000: 7.5)
+      rate = selectedUnits >= 1000 ? 7.5 : selectedUnits >= 500 ? 9 : selectedUnits >= 250 ? 10 : 12;
+    }
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Letterheads (100GSM Bond - rate card: 100: 8.5, 500: 8, 1000: 3.5)
+  if (productSlug === "letterheads") {
+    const rate = selectedUnits >= 1000 ? 3.5 : selectedUnits >= 500 ? 8 : selectedUnits >= 250 ? 8.25 : 8.5;
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Pamphlets / Flyers (A5 / A4 / DL · 100GSM / 130GSM / 170GSM · S/S & D/S)
+  if (productSlug === "pamphlets") {
+    const isA5 = selectedSize.includes("A5") || selectedSize.includes("DL");
+    const isHeavy = selectedFinish.includes("170GSM");
+    let rate = isA5 ? 4 : 6;
+    if (selectedUnits >= 5000) rate = isA5 ? 1.4 : 2.5;
+    else if (selectedUnits >= 2000) rate = isA5 ? 1.75 : 3.2;
+    else if (selectedUnits >= 1000) rate = isA5 ? 2.2 : 3.5;
+    else if (selectedUnits >= 500) rate = isA5 ? 3.0 : 4.5;
+    if (isDoubleSided && selectedUnits < 1000) rate += 0.75;
+    if (isHeavy) rate += 0.5;
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Brochures, Magazines & Product Catalogues (4 / 8 / 12+ pages, A5 / A4 / A3)
+  if (productSlug === "brochures" || productSlug === "magazines" || productSlug === "product-catalogue") {
+    const finishLower = selectedFinish.toLowerCase();
+    let rate = 18;
+    if (finishLower.includes("32 pages")) rate = 68;
+    else if (finishLower.includes("24 pages")) rate = 56;
+    else if (finishLower.includes("16 pages")) rate = 44;
+    else if (finishLower.includes("12 pages")) rate = 34;
+    else if (finishLower.includes("8 pages")) rate = 24;
+    else if (finishLower.includes("4 pages")) rate = 14;
+    else if (productSlug === "product-catalogue") rate = 65;
+    else rate = 12; // Bi-fold / Tri-fold 250GSM
+
+    if (selectedSize.includes("A5")) rate = Math.round(rate * 0.8);
+    else if (selectedSize.includes("A3")) rate = Math.round(rate * 1.25);
+
+    if (selectedUnits >= 4000) rate = Math.max(5, Math.round(rate * 0.65 * 10) / 10);
+    else if (selectedUnits >= 2000) rate = Math.max(6, Math.round(rate * 0.75 * 10) / 10);
+    else if (selectedUnits >= 1000) rate = Math.max(7, Math.round(rate * 0.85 * 10) / 10);
+    else if (selectedUnits >= 500) rate = Math.max(8, Math.round(rate * 0.92 * 10) / 10);
+
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Certificates, Tent Cards & Danglers (per unit tiers, not lot basePrice)
+  if (productSlug === "certificates" || productSlug === "tent-cards" || productSlug === "danglers") {
+    let rate = productSlug === "certificates" ? 30 : productSlug === "tent-cards" ? 28 : 22;
+    if (selectedUnits >= 200) rate = Math.round(rate * 0.65);
+    else if (selectedUnits >= 100) rate = Math.round(rate * 0.75);
+    else if (selectedUnits >= 50) rate = Math.round(rate * 0.85);
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };

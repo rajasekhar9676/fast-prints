@@ -150,7 +150,7 @@ export const products: Product[] = [
     "name": "Letter Heads (100GSM Bond)",
     "shortDescription": "A4 size · 100gsm executive bond paper · digital or offset multicolor print.",
     "description": "Corporate letterheads on 100GSM Bond Paper in standard A4 size. Digital print for small runs (100–500) and multicolor offset print for bulk 1000+ quantities.",
-    "basePrice": 850,
+    "basePrice": 8.5,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/letterhead-stationery-desk-pro.jpg",
     "gallery": [
@@ -190,7 +190,7 @@ export const products: Product[] = [
     "name": "Envelopes (9\"×4\", 5\"×7\", A4 / 10\"×12\")",
     "shortDescription": "Commercial & document envelopes in 9\"×4\", 9.5\"×4.5\", 5\"×7\", and A4 / 10\"×12\" sizes.",
     "description": "Custom branded business mailing, invite, and document envelopes with peel-and-seal flap. Printed on 100GSM Sunshine or Bond paper across standard 9\"×4\", 5\"×7\", and A4 / 10\"×12\" formats.",
-    "basePrice": 750,
+    "basePrice": 12,
     "turnaround": "24–48 hrs",
     "image": "/images/products/envelopes-window-commercial-pro.jpg",
     "gallery": [
@@ -609,7 +609,7 @@ export const products: Product[] = [
     "name": "Presentation Envelopes",
     "shortDescription": "7\" x 4\" royal textured envelopes for cash gifts, vouchers & executive invites.",
     "description": "Exquisite presentation envelopes crafted for corporate awards, wedding shagun, VIP passes, and gift vouchers in 7x4 inch size on 100GSM sunshine white or royal textured paper.",
-    "basePrice": 599,
+    "basePrice": 14,
     "turnaround": "24–48 hrs",
     "image": "/images/products/presentation-envelopes-corporate-pro.jpg",
     "gallery": [
