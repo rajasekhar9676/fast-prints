@@ -32,26 +32,37 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const { addToCart } = useCart();
   const { gate, loading } = useRequireCustomerLogin();
 
+  const isVisitingCard =
+    product.slug === "visiting-cards" ||
+    product.slug === "rounded-visiting-cards" ||
+    product.slug === "premium-visiting-cards";
+  const hasOptionalLamination =
+    product.slug === "visiting-cards" || product.slug === "rounded-visiting-cards";
+
   const [selectedSize, setSelectedSize] = useState(product.options.sizes[0] || "");
   const [wantsLamination, setWantsLamination] = useState(false);
   const [selectedFinish, setSelectedFinish] = useState(
-    product.slug === "visiting-cards" ? "No Lamination (Plain)" : product.options.finishes[0] || ""
+    hasOptionalLamination ? "No Lamination (Plain)" : product.options.finishes[0] || ""
   );
   const [selectedUnits, setSelectedUnits] = useState(product.options.quantities[0] || 100);
   const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">("Single-Sided (S/S)");
-  const [cornerStyle, setCornerStyle] = useState<"Standard (Square Corners)" | "Rounded Corners">("Standard (Square Corners)");
+  const [cornerStyle, setCornerStyle] = useState<"Standard (Square Corners)" | "Rounded Corners">(
+    product.slug === "rounded-visiting-cards" ? "Rounded Corners" : "Standard (Square Corners)"
+  );
   const [deliveryMode, setDeliveryMode] = useState<"bangalore" | "pickup">("bangalore");
 
   // Visiting Cards lamination is optional: only apply lamination when the customer chooses "With Lamination"
   const availableFinishes = useMemo(() => {
-    if (product.slug === "visiting-cards") {
+    if (hasOptionalLamination) {
       if (!wantsLamination) {
         return ["No Lamination (Plain)"];
       }
-      return ["Matt Lamination", "Glossy Lamination", "Velvet Touch Lamination"];
+      return product.slug === "rounded-visiting-cards"
+        ? ["Matt Lamination", "Glossy Lamination", "Velvet Touch Lamination"]
+        : ["Matt Lamination", "Glossy Lamination"];
     }
     return product.options.finishes;
-  }, [product.slug, product.options.finishes, wantsLamination]);
+  }, [hasOptionalLamination, product.slug, product.options.finishes, wantsLamination]);
 
   // Synchronize selectedFinish when available options change
   useEffect(() => {
@@ -80,20 +91,16 @@ export function ProductConfigurator({ product }: { product: Product }) {
       quantity: 1,
       printSide,
       basePrice: product.basePrice,
-      deliveryMode: product.slug === "visiting-cards" ? deliveryMode : "pickup",
+      deliveryMode: isVisitingCard ? deliveryMode : "pickup",
     });
-  }, [product.slug, product.basePrice, selectedSize, selectedFinish, selectedUnits, printSide, deliveryMode]);
+  }, [product.slug, product.basePrice, selectedSize, selectedFinish, selectedUnits, printSide, deliveryMode, isVisitingCard]);
 
   const turnaroundLower = (product.turnaround || "").toLowerCase();
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
   const minQty = product.options.quantities?.[0] || 1;
 
   const hasBothSidesOption =
-    product.slug === "visiting-cards" ||
-    product.slug === "13x19-digital-print" ||
-    product.slug === "sheet-prints-13x19" ||
-    product.slug === "texture-sheet-prints-13x19" ||
-    product.slug === "13x19-sticker-sheets" ||
+    isVisitingCard ||
     product.slug === "brochures" ||
     product.slug === "pamphlets";
 
@@ -138,7 +145,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const handleAddToCart = () => {
     gate(`/${product.slug}`, () => {
       const deliveryTag =
-        product.slug === "visiting-cards"
+        isVisitingCard
           ? deliveryMode === "bangalore"
             ? ` · Bangalore Delivery (₹${priceDetails.deliveryCharge})`
             : " · Store Pickup (Free)"
@@ -150,7 +157,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
         },
         quantity: 1,
         selectedSize,
-        selectedFinish: `${selectedFinish}${hasBothSidesOption ? ` (${printSide === "Double-Sided (D/S)" ? "Double-Sided" : "Single-Sided"})` : ""}${product.slug === "visiting-cards" ? ` · ${cornerStyle}` : ""}${deliveryTag}`,
+        selectedFinish: `${selectedFinish}${hasBothSidesOption ? ` (${printSide === "Double-Sided (D/S)" ? "Double-Sided" : "Single-Sided"})` : ""}${isVisitingCard ? ` · ${cornerStyle}` : ""}${deliveryTag}`,
         selectedUnits,
         unitPrice: priceDetails.grandTotal,
         deliveryCharge: priceDetails.deliveryCharge,
@@ -167,11 +174,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
       `Hi Fast Prints, I want to order ${product.name} / send my design:\n` +
       `• Product: ${product.name}\n` +
       `• Size: ${selectedSize}\n` +
-      (product.slug === "visiting-cards" ? `• Corner Style: ${cornerStyle}\n` : "") +
+      (isVisitingCard ? `• Corner Style: ${cornerStyle}\n` : "") +
       `• Finish / Material: ${selectedFinish}\n` +
       (hasBothSidesOption ? `• Print Sides: ${printSide === "Double-Sided (D/S)" ? "Double-Sided (Front & Back)" : "Single-Sided (Front Only)"}\n` : "") +
       `• Quantity: ${selectedUnits} units\n` +
-      (product.slug === "visiting-cards"
+      (isVisitingCard
         ? `• Delivery: ${deliveryMode === "bangalore" ? `Bangalore Delivery (+₹${priceDetails.deliveryCharge})` : "Store Pickup BTM (Free)"}\n`
         : "") +
       `• Estimated Price: ${formatINR(priceDetails.grandTotal)} (inclusive of 18% GST${priceDetails.deliveryCharge > 0 ? " & delivery" : ""})\n` +
@@ -221,8 +228,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
             </div>
           )}
 
-          {/* 1.5 Card Style / Corner Type (Standard vs Rounded) - Visiting Cards Only */}
-          {product.slug === "visiting-cards" && (
+          {/* 1.5 Card Style / Corner Type (Standard vs Rounded) - Visiting Cards */}
+          {isVisitingCard && (
             <div className="space-y-1.5">
               <label className="text-xs font-bold uppercase tracking-wider text-ink-700 flex justify-between">
                 <span>Card Style / Corner Type</span>
@@ -262,7 +269,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
           )}
 
           {/* 2. Lamination Choice (Visiting Cards) & Material / Finish Dropdown */}
-          {product.slug === "visiting-cards" ? (
+          {hasOptionalLamination ? (
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
                 <span>Lamination</span>
@@ -397,7 +404,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
           </div>
 
           {/* 5. Visiting Cards Bangalore Delivery Option & Rate Table */}
-          {product.slug === "visiting-cards" && (
+          {isVisitingCard && (
             <div className="space-y-2.5 pt-1">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
                 <span>Delivery Option</span>
@@ -602,7 +609,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
               ₹{priceDetails.unitPrice} per unit
               {priceDetails.deliveryCharge > 0
                 ? ` · Print ${formatINR(priceDetails.totalWithGst)} + Bangalore Delivery ${formatINR(priceDetails.deliveryCharge)}`
-                : " · Official GST tax invoice included"}
+                : " · Ready for digital & offset production"}
             </p>
           </div>
         </div>
@@ -690,7 +697,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                     {printSide === "Double-Sided (D/S)" ? "Double-Sided" : "Single-Sided"}
                   </span>
                 </div>
-                {product.slug === "visiting-cards" && (
+                {isVisitingCard && (
                   <>
                     <div>
                       <span className="text-[10px] font-bold uppercase text-ink-400 block">Corner Style</span>

@@ -237,7 +237,9 @@ export function ProductDetailView({ product }: { product: Product }) {
                   </li>
                 )}
 
-                {product.slug === "visiting-cards" && (
+                {(product.slug === "visiting-cards" ||
+                  product.slug === "rounded-visiting-cards" ||
+                  product.slug === "premium-visiting-cards") && (
                   <li className="flex items-start gap-2">
                     <span className="text-brand-600 font-bold">•</span>
                     <span>
@@ -251,8 +253,8 @@ export function ProductDetailView({ product }: { product: Product }) {
                     <span className="text-brand-600 font-bold">•</span>
                     <span>
                       <strong>Stock &amp; Finish:</strong>{" "}
-                      {product.slug === "visiting-cards"
-                        ? "No Lamination (Plain 300GSM Board) or With Lamination (Matt, Glossy, Velvet Touch)"
+                      {product.slug === "visiting-cards" || product.slug === "rounded-visiting-cards"
+                        ? "No Lamination (Plain 300GSM Board) or With Lamination (Matt / Glossy)"
                         : product.options.finishes.join(", ")}
                     </span>
                   </li>

@@ -65,26 +65,26 @@ const DEPARTMENT_SHOWCASE = [
     shortName: "Visiting Cards",
     slug: "visiting-cards",
     href: "/category/visiting-cards",
-    badge: "Bestseller · 300GSM",
+    badge: "Standard · Rounded · Premium",
     heroImage: "/images/products/visiting-cards-studio-pro.jpg",
     featured: [
       {
-        name: "300GSM Cards",
+        name: "Standard Cards",
         price: "From ₹200",
         href: "/visiting-cards",
         image: "/images/products/business-cards.png",
       },
       {
-        name: "Texture Cards",
-        price: "From ₹350",
-        href: "/texture-board-prints",
-        image: "/images/products/linen-texture-board.jpg",
+        name: "Rounded Cards",
+        price: "From ₹220",
+        href: "/rounded-visiting-cards",
+        image: "/images/products/visiting-card-liceria-duo.jpg",
       },
       {
-        name: "13x19 Card Sheets",
-        price: "From ₹45",
-        href: "/13x19-sheet-prints",
-        image: "/images/products/sheet-prints-13x19-studio.jpg",
+        name: "Premium Cards",
+        price: "From ₹350",
+        href: "/premium-visiting-cards",
+        image: "/images/products/visiting-card-vajrankh-studio.jpg",
       },
     ],
   },
@@ -194,7 +194,7 @@ const DEPARTMENT_SHOWCASE = [
         name: "Boards & Signs",
         price: "From ₹220",
         href: "/boards-signs",
-        image: "/images/products/acrylic-led-signage-studio.jpg",
+        image: "/images/products/sun-board.jpg",
       },
       {
         name: "Personalised Gifts",
@@ -578,9 +578,9 @@ export default async function Home() {
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 mb-3.5">
                 <Award className="h-6 w-6" />
               </span>
-              <h4 className="font-bold text-sm text-[#131110]">Corporate &amp; GST Invoicing</h4>
+              <h4 className="font-bold text-sm text-[#131110]">Bulk &amp; Corporate Orders</h4>
               <p className="mt-1 text-xs text-neutral-500 leading-relaxed">
-                Input tax credit on every order, dedicated account support, and bulk volume rates.
+                Dedicated account support, wholesale slab rates, and fast turnaround for bulk orders.
               </p>
             </div>
           </div>

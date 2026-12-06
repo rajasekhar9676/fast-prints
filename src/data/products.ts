@@ -4,9 +4,9 @@ export const products: Product[] = [
   {
     "id": "dp-01",
     "slug": "visiting-cards",
-    "name": "Visiting Cards (300GSM Board)",
-    "shortDescription": "300gsm premium board · plain, glossy or matt lamination · standard or rounded corners.",
-    "description": "Premium corporate visiting cards printed on 300GSM thick board. Available in single-sided (S/S) or double-sided (D/S) with optional protective Glossy or Matt lamination. Standard 89mm x 51mm cut.",
+    "name": "Standard Visiting Cards",
+    "shortDescription": "300GSM board · optional plain, glossy or matt lamination · standard 89x51mm cut.",
+    "description": "Classic standard corporate visiting cards printed on 300GSM thick board. Available in single-sided (S/S) or double-sided (D/S) with No Lamination or protective Glossy/Matt lamination. Standard 89mm x 51mm cut.",
     "basePrice": 200,
     "turnaround": "24–48 hrs",
     "image": "/images/products/business-cards.png",
@@ -22,9 +22,102 @@ export const products: Product[] = [
     "reviewCount": 1895,
     "highlights": [
       "300GSM Heavy Cardstock",
-      "Square or Rounded Die-cut Corners",
-      "Matt or Gloss Lamination",
-      "Bulk discounts up to 1000+"
+      "Standard 89 x 51 mm Square Corners",
+      "No Lamination or Matt / Gloss Lamination",
+      "Bangalore Delivery & BTM Store Pickup"
+    ],
+    "options": {
+      "sizes": [
+        "Standard (89 x 51 mm)"
+      ],
+      "finishes": [
+        "No Lamination (Plain)",
+        "Matt Lamination",
+        "Glossy Lamination"
+      ],
+      "quantities": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        1000,
+        1500,
+        2000
+      ]
+    }
+  },
+  {
+    "id": "dp-01b",
+    "slug": "rounded-visiting-cards",
+    "name": "Rounded Visiting Cards",
+    "shortDescription": "Die-cut smooth rounded corners · 300GSM heavy board · optional lamination.",
+    "description": "Modern die-cut rounded corner visiting cards printed on 300GSM board. Resists dog-earing in wallets and stands out cleanly in single or double-sided color print.",
+    "basePrice": 220,
+    "turnaround": "24–48 hrs",
+    "image": "/images/products/visiting-card-liceria-duo.jpg",
+    "gallery": [
+      "/images/products/visiting-card-liceria-duo.jpg",
+      "/images/products/visiting-card-liceria-front-studio.jpg"
+    ],
+    "category": "business-essentials",
+    "popular": true,
+    "badge": "Rounded Corners",
+    "rating": 4.9,
+    "reviewCount": 640,
+    "highlights": [
+      "Smooth Die-Cut Rounded Corners",
+      "300GSM Heavy Art Cardstock",
+      "Optional Matt, Glossy or Velvet Lamination",
+      "Bangalore Delivery & BTM Store Pickup"
+    ],
+    "options": {
+      "sizes": [
+        "Rounded Corner (89 x 51 mm)",
+        "Rounded Mini Square (55 x 55 mm)"
+      ],
+      "finishes": [
+        "No Lamination (Plain)",
+        "Matt Lamination",
+        "Glossy Lamination",
+        "Velvet Touch Lamination"
+      ],
+      "quantities": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        1000,
+        1500,
+        2000
+      ]
+    }
+  },
+  {
+    "id": "dp-01c",
+    "slug": "premium-visiting-cards",
+    "name": "Premium Visiting Cards",
+    "shortDescription": "Textured Linen, Pearl Metallic, Velvet Touch & 350GSM executive visiting cards.",
+    "description": "Luxury executive visiting cards crafted on imported Italian Linen, Pearl Metallic, Kriss-Cross texture stocks, and soft-touch Velvet laminated 350GSM heavy board.",
+    "basePrice": 350,
+    "turnaround": "24–48 hrs",
+    "image": "/images/products/visiting-card-vajrankh-studio.jpg",
+    "gallery": [
+      "/images/products/visiting-card-vajrankh-studio.jpg",
+      "/images/products/linen-texture-board.jpg",
+      "/images/products/board-350-gsm.jpg"
+    ],
+    "category": "business-essentials",
+    "popular": true,
+    "badge": "Premium",
+    "rating": 4.9,
+    "reviewCount": 510,
+    "highlights": [
+      "Italian Linen, Pearl Metallic & Velvet Touch Finishes",
+      "Heavy 350GSM Luxury Cardstock",
+      "Single-Sided (S/S) & Double-Sided (D/S)",
+      "Bangalore Delivery & BTM Store Pickup"
     ],
     "options": {
       "sizes": [
@@ -33,10 +126,10 @@ export const products: Product[] = [
         "Square (55 x 55 mm)"
       ],
       "finishes": [
-        "Plain (Non-Laminated)",
-        "Glossy Lamination",
-        "Matt Lamination",
-        "Velvet Touch Lamination"
+        "Velvet Touch Lamination",
+        "Classic Linen White Texture",
+        "HB Pearl White Metallic",
+        "Matt Lamination (350GSM)"
       ],
       "quantities": [
         100,
@@ -795,133 +888,6 @@ export const products: Product[] = [
     }
   },
   {
-    "id": "bp-01",
-    "slug": "13x19-sheet-prints",
-    "name": "13 x 19 Size Sheet Prints",
-    "shortDescription": "Standard digital press sheet prints on 130gsm, 170gsm, 300gsm & 350gsm.",
-    "description": "Full commercial 13 x 19 inch (330mm x 483mm) digital press prints. The industry workhorse for graphic designers, printers, and corporate publishers for short runs from 1 to 500+ sheets.",
-    "basePrice": 25,
-    "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/300gsm-boards.jpg",
-    "gallery": [
-      "/images/products/300gsm-boards.jpg",
-      "/images/products/130gsm-papers.jpg",
-      "/images/products/170gsm-papers.jpg"
-    ],
-    "category": "digital-prints",
-    "popular": true,
-    "bestseller": true,
-    "badge": "Digital Press",
-    "highlights": [
-      "13 x 19 inch (330 x 483 mm)",
-      "130GSM Paper to 350GSM Board",
-      "Single-sided (S/S) & Double-sided (D/S)"
-    ],
-    "options": {
-      "sizes": [
-        "13 x 19 inch Sheet"
-      ],
-      "finishes": [
-        "130GSM Art Paper",
-        "170GSM Art Paper",
-        "300GSM Art Board",
-        "350GSM Heavy Board"
-      ],
-      "quantities": [
-        1,
-        5,
-        10,
-        20,
-        50,
-        100,
-        200
-      ]
-    }
-  },
-  {
-    "id": "bp-02",
-    "slug": "texture-board-prints",
-    "name": "Texture Board Prints (13x19)",
-    "shortDescription": "Specialty Italian textures: Linen, Needle, Kriss Cross, Velentino & Metallic Boards.",
-    "description": "Architectural and luxury imported 13x19 inch texture boards including Classic Linen White, Lenin Cream, Kriss Cross, Needle Texture, Velentino, Toyle Moyne, Design Bag White, and HB Pearl/Ice White Metallic boards.",
-    "basePrice": 75,
-    "turnaround": "Same-day",
-    "image": "/images/products/170gsm-papers.jpg",
-    "gallery": [
-      "/images/products/170gsm-papers.jpg"
-    ],
-    "category": "digital-prints",
-    "highlights": [
-      "Imported Italian Textures",
-      "Deep tactile emboss & weave feel",
-      "Single-sided (S/S) & Double-sided (D/S)"
-    ],
-    "options": {
-      "sizes": [
-        "13 x 19 inch Sheet"
-      ],
-      "finishes": [
-        "Classic Linen White",
-        "Lenin Texture Board",
-        "Lenin Cream Texture Board",
-        "Needle Texture Board",
-        "Kriss Cross Texture Board",
-        "Velentino White",
-        "Toyle Moyne White",
-        "Design Bag White",
-        "HB Pearl White Metallic Board",
-        "HB Ice White Metallic Board"
-      ],
-      "quantities": [
-        1,
-        5,
-        10,
-        20,
-        50,
-        100
-      ]
-    }
-  },
-  {
-    "id": "bp-03",
-    "slug": "lamination-13x19",
-    "name": "13 x 19 Lamination",
-    "shortDescription": "Thermal pouch & roll lamination in Glossy or Matt finish for sheets and prints.",
-    "description": "Protective thermal lamination for 13 x 19 inch digital prints, A3, A4 certificates, menus, and posters. Shields against moisture, dust, fading, and tearing with high optical clarity.",
-    "basePrice": 20,
-    "turnaround": "Instant while you wait",
-    "image": "/images/products/300gsm-boards.jpg",
-    "gallery": [
-      "/images/products/300gsm-boards.jpg"
-    ],
-    "category": "digital-prints",
-    "highlights": [
-      "13 x 19 inch, A3 & A4",
-      "Glossy (Vibrant) or Matt (Anti-glare)",
-      "Heat-sealed moisture-tight bond"
-    ],
-    "options": {
-      "sizes": [
-        "13 x 19 inch",
-        "A3 Size (12 x 18)",
-        "A4 Size"
-      ],
-      "finishes": [
-        "Glossy Lamination",
-        "Matt Lamination",
-        "Soft Velvet Touch"
-      ],
-      "quantities": [
-        1,
-        5,
-        10,
-        25,
-        50,
-        100
-      ]
-    }
-  },
-  {
     "id": "bb-01",
     "slug": "bill-books",
     "name": "Bill Books",
@@ -1519,44 +1485,6 @@ export const products: Product[] = [
     }
   },
   {
-    "id": "bs-07",
-    "slug": "acrylic-office-name-boards",
-    "name": "Acrylic Office Name Boards",
-    "shortDescription": "Crystal clear cast acrylic boards with brushed stainless steel standoff studs.",
-    "description": "Executive acrylic door nameplates and reception logo boards. 5mm or 8mm optical grade acrylic with beveled polished edges, reverse UV printing, and premium architectural mounting studs.",
-    "basePrice": 650,
-    "turnaround": "24–48 hrs",
-    "image": "/images/products/acrylic-office-name-board.jpg",
-    "gallery": [
-      "/images/products/acrylic-office-name-board.jpg",
-      "/images/products/uv-print-acrylic.jpg"
-    ],
-    "category": "large-format",
-    "popular": true,
-    "highlights": [
-      "5mm & 8mm Cast Clear Acrylic",
-      "Reverse Back-Printed (Scratchproof)",
-      "Includes 4 Stainless Steel Standoff Studs"
-    ],
-    "options": {
-      "sizes": [
-        "12 x 4 inch (Door Plate)",
-        "18 x 6 inch (Cabin)",
-        "24 x 12 inch (Board)",
-        "36 x 18 inch (Reception)"
-      ],
-      "finishes": [
-        "5mm Clear with Metallic Studs",
-        "8mm Luxury Frosted Base"
-      ],
-      "quantities": [
-        1,
-        2,
-        5
-      ]
-    }
-  },
-  {
     "id": "bs-08",
     "slug": "easel-stands",
     "name": "Easel Stands",
@@ -1837,45 +1765,6 @@ export const products: Product[] = [
       "quantities": [
         1,
         2
-      ]
-    }
-  },
-  {
-    "id": "bs-16",
-    "slug": "acrylic-stands",
-    "name": "Acrylic Stands (A4, A5, A6)",
-    "shortDescription": "Clear tabletop acrylic T-shape and L-shape menu & poster display stands.",
-    "description": "Optically clear cast acrylic tabletop displays in standard A4, A5, and A6 paper sizes. Double-sided T-shape or slanted L-shape for restaurant menus, counter QR codes, and bank desks.",
-    "basePrice": 180,
-    "turnaround": "Same-day",
-    "image": "/images/products/a4-acrylic-stand.jpg",
-    "gallery": [
-      "/images/products/a4-acrylic-stand.jpg",
-      "/images/products/a5-acrylic-stand.jpg",
-      "/images/products/a6-acrylic-stand.jpg"
-    ],
-    "category": "large-format",
-    "highlights": [
-      "2mm & 3mm Crystal Clear Acrylic",
-      "T-Shape (Double-Sided) or L-Shape (Slanted)",
-      "Flame-Polished Glass-Like Edges"
-    ],
-    "options": {
-      "sizes": [
-        "A4 Size (210 x 297 mm)",
-        "A5 Size (148 x 210 mm)",
-        "A6 Size (105 x 148 mm)"
-      ],
-      "finishes": [
-        "T-Shape Double-Sided Base",
-        "L-Shape Slanted Single-Sided"
-      ],
-      "quantities": [
-        2,
-        5,
-        10,
-        20,
-        50
       ]
     }
   },

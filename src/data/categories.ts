@@ -11,14 +11,14 @@ export const categories: ProductCategory[] = [
   {
     "id": "visiting-cards",
     "name": "Visiting Cards",
-    "tagline": "300GSM cards, rounded corners & texture boards",
+    "tagline": "Standard, rounded corner & premium velvet/textured cards",
     "image": "/images/products/visiting-cards-studio-pro.jpg",
     "iconColor": "bg-brand-500"
   },
   {
     "id": "office-stationery",
     "name": "Office Stationery",
-    "tagline": "Letterheads, envelopes, ID cards, lanyards & 13x19 sheets",
+    "tagline": "Letterheads, envelopes, ID cards, lanyards & certificates",
     "image": "/images/products/letterhead-stationery-desk-pro.jpg",
     "iconColor": "bg-blue-600"
   },
@@ -46,8 +46,8 @@ export const categories: ProductCategory[] = [
   {
     "id": "boards-signs",
     "name": "Boards & Signs",
-    "tagline": "Sunboards, acrylic name boards, LED signs & glass films",
-    "image": "/images/products/acrylic-led-signage-studio.jpg",
+    "tagline": "Sunboards, sunpack, LED signs & glass films",
+    "image": "/images/products/3d-boards.jpg",
     "iconColor": "bg-violet-600"
   },
   {

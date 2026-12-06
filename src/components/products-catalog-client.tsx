@@ -394,9 +394,9 @@ export function ProductsCatalogClient({
               <span className="text-[11px] font-black uppercase tracking-wider text-amber-400">
                 Corporate Volume
               </span>
-              <h4 className="font-bold text-sm text-white">Need 500+ pieces or custom sizes?</h4>
+              <h4 className="font-bold text-sm text-white">Need bulk orders?</h4>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Get direct wholesale slab rates, GST input credit, and sample proofing.
+                For 500+ pieces, custom sizing, and corporate bulk rates, contact our team.
               </p>
               <Link
                 href="/corporate"

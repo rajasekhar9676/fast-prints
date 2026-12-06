@@ -71,26 +71,34 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     selectedFinish.includes("Double") ||
     selectedSize.includes("Duplex");
 
-  // Visiting Cards specific logic (With Lamination vs No Lamination + Bangalore delivery charge)
-  if (productSlug === "visiting-cards") {
+  // Visiting Cards specific logic (Standard, Rounded, Premium + Lamination + Bangalore delivery charge)
+  if (
+    productSlug === "visiting-cards" ||
+    productSlug === "rounded-visiting-cards" ||
+    productSlug === "premium-visiting-cards"
+  ) {
     const finishLower = selectedFinish.toLowerCase();
     const isLaminated =
-      finishLower.includes("lamination") && !finishLower.includes("no lamination") && !finishLower.includes("non-laminated");
+      productSlug === "premium-visiting-cards" ||
+      (finishLower.includes("lamination") && !finishLower.includes("no lamination") && !finishLower.includes("non-laminated"));
+    const premiumAddon =
+      productSlug === "premium-visiting-cards" ? 1.5 : productSlug === "rounded-visiting-cards" ? 0.2 : 0;
+
     let rate = 1.5;
     if (isLaminated && selectedUnits >= 1000) {
-      rate = isDoubleSided ? 2.0 : 1.5;
+      rate = (isDoubleSided ? 2.0 : 1.5) + premiumAddon;
     } else if (selectedUnits >= 1000) {
-      rate = isDoubleSided ? 1.25 : 1.0;
+      rate = (isDoubleSided ? 1.25 : 1.0) + premiumAddon;
     } else if (selectedUnits >= 600) {
-      rate = (isDoubleSided ? 1.9 : 1.4) + (isLaminated ? 0.5 : 0);
+      rate = (isDoubleSided ? 1.9 : 1.4) + (isLaminated ? 0.5 : 0) + premiumAddon;
     } else if (selectedUnits >= 200) {
-      rate = (isDoubleSided ? 2.0 : 1.5) + (isLaminated ? 0.5 : 0);
+      rate = (isDoubleSided ? 2.0 : 1.5) + (isLaminated ? 0.5 : 0) + premiumAddon;
     } else {
-      rate = (isDoubleSided ? 3.0 : 2.0) + (isLaminated ? 0.5 : 0);
+      rate = (isDoubleSided ? 3.0 : 2.0) + (isLaminated ? 0.5 : 0) + premiumAddon;
     }
-    const subtotal = rate * selectedUnits * quantity;
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    const totalWithGst = subtotal + gstAmount;
+    const totalWithGst = Math.round((subtotal + gstAmount) * 100) / 100;
     const deliveryCharge =
       input.deliveryMode === "pickup" ? 0 : getVisitingCardsDeliveryCharge(selectedUnits) * Math.max(1, quantity);
     return {
@@ -99,7 +107,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       gstAmount,
       totalWithGst,
       deliveryCharge,
-      grandTotal: totalWithGst + deliveryCharge,
+      grandTotal: Math.round((totalWithGst + deliveryCharge) * 100) / 100,
     };
   }
 

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef, useEffect, useMemo } from "react";
 import {
@@ -93,9 +92,11 @@ export function CategoryNavStrip() {
   const ActiveIcon = activeMaster ? iconMap[activeMaster.iconName] || Printer : Printer;
 
   const groupColsClass =
-    activeMaster && activeMaster.menuGroups.length >= 4
-      ? "grid-cols-2 lg:grid-cols-4"
-      : "grid-cols-2 lg:grid-cols-3";
+    activeMaster && activeMaster.menuGroups.length >= 3
+      ? "grid-cols-2 lg:grid-cols-3"
+      : activeMaster && activeMaster.menuGroups.length === 2
+        ? "grid-cols-1 sm:grid-cols-2"
+        : "grid-cols-1";
 
   return (
     <nav
@@ -257,91 +258,39 @@ export function CategoryNavStrip() {
               </div>
             </div>
 
-            {/* Organized Subcategory Columns + Spotlight Preview */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className={`lg:col-span-9 grid ${groupColsClass} gap-6`}>
-                {activeMaster.menuGroups.map((group) => {
-                  const groupItems = group.productSlugs
-                    .map((slug) => productsBySlug.get(slug))
-                    .filter((p): p is (typeof products)[number] => Boolean(p));
+            {/* Organized Subcategory Columns (Full Width, No Right-Side Image, No Bottom GST/Quote Bar) */}
+            <div className={`grid ${groupColsClass} gap-6`}>
+              {activeMaster.menuGroups.map((group) => {
+                const groupItems = group.productSlugs
+                  .map((slug) => productsBySlug.get(slug))
+                  .filter((p): p is (typeof products)[number] => Boolean(p));
 
-                  return (
-                    <div key={group.id} className="space-y-2.5">
-                      <Link
-                        href={group.href}
-                        onClick={() => setActiveDropdown(null)}
-                        className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-brand-700 hover:text-ink-950 transition-colors border-b border-ink-100 pb-1.5 w-full"
-                      >
-                        <span>{group.title}</span>
-                      </Link>
-                      <ul className="space-y-1">
-                        {groupItems.map((product) => (
-                          <li key={product.slug}>
-                            <Link
-                              href={`/${product.slug}`}
-                              onClick={() => setActiveDropdown(null)}
-                              className="group flex items-center justify-between rounded-lg px-2 py-1 text-xs sm:text-[13px] font-medium text-ink-800 transition hover:bg-ink-50 hover:text-brand-700"
-                            >
-                              <span className="truncate">{product.name}</span>
-                              <ArrowRight className="h-3 w-3 shrink-0 text-ink-300 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-brand-600" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Department Featured Visual Card */}
-              <div className="hidden lg:block lg:col-span-3">
-                <Link
-                  href={resolveCategoryHref(activeMaster.slug)}
-                  onClick={() => setActiveDropdown(null)}
-                  className="group block overflow-hidden rounded-2xl border border-ink-200 bg-ink-950 text-white shadow-sm"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
-                    <Image
-                      src={activeMaster.heroImage}
-                      alt={activeMaster.name}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                      sizes="280px"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                    <span className="absolute bottom-2.5 left-3 right-3 text-xs font-extrabold text-white">
-                      {activeMaster.name}
-                    </span>
+                return (
+                  <div key={group.id} className="space-y-2.5">
+                    <Link
+                      href={group.href}
+                      onClick={() => setActiveDropdown(null)}
+                      className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-brand-700 hover:text-ink-950 transition-colors border-b border-ink-100 pb-1.5 w-full"
+                    >
+                      <span>{group.title}</span>
+                    </Link>
+                    <ul className="space-y-1">
+                      {groupItems.map((product) => (
+                        <li key={product.slug}>
+                          <Link
+                            href={`/${product.slug}`}
+                            onClick={() => setActiveDropdown(null)}
+                            className="group flex items-center justify-between rounded-lg px-2 py-1 text-xs sm:text-[13px] font-medium text-ink-800 transition hover:bg-ink-50 hover:text-brand-700"
+                          >
+                            <span className="truncate">{product.name}</span>
+                            <ArrowRight className="h-3 w-3 shrink-0 text-ink-300 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-brand-600" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-brand-300 group-hover:text-white transition-colors">
-                    <span>Explore {activeMaster.shortName}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </div>
-                </Link>
-              </div>
-            </div>
-
-            {/* Mega-Menu Bottom Bar */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-3.5">
-              <p className="text-xs text-ink-500">
-                Need custom sizing, bulk pricing, or GST tax invoice?{" "}
-                <a
-                  href="https://wa.me/916366912357?text=Hi%20Fast%20Prints%20Team%2C%20I%20need%20a%20custom%20quote"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold text-brand-600 hover:underline"
-                >
-                  Chat with our BTM team on WhatsApp (+91 63669 12357)
-                </a>
-              </p>
-              <Link
-                href={resolveCategoryHref(activeMaster.slug)}
-                onClick={() => setActiveDropdown(null)}
-                className="inline-flex items-center gap-2 rounded-xl bg-ink-950 px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-500 hover:text-ink-950"
-              >
-                <span>Browse Entire {activeMaster.shortName} Catalog</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+                );
+              })}
             </div>
           </div>
         </div>

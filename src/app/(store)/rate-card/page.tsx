@@ -68,7 +68,7 @@ export default function RateCardPage() {
               Fast Prints Rate Card
             </h1>
             <p className="max-w-2xl text-sm md:text-base text-ink-300">
-              Complete, transparent printing rates for Visiting Cards, 13x19 Digital Sheets, Offset Printing, Bill Books, Seals, ID Cards, Lanyards, Mugs, Badges, Photo Frames, Lamination & Signages.
+              Complete, transparent printing rates for Visiting Cards, Offset Printing, Bill Books, Seals, ID Cards, Lanyards, Mugs, Badges, Photo Frames & Signages.
             </p>
           </div>
 
