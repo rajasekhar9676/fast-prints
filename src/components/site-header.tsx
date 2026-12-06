@@ -136,18 +136,19 @@ export function SiteHeader() {
           </div>
           <nav className="flex flex-col gap-1">
             {[
-              { href: "/products", label: "All Products" },
               { href: "/same-day-delivery", label: "⚡ Same-Day Delivery" },
+              { href: "/category/calendars-diaries", label: "📅 Calendars & Diaries (Sale of the Month)" },
               { href: "/category/visiting-cards", label: "💳 Visiting Cards" },
-              { href: "/category/stationery", label: "🖨️ Stationery & Office" },
-              { href: "/category/customised-gifts", label: "🎁 Customised Gifts" },
-              { href: "/category/apparel", label: "👕 Apparel & T-Shirts" },
-              { href: "/category/parcel-packaging", label: "📦 Parcel & Packaging" },
-              { href: "/category/marketing-events", label: "📣 Marketing & Events" },
-              { href: "/category/banners-signages", label: "🏢 Banners & Signages" },
+              { href: "/category/office-stationery", label: "🖨️ Office Stationery" },
+              { href: "/category/flyers-brochures", label: "📣 Flyers & Brochures" },
+              { href: "/category/stickers-labels", label: "🏷️ Stickers & Labels" },
+              { href: "/category/banners-standees", label: "🪧 Banners & Standees" },
+              { href: "/category/boards-signs", label: "🏢 Boards & Signs" },
+              { href: "/category/bill-books-registers", label: "📒 Bill Books & Registers" },
+              { href: "/category/personalised-gifts", label: "🎁 Personalised Gifts" },
+              { href: "/category/stamps", label: "🔖 Stamps & Seals" },
+              { href: "/products", label: "All Products" },
               { href: "/corporate", label: "Corporate & Bulk" },
-              { href: "/services", label: "Services" },
-              { href: "/contact", label: "Contact Us" },
               ...(user ? [{ href: "/account", label: "My Account" }] : [{ href: "/login", label: "Sign In" }]),
             ].map((link) => (
               <Link

@@ -1,16 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CreditCard, FileText, Gift, Megaphone, Package, Printer, Shirt, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar, CreditCard, FileText, Gift, Megaphone, Printer, Sparkles, Tag } from "lucide-react";
 import { MASTER_CATEGORIES } from "@/data/master-categories";
 
 const iconMap = {
+  Calendar,
   CreditCard,
   Printer,
-  Gift,
-  Shirt,
-  Package,
   FileText,
+  Tag,
   Megaphone,
+  Gift,
 };
 
 export function MasterCategoryGateway() {

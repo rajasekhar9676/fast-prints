@@ -2,87 +2,73 @@ import type { ProductCategory } from "@/types/product";
 
 export const categories: ProductCategory[] = [
   {
+    "id": "calendars-diaries",
+    "name": "Calendars & Diaries",
+    "tagline": "Sale of the Month · Desk calendars, wall calendars & diaries",
+    "image": "/images/products/table-calender.jpg",
+    "iconColor": "bg-amber-600"
+  },
+  {
     "id": "visiting-cards",
     "name": "Visiting Cards",
-    "tagline": "300GSM cards, rounded corners & texture stock",
+    "tagline": "300GSM cards, rounded corners & texture boards",
     "image": "/images/products/visiting-cards-studio-pro.jpg",
     "iconColor": "bg-brand-500"
   },
   {
-    "id": "stationery",
-    "name": "Stationery & Office",
-    "tagline": "Letterheads, bill books, stamps & 20mm lanyards",
+    "id": "office-stationery",
+    "name": "Office Stationery",
+    "tagline": "Letterheads, envelopes, ID cards, lanyards & 13x19 sheets",
     "image": "/images/products/letterhead-stationery-desk-pro.jpg",
     "iconColor": "bg-blue-600"
   },
   {
-    "id": "gifts-merchandise",
-    "name": "Customised Gifts",
-    "tagline": "Photo frames, mugs, pillows, keychains & diaries",
-    "image": "/images/products/ceramic-mugs-pro.jpg",
-    "iconColor": "bg-rose-600"
-  },
-  {
-    "id": "apparel",
-    "name": "Apparel & T-Shirts",
-    "tagline": "Custom t-shirts, caps & wearable badges",
-    "image": "/images/products/tshirt-printing-pro.jpg",
-    "iconColor": "bg-sky-600"
-  },
-  {
-    "id": "packaging",
-    "name": "Parcel & Packaging",
-    "tagline": "Stickers, barcode/MRP labels & envelopes",
-    "image": "/images/products/stickers-good-vibes-diecut.jpg",
-    "iconColor": "bg-emerald-600"
-  },
-  {
-    "id": "marketing-materials",
-    "name": "Marketing & Events",
-    "tagline": "Pamphlets, brochures, posters & invites",
+    "id": "flyers-brochures",
+    "name": "Flyers & Brochures",
+    "tagline": "Pamphlets, brochures, catalogues, posters & invites",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "iconColor": "bg-purple-600"
   },
   {
-    "id": "banners-signages",
-    "name": "Banners & Signages",
-    "tagline": "Flex banners, standees, acrylic & LED signs",
-    "image": "/images/products/banner-flex-billboard-pro.jpg",
-    "iconColor": "bg-amber-600"
+    "id": "stickers-labels",
+    "name": "Stickers & Labels",
+    "tagline": "Die-cut, PVC, foil, barcode & MRP stickers",
+    "image": "/images/products/stickers-good-vibes-diecut.jpg",
+    "iconColor": "bg-emerald-600"
   },
   {
-    "id": "business-essentials",
-    "name": "ID Cards & Seals",
-    "tagline": "PVC IDs, lanyards, rubber stamps & seals",
-    "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
-    "iconColor": "bg-indigo-600"
-  },
-  {
-    "id": "photo-gifts",
-    "name": "Photo Gifts & Mugs",
-    "tagline": "Framed prints, magic mugs & cushions",
-    "image": "/images/products/photo-frames-black-pro.jpg",
+    "id": "banners-standees",
+    "name": "Banners & Standees",
+    "tagline": "Flex banners, roll-up standees, canopies & promo tables",
+    "image": "/images/products/rollup-standees-twin-pro.jpg",
     "iconColor": "bg-orange-600"
   },
   {
-    "id": "large-format",
-    "name": "Standees & Displays",
-    "tagline": "Roll-up standees, sunboards & canopies",
-    "image": "/images/products/rollup-standees-twin-pro.jpg",
+    "id": "boards-signs",
+    "name": "Boards & Signs",
+    "tagline": "Sunboards, acrylic name boards, LED signs & glass films",
+    "image": "/images/products/acrylic-led-signage-studio.jpg",
     "iconColor": "bg-violet-600"
   },
   {
-    "id": "digital-prints",
-    "name": "13x19 Digital Sheets",
-    "tagline": "130-350GSM sheets, textures & lamination",
-    "image": "/images/products/sheet-prints-13x19-studio.jpg",
+    "id": "bill-books-registers",
+    "name": "Bill Books & Registers",
+    "tagline": "Carbonless bill books, vouchers, challans & registers",
+    "image": "/images/products/bill-books-invoice-pro.jpg",
     "iconColor": "bg-teal-600"
   },
   {
-    "id": "events",
-    "name": "Invitations & Badges",
-    "tagline": "Wedding invites & event pin badges",
-    "image": "/images/products/invitation-cards-watercolor-pro.jpg",
-    "iconColor": "bg-fuchsia-600"
+    "id": "personalised-gifts",
+    "name": "Personalised Gifts",
+    "tagline": "Photo frames, mugs, t-shirts, caps, pillows & keychains",
+    "image": "/images/products/ceramic-mugs-pro.jpg",
+    "iconColor": "bg-rose-600"
+  },
+  {
+    "id": "stamps",
+    "name": "Stamps & Seals",
+    "tagline": "Self-inking round seals & rubber address stamps",
+    "image": "/images/products/self-ink-stamp-box.jpg",
+    "iconColor": "bg-indigo-600"
   }
 ];

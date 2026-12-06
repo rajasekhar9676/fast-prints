@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getCategories, getProducts } from "@/lib/cms/queries";
-import { MASTER_CATEGORIES } from "@/data/master-categories";
+import { MASTER_CATEGORIES, STANDALONE_CATEGORY_VIEWS } from "@/data/master-categories";
 import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -32,6 +32,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const categorySlugs = new Set<string>();
   for (const m of MASTER_CATEGORIES) {
     categorySlugs.add(m.slug);
+  }
+  for (const slug of Object.keys(STANDALONE_CATEGORY_VIEWS)) {
+    categorySlugs.add(slug);
   }
   for (const c of categories) {
     categorySlugs.add(c.id);

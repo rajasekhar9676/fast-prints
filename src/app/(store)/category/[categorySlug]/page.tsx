@@ -5,6 +5,7 @@ import {
   getProducts,
 } from "@/lib/cms/queries";
 import {
+  STANDALONE_CATEGORY_VIEWS,
   getMasterCategories,
   getMasterCategory,
   isProductInMasterCategory,
@@ -20,51 +21,69 @@ type CategoryPageProps = {
 };
 
 const categoryAliasMap: Record<string, string> = {
-  "labels-packaging": "parcel-packaging",
-  "stickers-labels": "parcel-packaging",
-  "stickers": "parcel-packaging",
-  "parcel": "parcel-packaging",
-  "parcel-packaging": "parcel-packaging",
-  "packaging": "parcel-packaging",
+  "calendars": "calendars-diaries",
+  "diaries": "calendars-diaries",
+  "calendars-diaries": "calendars-diaries",
   "business-cards": "visiting-cards",
   "visiting-cards": "visiting-cards",
   "business-essentials": "visiting-cards",
-  "digital-prints": "stationery",
-  "bill-books": "stationery",
-  "id-cards": "stationery",
+  "office": "office-stationery",
+  "stationery": "office-stationery",
+  "office-stationery": "office-stationery",
+  "digital-prints": "office-stationery",
+  "flyers": "flyers-brochures",
+  "brochures": "flyers-brochures",
+  "flyers-brochures": "flyers-brochures",
+  "marketing": "flyers-brochures",
+  "marketing-events": "flyers-brochures",
+  "marketing-materials": "flyers-brochures",
+  "events": "flyers-brochures",
+  "labels-packaging": "stickers-labels",
+  "stickers-labels": "stickers-labels",
+  "stickers": "stickers-labels",
+  "parcel": "stickers-labels",
+  "parcel-packaging": "stickers-labels",
+  "packaging": "stickers-labels",
   "banners-signage": "banners-signages",
   "signage": "banners-signages",
   "large-format": "banners-signages",
-  "gifts": "customised-gifts",
-  "merchandise": "customised-gifts",
-  "gifts-merchandise": "customised-gifts",
-  "customised": "customised-gifts",
-  "customised-gifts": "customised-gifts",
-  "photo-gifts": "customised-gifts",
-  "apparel": "apparel",
-  "t-shirts": "apparel",
-  "marketing": "marketing-events",
-  "marketing-materials": "marketing-events",
-  "events": "marketing-events",
+  "banners-signages": "banners-signages",
+  "banners-standees": "banners-standees",
+  "boards-signs": "boards-signs",
+  "bill-books": "bill-books-registers",
+  "bill-books-registers": "bill-books-registers",
+  "stamps": "stamps",
+  "stamps-seals": "stamps",
+  "id-cards": "office-stationery",
+  "gifts": "personalised-gifts",
+  "merchandise": "personalised-gifts",
+  "gifts-merchandise": "personalised-gifts",
+  "customised": "personalised-gifts",
+  "customised-gifts": "personalised-gifts",
+  "personalised-gifts": "personalised-gifts",
+  "photo-gifts": "personalised-gifts",
+  "apparel": "personalised-gifts",
+  "t-shirts": "personalised-gifts",
 };
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { categorySlug } = await params;
   const categories = await getCategories();
   const resolvedSlug = categoryAliasMap[categorySlug] || categorySlug;
-  const master = getMasterCategory(resolvedSlug);
+  const standalone = STANDALONE_CATEGORY_VIEWS[resolvedSlug];
+  const master = standalone ? undefined : getMasterCategory(resolvedSlug);
   const category = categories.find((c) => c.id === resolvedSlug);
 
-  if (!category && !master) {
+  if (!category && !master && !standalone) {
     return {
       title: "Category Not Found · Fast Prints Bengaluru",
     };
   }
 
-  const titleName = master ? master.name : category?.name;
-  const tagline = master ? master.tagline : category?.tagline;
+  const titleName = standalone?.name ?? (master ? master.name : category?.name);
+  const tagline = standalone?.tagline ?? (master ? master.tagline : category?.tagline);
   const canonicalPath = `/category/${resolvedSlug}`;
-  const ogImage = master?.heroImage || category?.image;
+  const ogImage = standalone?.heroImage || master?.heroImage || category?.image;
 
   return {
     title: `${titleName} Printing Bengaluru`,
@@ -92,21 +111,26 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const [products, categories] = await Promise.all([getProducts(), getCategories()]);
 
   const resolvedSlug = categoryAliasMap[categorySlug] || categorySlug;
-  const master = getMasterCategory(resolvedSlug);
+  const standalone = STANDALONE_CATEGORY_VIEWS[resolvedSlug];
+  const master = standalone ? undefined : getMasterCategory(resolvedSlug);
   const category = categories.find((c) => c.id === resolvedSlug);
 
-  if (!category && !master) {
+  if (!category && !master && !standalone) {
     notFound();
   }
 
-  const categoryName = master ? master.name : category?.name || resolvedSlug;
-  const categoryTagline = master ? master.tagline : category?.tagline;
-  const categoryBadge = master ? master.badge : "Bengaluru Print Shop";
+  const categoryName = standalone?.name ?? (master ? master.name : category?.name || resolvedSlug);
+  const categoryTagline = standalone?.tagline ?? (master ? master.tagline : category?.tagline);
+  const categoryBadge = standalone?.badge ?? (master ? master.badge : "Bengaluru Print Shop");
 
-  // Filter products: If master category, get all products belonging to it; otherwise filter by specific category ID
-  const categoryProducts = master
-    ? products.filter((p) => isProductInMasterCategory(p, master.id))
-    : products.filter((p) => p.category === resolvedSlug);
+  // Filter products: standalone view slugs, master department, or single category ID
+  const categoryProducts = standalone
+    ? standalone.productSlugs
+        .map((slug) => products.find((p) => p.slug === slug))
+        .filter((p): p is (typeof products)[number] => Boolean(p))
+    : master
+      ? products.filter((p) => isProductInMasterCategory(p, master.id))
+      : products.filter((p) => p.category === resolvedSlug);
 
   const masterList = getMasterCategories();
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([

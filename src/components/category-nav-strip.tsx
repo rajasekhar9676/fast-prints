@@ -5,15 +5,15 @@ import Link from "next/link";
 import { useState, useRef, useEffect, useMemo } from "react";
 import {
   ArrowRight,
+  Calendar,
   ChevronDown,
   CreditCard,
   FileText,
   Gift,
   Grid,
   Megaphone,
-  Package,
   Printer,
-  Shirt,
+  Tag,
   X,
   Zap,
 } from "lucide-react";
@@ -21,13 +21,13 @@ import { MASTER_CATEGORIES } from "@/data/master-categories";
 import { products } from "@/data/products";
 
 const iconMap = {
+  Calendar,
   CreditCard,
   Printer,
-  Gift,
-  Shirt,
-  Package,
   FileText,
+  Tag,
   Megaphone,
+  Gift,
 };
 
 export function CategoryNavStrip() {
@@ -131,11 +131,20 @@ export function CategoryNavStrip() {
             <Link
               key={m.id}
               href={`/category/${m.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 hover:text-amber-600 shadow-2xs shrink-0 active:bg-neutral-100"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-2xs shrink-0 active:bg-neutral-100 ${
+                m.highlightBadge
+                  ? "border-amber-300 bg-amber-50/70 text-ink-950"
+                  : "border-neutral-200 bg-white text-neutral-800 hover:text-amber-600"
+              }`}
               onClick={() => setActiveDropdown(null)}
             >
               <Icon className="h-3.5 w-3.5 text-amber-500" />
               <span>{m.shortName}</span>
+              {m.highlightBadge ? (
+                <span className="rounded bg-brand-500 px-1 py-0.5 text-[9px] font-black uppercase text-ink-950 leading-none">
+                  {m.highlightBadge}
+                </span>
+              ) : null}
             </Link>
           );
         })}
@@ -200,6 +209,11 @@ export function CategoryNavStrip() {
                     }`}
                   />
                   <span>{master.shortName}</span>
+                  {master.highlightBadge ? (
+                    <span className="rounded bg-amber-500 px-1 py-0.5 text-[9px] font-black uppercase leading-none text-ink-950">
+                      {master.highlightBadge}
+                    </span>
+                  ) : null}
                   <ChevronDown
                     className={`h-3 w-3 transition-transform duration-200 ${
                       isOpen ? "rotate-180 text-white" : "text-ink-400 group-hover:text-ink-700"
