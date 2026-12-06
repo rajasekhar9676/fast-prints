@@ -1,15 +1,29 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef, useEffect, useMemo } from "react";
-import { ChevronDown, Gift, Megaphone, Printer, ArrowRight, Grid, X } from "lucide-react";
-import { MASTER_CATEGORIES, getProductsForMasterCategory } from "@/data/master-categories";
+import {
+  ArrowRight,
+  ChevronDown,
+  FileText,
+  Gift,
+  Grid,
+  Megaphone,
+  Package,
+  Printer,
+  X,
+  Zap,
+} from "lucide-react";
+import { MASTER_CATEGORIES } from "@/data/master-categories";
 import { products } from "@/data/products";
 
 const iconMap = {
-  Printer: Printer,
-  Megaphone: Megaphone,
-  Gift: Gift,
+  Printer,
+  Gift,
+  Package,
+  FileText,
+  Megaphone,
 };
 
 export function CategoryNavStrip() {
@@ -17,16 +31,14 @@ export function CategoryNavStrip() {
   const containerRef = useRef<HTMLElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Map master category products
-  const categoryProductsMap = useMemo(() => {
-    const map = new Map<string, typeof products>();
-    for (const master of MASTER_CATEGORIES) {
-      map.set(master.id, getProductsForMasterCategory(products, master.id));
+  const productsBySlug = useMemo(() => {
+    const map = new Map<string, (typeof products)[number]>();
+    for (const p of products) {
+      map.set(p.slug, p);
     }
     return map;
   }, []);
 
-  // Handle smooth mouse hover with debounced close
   const handleMouseEnter = (categoryId: string) => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
@@ -44,14 +56,12 @@ export function CategoryNavStrip() {
     }, 180);
   };
 
-  // Toggle on click (for mobile/touch or click users)
   const handleToggleClick = (categoryId: string, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     setActiveDropdown((prev) => (prev === categoryId ? null : categoryId));
   };
 
-  // Close dropdown on click outside or Escape key
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
@@ -75,19 +85,12 @@ export function CategoryNavStrip() {
   const activeMaster = activeDropdown
     ? MASTER_CATEGORIES.find((m) => m.id === activeDropdown)
     : null;
-  const activeProducts = activeMaster ? categoryProductsMap.get(activeMaster.id) || [] : [];
   const ActiveIcon = activeMaster ? iconMap[activeMaster.iconName] || Printer : Printer;
 
-  // Responsive column layout so ALL items fit without any scrolling
-  // 34 items: 6 cols on lg, 4 cols on md, 3 cols on sm
-  // 16 items: 4 cols on lg, 3 cols on md
-  // 13 items: 4 cols on lg, 3 cols on md
-  const gridColsClass =
-    activeProducts.length > 20
-      ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
-      : activeProducts.length > 10
-      ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-      : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4";
+  const groupColsClass =
+    activeMaster && activeMaster.menuGroups.length >= 4
+      ? "grid-cols-2 lg:grid-cols-4"
+      : "grid-cols-2 lg:grid-cols-3";
 
   return (
     <nav
@@ -100,6 +103,15 @@ export function CategoryNavStrip() {
         className="flex md:hidden items-center gap-1.5 overflow-x-auto scrollbar-none px-3 py-2 whitespace-nowrap bg-neutral-50/70"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
+        <Link
+          href="/same-day-delivery"
+          className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-extrabold text-amber-900 shadow-2xs shrink-0"
+          onClick={() => setActiveDropdown(null)}
+        >
+          <Zap className="h-3 w-3 text-amber-600" />
+          <span>Same Day</span>
+        </Link>
+
         <Link
           href="/products"
           className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-bold text-neutral-900 shadow-2xs shrink-0 active:bg-neutral-100"
@@ -115,38 +127,45 @@ export function CategoryNavStrip() {
             <Link
               key={m.id}
               href={`/category/${m.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 hover:text-amber-600 shadow-2xs shrink-0 active:bg-neutral-100"
+              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 hover:text-amber-600 shadow-2xs shrink-0 active:bg-neutral-100"
               onClick={() => setActiveDropdown(null)}
             >
               <Icon className="h-3.5 w-3.5 text-amber-500" />
-              <span>{m.name.split(" & ")[0]}</span>
+              <span>{m.shortName}</span>
             </Link>
           );
         })}
 
         <Link
           href="/corporate"
-          className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 shadow-2xs shrink-0 active:bg-neutral-100"
+          className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 shadow-2xs shrink-0 active:bg-neutral-100"
           onClick={() => setActiveDropdown(null)}
         >
-          <span>Corporate & Bulk</span>
+          <span>Corporate</span>
         </Link>
       </div>
 
-      {/* 2. Desktop Centered Category Buttons Bar (>= md) */}
+      {/* 2. Desktop Printo-Style Category Navigation Bar (>= md) */}
       <div className="hidden md:flex mx-auto max-w-7xl items-center justify-center px-3 py-1.5 md:px-6">
-        <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2 md:gap-6">
-          {/* 1. All Products */}
+        <div className="flex flex-wrap items-center justify-center gap-1 lg:gap-2">
           <Link
             href="/products"
-            className="group inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
+            className="group inline-flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs lg:text-[13px] font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
             onClick={() => setActiveDropdown(null)}
           >
-            <Grid className="h-4 w-4 text-ink-400 group-hover:text-brand-600 transition-colors" />
+            <Grid className="h-3.5 w-3.5 text-ink-400 group-hover:text-brand-600 transition-colors" />
             <span>All Products</span>
           </Link>
 
-          {/* 2. The 3 Master Departments with Hover / Click Dropdowns */}
+          <Link
+            href="/same-day-delivery"
+            className="inline-flex items-center gap-1 rounded-xl bg-amber-50 border border-amber-200/80 px-2.5 py-1.5 text-xs lg:text-[13px] font-extrabold text-amber-900 transition hover:bg-amber-100"
+            onClick={() => setActiveDropdown(null)}
+          >
+            <Zap className="h-3.5 w-3.5 text-amber-600" />
+            <span>Same Day</span>
+          </Link>
+
           {MASTER_CATEGORIES.map((master) => {
             const Icon = iconMap[master.iconName] || Printer;
             const isOpen = activeDropdown === master.id;
@@ -162,18 +181,18 @@ export function CategoryNavStrip() {
                   type="button"
                   onClick={(e) => handleToggleClick(master.id, e)}
                   aria-expanded={isOpen}
-                  className={`group inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all ${
+                  className={`group inline-flex items-center gap-1.5 rounded-xl px-2.5 lg:px-3 py-2 text-xs lg:text-[13px] font-semibold transition-all cursor-pointer ${
                     isOpen
                       ? "bg-ink-900 text-white shadow-xs"
                       : "text-ink-800 hover:bg-ink-50 hover:text-brand-600"
                   }`}
                 >
                   <Icon
-                    className={`h-4 w-4 transition-transform ${
+                    className={`h-3.5 w-3.5 transition-transform ${
                       isOpen ? "text-brand-400 scale-105" : "text-brand-500 group-hover:scale-105"
                     }`}
                   />
-                  <span>{master.name}</span>
+                  <span>{master.shortName}</span>
                   <ChevronDown
                     className={`h-3.5 w-3.5 transition-transform duration-200 ${
                       isOpen ? "rotate-180 text-white" : "text-ink-400 group-hover:text-ink-700"
@@ -184,18 +203,17 @@ export function CategoryNavStrip() {
             );
           })}
 
-          {/* 3. Corporate & Bulk */}
           <Link
             href="/corporate"
-            className="inline-flex items-center rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
+            className="inline-flex items-center rounded-xl px-2.5 py-2 text-xs lg:text-[13px] font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
             onClick={() => setActiveDropdown(null)}
           >
-            <span>Corporate & Bulk</span>
+            <span>Corporate &amp; Bulk</span>
           </Link>
         </div>
       </div>
 
-      {/* FULL-WIDTH Mega-Menu Panel Spanning Edge-to-Edge with Zero Scrolling */}
+      {/* FULL-WIDTH Printo-Style Grouped Mega-Menu */}
       {activeMaster && (
         <div
           className="absolute left-0 right-0 top-full z-50 border-b border-ink-200/90 bg-white shadow-2xl animate-in fade-in slide-in-from-top-1 duration-150"
@@ -214,7 +232,7 @@ export function CategoryNavStrip() {
                   <div className="flex items-center gap-2.5">
                     <h3 className="text-base font-extrabold text-ink-950">{activeMaster.name}</h3>
                     <span className="hidden sm:inline-block rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">
-                      ⚡ Same-Day Printing in Bengaluru
+                      {activeMaster.badge}
                     </span>
                   </div>
                   <p className="mt-0.5 text-xs text-ink-500">{activeMaster.tagline}</p>
@@ -227,13 +245,13 @@ export function CategoryNavStrip() {
                   onClick={() => setActiveDropdown(null)}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-ink-50 border border-ink-200 px-3.5 py-1.5 text-xs font-bold text-ink-900 transition hover:bg-brand-50 hover:border-brand-300 hover:text-brand-800"
                 >
-                  <span>View Full Department</span>
+                  <span>View All {activeMaster.shortName}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setActiveDropdown(null)}
-                  className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 hover:text-ink-700 transition"
+                  className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 hover:text-ink-700 transition cursor-pointer"
                   aria-label="Close menu"
                 >
                   <X className="h-4 w-4" />
@@ -241,34 +259,81 @@ export function CategoryNavStrip() {
               </div>
             </div>
 
-            {/* Complete Flat Product Grid Across Full Width (NO Scrolling - ALL Visible) */}
-            <div className={`grid ${gridColsClass} gap-x-5 gap-y-2`}>
-              {activeProducts.map((product) => (
+            {/* Organized Subcategory Columns + Spotlight Preview */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className={`lg:col-span-9 grid ${groupColsClass} gap-6`}>
+                {activeMaster.menuGroups.map((group) => {
+                  const groupItems = group.productSlugs
+                    .map((slug) => productsBySlug.get(slug))
+                    .filter((p): p is (typeof products)[number] => Boolean(p));
+
+                  return (
+                    <div key={group.id} className="space-y-2.5">
+                      <Link
+                        href={group.href}
+                        onClick={() => setActiveDropdown(null)}
+                        className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-brand-700 hover:text-ink-950 transition-colors border-b border-ink-100 pb-1.5 w-full"
+                      >
+                        <span>{group.title}</span>
+                      </Link>
+                      <ul className="space-y-1">
+                        {groupItems.map((product) => (
+                          <li key={product.slug}>
+                            <Link
+                              href={`/products/${product.slug}`}
+                              onClick={() => setActiveDropdown(null)}
+                              className="group flex items-center justify-between rounded-lg px-2 py-1 text-xs sm:text-[13px] font-medium text-ink-800 transition hover:bg-ink-50 hover:text-brand-700"
+                            >
+                              <span className="truncate">{product.name}</span>
+                              <ArrowRight className="h-3 w-3 shrink-0 text-ink-300 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-brand-600" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Department Featured Visual Card */}
+              <div className="hidden lg:block lg:col-span-3">
                 <Link
-                  key={product.id}
-                  href={`/products/${product.slug}`}
+                  href={`/category/${activeMaster.slug}`}
                   onClick={() => setActiveDropdown(null)}
-                  className="group flex items-center justify-between rounded-lg px-2.5 py-1.5 transition-all hover:bg-ink-50"
+                  className="group block overflow-hidden rounded-2xl border border-ink-200 bg-ink-950 text-white shadow-sm"
                 >
-                  <span className="truncate text-xs sm:text-[13px] font-medium text-ink-800 group-hover:text-brand-600 group-hover:font-semibold transition-colors">
-                    {product.name}
-                  </span>
-                  <ArrowRight className="h-3 w-3 shrink-0 text-ink-300 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-brand-600" />
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <Image
+                      src={activeMaster.heroImage}
+                      alt={activeMaster.name}
+                      fill
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                      sizes="280px"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                    <span className="absolute bottom-2.5 left-3 right-3 text-xs font-extrabold text-white">
+                      {activeMaster.name}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-brand-300 group-hover:text-white transition-colors">
+                    <span>Explore {activeMaster.shortName}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </div>
                 </Link>
-              ))}
+              </div>
             </div>
 
             {/* Mega-Menu Bottom Bar */}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-3.5">
               <p className="text-xs text-ink-500">
-                💡 Need custom sizing, spot UV, or bulk volume quotation?{" "}
+                Need custom sizing, bulk pricing, or GST tax invoice?{" "}
                 <a
-                  href="https://wa.me/919900000000?text=Hi%20Fast%20Prints%20Team%2C%20I%20need%20a%20custom%20quote"
+                  href="https://wa.me/916366912357?text=Hi%20Fast%20Prints%20Team%2C%20I%20need%20a%20custom%20quote"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-brand-600 hover:underline"
                 >
-                  Chat with our BTM team on WhatsApp
+                  Chat with our BTM team on WhatsApp (+91 63669 12357)
                 </a>
               </p>
               <Link

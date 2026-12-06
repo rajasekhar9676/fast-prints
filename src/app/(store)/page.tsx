@@ -31,10 +31,11 @@ export const metadata: Metadata = {
 
 const DEPARTMENT_SHOWCASE = [
   {
-    id: "digital-prints",
-    name: "Digital Prints & Stationery",
-    shortName: "Digital Prints",
-    slug: "digital-prints",
+    id: "stationery",
+    name: "Stationery & Business",
+    shortName: "Stationery",
+    slug: "stationery",
+    badge: "Same-Day Available",
     heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
     featured: [
       {
@@ -50,46 +51,20 @@ const DEPARTMENT_SHOWCASE = [
         image: "/images/products/bill-book-1-6-size.jpg",
       },
       {
-        name: "Die-Cut Stickers",
-        price: "From ₹150",
-        href: "/products/normal-stickers",
-        image: "/images/products/stickers-good-vibes-diecut.jpg",
+        name: "PVC ID Cards",
+        price: "From ₹60",
+        href: "/products/id-cards-pvc",
+        image: "/images/products/id-cards-pvc-lanyard-pro.jpg",
       },
     ],
   },
   {
-    id: "banners-signages",
-    name: "Banners & Signages",
-    shortName: "Banners & Signs",
-    slug: "banners-signages",
-    heroImage: "/images/products/banner-flex-billboard-pro.jpg",
-    featured: [
-      {
-        name: "Roll-Up Standees",
-        price: "From ₹1,100",
-        href: "/products/rollup-standees",
-        image: "/images/products/rollup-standees-twin-pro.jpg",
-      },
-      {
-        name: "Star Flex Banners",
-        price: "From ₹15/sq.ft",
-        href: "/products/flex-banners",
-        image: "/images/products/banner-flex-billboard-pro.jpg",
-      },
-      {
-        name: "Acrylic Signs",
-        price: "From ₹220",
-        href: "/products/acrylic-stands",
-        image: "/images/products/a4-acrylic-stand.jpg",
-      },
-    ],
-  },
-  {
-    id: "gifts-merchandise",
-    name: "Gifts & Merchandise",
-    shortName: "Gifts & Merch",
-    slug: "gifts-merchandise",
-    heroImage: "/images/products/photo-frames.jpg",
+    id: "customised-gifts",
+    name: "Customised Gifts",
+    shortName: "Customised Gifts",
+    slug: "customised-gifts",
+    badge: "Personalized",
+    heroImage: "/images/products/ceramic-mugs-pro.jpg",
     featured: [
       {
         name: "Photo Frames",
@@ -108,6 +83,119 @@ const DEPARTMENT_SHOWCASE = [
         price: "From ₹299",
         href: "/products/tshirt-printing",
         image: "/images/products/printed-t-shirt.jpg",
+      },
+    ],
+  },
+  {
+    id: "parcel-packaging",
+    name: "Parcel & Packaging",
+    shortName: "Parcel & Labels",
+    slug: "parcel-packaging",
+    badge: "Labels & Dispatch",
+    heroImage: "/images/products/stickers-good-vibes-diecut.jpg",
+    featured: [
+      {
+        name: "Die-Cut Stickers",
+        price: "From ₹150",
+        href: "/products/normal-stickers",
+        image: "/images/products/stickers-good-vibes-diecut.jpg",
+      },
+      {
+        name: "Barcode & MRP",
+        price: "From ₹150",
+        href: "/products/barcode-stickers",
+        image: "/images/products/barcode-stickers-sheet.jpg",
+      },
+      {
+        name: "Envelopes",
+        price: "From ₹450",
+        href: "/products/envelopes",
+        image: "/images/products/envelopes-corporate-pro.jpg",
+      },
+    ],
+  },
+  {
+    id: "marketing-events",
+    name: "Marketing & Events",
+    shortName: "Marketing",
+    slug: "marketing-events",
+    badge: "Fast Turnaround",
+    heroImage: "/images/products/brochures-trifold-explore.jpg",
+    featured: [
+      {
+        name: "Pamphlets / Flyers",
+        price: "From ₹499",
+        href: "/products/pamphlets",
+        image: "/images/products/pamphlets-flyers-studio.jpg",
+      },
+      {
+        name: "Brochures",
+        price: "From ₹999",
+        href: "/products/brochures",
+        image: "/images/products/brochures-trifold-explore.jpg",
+      },
+      {
+        name: "Invitations",
+        price: "From ₹249",
+        href: "/products/invitations",
+        image: "/images/products/invitation-cards-watercolor-pro.jpg",
+      },
+    ],
+  },
+  {
+    id: "banners-signages",
+    name: "Banners & Signages",
+    shortName: "Banners & Signs",
+    slug: "banners-signages",
+    badge: "Outdoor & Expo",
+    heroImage: "/images/products/banner-flex-billboard-pro.jpg",
+    featured: [
+      {
+        name: "Roll-Up Standees",
+        price: "From ₹1,100",
+        href: "/products/rollup-standees",
+        image: "/images/products/rollup-standees-twin-pro.jpg",
+      },
+      {
+        name: "Flex Banners",
+        price: "From ₹15/sq.ft",
+        href: "/products/flex-banners",
+        image: "/images/products/banner-flex-billboard-pro.jpg",
+      },
+      {
+        name: "Acrylic Stands",
+        price: "From ₹220",
+        href: "/products/acrylic-stands",
+        image: "/images/products/a4-acrylic-stand.jpg",
+      },
+    ],
+  },
+  {
+    id: "corporate-same-day",
+    name: "Same-Day & Corporate Kits",
+    shortName: "Corporate Kits",
+    slug: "stationery",
+    hrefOverride: "/corporate",
+    badge: "Bulk & GST Credit",
+    heroImage: "/images/products/diary-executive-pro.jpg",
+    featured: [
+      {
+        name: "20mm Lanyards",
+        price: "From ₹45",
+        href: "/products/lanyard-tags",
+        image: "/images/products/lanyard-tags-20mm.jpg",
+      },
+      {
+        name: "Desk Calendars",
+        price: "From ₹180",
+        href: "/products/table-calendars",
+        image: "/images/products/table-calender.jpg",
+      },
+      {
+        name: "Diaries & Pens",
+        price: "From ₹350",
+        href: "/products/diaries-planners",
+        image: "/images/products/diary.jpg",
       },
     ],
   },
@@ -218,20 +306,20 @@ export default async function Home() {
         </section>
       </div>
 
-      {/* 4. Shop by Department (Digital Prints, Banners, Merchandise) */}
+      {/* 4. Shop by Category Department (Stationery, Customised Gifts, Parcel & Packaging, Marketing, Signages, Corporate) */}
       <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
         <section>
           <div className="mb-5 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 border-b border-neutral-200/80 pb-3 sm:pb-4">
             <div>
               <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Production Wings</span>
+                <span>Print Categories</span>
               </div>
               <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl md:text-3xl font-extrabold text-[#131110] tracking-tight">
                 Shop by Department
               </h2>
               <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-sm text-neutral-500">
-                Commercial print facilities with same-day dispatch and counter pickup in Bengaluru.
+                Organized by Stationery, Customised Gifts, Parcel Packaging, Marketing &amp; Signages with fast Bengaluru dispatch.
               </p>
             </div>
             <Link
@@ -243,15 +331,17 @@ export default async function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-            {DEPARTMENT_SHOWCASE.map((dept) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            {DEPARTMENT_SHOWCASE.map((dept) => {
+              const targetHref = dept.hrefOverride ?? `/category/${dept.slug}`;
+              return (
               <div
                 key={dept.id}
                 className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200/90 bg-white shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg"
               >
                 {/* Photographic Hero Banner */}
                 <Link
-                  href={`/category/${dept.slug}`}
+                  href={targetHref}
                   className="relative aspect-[16/9] w-full bg-[#f8f7f5] overflow-hidden block"
                 >
                   <Image
@@ -265,7 +355,7 @@ export default async function Home() {
 
                   {/* Badges */}
                   <span className="absolute top-3.5 right-3.5 rounded-full bg-amber-400 text-neutral-950 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider shadow-xs">
-                    Same-Day Available
+                    {dept.badge}
                   </span>
 
                   {/* Title overlay */}
@@ -280,7 +370,7 @@ export default async function Home() {
                 <div className="p-5 sm:p-6 space-y-4 flex flex-col justify-between flex-1">
                   <div>
                     <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 block mb-2.5">
-                      Popular Products in this Department
+                      Popular in {dept.shortName}
                     </span>
 
                     <div className="grid grid-cols-3 gap-2.5">
@@ -311,7 +401,7 @@ export default async function Home() {
                   </div>
 
                   <Link
-                    href={`/category/${dept.slug}`}
+                    href={targetHref}
                     className="w-full py-2.5 px-4 rounded-xl bg-neutral-950 hover:bg-neutral-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-2xs mt-2"
                   >
                     <span>Browse {dept.shortName}</span>
@@ -319,7 +409,8 @@ export default async function Home() {
                   </Link>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </div>

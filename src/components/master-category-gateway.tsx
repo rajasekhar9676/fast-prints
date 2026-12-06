@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gift, Megaphone, Printer, Sparkles } from "lucide-react";
+import { ArrowRight, FileText, Gift, Megaphone, Package, Printer, Sparkles } from "lucide-react";
 import { MASTER_CATEGORIES } from "@/data/master-categories";
 
 const iconMap = {
-  Printer: Printer,
-  Megaphone: Megaphone,
-  Gift: Gift,
+  Printer,
+  Gift,
+  Package,
+  FileText,
+  Megaphone,
 };
 
 export function MasterCategoryGateway() {
@@ -23,7 +25,7 @@ export function MasterCategoryGateway() {
           </h2>
         </div>
         <p className="text-xs sm:text-sm text-ink-500 max-w-md">
-          Explore our 3 primary departments tailored for startups, retail brands, exhibitions, and corporate gifting.
+          Explore our 5 primary departments tailored for stationery, gifting, parcel packaging, events, and retail signage.
         </p>
       </div>
 

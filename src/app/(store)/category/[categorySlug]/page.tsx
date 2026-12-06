@@ -20,17 +20,31 @@ type CategoryPageProps = {
 };
 
 const categoryAliasMap: Record<string, string> = {
-  "labels-packaging": "packaging",
-  "stickers-labels": "packaging",
-  "stickers": "packaging",
-  "business-cards": "digital-prints",
-  "visiting-cards": "digital-prints",
+  "labels-packaging": "parcel-packaging",
+  "stickers-labels": "parcel-packaging",
+  "stickers": "parcel-packaging",
+  "parcel": "parcel-packaging",
+  "parcel-packaging": "parcel-packaging",
+  "packaging": "parcel-packaging",
+  "business-cards": "stationery",
+  "visiting-cards": "stationery",
+  "business-essentials": "stationery",
+  "digital-prints": "stationery",
+  "bill-books": "stationery",
+  "id-cards": "stationery",
   "banners-signage": "banners-signages",
   "signage": "banners-signages",
-  "bill-books": "digital-prints",
-  "id-cards": "digital-prints",
-  "gifts": "gifts-merchandise",
-  "merchandise": "gifts-merchandise",
+  "large-format": "banners-signages",
+  "gifts": "customised-gifts",
+  "merchandise": "customised-gifts",
+  "gifts-merchandise": "customised-gifts",
+  "customised": "customised-gifts",
+  "customised-gifts": "customised-gifts",
+  "photo-gifts": "customised-gifts",
+  "apparel": "customised-gifts",
+  "marketing": "marketing-events",
+  "marketing-materials": "marketing-events",
+  "events": "marketing-events",
 };
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
@@ -135,22 +149,22 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               `Browse our complete range of ${categoryName.toLowerCase()} printing options with custom sizes, finishes, and fast Bengaluru turnaround.`}
           </p>
 
-          {/* If Master Category: Show Subcategory Shortcuts */}
-          {master && master.subcategories.length > 0 && (
+          {/* If Master Category: Show Section Jump Anchors */}
+          {master && master.menuGroups.length > 0 && (
             <div className="pt-1 sm:pt-2">
               <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-white/60 mb-1.5">
-                Included in this department:
+                Sections in {master.shortName}:
               </p>
               <div className="flex flex-wrap gap-1 sm:gap-1.5">
-                {master.subcategories.map((sub) => (
-                  <Link
-                    key={sub.id}
-                    href={sub.href}
-                    className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold text-white/90 hover:bg-brand-500 hover:text-ink-950 transition"
+                {master.menuGroups.map((group) => (
+                  <a
+                    key={group.id}
+                    href={`#${group.id}`}
+                    className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold text-white/90 hover:bg-brand-500 hover:text-ink-950 transition"
                   >
                     <CheckCircle2 className="h-2.5 w-2.5 text-brand-400" />
-                    {sub.name}
-                  </Link>
+                    {group.title}
+                  </a>
                 ))}
               </div>
             </div>
@@ -158,7 +172,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </div>
       </div>
 
-      {/* 3 Master Category Switcher Pills */}
+      {/* Master Category Switcher Pills */}
       <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1 scrollbar-none whitespace-nowrap" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
         <Link
           href="/products"
@@ -172,7 +186,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             key={m.id}
             href={`/category/${m.slug}`}
             className={`shrink-0 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-bold transition ${
-              resolvedSlug === m.slug || resolvedSlug === m.id
+              master?.slug === m.slug || resolvedSlug === m.slug || resolvedSlug === m.id
                 ? "bg-brand-500 text-ink-950 shadow-md shadow-brand-500/20"
                 : "border border-ink-200 bg-white text-ink-700 hover:border-brand-400 hover:text-ink-950"
             }`}
@@ -182,7 +196,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         ))}
       </div>
 
-      {/* Products Grid */}
+      {/* Products Grid (Grouped by Printo-style Sub-sections when viewing a Master Department) */}
       {categoryProducts.length === 0 ? (
         <div className="panel-light px-6 py-16 text-center rounded-2xl">
           <p className="text-xl font-extrabold text-ink-950">No products in this category yet</p>
@@ -192,6 +206,61 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <Link href="/products" className="btn-primary mt-6 inline-flex text-xs">
             Browse All Catalogue
           </Link>
+        </div>
+      ) : master && master.menuGroups.length > 0 ? (
+        <div className="space-y-8 sm:space-y-10">
+          {master.menuGroups.map((group) => {
+            const groupProducts = group.productSlugs
+              .map((slug) => categoryProducts.find((p) => p.slug === slug))
+              .filter((p): p is (typeof categoryProducts)[number] => Boolean(p));
+
+            if (groupProducts.length === 0) return null;
+
+            return (
+              <section key={group.id} id={group.id} className="scroll-mt-28 space-y-3 sm:space-y-4">
+                <div className="flex items-baseline justify-between border-b border-ink-200/80 pb-2">
+                  <h2 className="font-[family-name:var(--font-display)] text-lg sm:text-2xl font-extrabold text-ink-950">
+                    {group.title}
+                  </h2>
+                  <span className="text-xs font-bold text-ink-400">
+                    {groupProducts.length} {groupProducts.length === 1 ? "item" : "items"}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                  {groupProducts.map((product) => (
+                    <ProductCard
+                      key={`${group.id}-${product.id}`}
+                      product={product}
+                      categoryName={categoryLabelFromList(categories, product.category)}
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+          {(() => {
+            const groupedSlugs = new Set(master.menuGroups.flatMap((g) => g.productSlugs));
+            const ungrouped = categoryProducts.filter((p) => !groupedSlugs.has(p.slug));
+            if (ungrouped.length === 0) return null;
+            return (
+              <section className="space-y-3 sm:space-y-4">
+                <div className="flex items-baseline justify-between border-b border-ink-200/80 pb-2">
+                  <h2 className="font-[family-name:var(--font-display)] text-lg sm:text-2xl font-extrabold text-ink-950">
+                    More {master.shortName}
+                  </h2>
+                </div>
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                  {ungrouped.map((product) => (
+                    <ProductCard
+                      key={`other-${product.id}`}
+                      product={product}
+                      categoryName={categoryLabelFromList(categories, product.category)}
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })()}
         </div>
       ) : (
         <section className="grid grid-cols-2 gap-2.5 sm:gap-4 sm:grid-cols-3 lg:grid-cols-4">

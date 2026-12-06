@@ -108,6 +108,18 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     image: "/images/products/photo-frames.jpg",
   },
   {
+    id: "ceramic-mugs",
+    name: "Customised Mugs",
+    href: "/products/ceramic-mug-print",
+    image: "/images/products/ceramic-mugs-pro.jpg",
+  },
+  {
+    id: "parcel-labels",
+    name: "Parcel & Barcode Labels",
+    href: "/category/parcel-packaging",
+    image: "/images/products/barcode-stickers-sheet.jpg",
+  },
+  {
     id: "brochures",
     name: "Brochures & Flyers",
     href: "/products/brochures",

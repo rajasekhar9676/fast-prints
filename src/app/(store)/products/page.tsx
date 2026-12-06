@@ -4,7 +4,7 @@ import {
   getCategories,
   getProducts,
 } from "@/lib/cms/queries";
-import { MASTER_CATEGORIES, getMasterCategory } from "@/data/master-categories";
+import { MASTER_CATEGORIES, getMasterCategory, isProductInMasterCategory } from "@/data/master-categories";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -79,7 +79,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
     // 1. Department / Category matching
     if (activeCategory) {
       if (activeMaster) {
-        if (!activeMaster.productSlugs.includes(product.slug)) return false;
+        if (!isProductInMasterCategory(product, activeMaster.id)) return false;
       } else if (
         product.category !== activeCategory &&
         !product.highlights?.some((h) => h.toLowerCase().includes(activeCategory.toLowerCase()))
@@ -246,7 +246,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                       : "bg-white border border-slate-200 text-slate-700 active:bg-slate-100"
                   }`}
                 >
-                  {m.name.split(" & ")[0]}
+                  {m.shortName}
                 </Link>
               );
             })}

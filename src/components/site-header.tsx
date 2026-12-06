@@ -137,9 +137,12 @@ export function SiteHeader() {
           <nav className="flex flex-col gap-1">
             {[
               { href: "/products", label: "All Products" },
-              { href: "/category/digital-prints", label: "🖨️ Digital Prints" },
+              { href: "/same-day-delivery", label: "⚡ Same-Day Delivery" },
+              { href: "/category/stationery", label: "🖨️ Stationery & Business" },
+              { href: "/category/customised-gifts", label: "🎁 Customised Gifts & Apparel" },
+              { href: "/category/parcel-packaging", label: "📦 Parcel, Stickers & Packaging" },
+              { href: "/category/marketing-events", label: "📣 Marketing & Events" },
               { href: "/category/banners-signages", label: "🏢 Banners & Signages" },
-              { href: "/category/gifts-merchandise", label: "🎁 Gifts & Merchandise" },
               { href: "/corporate", label: "Corporate & Bulk" },
               { href: "/services", label: "Services" },
               { href: "/contact", label: "Contact Us" },
