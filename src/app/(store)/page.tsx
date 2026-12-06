@@ -88,8 +88,8 @@ const DEPARTMENT_SHOWCASE = [
   },
   {
     id: "office-stationery",
-    name: "Office, Bills & Stamps",
-    shortName: "Office, Bills & Stamps",
+    name: "Office Stationery",
+    shortName: "Office Stationery",
     slug: "office-stationery",
     badge: "Same-Day Available",
     heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
@@ -201,17 +201,17 @@ const DEPARTMENT_SHOWCASE = [
 ];
 
 const QUICK_CATEGORY_CHIPS = [
-  { label: "⚡ Same-Day Delivery", href: "/same-day-delivery", highlight: true },
-  { label: "01 Calendars & Diaries (Sale)", href: "/category/calendars-diaries", highlight: true },
-  { label: "02 Visiting Cards", href: "/category/visiting-cards" },
-  { label: "03 Office Stationery", href: "/category/office-stationery" },
-  { label: "04 Flyers & Brochures", href: "/category/flyers-brochures" },
-  { label: "05 Stickers & Labels", href: "/category/stickers-labels" },
-  { label: "06 Banners & Standees", href: "/category/banners-standees" },
-  { label: "07 Boards & Signs", href: "/category/boards-signs" },
-  { label: "08 Bill Books & Registers", href: "/category/bill-books-registers" },
-  { label: "09 Personalised Gifts", href: "/category/personalised-gifts" },
-  { label: "10 Stamps & Seals", href: "/category/stamps" },
+  { label: "Same-Day Delivery", href: "/same-day-delivery", highlight: true },
+  { label: "Calendars & Diaries · Sale", href: "/category/calendars-diaries", highlight: true },
+  { label: "Visiting Cards", href: "/category/visiting-cards" },
+  { label: "Office Stationery", href: "/category/office-stationery" },
+  { label: "Flyers & Brochures", href: "/category/flyers-brochures" },
+  { label: "Stickers & Labels", href: "/category/stickers-labels" },
+  { label: "Banners & Standees", href: "/category/banners-standees" },
+  { label: "Boards & Signs", href: "/category/boards-signs" },
+  { label: "Bill Books & Registers", href: "/category/bill-books-registers" },
+  { label: "Personalised Gifts", href: "/category/personalised-gifts" },
+  { label: "Stamps & Seals", href: "/category/stamps" },
 ];
 
 const CUSTOMER_REVIEWS = [

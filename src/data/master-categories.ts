@@ -164,13 +164,13 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
   },
   {
     id: "office-stationery",
-    name: "Office, Bills & Stamps",
-    shortName: "Office & Bills",
+    name: "Office Stationery",
+    shortName: "Office Stationery",
     slug: "office-stationery",
     tagline: "Office Stationery, Bill Books & Registers, ID Cards, Lanyards, Envelopes & Custom Stamps.",
     description:
       "All daily business stationery under one roof: 100GSM letterheads, commercial envelopes, PVC ID cards, 20mm lanyards, carbonless 1+1 and 1+2 bill books, voucher & challan books, hardbound registers, and self-inking rubber stamps.",
-    badge: "Office · Bills · Stamps",
+    badge: "Stationery · Bills · Stamps",
     iconName: "Printer",
     heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
     accentBadgeColor: "bg-blue-500/15 text-blue-800 ring-blue-500/30",
@@ -198,7 +198,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     menuGroups: [
       {
         id: "office-stationery-group",
-        title: "02 · Office Stationery & IDs",
+        title: "Office Stationery & IDs",
         href: "/category/office-stationery",
         productSlugs: [
           "letterheads",
@@ -215,7 +215,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
       {
         id: "bill-books-group",
-        title: "07 · Bill Books & Registers",
+        title: "Bill Books & Registers",
         href: "/category/bill-books-registers",
         productSlugs: [
           "bill-books",
@@ -226,7 +226,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
       {
         id: "stamps-group",
-        title: "10 · Stamps & Seals",
+        title: "Stamps & Seals",
         href: "/category/stamps",
         productSlugs: ["rubber-stamps", "self-inking-seals"],
       },
@@ -404,13 +404,13 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     subcategories: [
       {
         id: "banners-standees-sub",
-        name: "05 · Banners & Standees",
+        name: "Banners & Standees",
         description: "Flex Banners, Roll-Up Standees, Canopies, Promo Tables & Easels",
         href: "/category/banners-standees",
       },
       {
         id: "boards-signs-sub",
-        name: "06 · Boards & Signs",
+        name: "Boards & Signs",
         description: "Sunboards, Acrylic Nameplates, LED Boards, Window Films & Engraving",
         href: "/category/boards-signs",
       },
@@ -418,7 +418,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     menuGroups: [
       {
         id: "banners-standees-group",
-        title: "05 · Banners & Standees",
+        title: "Banners & Standees",
         href: "/category/banners-standees",
         productSlugs: [
           "flex-banners",
@@ -432,7 +432,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
       {
         id: "boards-signs-group",
-        title: "06 · Boards & Signs",
+        title: "Boards & Signs",
         href: "/category/boards-signs",
         productSlugs: [
           "sunboard-prints",

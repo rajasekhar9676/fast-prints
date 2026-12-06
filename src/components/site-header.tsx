@@ -60,7 +60,13 @@ export function SiteHeader() {
             </div>
           </div>
 
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-1.5">
+            <Link
+              href="/corporate"
+              className="hidden rounded-xl px-3 py-2 text-sm font-semibold text-ink-600 transition hover:bg-ink-50 xl:inline-flex"
+            >
+              Corporate &amp; Bulk
+            </Link>
             {!authLoading && user ? (
               <Link
                 href="/account"
@@ -136,17 +142,17 @@ export function SiteHeader() {
           </div>
           <nav className="flex flex-col gap-1">
             {[
-              { href: "/same-day-delivery", label: "⚡ Same-Day Delivery" },
-              { href: "/category/calendars-diaries", label: "📅 Calendars & Diaries (Sale of the Month)" },
-              { href: "/category/visiting-cards", label: "💳 Visiting Cards" },
-              { href: "/category/office-stationery", label: "🖨️ Office Stationery" },
-              { href: "/category/flyers-brochures", label: "📣 Flyers & Brochures" },
-              { href: "/category/stickers-labels", label: "🏷️ Stickers & Labels" },
-              { href: "/category/banners-standees", label: "🪧 Banners & Standees" },
-              { href: "/category/boards-signs", label: "🏢 Boards & Signs" },
-              { href: "/category/bill-books-registers", label: "📒 Bill Books & Registers" },
-              { href: "/category/personalised-gifts", label: "🎁 Personalised Gifts" },
-              { href: "/category/stamps", label: "🔖 Stamps & Seals" },
+              { href: "/same-day-delivery", label: "Same-Day Delivery" },
+              { href: "/category/calendars-diaries", label: "Calendars & Diaries (Sale of the Month)" },
+              { href: "/category/visiting-cards", label: "Visiting Cards" },
+              { href: "/category/office-stationery", label: "Office Stationery" },
+              { href: "/category/flyers-brochures", label: "Flyers & Brochures" },
+              { href: "/category/stickers-labels", label: "Stickers & Labels" },
+              { href: "/category/banners-standees", label: "Banners & Standees" },
+              { href: "/category/boards-signs", label: "Boards & Signs" },
+              { href: "/category/bill-books-registers", label: "Bill Books & Registers" },
+              { href: "/category/personalised-gifts", label: "Personalised Gifts" },
+              { href: "/category/stamps", label: "Stamps & Seals" },
               { href: "/products", label: "All Products" },
               { href: "/corporate", label: "Corporate & Bulk" },
               ...(user ? [{ href: "/account", label: "My Account" }] : [{ href: "/login", label: "Sign In" }]),

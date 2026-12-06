@@ -102,88 +102,59 @@ export function CategoryNavStrip() {
       aria-label="Product categories navigation"
       className="relative z-50 border-b border-neutral-200/90 bg-white text-neutral-900 shadow-2xs"
     >
-      {/* 1. Mobile Horizontal Swipeable Category Strip (Phones / Tablets < md) */}
-      <div
-        className="flex md:hidden items-center gap-1.5 overflow-x-auto scrollbar-none px-3 py-2 whitespace-nowrap bg-neutral-50/70"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-      >
+      {/* 1. Mobile Horizontal Category Bar (< md): Same Day pinned on left + scrollable categories */}
+      <div className="flex md:hidden items-center gap-1.5 px-3 py-2 bg-neutral-50/70">
         <Link
           href="/same-day-delivery"
-          className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-extrabold text-amber-900 shadow-2xs shrink-0"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink-950 px-3 py-1.5 text-xs font-extrabold text-amber-400 shadow-xs"
           onClick={() => setActiveDropdown(null)}
         >
-          <Zap className="h-3 w-3 text-amber-600" />
+          <Zap className="h-3 w-3 text-amber-400" />
           <span>Same Day</span>
         </Link>
 
-        <Link
-          href="/products"
-          className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-bold text-neutral-900 shadow-2xs shrink-0 active:bg-neutral-100"
-          onClick={() => setActiveDropdown(null)}
+        <div
+          className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto scrollbar-none whitespace-nowrap"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          <Grid className="h-3.5 w-3.5 text-amber-500" />
-          <span>All</span>
-        </Link>
-
-        {MASTER_CATEGORIES.map((m) => {
-          const Icon = iconMap[m.iconName] || Printer;
-          return (
+          {MASTER_CATEGORIES.map((m) => (
             <Link
               key={m.id}
               href={`/category/${m.slug}`}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-2xs shrink-0 active:bg-neutral-100 ${
+              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-2xs shrink-0 active:bg-neutral-100 ${
                 m.highlightBadge
-                  ? "border-amber-300 bg-amber-50/70 text-ink-950"
+                  ? "border-amber-300 bg-amber-50 text-ink-950"
                   : "border-neutral-200 bg-white text-neutral-800 hover:text-amber-600"
               }`}
               onClick={() => setActiveDropdown(null)}
             >
-              <Icon className="h-3.5 w-3.5 text-amber-500" />
               <span>{m.shortName}</span>
               {m.highlightBadge ? (
-                <span className="rounded bg-brand-500 px-1 py-0.5 text-[9px] font-black uppercase text-ink-950 leading-none">
+                <span className="rounded bg-amber-500 px-1 py-0.5 text-[9px] font-black uppercase text-ink-950 leading-none">
                   {m.highlightBadge}
                 </span>
               ) : null}
             </Link>
-          );
-        })}
-
-        <Link
-          href="/corporate"
-          className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-800 shadow-2xs shrink-0 active:bg-neutral-100"
-          onClick={() => setActiveDropdown(null)}
-        >
-          <span>Corporate</span>
-        </Link>
-      </div>
-
-      {/* 2. Desktop Single-Row Printo-Style Category Strip (>= md) */}
-      <div className="hidden md:block mx-auto max-w-7xl px-3 py-1.5 md:px-4 lg:px-6">
-        <div
-          className="flex items-center justify-start xl:justify-center gap-0.5 lg:gap-1 overflow-x-auto scrollbar-none whitespace-nowrap"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          <Link
-            href="/same-day-delivery"
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-50 border border-amber-200/80 px-2.5 py-1.5 text-xs font-extrabold text-amber-900 transition hover:bg-amber-100"
-            onClick={() => setActiveDropdown(null)}
-          >
-            <Zap className="h-3.5 w-3.5 text-amber-600" />
-            <span>Same Day</span>
-          </Link>
+          ))}
 
           <Link
             href="/products"
-            className="group inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
+            className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-bold text-neutral-900 shadow-2xs shrink-0 active:bg-neutral-100"
             onClick={() => setActiveDropdown(null)}
           >
-            <Grid className="h-3.5 w-3.5 text-ink-400 group-hover:text-brand-600 transition-colors" />
-            <span>All</span>
+            <Grid className="h-3.5 w-3.5 text-amber-500" />
+            <span>All Products</span>
           </Link>
+        </div>
+      </div>
 
+      {/* 2. Desktop Printo-Style Category Bar (>= md): Categories on left + Same Day Delivery pinned on right */}
+      <div className="hidden md:flex mx-auto max-w-7xl items-center justify-between gap-2 px-4 py-1.5 lg:px-6">
+        <div
+          className="flex min-w-0 flex-1 items-center justify-start gap-0.5 lg:gap-1 overflow-x-auto lg:overflow-visible scrollbar-none whitespace-nowrap"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           {MASTER_CATEGORIES.map((master) => {
-            const Icon = iconMap[master.iconName] || Printer;
             const isOpen = activeDropdown === master.id;
 
             return (
@@ -197,20 +168,15 @@ export function CategoryNavStrip() {
                   type="button"
                   onClick={(e) => handleToggleClick(master.id, e)}
                   aria-expanded={isOpen}
-                  className={`group inline-flex items-center gap-1 rounded-lg px-2 xl:px-2.5 py-1.5 text-xs xl:text-[13px] font-semibold transition-all cursor-pointer ${
+                  className={`group inline-flex items-center gap-1 rounded-lg px-1.5 xl:px-2.5 py-2 text-[11.5px] xl:text-[13px] font-semibold transition-all cursor-pointer ${
                     isOpen
-                      ? "bg-ink-900 text-white shadow-xs"
-                      : "text-ink-800 hover:bg-ink-50 hover:text-brand-600"
+                      ? "bg-ink-950 text-white shadow-xs"
+                      : "text-ink-800 hover:bg-ink-50 hover:text-brand-700"
                   }`}
                 >
-                  <Icon
-                    className={`h-3.5 w-3.5 transition-transform ${
-                      isOpen ? "text-brand-400 scale-105" : "text-brand-500 group-hover:scale-105"
-                    }`}
-                  />
                   <span>{master.shortName}</span>
                   {master.highlightBadge ? (
-                    <span className="rounded bg-amber-500 px-1 py-0.5 text-[9px] font-black uppercase leading-none text-ink-950">
+                    <span className="rounded bg-amber-500 px-1.5 py-0.5 text-[9px] font-black uppercase leading-none text-ink-950">
                       {master.highlightBadge}
                     </span>
                   ) : null}
@@ -225,13 +191,23 @@ export function CategoryNavStrip() {
           })}
 
           <Link
-            href="/corporate"
-            className="inline-flex shrink-0 items-center rounded-lg px-2 py-1.5 text-xs font-semibold text-ink-700 transition hover:bg-ink-50 hover:text-ink-950"
+            href="/products"
+            className="inline-flex shrink-0 items-center rounded-lg px-1.5 xl:px-2.5 py-2 text-[11.5px] xl:text-[13px] font-semibold text-ink-600 transition hover:bg-ink-50 hover:text-ink-950"
             onClick={() => setActiveDropdown(null)}
           >
-            <span>Corporate</span>
+            All Products
           </Link>
         </div>
+
+        {/* Pinned Same Day Delivery CTA — always visible on right, never clipped */}
+        <Link
+          href="/same-day-delivery"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink-950 px-3 py-1.5 text-[11px] xl:text-xs font-extrabold text-amber-400 shadow-xs transition hover:bg-ink-800"
+          onClick={() => setActiveDropdown(null)}
+        >
+          <Zap className="h-3.5 w-3.5 text-amber-400" />
+          <span>Same Day Delivery</span>
+        </Link>
       </div>
 
       {/* FULL-WIDTH Printo-Style Grouped Mega-Menu */}
