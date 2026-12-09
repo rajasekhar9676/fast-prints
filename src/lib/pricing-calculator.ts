@@ -90,42 +90,50 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     if (productSlug === "premium-visiting-cards") {
       const isMetallic = finishLower.includes("gold") || finishLower.includes("silver");
       if (isMetallic) {
+        // 100 qty ₹6.30 + 18% GST = ₹7.43/card (₹743.40 total) — scales down cleanly for bulk
         if (selectedUnits >= 1000) rate = isDoubleSided ? 4.5 : 3.5;
-        else if (selectedUnits >= 500) rate = isDoubleSided ? 4.75 : 3.75;
-        else rate = isDoubleSided ? 5.0 : 4.0;
+        else if (selectedUnits >= 500) rate = isDoubleSided ? 5.25 : 4.25;
+        else if (selectedUnits >= 200) rate = isDoubleSided ? 6.0 : 5.0;
+        else rate = isDoubleSided ? 7.3 : 6.3;
 
         if (selectedUnits >= 200 && selectedUnits <= 500) {
-          compareAtUnitPrice = isDoubleSided ? 5.5 : 4.5;
+          compareAtUnitPrice = isDoubleSided ? 7.3 : 6.3;
         }
       } else {
-        // Texture boards: Needle, Linen White, Linen Cream, Linenweave / Canvas
+        // Texture boards (Needle, Linen White, Linen Cream, Canvas): 100 qty ₹4.60 + 18% GST = ₹5.43/card (₹542.80)
         if (selectedUnits >= 1000) rate = isDoubleSided ? 3.5 : 2.5;
-        else if (selectedUnits >= 500) rate = isDoubleSided ? 3.75 : 3.0;
-        else rate = isDoubleSided ? 4.0 : 3.5;
+        else if (selectedUnits >= 500) rate = isDoubleSided ? 4.0 : 3.0;
+        else if (selectedUnits >= 200) rate = isDoubleSided ? 4.5 : 3.5;
+        else rate = isDoubleSided ? 5.6 : 4.6;
 
         if (selectedUnits >= 200 && selectedUnits <= 500) {
-          compareAtUnitPrice = isDoubleSided ? 4.5 : 4.0;
+          compareAtUnitPrice = isDoubleSided ? 5.6 : 4.6;
         }
       }
     } else if (productSlug === "rounded-visiting-cards") {
+      // 100 qty ₹3.70 + 18% GST = ₹4.37/card (₹436.60) — scales down cleanly to ₹2.5/₹3.5 at 1,000
       const lamAddon = isLaminated ? 0.5 : 0;
       if (selectedUnits >= 1000) {
         rate = (isDoubleSided ? 3.5 : 2.5) + lamAddon;
       } else if (selectedUnits >= 500) {
-        rate = (isDoubleSided ? 4.0 : 3.25) + lamAddon;
+        rate = (isDoubleSided ? 4.0 : 3.0) + lamAddon;
+      } else if (selectedUnits >= 200) {
+        rate = (isDoubleSided ? 4.25 : 3.4) + lamAddon;
       } else {
-        rate = (isDoubleSided ? 4.5 : 3.75) + lamAddon;
+        rate = (isDoubleSided ? 4.7 : 3.7) + lamAddon;
       }
     } else {
-      // Standard / 350GSM visiting cards
+      // Standard Visiting Cards: 100 qty ₹2.00 + 18% GST = ₹2.36/card (₹236)
       if (isLaminated) {
-        if (selectedUnits >= 1000) rate = isDoubleSided ? 3.25 : 2.5;
-        else if (selectedUnits >= 500) rate = isDoubleSided ? 4.0 : 3.5;
-        else rate = isDoubleSided ? 4.5 : 4.0;
+        if (selectedUnits >= 1000) rate = isDoubleSided ? 3.0 : 2.25;
+        else if (selectedUnits >= 500) rate = isDoubleSided ? 4.0 : 3.0;
+        else if (selectedUnits >= 200) rate = isDoubleSided ? 4.25 : 3.25;
+        else rate = isDoubleSided ? 4.5 : 3.5;
       } else {
-        if (selectedUnits >= 1000) rate = isDoubleSided ? 2.75 : 2.0;
-        else if (selectedUnits >= 500) rate = isDoubleSided ? 3.5 : 3.0;
-        else rate = isDoubleSided ? 4.0 : 3.5;
+        if (selectedUnits >= 1000) rate = isDoubleSided ? 2.5 : 1.8;
+        else if (selectedUnits >= 500) rate = isDoubleSided ? 3.0 : 2.0;
+        else if (selectedUnits >= 200) rate = isDoubleSided ? 3.0 : 2.0;
+        else rate = isDoubleSided ? 3.0 : 2.0;
       }
     }
 
@@ -363,12 +371,15 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
   // Photo Frames
   if (productSlug === "photo-print-with-frame" || productSlug === "photo-frames") {
     let rate = 250;
-    if (selectedSize.includes("4 X 6")) rate = 250;
-    else if (selectedSize.includes("5 X 7")) rate = 300;
-    else if (selectedSize.includes("6 X 8")) rate = 350;
-    else if (selectedSize.includes("10 X 8")) rate = 650;
-    else if (selectedSize.includes("12 X 18")) rate = 1200;
-    else if (selectedSize.includes("20 X 30")) rate = 2000;
+    const sz = selectedSize.toLowerCase();
+    if (sz.includes("4 x 4")) rate = 220;
+    else if (sz.includes("4 x 6") || sz.includes("6 x 4")) rate = 250;
+    else if (sz.includes("5 x 7")) rate = 300;
+    else if (sz.includes("a4") || sz.includes("8 x 12")) rate = 450;
+    else if (sz.includes("6 x 8")) rate = 350;
+    else if (sz.includes("10 x 8")) rate = 650;
+    else if (sz.includes("12 x 18")) rate = 950;
+    else if (sz.includes("20 x 30")) rate = 1800;
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
@@ -376,12 +387,16 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
 
   // Mugs & Magic Mugs
   if (productSlug === "ceramic-magic-mugs" || productSlug === "ceramic-mug-print") {
-    let rate = 300;
-    const isMagic = selectedFinish.toLowerCase().includes("magic");
+    let rate = 250;
+    const f = selectedFinish.toLowerCase();
+    const isMagic = f.includes("magic");
+    const isTwoTone = f.includes("two-tone") || f.includes("inside");
     if (isMagic) {
-      rate = selectedUnits >= 10 ? 350 : 550;
+      rate = selectedUnits >= 50 ? 260 : selectedUnits >= 10 ? 320 : 380;
+    } else if (isTwoTone) {
+      rate = selectedUnits >= 50 ? 200 : selectedUnits >= 10 ? 240 : 280;
     } else {
-      rate = selectedUnits >= 50 ? 200 : 300;
+      rate = selectedUnits >= 50 ? 180 : selectedUnits >= 10 ? 210 : 250;
     }
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
@@ -390,10 +405,15 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
 
   // Stamps & Seals (Rubber Stamps & Self-Inking Seals)
   if (productSlug === "seals-stamps" || productSlug === "rubber-stamps" || productSlug === "self-inking-seals") {
-    let rate = productSlug === "self-inking-seals" ? 280 : 120;
+    let rate = productSlug === "self-inking-seals" ? 260 : 120;
     const f = selectedFinish.toLowerCase();
     const s = selectedSize.toLowerCase();
-    if (f.includes("round") || s.includes("round")) rate = productSlug === "self-inking-seals" ? 450 : 200;
+    if (s.includes("18x55")) rate = 260;
+    else if (s.includes("30x30")) rate = 380;
+    else if (s.includes("22x67")) rate = 420;
+    else if (s.includes("42x42")) rate = 500;
+    else if (s.includes("43x80")) rate = 650;
+    else if (f.includes("round") || s.includes("round")) rate = productSlug === "self-inking-seals" ? 380 : 200;
     else if (f.includes("address") || s.includes("address")) rate = 250;
     else if (f.includes("small") || s.includes("small")) rate = 450;
     else if (f.includes("medium") || s.includes("medium")) rate = 650;
@@ -406,16 +426,19 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
   // Envelopes (9"x4", 9.5"x4.5", 5"x7", A4 / 10"x12") & Presentation Envelopes
   if (productSlug === "envelopes" || productSlug === "presentation-envelopes") {
     let rate = 12;
+    const f = selectedFinish.toLowerCase();
+    const premiumAdd = f.includes("textured") || f.includes("window") || f.includes("120gsm") ? 2 : 0;
     if (productSlug === "presentation-envelopes") {
       rate = selectedUnits >= 500 ? 10 : selectedUnits >= 200 ? 12 : selectedUnits >= 100 ? 14 : 16;
     } else if (selectedSize.includes("A4") || selectedSize.includes('10" x 12"')) {
-      rate = selectedUnits >= 1000 ? 11 : selectedUnits >= 500 ? 14 : selectedUnits >= 250 ? 16 : 20;
+      rate = selectedUnits >= 1000 ? 11 : selectedUnits >= 500 ? 14 : selectedUnits >= 250 ? 16 : selectedUnits >= 100 ? 20 : selectedUnits >= 50 ? 22 : 25;
     } else if (selectedSize.includes('5" x 7"')) {
-      rate = selectedUnits >= 1000 ? 8.5 : selectedUnits >= 500 ? 10 : selectedUnits >= 250 ? 11.5 : 14;
+      rate = selectedUnits >= 1000 ? 8.5 : selectedUnits >= 500 ? 10 : selectedUnits >= 250 ? 11.5 : selectedUnits >= 100 ? 14 : 16;
     } else {
-      // 9" x 4" & 9.5" x 4.5" Commercial (rate card: 100: 12, 500: 9, 1000: 7.5)
-      rate = selectedUnits >= 1000 ? 7.5 : selectedUnits >= 500 ? 9 : selectedUnits >= 250 ? 10 : 12;
+      // 9" x 4" & 9.5" x 4.5" Commercial (rate card: 100: 12, 500: 9, 1000: 7.5; Printo 25-50 MOQ: 14-16)
+      rate = selectedUnits >= 1000 ? 7.5 : selectedUnits >= 500 ? 9 : selectedUnits >= 250 ? 10 : selectedUnits >= 100 ? 12 : selectedUnits >= 50 ? 14 : 16;
     }
+    rate += premiumAdd;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
@@ -561,11 +584,22 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // T-Shirts
+  // T-Shirts & Dry-Fit / Polo Apparel
   if (productSlug === "tshirt-printing") {
-    let rate = selectedSize.toLowerCase().includes("polo") ? 350 : 250;
+    const s = selectedSize.toLowerCase();
+    let rate = s.includes("polo") ? 350 : s.includes("dry-fit") ? 280 : 250;
     if (selectedUnits >= 50) rate = Math.round(rate * 0.85);
     else if (selectedUnits >= 25) rate = Math.round(rate * 0.92);
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // Mouse Pads (1+ MOQ aligned with Printo ₹266 incl. GST / ₹225 ex-GST -> ₹95–₹150 bulk)
+  if (productSlug === "mouse-pad-print") {
+    let rate = selectedUnits >= 100 ? 95 : selectedUnits >= 50 ? 110 : selectedUnits >= 25 ? 125 : selectedUnits >= 5 ? 150 : 225;
+    if (selectedSize.toLowerCase().includes("large")) rate += 60;
+    if (selectedFinish.toLowerCase().includes("stitched")) rate += 25;
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };

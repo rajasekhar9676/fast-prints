@@ -5,10 +5,10 @@ export const products: Product[] = [
     "id": "dp-01",
     "slug": "visiting-cards",
     "name": "Standard Visiting Cards",
-    "shortDescription": "350GSM heavy board · optional glossy or matt lamination · 500 & 1,000 pack options.",
-    "description": "Classic standard corporate visiting cards printed on heavy 350GSM board. Available in single-sided (S/S) or double-sided (D/S) with No Lamination or protective Glossy/Matt lamination. Standard 89mm x 51mm cut.",
-    "basePrice": 350,
-    "turnaround": "24–48 hrs",
+    "shortDescription": "350GSM heavy board · 3.5 × 2 in standard cut · from ₹2.36/card (incl. GST) · same-day ready.",
+    "description": "Share your contact details and showcase your brand with professionally printed 350GSM standard visiting cards. Choose single-sided (S/S) or double-sided (D/S) with plain uncoated finish or Matte / Glossy lamination in classic 3.5 × 2 in (89 × 51 mm) or square formats.",
+    "basePrice": 236,
+    "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/business-cards.png",
     "gallery": [
       "/images/products/business-cards.png",
@@ -21,14 +21,16 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 1895,
     "highlights": [
-      "350GSM Heavy Cardstock",
-      "From ₹2/card (1,000 S/S) & ₹3/card (500 S/S)",
-      "Optional Glossy or Matt Lamination (₹4/card 500 D/S)",
-      "Bangalore Delivery & BTM Store Pickup"
+      "Size: 3.5 × 2 in (89 × 51 mm) Standard Cut",
+      "Paper: 350GSM Heavy Coated Board · Plain, Matte or Glossy Lamination",
+      "Buy 100 for ₹236 (₹2.36/card incl. GST) · Bulk rates down to ₹1.80 + GST",
+      "Font Tip: Use bold 8 pt+ fonts · MOQ 100 cards · Same-Day before 2 PM"
     ],
     "options": {
       "sizes": [
-        "Standard (89 x 51 mm)"
+        "Standard (3.5 x 2 in / 89 x 51 mm)",
+        "Square (2 x 2 in)",
+        "Mini (2.7 x 1.1 in)"
       ],
       "finishes": [
         "No Lamination (Plain 350GSM)",
@@ -51,9 +53,9 @@ export const products: Product[] = [
     "id": "dp-01b",
     "slug": "rounded-visiting-cards",
     "name": "Rounded Visiting Cards",
-    "shortDescription": "Die-cut smooth rounded corners · 350GSM board · ₹2.5 S/S & ₹3.5 D/S for 1,000.",
-    "description": "Modern die-cut rounded corner visiting cards printed on 350GSM heavy board. Resists dog-earing in wallets and stands out cleanly in single or double-sided color print with optional lamination.",
-    "basePrice": 400,
+    "shortDescription": "350GSM Art Board · smooth 0.6 cm rounded corners · ₹4.37/card (incl. GST) · ₹2.5 S/S at 1,000.",
+    "description": "Designed for conferences, exhibitions, and executive networking — sleek 350GSM cards with smooth 0.6 cm die-cut rounded corners that resist pocket wear. Print single or double-sided with optional Matte, Glossy, or Velvet lamination.",
+    "basePrice": 437,
     "turnaround": "24–48 hrs",
     "image": "/images/products/rounded-visiting-cards-studio.jpg",
     "gallery": [
@@ -66,15 +68,15 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 640,
     "highlights": [
-      "Smooth Die-Cut Rounded Corners (350GSM)",
-      "1,000 Qty: ₹2.5/card (S/S) · ₹3.5/card (D/S)",
-      "Optional Matt or Glossy Lamination",
-      "Bangalore Delivery & BTM Store Pickup"
+      "Material: 350GSM Heavy Art Board with 0.6 cm Rounded Corners",
+      "Buy 100 for ₹437 (₹4.37/card incl. GST) · 1,000 from ₹2.50 S/S & ₹3.50 D/S",
+      "Options: Plain 350GSM, Matte, Glossy & Velvet Lamination",
+      "Font Tip: Bold 8 pt+ typography · MOQ 100 cards"
     ],
     "options": {
       "sizes": [
-        "Rounded Corner (89 x 51 mm)",
-        "Rounded Mini Square (55 x 55 mm)"
+        "Rounded (3.5 x 2 in / 89 x 51 mm)",
+        "Rounded Mini Square (2.2 x 2.2 in)"
       ],
       "finishes": [
         "No Lamination (Plain 350GSM)",
@@ -97,10 +99,10 @@ export const products: Product[] = [
     "id": "dp-01c",
     "slug": "premium-visiting-cards",
     "name": "Premium Visiting Cards",
-    "shortDescription": "Needle, Linen White/Cream, Linenweave/Canvas textures & Gold/Silver Metallic cards.",
-    "description": "Luxury executive visiting cards crafted on Needle, Linen White, Linen Cream, and Linenweave/Canvas texture boards, plus dazzling Gold and Silver Metallic cardstocks.",
-    "basePrice": 350,
-    "turnaround": "24–48 hrs",
+    "shortDescription": "Needle, Linen White/Cream, Linenweave/Canvas textures & Gold/Silver Metallic · from ₹5.43/card.",
+    "description": "Impress with tactile textured and shimmering metallic cards that elevate every first impression. Choose from imported Needle, Linen White, Linen Cream, and Linenweave/Canvas stocks, or signature Gold and Silver Metallic cards in single or double-sided high-definition digital print.",
+    "basePrice": 543,
+    "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/premium-visiting-cards-studio.jpg",
     "gallery": [
       "/images/products/premium-visiting-cards-studio.jpg",
@@ -113,16 +115,16 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 510,
     "highlights": [
-      "Needle, Linen White, Linen Cream & Linenweave/Canvas",
-      "Texture: 100 from ₹3.5 S/S · ₹4 D/S | 1,000 from ₹2.5 S/S · ₹3.5 D/S",
-      "Gold & Silver Metallic: 100 from ₹4 S/S · ₹5 D/S | 1,000 from ₹3.5 S/S · ₹4.5 D/S",
-      "Bangalore Delivery & BTM Store Pickup"
+      "Textures: Needle, Linen White, Linen Cream & Linenweave/Canvas (from ₹5.43/card incl. GST)",
+      "Gold & Silver Metallic Stocks: Shimmering 300–350GSM finish (from ₹7.43/card incl. GST)",
+      "Bulk 1,000 Rates: Texture ₹2.5 S/S · ₹3.5 D/S | Metallic ₹3.5 S/S · ₹4.5 D/S",
+      "Sizes: Standard (3.5 × 2 in), Rounded & Square · MOQ 100 cards"
     ],
     "options": {
       "sizes": [
-        "Standard (89 x 51 mm)",
-        "Rounded Corner (89 x 51 mm)",
-        "Square (55 x 55 mm)"
+        "Standard (3.5 x 2 in / 89 x 51 mm)",
+        "Rounded Corner (3.5 x 2 in)",
+        "Square (2 x 2 in)"
       ],
       "finishes": [
         "Needle Texture Board",
@@ -201,20 +203,26 @@ export const products: Product[] = [
     "highlights": [
       "Sizes: 9\"×4\", 9.5\"×4.5\", 5\"×7\", and A4 / 10\"×12\"",
       "Self-Adhesive Peel & Seal Strip",
-      "100GSM Sunshine & Executive Bond Paper"
+      "100GSM Sunshine & Executive Bond Paper",
+      "With or Without Address Window Cut · Peel & Seal"
     ],
     "options": {
       "sizes": [
-        "9\" x 4\" (Commercial)",
+        "9\" x 4\" (#10 Commercial)",
         "9.5\" x 4.5\" (Standard Office)",
         "5\" x 7\" (Compact / Invite)",
         "A4 / 10\" x 12\" (Document Envelope)"
       ],
       "finishes": [
         "100GSM Sunshine Paper",
-        "100GSM Bond Paper"
+        "100GSM Executive Bond Paper",
+        "120GSM Smooth White Paper",
+        "100GSM Textured White Paper",
+        "With Address Window (100GSM)"
       ],
       "quantities": [
+        25,
+        50,
         100,
         250,
         500,
@@ -265,10 +273,10 @@ export const products: Product[] = [
     "id": "dp-05",
     "slug": "pamphlets",
     "name": "Pamphlets / Flyers",
-    "shortDescription": "A5 & A4 art paper flyers · 100gsm / 130gsm gloss or matt · single or double-sided.",
-    "description": "Vibrant marketing flyers and pamphlets for store launches, real estate promotions, and events. Printed on 100GSM or 130GSM art paper in single-sided (S/S) or double-sided (D/S) across bulk 1,000–2,000+ runs.",
+    "shortDescription": "A5, A4 & DL art paper flyers · 90/100gsm, 130gsm & 170gsm gloss or matt · S/S or D/S.",
+    "description": "High-impact marketing flyers and pamphlets for store launches, real estate promotions, restaurant menus, and events. Printed in vivid full color on 100GSM, 130GSM, or 170GSM art paper in single-sided (S/S) or double-sided (D/S) from 50 to 5,000+ units.",
     "basePrice": 450,
-    "turnaround": "24 hrs (Digital) / 3 Days (Offset)",
+    "turnaround": "Same-day / 24 hrs (Digital) · 3 Days (Offset)",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
       "/images/products/brochures-trifold-explore.jpg",
@@ -277,9 +285,9 @@ export const products: Product[] = [
     "category": "marketing-materials",
     "bestseller": true,
     "highlights": [
-      "A5 & A4 Standard Formats",
-      "100GSM, 130GSM & 170GSM Art Paper",
-      "Single-sided (S/S) or Double-sided (D/S)"
+      "A5, A4 & DL (99 x 210 mm) Formats",
+      "100GSM, 130GSM Gloss & 170GSM Heavy Art Paper",
+      "Single-Sided (S/S) or Double-Sided (D/S) CMYK Print"
     ],
     "options": {
       "sizes": [
@@ -290,10 +298,12 @@ export const products: Product[] = [
       "finishes": [
         "100GSM Art Paper",
         "130GSM Gloss Art Paper",
-        "170GSM Premium Art Paper"
+        "170GSM Matte Art Paper"
       ],
       "quantities": [
+        50,
         100,
+        250,
         500,
         1000,
         2000,
@@ -335,6 +345,8 @@ export const products: Product[] = [
         "250GSM Board with Matte / Gloss Lamination"
       ],
       "quantities": [
+        100,
+        250,
         500,
         1000,
         2000,
@@ -346,8 +358,8 @@ export const products: Product[] = [
     "id": "dp-07",
     "slug": "posters",
     "name": "Posters",
-    "shortDescription": "A3 & 12x18 inch display posters · 170gsm / 300gsm art paper with high-gloss sheen.",
-    "description": "Eye-catching promotional posters for retail windows, notices, concerts, and campaigns. High-saturation digital print with razor-sharp detail on 170GSM or 300GSM art card.",
+    "shortDescription": "A4, A3 & 12x18 inch display posters · 170gsm / 250gsm / 300gsm art paper & lamination.",
+    "description": "Eye-catching promotional posters for retail windows, notices, concerts, and office branding. High-saturation digital print with razor-sharp detail on 170GSM, 250GSM, or 300GSM art board with optional lamination.",
     "basePrice": 60,
     "turnaround": "Same-day",
     "image": "/images/products/posters.png",
@@ -357,17 +369,20 @@ export const products: Product[] = [
     ],
     "category": "marketing-materials",
     "highlights": [
-      "A3 (297 x 420mm) & 12x18 inch",
-      "Rich photo-quality saturation",
-      "170GSM Art Paper or 300GSM Board"
+      "A4, A3, 12x18 & 18x24 inch Sizes",
+      "170GSM Art Paper, 250GSM Matte or 300GSM Board",
+      "Optional Protective Gloss / Matte Lamination"
     ],
     "options": {
       "sizes": [
+        "A4 (210 x 297 mm)",
         "A3 (297 x 420 mm)",
-        "12 x 18 inch"
+        "12 x 18 inch",
+        "18 x 24 inch"
       ],
       "finishes": [
-        "170GSM Gloss Paper",
+        "170GSM Gloss Art Paper",
+        "250GSM Matte Art Card",
         "300GSM Heavy Art Board",
         "300GSM with Gloss Lamination"
       ],
@@ -1093,19 +1108,21 @@ export const products: Product[] = [
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "Standard CR80 (85.6 x 54 mm)",
-      "Durable Non-Fading PVC",
-      "Single or Double-Sided Full Color"
+      "Standard CR80 (85.6 x 54 mm) · 3mm Rounded Corners",
+      "300-Micron Teslin Synthetic or 800-Micron Rigid PVC",
+      "Single or Double-Sided Full Color · Lanyard Slot Ready"
     ],
     "options": {
       "sizes": [
         "CR80 Standard (85.6 x 54 mm)"
       ],
       "finishes": [
-        "Single-Sided Print",
-        "Double-Sided Print"
+        "Single-Sided Print (800µ Rigid PVC)",
+        "Double-Sided Print (800µ Rigid PVC)",
+        "Double-Sided Teslin Synthetic + Matt Lamination"
       ],
       "quantities": [
+        1,
         5,
         10,
         25,
@@ -1280,21 +1297,25 @@ export const products: Product[] = [
     "category": "business-essentials",
     "popular": true,
     "highlights": [
-      "Automatic Re-Inking Mechanism",
-      "10,000+ Clean Impressions",
-      "Round Company Seal (30mm/40mm) or Address Line"
+      "Sizes: 18×43 mm, 22×55 mm, 22×78 mm & Round 30×30 mm",
+      "Automatic Re-Inking Mechanism · 10,000+ Crisp Impressions",
+      "5 Ink Colours: Royal Blue, Black, Violet, Green & Red",
+      "Org authorization note required for Govt / Large entity official seals"
     ],
     "options": {
       "sizes": [
-        "Round 30mm Seal",
-        "Round 40mm Seal",
-        "Rectangular (45 x 15 mm)",
-        "Rectangular (60 x 20 mm)"
+        "Round 30 x 30 mm Seal",
+        "Round 42 x 42 mm Seal",
+        "Rectangle Small (18 x 55 mm)",
+        "Rectangle Medium (22 x 67 mm)",
+        "Rectangle Large (43 x 80 mm)"
       ],
       "finishes": [
-        "Blue Ink",
+        "Royal Blue Ink",
         "Black Ink",
-        "Violet Ink"
+        "Violet Ink",
+        "Green Ink",
+        "Red Ink"
       ],
       "quantities": [
         1,
@@ -1420,8 +1441,8 @@ export const products: Product[] = [
     "id": "bs-04",
     "slug": "sunboard-prints",
     "name": "Sunboard (3mm & 5mm UV & Vinyl)",
-    "shortDescription": "Rigid high-density PVC foam board printed direct via flatbed UV or laminated vinyl.",
-    "description": "Lightweight, rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and promotional menus. Available in 3mm and 5mm thickness.",
+    "shortDescription": "Rigid 3mm & 5mm PVC foam board via direct flatbed UV or laminated vinyl · optional studs.",
+    "description": "Lightweight, waterproof rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and menus. Available in 3mm and 5mm thickness with optional 3M mounting tape or stainless steel studs.",
     "basePrice": 65,
     "turnaround": "24 hrs",
     "image": "/images/products/sun-board.jpg",
@@ -1433,9 +1454,9 @@ export const products: Product[] = [
     "category": "large-format",
     "popular": true,
     "highlights": [
-      "3mm & 5mm Rigid PVC Foam Board",
+      "3mm & 5mm Rigid Waterproof PVC Foam Board",
       "Direct Flatbed UV Print or Laminated Vinyl Mount",
-      "Waterproof and warp-resistant"
+      "Mounting Options: 3M Double Tape, SS Studs or Hanging Chain"
     ],
     "options": {
       "sizes": [
@@ -1446,9 +1467,9 @@ export const products: Product[] = [
         "4 x 6 ft"
       ],
       "finishes": [
-        "3mm Sunboard (per sq.ft)",
-        "5mm Sunboard (per sq.ft)",
-        "Direct UV Print on Sunboard"
+        "3mm Sunboard (Double-Sided Tape)",
+        "5mm Sunboard (Wall / Heavy Display)",
+        "5mm Direct UV Print + SS Studs"
       ],
       "quantities": [
         1,
@@ -1884,6 +1905,7 @@ export const products: Product[] = [
         "Texture Board Deluxe · Spiral Hanger"
       ],
       "quantities": [
+        10,
         25,
         50,
         100,
@@ -1896,8 +1918,8 @@ export const products: Product[] = [
     "id": "gm-03",
     "slug": "diaries-planners",
     "name": "Executive Diaries & Planners",
-    "shortDescription": "Hardbound PU leatherette notebook journals with metallic foil debossed company logo.",
-    "description": "Luxury executive daily planners in midnight navy, matte black, and warm cognac brown. Features custom gold/silver foil debossed logo on cover, bookmark ribbon, and pen loop.",
+    "shortDescription": "Hardbound leatherette & Wire-O notebooks (200 pages, 78/80GSM ruled) with logo branding.",
+    "description": "Luxury executive daily planners and Wire-O separator diaries in midnight navy, matte black, and warm cognac tan. Includes 200 ruled 80GSM natural-shade pages, colorful section dividers, two-year calendar, and gold/silver foil debossed or UV-printed logo.",
     "basePrice": 280,
     "turnaround": "2–3 days",
     "image": "/images/products/diary.jpg",
@@ -1907,21 +1929,24 @@ export const products: Product[] = [
     "category": "stationery",
     "popular": true,
     "highlights": [
-      "Premium Leatherette Hardbound Cover",
-      "Gold / Silver Foil Logo Debossing",
-      "80GSM Natural Shade Ruled Pages with Ribbon"
+      "Hardbound Leatherette or Wire-O Spiral Binding",
+      "200 Pre-Printed Ruled Pages (80GSM Maplitho)",
+      "Gold / Silver Foil Debossing or Full-Color UV Logo"
     ],
     "options": {
       "sizes": [
         "A5 Executive Journal",
-        "B5 Daily Planner"
+        "B5 Daily Planner",
+        "A5 Corporate Wire-O (200 Pages)"
       ],
       "finishes": [
         "Matte Black Leatherette",
         "Midnight Navy Blue",
-        "Warm Cognac Tan"
+        "Warm Cognac Tan",
+        "Wire-O Hardcover + Section Dividers"
       ],
       "quantities": [
+        5,
         10,
         25,
         50,
@@ -1969,9 +1994,9 @@ export const products: Product[] = [
     "id": "gm-05",
     "slug": "ceramic-mug-print",
     "name": "Ceramic Mug & Magic Mug Print",
-    "shortDescription": "11oz glossy white ceramic mugs & heat-sensitive color-changing magic mugs.",
-    "description": "Microwave and dishwasher safe 11oz AAA grade ceramic mugs. Upload personal photos, corporate logos, or quotes. Magic mug reveals hidden photo when hot coffee/tea is poured in!",
-    "basePrice": 180,
+    "shortDescription": "11oz (325ml) microwave & dishwasher safe glossy white, 2-tone & color-changing magic mugs.",
+    "description": "Microwave and dishwasher safe 11oz (325 mL) AAA-grade ceramic photo mugs. Upload photos, corporate logos, or names with wraparound fade-proof sublimation print. Heat-reactive Magic Mug reveals hidden artwork when hot coffee or tea is poured.",
+    "basePrice": 250,
     "turnaround": "Same-day (Under 2 hrs)",
     "image": "/images/products/custom-mug-birthday.jpg",
     "gallery": [
@@ -1982,16 +2007,17 @@ export const products: Product[] = [
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "11oz AAA Grade Ceramic",
-      "Standard White or Heat Magic Color-Changing",
-      "Includes protective white gift packaging box"
+      "11oz (325 mL) AAA-Grade Ceramic · Dishwasher Safe",
+      "Classic White, Inside-Color 2-Tone or Black Magic Mug",
+      "Protective Individual Gift Box included"
     ],
     "options": {
       "sizes": [
         "11oz Standard Mug (325ml)"
       ],
       "finishes": [
-        "Classic White Ceramic",
+        "Classic Glossy White Ceramic",
+        "Two-Tone Colored Inside & Handle",
         "Heat-Sensitive Magic Mug (Black to Photo)"
       ],
       "quantities": [
@@ -2008,8 +2034,8 @@ export const products: Product[] = [
     "id": "gm-06",
     "slug": "tshirt-printing",
     "name": "Custom T-Shirt Printing",
-    "shortDescription": "100% bio-wash cotton round neck & polo t-shirts with durable DTF / screen print.",
-    "description": "Custom branded corporate and event t-shirts. 180-220 GSM breathable combed cotton with high-stretch Direct-to-Film (DTF) full-color prints that never crack or fade in laundry.",
+    "shortDescription": "180–240 GSM bio-wash cotton round neck, collared polo & dry-fit t-shirts · S–3XL.",
+    "description": "Custom branded corporate, event, and team t-shirts. Breathable 180GSM bio-wash combed cotton round neck, 240GSM collared polo, or moisture-wicking dry-fit with stretch-resistant DTF, embroidery, or screen print.",
     "basePrice": 250,
     "turnaround": "24–48 hrs",
     "image": "/images/products/printed-t-shirt.jpg",
@@ -2019,14 +2045,15 @@ export const products: Product[] = [
     "category": "apparel",
     "popular": true,
     "highlights": [
-      "180GSM Round Neck & 220GSM Collared Polo",
-      "Full-Color Stretch-Resistant DTF Print",
-      "Unisex sizes XS to 3XL"
+      "180GSM Round Neck, 240GSM Polo & Sports Dry-Fit",
+      "Full-Color DTF Print or High-Density Logo Embroidery",
+      "Unisex Sizes XS to 3XL · Front, Back or Sleeve Print"
     ],
     "options": {
       "sizes": [
-        "Round Neck T-Shirt",
-        "Collared Polo T-Shirt"
+        "Round Neck T-Shirt (180GSM Cotton)",
+        "Collared Polo T-Shirt (240GSM Pique)",
+        "Sports Dry-Fit T-Shirt"
       ],
       "finishes": [
         "Black",
@@ -2036,6 +2063,7 @@ export const products: Product[] = [
         "Heather Grey"
       ],
       "quantities": [
+        1,
         5,
         10,
         25,
@@ -2084,10 +2112,10 @@ export const products: Product[] = [
     "id": "gm-08",
     "slug": "photo-frames",
     "name": "Photo Frames (4x4, 6x4, A4, 12x18, PP)",
-    "shortDescription": "Sleek 1-inch synthetic wood beeding frames with unbreakable acrylic glass.",
-    "description": "Modern photo frames for family portraits, office memories, and certificates. Includes 1-inch matte black synthetic wood beeding, high-definition photo print, and table/wall mounts.",
+    "shortDescription": "Sleek 1-inch synthetic wood frames with unbreakable acrylic & archival print.",
+    "description": "Modern photo frames for family portraits, office desk displays, and awards. Includes 1-inch synthetic wood frame in Black, Teakwood, or White, Fuji Crystal archive photo print, unbreakable clear acrylic shield, plus both wall hook and table stand.",
     "basePrice": 250,
-    "turnaround": "24 hrs",
+    "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/photo-frames.jpg",
     "gallery": [
       "/images/products/photo-frames.jpg",
@@ -2100,16 +2128,17 @@ export const products: Product[] = [
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "1-inch Modern Synthetic Wood Beeding",
+      "1-inch Synthetic Wood Frame · Acrylic Glaze",
       "Fuji Crystal Archive Photo Print included",
-      "Both Wall Hanging Hook & Table Stand included"
+      "Wall Hanging Hook & Desk Stand included"
     ],
     "options": {
       "sizes": [
-        "4 x 4 inch",
-        "6 x 4 inch",
+        "4 x 4 inch (Tabletop)",
+        "6 x 4 inch (Postcard)",
+        "5 x 7 inch (Portrait)",
         "A4 Size (8 x 12 inch)",
-        "12 x 18 inch"
+        "12 x 18 inch (Wall Frame)"
       ],
       "finishes": [
         "Matte Black Frame",
@@ -2151,6 +2180,7 @@ export const products: Product[] = [
         "Swivel Trigger Snap Hook"
       ],
       "quantities": [
+        10,
         25,
         50,
         100,
@@ -2191,6 +2221,7 @@ export const products: Product[] = [
         "Soft Matte Finish"
       ],
       "quantities": [
+        10,
         25,
         50,
         100,
@@ -2274,10 +2305,10 @@ export const products: Product[] = [
     "id": "gm-13",
     "slug": "mouse-pad-print",
     "name": "Mouse Pad Print",
-    "shortDescription": "Anti-slip rubber base desk mousepads with high-precision gaming fabric top.",
-    "description": "Custom printed mousepads with company logo, calendars, shortcut keys, or custom artwork. 3mm thick non-slip vulcanized rubber base with micro-textured precision cloth surface.",
+    "shortDescription": "9.25 x 7.5 in & desk-sized 3mm anti-slip rubber base mousepads · full-color sublimation.",
+    "description": "Custom printed mousepads with company logo, calendars, shortcut guides, or photo artwork. 3mm thick non-slip vulcanized rubber base with micro-textured precision cloth top for smooth optical and laser tracking.",
     "basePrice": 150,
-    "turnaround": "24 hrs",
+    "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/printed-mouse-pad.jpg",
     "gallery": [
       "/images/products/printed-mouse-pad.jpg"
@@ -2285,19 +2316,20 @@ export const products: Product[] = [
     "category": "photo-gifts",
     "highlights": [
       "3mm Anti-Skid Vulcanized Rubber Base",
-      "High-Precision Micro-Weave Fabric Surface",
-      "Fade-Proof Dye-Sublimation Print"
+      "9.25 x 7.5 in Standard & Large Desk Pad",
+      "Fade-Proof Full-Bleed Sublimation Print"
     ],
     "options": {
       "sizes": [
-        "Standard (210 x 180 mm)",
+        "Standard (9.25 x 7.5 in / 235 x 190 mm)",
         "Large Desk Pad (300 x 250 mm)"
       ],
       "finishes": [
-        "Standard Edge",
+        "Standard Precision Edge",
         "Stitched Anti-Fray Border"
       ],
       "quantities": [
+        1,
         5,
         10,
         25,

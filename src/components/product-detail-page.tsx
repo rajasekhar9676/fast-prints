@@ -1,5 +1,6 @@
 import { ProductConfigurator } from "@/components/product-configurator";
 import { ProductImageGallery } from "@/components/product-image-gallery";
+import { ProductInfoTabs } from "@/components/product-info-tabs";
 import { getProductBySlug } from "@/lib/cms/queries";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 import type { Product } from "@/types/product";
@@ -8,6 +9,7 @@ import {
   ChevronRight,
   Clock,
   MapPin,
+  Printer,
   ShieldCheck,
   Star,
   Zap,
@@ -47,18 +49,18 @@ const categoryPathMap: Record<string, string> = {
 };
 
 const idealForMap: Record<string, string> = {
-  "business-essentials": "Startups, Corporate Teams, Consultants & Retail Stores",
-  "marketing-materials": "Marketing Campaigns, Product Promotions, Events & Exhibitions",
-  "marketing-collateral": "Marketing Campaigns, Product Promotions, Events & Exhibitions",
-  "large-format": "Storefront Signages, Retail Displays, Trade Shows & Outdoor Branding",
-  "signage-displays": "Storefront Signages, Retail Displays, Trade Shows & Outdoor Branding",
-  packaging: "Ecommerce Packaging, Shipping, Corporate Dispatch & Product Delivery",
-  apparel: "Corporate Uniforms, Tech Conferences, College Fests & Team Events",
-  "apparel-promotional": "Corporate Uniforms, Tech Conferences, College Fests & Team Events",
-  "photo-gifts": "Personalized Gifting, Employee Welcome Kits & Client Appreciation",
-  "photo-gifting": "Personalized Gifting, Employee Welcome Kits & Client Appreciation",
-  stationery: "Offices, Schools, Accounting Departments & Executive Desks",
-  events: "Seminars, Conferences, Expos, Weddings & Festivals",
+  "business-essentials": "Startups, Freelancers, Events, Corporate Teams & Small Businesses",
+  "marketing-materials": "Marketing Campaigns, Product Launches, Events & Retail Promotions",
+  "marketing-collateral": "Marketing Campaigns, Product Launches, Events & Retail Promotions",
+  "large-format": "Storefront Signages, Exhibitions, Trade Shows & Outdoor Branding",
+  "signage-displays": "Storefront Signages, Offices, Clinics & Retail Showrooms",
+  packaging: "E-Commerce Boxes, FMCG Jars, Bottle Labels & Shipping Packaging",
+  apparel: "Corporate Uniforms, Tech Conferences, College Fests & Team Merchandise",
+  "apparel-promotional": "Corporate Uniforms, Tech Conferences, College Fests & Team Merchandise",
+  "photo-gifts": "Personalised Gifting, Employee Welcome Kits, Birthdays & Client Keepsakes",
+  "photo-gifting": "Personalised Gifting, Employee Welcome Kits, Birthdays & Client Keepsakes",
+  stationery: "Offices, Accounting Departments, Clinics, Schools & Executive Desks",
+  events: "Weddings, Conferences, Seminars, Expos & Celebrations",
 };
 
 export async function generateProductMetadata(slug: string): Promise<Metadata> {
@@ -115,6 +117,8 @@ export function ProductDetailView({ product }: { product: Product }) {
   const categoryPath = categoryPathMap[product.category] || `/category/${product.category}`;
   const turnaroundLower = (product.turnaround || "").toLowerCase();
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
+  const idealFor =
+    idealForMap[product.category] || "Startups, Businesses, Events & Personal Gifting";
 
   const productJsonLd = buildProductJsonLd(product);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -134,10 +138,11 @@ export function ProductDetailView({ product }: { product: Product }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      {/* 1. Breadcrumbs */}
+
+      {/* 1. Clean Breadcrumb Trail */}
       <nav
         aria-label="Breadcrumb"
-        className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-ink-500 sm:mb-6 sm:text-sm"
+        className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-ink-500 sm:mb-7 sm:text-sm"
       >
         <Link href="/" className="hover:text-ink-950 font-medium">
           Home
@@ -151,13 +156,15 @@ export function ProductDetailView({ product }: { product: Product }) {
           {categoryTitle}
         </Link>
         <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden />
-        <span className="font-semibold text-ink-950 truncate max-w-[200px] sm:max-w-none">{product.name}</span>
+        <span className="font-semibold text-ink-950 truncate max-w-[220px] sm:max-w-none">
+          {product.name}
+        </span>
       </nav>
 
-      {/* 2. Main 2-Column Product Grid */}
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] xl:grid-cols-[1.15fr_0.85fr] items-start">
-        {/* LEFT COLUMN: Clean Image Showcase & Single-Row Thumbnails */}
-        <div className="space-y-5">
+      {/* 2. Printo-Style 2-Column Product Hero (Sticky Left Gallery + Interactive Right Configurator) */}
+      <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] xl:grid-cols-[1.08fr_0.92fr] items-start">
+        {/* LEFT COLUMN (Sticky on Desktop) */}
+        <div className="space-y-4 lg:sticky lg:top-24">
           <ProductImageGallery
             primaryImage={product.image}
             gallery={product.gallery}
@@ -166,35 +173,36 @@ export function ProductDetailView({ product }: { product: Product }) {
             turnaround={product.turnaround}
           />
 
-          {/* Left Column Storefront Badges */}
-          <div className="grid gap-3 sm:grid-cols-2 text-xs">
-            <div className="rounded-xl border border-ink-100 bg-white p-3.5 shadow-2xs space-y-1">
-              <p className="font-extrabold text-ink-950 flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" /> 100% Quality Assurance
-              </p>
-              <p className="text-ink-600 leading-relaxed">
-                Color-calibrated digital &amp; offset presses with precise razor-sharp die-cutting and inspection.
-              </p>
+          {/* Compact 3-Pillar Print Studio Trust Strip */}
+          <div className="grid grid-cols-3 gap-2.5 text-center">
+            <div className="rounded-2xl border border-ink-100 bg-[#faf9f6] p-3">
+              <Printer className="h-4 w-4 mx-auto text-brand-600 mb-1" aria-hidden />
+              <p className="text-[11px] font-extrabold text-ink-950">2400 DPI Print</p>
+              <p className="text-[10px] text-ink-500">Digital &amp; Offset</p>
             </div>
-
-            <div className="rounded-xl border border-ink-100 bg-white p-3.5 shadow-2xs space-y-1">
-              <p className="font-extrabold text-ink-950 flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-brand-600" /> Walk-In Store Pickup
-              </p>
-              <p className="text-ink-600 leading-relaxed">
-                BTM 2nd Stage, Bengaluru facility for direct walk-in pickup or express courier across India.
-              </p>
+            <div className="rounded-2xl border border-ink-100 bg-[#faf9f6] p-3">
+              <ShieldCheck className="h-4 w-4 mx-auto text-emerald-600 mb-1" aria-hidden />
+              <p className="text-[11px] font-extrabold text-ink-950">Prepress Check</p>
+              <p className="text-[10px] text-ink-500">Verified Before Print</p>
+            </div>
+            <div className="rounded-2xl border border-ink-100 bg-[#faf9f6] p-3">
+              <MapPin className="h-4 w-4 mx-auto text-amber-600 mb-1" aria-hidden />
+              <p className="text-[11px] font-extrabold text-ink-950">BTM 2nd Stage</p>
+              <p className="text-[10px] text-ink-500">Pickup or Courier</p>
             </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Header, Description & Dropdown Configurator */}
-        <div className="space-y-5">
-          <div className="space-y-4 rounded-2xl border border-ink-100 bg-white p-5 sm:p-6 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
+        {/* RIGHT COLUMN: Clean Printo-Style Header + Compact Highlights + Interactive Configurator */}
+        <div className="space-y-4">
+          <div className="space-y-3.5 rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Link
+                href={categoryPath}
+                className="rounded-full bg-amber-50 border border-amber-200/80 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-900 hover:bg-amber-100 transition"
+              >
                 {categoryTitle}
-              </span>
+              </Link>
 
               <div className="flex items-center gap-1.5 text-xs font-semibold text-ink-700">
                 <div className="flex text-amber-500">
@@ -204,8 +212,8 @@ export function ProductDetailView({ product }: { product: Product }) {
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                 </div>
-                <span className="font-bold">{product.rating ?? 4.8}</span>
-                <span className="text-ink-400 font-normal">({product.reviewCount ?? 1895} reviews)</span>
+                <span className="font-bold">{product.rating ?? 4.9}</span>
+                <span className="text-ink-400 font-normal">({product.reviewCount ?? 420} reviews)</span>
               </div>
             </div>
 
@@ -220,101 +228,33 @@ export function ProductDetailView({ product }: { product: Product }) {
               )}
             </div>
 
-            {product.description && product.description !== product.shortDescription && (
-              <p className="text-xs sm:text-sm text-ink-700 leading-relaxed border-t border-ink-100 pt-3">
-                {product.description}
-              </p>
+            {/* Compact Key Spec Bullets (Full description, guidelines & FAQs live cleanly in tabs below) */}
+            {product.highlights && product.highlights.length > 0 && (
+              <ul className="space-y-1.5 border-t border-ink-100 pt-3 text-xs sm:text-[13px] text-ink-700">
+                {product.highlights.slice(0, 4).map((highlight, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-brand-600 font-black leading-tight">•</span>
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
             )}
 
-            <div className="space-y-2 border-t border-ink-100 pt-3 text-xs sm:text-sm text-ink-700">
-              <ul className="space-y-1.5">
-                {product.options.sizes?.length > 0 && (
-                  <li className="flex items-start gap-2">
-                    <span className="text-brand-600 font-bold">•</span>
-                    <span>
-                      <strong>Sizes / Formats:</strong> {product.options.sizes.join(", ")}
-                    </span>
-                  </li>
-                )}
-
-                {(product.slug === "visiting-cards" ||
-                  product.slug === "rounded-visiting-cards" ||
-                  product.slug === "premium-visiting-cards") && (
-                  <li className="flex items-start gap-2">
-                    <span className="text-brand-600 font-bold">•</span>
-                    <span>
-                      <strong>Corner Types:</strong> Standard (Square Corners) &amp; Rounded Corners (Smooth Die-Cut)
-                    </span>
-                  </li>
-                )}
-
-                {product.options.finishes?.length > 0 && (
-                  <li className="flex items-start gap-2">
-                    <span className="text-brand-600 font-bold">•</span>
-                    <span>
-                      <strong>Stock &amp; Finish:</strong>{" "}
-                      {product.slug === "visiting-cards" || product.slug === "rounded-visiting-cards"
-                        ? "No Lamination (Plain 350GSM Board) or With Lamination (Matt / Glossy)"
-                        : product.options.finishes.join(", ")}
-                    </span>
-                  </li>
-                )}
-
-                {product.highlights && product.highlights.length > 0 ? (
-                  product.highlights.map((highlight, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-brand-600 font-bold">•</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))
-                ) : (
-                  <li className="flex items-start gap-2">
-                    <span className="text-brand-600 font-bold">•</span>
-                    <span>
-                      <strong>Printing:</strong> Commercial high-definition digital &amp; offset print
-                    </span>
-                  </li>
-                )}
-
-                {product.turnaround && (
-                  <li className="flex items-start gap-2">
-                    <span className="text-brand-600 font-bold">•</span>
-                    <span>
-                      <strong>Turnaround:</strong> {product.turnaround}
-                    </span>
-                  </li>
-                )}
-
-                <li className="flex items-start gap-2">
-                  <span className="text-brand-600 font-bold">•</span>
-                  <span>
-                    <strong>Artwork Options:</strong> Upload print-ready PDF, AI, CDR, PSD, PNG designs or share via WhatsApp
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="rounded-xl bg-ink-50/70 p-2.5 text-xs text-ink-700 font-medium">
-              <strong className="text-ink-950 font-bold">Ideal for:</strong>{" "}
-              {idealForMap[product.category] || "Startups, Businesses, Events & Personal Gifting"}
-            </div>
-
+            {/* Turnaround / Same-Day Delivery Pill */}
             {supportsSameDay ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1 text-xs">
-                <p className="font-extrabold text-amber-950 flex items-center gap-1.5">
-                  <Zap className="h-4 w-4 text-amber-600 fill-amber-500" /> Same Day Delivery in Bengaluru
-                </p>
-                <p className="text-amber-900/90 leading-relaxed">
-                  <strong>Order before 12:00 Noon</strong> for same-day delivery within 4–6 hours across Bengaluru. Orders placed after 12:00 Noon will be delivered the next working day.
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs flex items-start gap-2.5">
+                <Zap className="h-4 w-4 shrink-0 text-amber-600 fill-amber-500 mt-0.5" />
+                <p className="text-amber-950 leading-relaxed">
+                  <strong>Same-Day Delivery in Bengaluru:</strong> Order before{" "}
+                  <strong>2:00 PM</strong> for 4–6 hr express dispatch or BTM 2nd Stage pickup.
                 </p>
               </div>
             ) : (
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 space-y-1 text-xs">
-                <p className="font-extrabold text-amber-950 flex items-center gap-1.5">
-                  <Clock className="h-4 w-4 text-amber-600" /> Delivery Time: {product.turnaround || "2–3 working days"}
-                </p>
-                <p className="text-amber-900/90 leading-relaxed">
-                  Custom production &amp; quality finishing takes <strong>{product.turnaround || "2–3 working days"}</strong> before dispatch or BTM 2nd Stage store pickup.
+              <div className="rounded-2xl border border-ink-200/80 bg-ink-50/70 px-4 py-3 text-xs flex items-start gap-2.5">
+                <Clock className="h-4 w-4 shrink-0 text-brand-700 mt-0.5" />
+                <p className="text-ink-800 leading-relaxed">
+                  <strong>Production Time:</strong> {product.turnaround || "2–3 working days"} with
+                  color-checked finishing prior to dispatch.
                 </p>
               </div>
             )}
@@ -323,6 +263,13 @@ export function ProductDetailView({ product }: { product: Product }) {
           <ProductConfigurator product={product} />
         </div>
       </div>
+
+      {/* 3. Printo-Style Tabbed Overview / Materials / Design Guidelines / FAQs */}
+      <ProductInfoTabs
+        product={product}
+        categoryTitle={categoryTitle}
+        idealFor={idealFor}
+      />
     </div>
   );
 }
