@@ -5,7 +5,7 @@ import { useRequireCustomerLogin } from "@/context/customer-auth-context";
 import { formatINR } from "@/lib/currency";
 import {
   calculateConfiguratorPrice,
-  getVisitingCardsDeliveryCharge,
+  getStandardDeliveryCharge,
 } from "@/lib/pricing-calculator";
 import type { Product } from "@/types/product";
 import {
@@ -93,6 +93,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [showCartModal, setShowCartModal] = useState(false);
 
+  const deliveryChargePreview = getStandardDeliveryCharge(product.slug, selectedUnits);
+
   const priceDetails = useMemo(() => {
     return calculateConfiguratorPrice({
       productSlug: product.slug,
@@ -102,7 +104,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
       quantity: 1,
       printSide,
       basePrice: product.basePrice,
-      deliveryMode: isVisitingCard ? deliveryMode : "pickup",
+      deliveryMode,
     });
   }, [
     product.slug,
@@ -112,7 +114,6 @@ export function ProductConfigurator({ product }: { product: Product }) {
     selectedUnits,
     printSide,
     deliveryMode,
-    isVisitingCard,
   ]);
 
   // Compute live unit price preview across all quantity tiers
@@ -184,11 +185,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const handleAddToCart = () => {
     gate(`/${product.slug}`, () => {
       const deliveryTag =
-        isVisitingCard
-          ? deliveryMode === "bangalore"
-            ? ` · Bangalore Delivery (₹${priceDetails.deliveryCharge})`
-            : " · Store Pickup (Free)"
-          : "";
+        deliveryMode === "bangalore"
+          ? ` · Bangalore Delivery (₹${priceDetails.deliveryCharge})`
+          : " · BTM Store Pickup (Free)";
       addToCart({
         product: {
           ...product,
@@ -230,14 +229,12 @@ export function ProductConfigurator({ product }: { product: Product }) {
             }\n`
           : "") +
         `• Quantity: ${selectedUnits} units\n` +
-        (isVisitingCard
-          ? `• Delivery: ${
-              deliveryMode === "bangalore"
-                ? `Bangalore Delivery (+₹${priceDetails.deliveryCharge})`
-                : "Store Pickup BTM (Free)"
-            }\n`
-          : "") +
-        `• Estimated Price: ${formatINR(priceDetails.grandTotal)} (inclusive of 18% GST${
+        `• Delivery: ${
+          deliveryMode === "bangalore"
+            ? `Bangalore Delivery (+₹${priceDetails.deliveryCharge})`
+            : "Store Pickup BTM (Free)"
+        }\n` +
+        `• Total Payable: ${formatINR(priceDetails.grandTotal)} (inclusive of all taxes${
           priceDetails.deliveryCharge > 0 ? " & delivery" : ""
         })\n` +
         `• Artwork: ${
@@ -289,7 +286,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
               <span className="font-black text-ink-950">{formatINR(priceDetails.totalWithGst)}</span>
             </p>
             <p className="text-[10px] font-semibold text-amber-800">
-              ₹{inclGstPerUnit.toFixed(2)} / unit (incl. GST)
+              ₹{inclGstPerUnit.toFixed(2)} / unit · All taxes incl.
             </p>
           </div>
         </div>
@@ -565,12 +562,12 @@ export function ProductConfigurator({ product }: { product: Product }) {
             </div>
           )}
 
-          {/* 4. Quantity & Pricing Dropdown (clean dropdown instead of overflowing horizontal tier cards) */}
+          {/* 4. Quantity & Pricing Dropdown (clean prices without GST clutter; note below) */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold uppercase tracking-wider text-ink-700">
-              <label htmlFor="config-qty-select">Quantity &amp; Pricing</label>
+              <label htmlFor="config-qty-select">Quantity &amp; Price</label>
               <span className="text-emerald-700 font-bold normal-case text-[11px] sm:text-xs">
-                {minQty > 1 ? `MOQ ${minQty} · Bulk savings in dropdown` : "Bulk savings in dropdown"}
+                {minQty > 1 ? `MOQ ${minQty} · Bulk savings available` : "Bulk savings available"}
               </span>
             </div>
             <div className="relative">
@@ -584,55 +581,57 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   const isBestValue = tierPreviews.length >= 3 && idx === tierPreviews.length - 1;
                   return (
                     <option key={tier.units} value={tier.units}>
-                      {tier.units.toLocaleString("en-IN")} units — ₹{tier.unitPrice}/pc +GST ({formatINR(tier.totalWithGst)} incl. GST)
-                      {isBestValue ? " ★ Best Rate" : ""}
+                      {tier.units.toLocaleString("en-IN")} units — {formatINR(tier.totalWithGst)} (₹{tier.unitWithGst.toFixed(2)}/pc)
+                      {isBestValue ? " ★ Best Value" : ""}
                     </option>
                   );
                 })}
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
             </div>
+            <p className="text-[11px] font-medium text-ink-500 flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+              <span>Inclusive of all charges &amp; 18% GST · Prepress check included.</span>
+            </p>
           </div>
 
-          {/* 5. Delivery Option (Visiting Cards — exact same rates preserved) */}
-          {isVisitingCard && (
-            <div className="space-y-2 pt-1">
-              <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold uppercase tracking-wider text-ink-700">
-                <span>Collection / Delivery</span>
-                <span className="text-amber-700 normal-case font-extrabold text-[11px] sm:text-xs">
-                  {deliveryMode === "bangalore"
-                    ? `Bangalore Courier: ₹${getVisitingCardsDeliveryCharge(selectedUnits)}`
-                    : "BTM Store Pickup: Free"}
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMode("pickup")}
-                  className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    deliveryMode === "pickup" ? activeOptionBtn : idleOptionBtn
-                  }`}
-                >
-                  <span className="block font-extrabold">BTM Store Pickup</span>
-                  <span className="text-[11px] font-semibold text-emerald-700">
-                    Free Express Counter
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDeliveryMode("bangalore")}
-                  className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    deliveryMode === "bangalore" ? activeOptionBtn : idleOptionBtn
-                  }`}
-                >
-                  <span className="block font-extrabold">Bangalore Delivery</span>
-                  <span className="text-[11px] font-semibold text-amber-700">
-                    +{formatINR(getVisitingCardsDeliveryCharge(selectedUnits))} for {selectedUnits}
-                  </span>
-                </button>
-              </div>
+          {/* 5. Collection / Delivery Option (Shown on ALL products: BTM Pickup Free vs Bangalore Courier) */}
+          <div className="space-y-2 pt-1">
+            <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold uppercase tracking-wider text-ink-700">
+              <span>Collection / Delivery</span>
+              <span className="text-amber-700 normal-case font-extrabold text-[11px] sm:text-xs">
+                {deliveryMode === "bangalore"
+                  ? `Bangalore Delivery: +${formatINR(deliveryChargePreview)}`
+                  : "BTM Store Pickup: Free"}
+              </span>
             </div>
-          )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setDeliveryMode("pickup")}
+                className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+                  deliveryMode === "pickup" ? activeOptionBtn : idleOptionBtn
+                }`}
+              >
+                <span className="block font-extrabold">BTM Store Pickup</span>
+                <span className="text-[11px] font-semibold text-emerald-700">
+                  Free Express Counter (₹0)
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setDeliveryMode("bangalore")}
+                className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+                  deliveryMode === "bangalore" ? activeOptionBtn : idleOptionBtn
+                }`}
+              >
+                <span className="block font-extrabold">Bangalore Delivery</span>
+                <span className="text-[11px] font-semibold text-amber-700">
+                  +{formatINR(deliveryChargePreview)} courier charge
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -770,7 +769,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
-              Total Payable (incl. 18% GST)
+              Total Payable
             </p>
             <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
               <span className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-black text-ink-950">
@@ -783,10 +782,10 @@ export function ProductConfigurator({ product }: { product: Product }) {
               ) : null}
             </div>
             <p className="text-xs font-medium text-ink-600 mt-1">
-              ₹{priceDetails.unitPrice}/pc base + ₹{priceDetails.gstAmount} GST
+              Inclusive of all charges &amp; 18% GST
               {priceDetails.deliveryCharge > 0
-                ? ` + ₹${priceDetails.deliveryCharge} Bangalore Delivery`
-                : " · Ready for production"}
+                ? ` · Includes ₹${priceDetails.deliveryCharge} Bangalore Delivery`
+                : " · Free BTM Store Pickup"}
             </p>
           </div>
         </div>

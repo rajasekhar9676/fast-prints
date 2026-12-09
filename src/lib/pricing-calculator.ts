@@ -1,5 +1,7 @@
 import { rateCardData, RateItem } from "@/data/rate-card";
 
+export const STANDARD_BANGALORE_DELIVERY = 125;
+
 export const VISITING_CARDS_BANGALORE_DELIVERY: Record<number, number> = {
   100: 50,
   200: 90,
@@ -25,6 +27,17 @@ export function getVisitingCardsDeliveryCharge(units: number): number {
   return 50;
 }
 
+export function getStandardDeliveryCharge(productSlug: string, selectedUnits: number): number {
+  const isVisitingCard =
+    productSlug === "visiting-cards" ||
+    productSlug === "rounded-visiting-cards" ||
+    productSlug === "premium-visiting-cards";
+  if (isVisitingCard) {
+    return getVisitingCardsDeliveryCharge(selectedUnits);
+  }
+  return STANDARD_BANGALORE_DELIVERY;
+}
+
 export type ConfiguratorInput = {
   productSlug: string;
   selectedSize: string;
@@ -47,11 +60,16 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
   matchedRate?: RateItem;
 } {
   const raw = computeBaseConfiguratorPrice(input);
-  const deliveryCharge = raw.deliveryCharge ?? 0;
+  const deliveryCharge =
+    raw.deliveryCharge !== undefined
+      ? raw.deliveryCharge
+      : input.deliveryMode === "bangalore"
+        ? getStandardDeliveryCharge(input.productSlug, input.selectedUnits) * Math.max(1, input.quantity)
+        : 0;
   return {
     ...raw,
     deliveryCharge,
-    grandTotal: raw.grandTotal ?? raw.totalWithGst + deliveryCharge,
+    grandTotal: Math.round((raw.totalWithGst + deliveryCharge) * 100) / 100,
   };
 }
 
