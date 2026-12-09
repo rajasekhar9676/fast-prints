@@ -8,10 +8,26 @@ import { isValidGstNumber, normalizeGstNumber } from "@/lib/orders/helpers";
 import { FormEvent, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, CheckCircle2, MessageCircle } from "lucide-react";
+import {
+  Building2,
+  CheckCircle2,
+  ChevronRight,
+  FileText,
+  Lock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  User,
+} from "lucide-react";
 
 const inputClass =
-  "w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900 shadow-inner transition focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-500/15";
+  "w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-sm font-medium text-ink-950 placeholder:text-ink-400 transition-all hover:border-amber-300 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/25";
+const labelClass =
+  "block text-xs font-bold uppercase tracking-wider text-ink-700 mb-1.5";
 
 type PaymentStartResponse = {
   orderId: string;
@@ -240,74 +256,193 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-5 md:px-6 md:py-7 space-y-10 pb-10">
-      <SectionHeader eyebrow="Checkout" title="Delivery details" />
+    <div className="mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-8 space-y-8 pb-14">
+      <div className="space-y-2">
+        <nav aria-label="Checkout progress" className="flex items-center gap-2 text-xs font-semibold text-ink-500">
+          <Link href="/cart" className="hover:text-ink-950 transition">
+            Cart
+          </Link>
+          <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden />
+          <span className="text-amber-700 font-bold">Billing &amp; Delivery</span>
+          <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden />
+          <span>Payment</span>
+        </nav>
+        <SectionHeader
+          eyebrow="Secure Checkout"
+          title="Billing & Delivery Details"
+          subtitle="Review your contact info, delivery address, and optional GSTIN before placing your order."
+        />
+      </div>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-        <section className="panel-light p-6 md:p-8">
-          <form className="space-y-4" onSubmit={onSubmit}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <input required name="name" placeholder="Full name *" defaultValue={user?.name ?? ""} className={inputClass} />
-              <input
-                name="companyName"
-                value={companyName}
-                onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="Company Name (Optional)"
-                className={inputClass}
-              />
-            </div>
+      <div className="grid gap-8 lg:grid-cols-[1fr_400px] items-start">
+        <section className="min-w-0 rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-8 shadow-xs">
+          <form className="space-y-7" onSubmit={onSubmit}>
+            {/* Step 1: Contact & Account Details */}
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 border border-amber-200 text-amber-700">
+                    <User className="h-4 w-4" aria-hidden />
+                  </div>
+                  <div>
+                    <h2 className="font-[family-name:var(--font-display)] text-sm sm:text-base font-extrabold text-ink-950">
+                      1. Contact &amp; Billing Profile
+                    </h2>
+                    <p className="text-[11px] text-ink-500">
+                      Order confirmation &amp; GST tax invoice will be sent here.
+                    </p>
+                  </div>
+                </div>
+                {user && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                    <CheckCircle2 className="h-3 w-3" aria-hidden />
+                    Account Linked
+                  </span>
+                )}
+              </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <input
-                required
-                name="email"
-                placeholder="Email address *"
-                type="email"
-                defaultValue={user?.email ?? ""}
-                readOnly={!!user}
-                className={`${inputClass}${user ? " bg-ink-50 text-ink-600" : ""}`}
-              />
-              <input required name="phone" placeholder="Phone number *" defaultValue={user?.phone ?? ""} className={inputClass} />
-            </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="checkout-name" className={labelClass}>
+                    Full Name <span className="text-amber-600">*</span>
+                  </label>
+                  <input
+                    id="checkout-name"
+                    required
+                    name="name"
+                    placeholder="Enter your full name"
+                    defaultValue={user?.name ?? ""}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="checkout-company" className={labelClass}>
+                    Company / Business Name <span className="text-ink-400 font-medium normal-case">(Optional)</span>
+                  </label>
+                  <input
+                    id="checkout-company"
+                    name="companyName"
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder="e.g. Acme Studio Pvt Ltd"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
 
-            <div className="grid gap-4 sm:grid-cols-[1fr_200px] items-start">
-              <textarea
-                required
-                name="address"
-                placeholder="Delivery address (Street, Area, Landmark) *"
-                defaultValue={user?.address ?? ""}
-                className={`${inputClass} h-24`}
-              />
-              <div className="space-y-1.5">
-                <input
-                  required
-                  name="postcode"
-                  maxLength={10}
-                  placeholder="Postcode / PIN *"
-                  className={inputClass}
-                />
-                <p className="px-1 text-[11px] text-ink-500">Bengaluru / Delivery PIN code</p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="checkout-email" className={labelClass}>
+                    Email Address <span className="text-amber-600">*</span>
+                  </label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" aria-hidden />
+                    <input
+                      id="checkout-email"
+                      required
+                      name="email"
+                      placeholder="you@company.com"
+                      type="email"
+                      defaultValue={user?.email ?? ""}
+                      readOnly={!!user}
+                      className={`w-full rounded-xl border px-10 py-2.5 text-sm font-medium transition-all ${
+                        user
+                          ? "border-ink-200 bg-ink-50/80 text-ink-700 cursor-not-allowed"
+                          : "border-ink-200 bg-white text-ink-950 hover:border-amber-300 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/25"
+                      }`}
+                    />
+                    {user && (
+                      <Lock className="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-400" aria-hidden />
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="checkout-phone" className={labelClass}>
+                    Phone / WhatsApp Number <span className="text-amber-600">*</span>
+                  </label>
+                  <div className="relative">
+                    <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" aria-hidden />
+                    <input
+                      id="checkout-phone"
+                      required
+                      name="phone"
+                      placeholder="+91 98765 43210"
+                      defaultValue={user?.phone ?? ""}
+                      className={`${inputClass} pl-10`}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Company GSTIN Option (Customer B2B Details) */}
-            <div className="rounded-2xl border border-amber-300/60 bg-gradient-to-br from-amber-50/70 via-white to-ink-50/60 p-4 sm:p-5 space-y-3.5 shadow-2xs">
+            {/* Step 2: Delivery Address */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2.5 border-b border-ink-100 pb-3">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 border border-amber-200 text-amber-700">
+                  <MapPin className="h-4 w-4" aria-hidden />
+                </div>
+                <div>
+                  <h2 className="font-[family-name:var(--font-display)] text-sm sm:text-base font-extrabold text-ink-950">
+                    2. Delivery / Billing Address
+                  </h2>
+                  <p className="text-[11px] text-ink-500">
+                    Enter complete street, area &amp; PIN code for courier or invoice.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-[1fr_200px] items-start">
+                <div>
+                  <label htmlFor="checkout-address" className={labelClass}>
+                    Street, Area &amp; Landmark <span className="text-amber-600">*</span>
+                  </label>
+                  <textarea
+                    id="checkout-address"
+                    required
+                    name="address"
+                    placeholder="Building no., street, area, landmark..."
+                    defaultValue={user?.address ?? ""}
+                    className={`${inputClass} h-24 resize-none`}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="checkout-postcode" className={labelClass}>
+                    PIN Code <span className="text-amber-600">*</span>
+                  </label>
+                  <input
+                    id="checkout-postcode"
+                    required
+                    name="postcode"
+                    maxLength={10}
+                    placeholder="e.g. 560076"
+                    className={inputClass}
+                  />
+                  <p className="mt-1.5 text-[11px] text-ink-500">
+                    Bengaluru / Delivery PIN code
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 3: Company GSTIN Option (Customer B2B Details — Bright Golden-Yellow Styling) */}
+            <div className="rounded-2xl border border-amber-200/90 bg-gradient-to-br from-amber-50/60 via-white to-amber-50/30 p-4 sm:p-5 space-y-3.5">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ink-950 text-amber-400 shadow-sm ring-2 ring-amber-400/30">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 border border-amber-300 text-amber-800">
                     <Building2 className="h-5 w-5" aria-hidden />
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-sm font-extrabold text-ink-950">
-                        Ordering for a Company? Have a GST Number?
+                        Ordering for a Company? Have a GSTIN?
                       </p>
                       <span className="rounded-full bg-amber-100 border border-amber-300/80 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-900">
-                        B2B Input Credit
+                        B2B Tax Credit
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs text-ink-600 leading-relaxed">
-                      Every Fast Prints bill already includes GST. If your company has a GSTIN, enter it to claim B2B input tax credit.
+                      Every Fast Prints bill already includes 18% GST. Add your company GSTIN to claim B2B input tax credit.
                     </p>
                   </div>
                 </div>
@@ -315,10 +450,10 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setWantsGstBill(false)}
-                    className={`rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                    className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                       !wantsGstBill
-                        ? "border-ink-900 bg-ink-950 text-white shadow-xs"
-                        : "border-ink-200 bg-white text-ink-600 hover:bg-ink-50"
+                        ? "border-amber-500 bg-amber-50 text-ink-950 ring-1 ring-amber-400/50 shadow-2xs"
+                        : "border-ink-200 bg-white text-ink-700 hover:border-amber-400 hover:bg-amber-50/60"
                     }`}
                   >
                     Personal Order
@@ -326,10 +461,10 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setWantsGstBill(true)}
-                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                       wantsGstBill
-                        ? "border-amber-500 bg-amber-400 text-ink-950 shadow-xs ring-2 ring-amber-400/30"
-                        : "border-ink-200 bg-white text-ink-800 hover:border-amber-400 hover:bg-amber-50"
+                        ? "border-amber-500 bg-amber-400 text-ink-950 shadow-2xs ring-1 ring-amber-400/50"
+                        : "border-ink-200 bg-white text-ink-700 hover:border-amber-400 hover:bg-amber-50/60"
                     }`}
                   >
                     <Building2 className="h-3.5 w-3.5" aria-hidden />
@@ -339,48 +474,85 @@ export default function CheckoutPage() {
               </div>
 
               {wantsGstBill ? (
-                <div className="pt-1">
+                <div className="pt-1 border-t border-amber-200/60">
+                  <label htmlFor="checkout-gstin" className={labelClass}>
+                    15-Digit Company GSTIN <span className="text-amber-600">*</span>
+                  </label>
                   <input
+                    id="checkout-gstin"
                     required
                     name="gstNumber"
                     value={gstNumber}
                     onChange={(e) => setGstNumber(e.target.value.toUpperCase())}
                     maxLength={15}
-                    placeholder="GSTIN * (e.g. 29AABCF1234F1Z5)"
+                    placeholder="e.g. 29AABCF1234F1Z5"
                     className={`${inputClass} font-mono uppercase`}
                   />
-                  <p className="mt-1 text-[11px] text-ink-500">15-character GST number (e.g. 29AABCF1234F1Z5)</p>
+                  <p className="mt-1 text-[11px] text-ink-500">15-character GST Identification Number (e.g. 29AABCF1234F1Z5)</p>
                 </div>
               ) : null}
             </div>
 
-            <textarea
-              name="notes"
-              placeholder="Order notes (design links, deadlines, branding instructions)"
-              className={`${inputClass} h-28`}
-            />
-            {error ? <p className="text-sm font-semibold text-red-600">{error}</p> : null}
-            <button
-              type="submit"
-              disabled={cartItems.length === 0 || submitting}
-              className="btn-primary w-full py-4 disabled:opacity-50"
-            >
-              {submitting ? "Placing Order…" : `Place Order (${formatINR(subtotal)})`}
-            </button>
-            <p className="text-center text-xs text-ink-500">
-              Fast processing · Pay on delivery or direct bank transfer
-            </p>
+            {/* Step 4: Order Notes */}
+            <div className="space-y-2">
+              <label htmlFor="checkout-notes" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink-700">
+                <FileText className="h-3.5 w-3.5 text-amber-600" aria-hidden />
+                <span>Order &amp; Print Notes</span>
+                <span className="text-ink-400 font-medium normal-case">(Optional)</span>
+              </label>
+              <textarea
+                id="checkout-notes"
+                name="notes"
+                placeholder="Share design links, pickup time, urgent deadlines, or special branding instructions..."
+                className={`${inputClass} h-24 resize-none`}
+              />
+            </div>
+
+            {error ? (
+              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700">
+                {error}
+              </div>
+            ) : null}
+
+            <div className="space-y-3 pt-1">
+              <button
+                type="submit"
+                disabled={cartItems.length === 0 || submitting}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 hover:bg-amber-500 py-4 px-6 font-extrabold text-sm sm:text-base text-ink-950 shadow-md transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+              >
+                <ShieldCheck className="h-5 w-5" aria-hidden />
+                <span>{submitting ? "Placing Order…" : `Place Order — ${formatINR(subtotal)}`}</span>
+              </button>
+              <p className="text-center text-xs font-medium text-ink-500">
+                Instant GST Tax Invoice · Prepress checked by BTM print specialists
+              </p>
+            </div>
           </form>
         </section>
 
-        <aside className="card-dark h-fit p-6 md:p-8">
-          <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-white">Order summary</h2>
-          <div className="gold-line my-5" />
-          <div className="space-y-4">
+        {/* Right Sticky Order Summary (Bright Studio Card) */}
+        <aside className="min-w-0 lg:sticky lg:top-24 rounded-3xl border border-amber-200/90 bg-gradient-to-br from-white via-amber-50/35 to-amber-50/85 p-6 sm:p-7 shadow-sm text-ink-950 space-y-5">
+          <div className="flex items-center justify-between border-b border-amber-200/70 pb-3.5">
+            <h2 className="font-[family-name:var(--font-display)] text-lg font-extrabold text-ink-950 flex items-center gap-2">
+              <ShoppingBag className="h-4 w-4 text-amber-600" aria-hidden />
+              Order Summary
+            </h2>
+            <Link
+              href="/cart"
+              className="text-xs font-bold text-amber-700 hover:text-amber-900 hover:underline"
+            >
+              Edit Cart ({cartItems.length})
+            </Link>
+          </div>
+
+          <div className="space-y-3">
             {cartItems.map((item) => (
-              <div key={item.id} className="flex items-start justify-between gap-3 border-b border-white/10 pb-4 text-sm">
+              <div
+                key={item.id}
+                className="flex items-start justify-between gap-3 rounded-2xl border border-ink-100 bg-white/90 p-3 text-sm shadow-2xs"
+              >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white/10">
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-ink-100 bg-white">
                     <Image
                       src={item.product.image}
                       alt=""
@@ -390,41 +562,52 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-white/90 font-medium">
-                      {item.product.name} × {item.quantity}
+                    <p className="text-ink-950 font-bold text-xs sm:text-sm truncate">
+                      {item.product.name}
                     </p>
-                    <p className="text-xs text-white/60">
-                      {item.selectedSize} · {item.selectedUnits} units
+                    <p className="text-[11px] text-ink-500 truncate">
+                      {item.selectedSize} · {item.selectedUnits.toLocaleString("en-IN")} units
                     </p>
                     {item.designFileName ? (
-                      <p className="mt-0.5 text-xs text-brand-300 truncate">
-                        🎨 Artwork: {item.designFileName}
+                      <p className="mt-0.5 text-[11px] font-medium text-emerald-700 truncate">
+                        Artwork: {item.designFileName}
                       </p>
                     ) : null}
                   </div>
                 </div>
-                <p className="shrink-0 font-bold text-brand-300">{formatINR(item.unitPrice * item.quantity)}</p>
+                <p className="shrink-0 font-extrabold text-ink-950 text-xs sm:text-sm">
+                  {formatINR(item.unitPrice * item.quantity)}
+                </p>
               </div>
             ))}
             {cartItems.length === 0 ? (
-              <p className="text-sm text-white/50">Your cart is empty — add products before checkout.</p>
-            ) : null}
-            {totalDelivery > 0 ? (
-              <div className="space-y-1.5 border-b border-white/10 pb-3 text-sm text-white/80">
-                <div className="flex items-center justify-between">
-                  <span>Print Subtotal (incl. GST)</span>
-                  <span>{formatINR(subtotal - totalDelivery)}</span>
-                </div>
-                <div className="flex items-center justify-between text-brand-300 font-semibold">
-                  <span>Bangalore Delivery</span>
-                  <span>{formatINR(totalDelivery)}</span>
-                </div>
+              <div className="rounded-2xl border border-dashed border-ink-200 bg-white/70 p-5 text-center text-xs text-ink-500">
+                Your cart is empty — add products before checkout.
               </div>
             ) : null}
-            <div className="flex items-center justify-between pt-2 font-[family-name:var(--font-display)] text-xl font-extrabold text-white">
-              <span>Total</span>
-              <span className="text-brand-400">{formatINR(subtotal)}</span>
+          </div>
+
+          <div className="space-y-2 border-t border-amber-200/70 pt-4 text-xs sm:text-sm">
+            <div className="flex items-center justify-between text-ink-600">
+              <span>Print Subtotal (incl. 18% GST)</span>
+              <span className="font-semibold text-ink-900">
+                {formatINR(Math.max(0, subtotal - totalDelivery))}
+              </span>
             </div>
+            <div className="flex items-center justify-between text-ink-600">
+              <span>Delivery / Collection</span>
+              <span className={`font-bold ${totalDelivery > 0 ? "text-amber-700" : "text-emerald-700"}`}>
+                {totalDelivery > 0 ? formatINR(totalDelivery) : "Free Pickup"}
+              </span>
+            </div>
+            <div className="flex items-center justify-between border-t border-amber-200/70 pt-3 font-[family-name:var(--font-display)] text-xl font-black text-ink-950">
+              <span>Total Payable</span>
+              <span>{formatINR(subtotal)}</span>
+            </div>
+            <p className="text-[11px] text-ink-500 flex items-center gap-1.5 pt-1">
+              <Sparkles className="h-3.5 w-3.5 text-amber-600 shrink-0" aria-hidden />
+              <span>Inclusive of all taxes &amp; prepress inspection.</span>
+            </p>
           </div>
         </aside>
       </div>

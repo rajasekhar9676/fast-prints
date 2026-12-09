@@ -72,15 +72,18 @@ export default function CartPage() {
               </div>
             </article>
           ))}
-          <div className="card-dark flex flex-col items-stretch justify-between gap-4 p-6 sm:flex-row sm:items-center">
-            <p className="font-[family-name:var(--font-display)] text-2xl font-extrabold text-white">
-              Subtotal: <span className="text-brand-400">{formatINR(subtotal)}</span>
-            </p>
+          <div className="rounded-3xl border border-amber-200/90 bg-gradient-to-br from-white via-amber-50/40 to-amber-50/90 flex flex-col items-stretch justify-between gap-4 p-6 shadow-sm sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-ink-500">Cart Subtotal (incl. all taxes)</p>
+              <p className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-black text-ink-950">
+                {formatINR(subtotal)}
+              </p>
+            </div>
             <button
               type="button"
               disabled={loading}
               onClick={() => gate("/checkout", () => { window.location.href = "/checkout"; })}
-              className="btn-primary inline-flex justify-center px-8 py-3.5 disabled:opacity-60"
+              className="inline-flex justify-center rounded-2xl bg-amber-400 hover:bg-amber-500 px-8 py-3.5 text-sm sm:text-base font-extrabold text-ink-950 shadow-md transition disabled:opacity-60 cursor-pointer"
             >
               {loading ? "Loading…" : "Proceed to checkout"}
             </button>
