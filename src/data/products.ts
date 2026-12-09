@@ -151,8 +151,8 @@ export const products: Product[] = [
     "slug": "letterheads",
     "name": "Letter Heads (100GSM Bond)",
     "shortDescription": "A4 size · 100gsm executive bond paper · digital or offset multicolor print.",
-    "description": "Corporate letterheads on 100GSM Bond Paper in standard A4 size. Digital print for small runs (100–500) and multicolor offset print for bulk 1000+ quantities.",
-    "basePrice": 8.5,
+    "description": "Corporate letterheads on 100GSM Bond Paper in standard A4 size. Digital print from 10 pcs for startups and multicolor offset print for bulk 1000+ quantities.",
+    "basePrice": 236,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/letterhead-stationery-desk-pro.jpg",
     "gallery": [
@@ -179,6 +179,9 @@ export const products: Product[] = [
         "120GSM Super Sunshine"
       ],
       "quantities": [
+        10,
+        25,
+        50,
         100,
         250,
         500,
@@ -192,7 +195,7 @@ export const products: Product[] = [
     "name": "Envelopes (9\"×4\", 5\"×7\", A4 / 10\"×12\")",
     "shortDescription": "Commercial & document envelopes in 9\"×4\", 9.5\"×4.5\", 5\"×7\", and A4 / 10\"×12\" sizes.",
     "description": "Custom branded business mailing, invite, and document envelopes with peel-and-seal flap. Printed on 100GSM Sunshine or Bond paper across standard 9\"×4\", 5\"×7\", and A4 / 10\"×12\" formats.",
-    "basePrice": 12,
+    "basePrice": 708,
     "turnaround": "24–48 hrs",
     "image": "/images/products/envelopes-window-commercial-pro.jpg",
     "gallery": [
@@ -236,7 +239,7 @@ export const products: Product[] = [
     "name": "Invitations",
     "shortDescription": "Wedding, corporate gala & event invites · premium metallic & texture cardstocks.",
     "description": "Bespoke invitation cards printed on imported Italian textured cardstocks, metallic pearl boards, and velvet cardstocks. Single flat cards or bi-fold cards with matching envelopes.",
-    "basePrice": 400,
+    "basePrice": 366,
     "turnaround": "24–48 hrs",
     "image": "/images/products/invitation-cards-watercolor-pro.jpg",
     "gallery": [
@@ -262,6 +265,8 @@ export const products: Product[] = [
         "350GSM Velvet Matte"
       ],
       "quantities": [
+        10,
+        25,
         50,
         100,
         200,
@@ -274,8 +279,8 @@ export const products: Product[] = [
     "slug": "pamphlets",
     "name": "Pamphlets / Flyers",
     "shortDescription": "A5, A4 & DL art paper flyers · 90/100gsm, 130gsm & 170gsm gloss or matt · S/S or D/S.",
-    "description": "High-impact marketing flyers and pamphlets for store launches, real estate promotions, restaurant menus, and events. Printed in vivid full color on 100GSM, 130GSM, or 170GSM art paper in single-sided (S/S) or double-sided (D/S) from 50 to 5,000+ units.",
-    "basePrice": 450,
+    "description": "High-impact marketing flyers and pamphlets for store launches, real estate promotions, restaurant menus, and events. Printed in vivid full color on 100GSM, 130GSM, or 170GSM art paper in single-sided (S/S) or double-sided (D/S) from 25 to 5,000+ units.",
+    "basePrice": 226,
     "turnaround": "Same-day / 24 hrs (Digital) · 3 Days (Offset)",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
@@ -301,6 +306,7 @@ export const products: Product[] = [
         "170GSM Matte Art Paper"
       ],
       "quantities": [
+        25,
         50,
         100,
         250,
@@ -317,7 +323,7 @@ export const products: Product[] = [
     "name": "Brochures & Booklets",
     "shortDescription": "4, 8 & 12-page booklets, bi-fold & tri-fold brochures · A5 / A4 / A3 · 180GSM / 300GSM cover.",
     "description": "Multi-panel brochures and stitched booklets engineered for high sales conversions. Choose 4, 8, or 12-page layouts in A5, A4, or A3 cover formats with 180GSM inner stock and 300GSM laminated covers.",
-    "basePrice": 1500,
+    "basePrice": 378,
     "turnaround": "2–3 days",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
@@ -333,24 +339,27 @@ export const products: Product[] = [
     ],
     "options": {
       "sizes": [
+        "A4 Tri-Fold (6 Panels)",
         "A5 Size (Closed)",
         "A4 Size (Closed)",
-        "A3 Cover / Bi-Fold",
-        "A4 Tri-Fold (6 Panels)"
+        "A3 Cover / Bi-Fold"
       ],
       "finishes": [
+        "250GSM Board with Matte / Gloss Lamination",
         "4 Pages · 180GSM Art Paper",
         "8 Pages · 180GSM + 300GSM Cover",
-        "12 Pages · 180GSM + 300GSM Cover",
-        "250GSM Board with Matte / Gloss Lamination"
+        "12 Pages · 180GSM + 300GSM Cover"
       ],
       "quantities": [
+        5,
+        10,
+        25,
+        50,
         100,
         250,
         500,
         1000,
-        2000,
-        4000
+        2000
       ]
     }
   },
@@ -360,7 +369,7 @@ export const products: Product[] = [
     "name": "Posters",
     "shortDescription": "A4, A3 & 12x18 inch display posters · 170gsm / 250gsm / 300gsm art paper & lamination.",
     "description": "Eye-catching promotional posters for retail windows, notices, concerts, and office branding. High-saturation digital print with razor-sharp detail on 170GSM, 250GSM, or 300GSM art board with optional lamination.",
-    "basePrice": 60,
+    "basePrice": 104,
     "turnaround": "Same-day",
     "image": "/images/products/posters.png",
     "gallery": [
@@ -375,8 +384,8 @@ export const products: Product[] = [
     ],
     "options": {
       "sizes": [
-        "A4 (210 x 297 mm)",
         "A3 (297 x 420 mm)",
+        "A4 (210 x 297 mm)",
         "12 x 18 inch",
         "18 x 24 inch"
       ],
@@ -387,6 +396,7 @@ export const products: Product[] = [
         "300GSM with Gloss Lamination"
       ],
       "quantities": [
+        2,
         5,
         10,
         25,
@@ -401,7 +411,7 @@ export const products: Product[] = [
     "name": "Certificates",
     "shortDescription": "A4 archival parchment & 300gsm textured cardstock · gold foil seal accents.",
     "description": "Formal certificates of appreciation, course completion, merit awards, and sports championships. Printed on heavyweight 300GSM archival textured board with optional embossed gold foil seals.",
-    "basePrice": 350,
+    "basePrice": 120,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/certificate.png",
     "gallery": [
@@ -423,6 +433,8 @@ export const products: Product[] = [
         "Metallic Pearl Board"
       ],
       "quantities": [
+        2,
+        5,
         10,
         25,
         50,
@@ -437,7 +449,7 @@ export const products: Product[] = [
     "name": "Tent Cards",
     "shortDescription": "350gsm rigid board triangular tabletop tent cards for restaurants, cafes & retail.",
     "description": "Double-sided self-standing tabletop tent cards. Pre-creased and scored on stiff 350GSM board with protective matt or gloss lamination for QR menus, table numbers, and promotions.",
-    "basePrice": 450,
+    "basePrice": 366,
     "turnaround": "24–48 hrs",
     "image": "/images/products/qr-code-table-stand.jpg",
     "gallery": [
@@ -460,6 +472,7 @@ export const products: Product[] = [
         "Glossy Lamination"
       ],
       "quantities": [
+        10,
         20,
         50,
         100,
@@ -514,7 +527,7 @@ export const products: Product[] = [
     "name": "Danglers",
     "shortDescription": "Round & custom die-cut hanging ceiling danglers with pre-punched hole & thread.",
     "description": "High-visibility ceiling danglers for supermarkets, retail showrooms, trade shows, and store sales. 350GSM heavy board with double-sided printing and die-cut shapes.",
-    "basePrice": 350,
+    "basePrice": 183,
     "turnaround": "24–48 hrs",
     "image": "/images/products/danglers.jpg",
     "gallery": [
@@ -537,6 +550,8 @@ export const products: Product[] = [
         "Matte Lamination"
       ],
       "quantities": [
+        5,
+        10,
         25,
         50,
         100,
@@ -550,7 +565,7 @@ export const products: Product[] = [
     "name": "Product Catalogue",
     "shortDescription": "Comprehensive corporate product catalogs · wiro bound or saddle-stitched.",
     "description": "Showcase your entire inventory with high-resolution photographic product catalogues. Printed with accurate color fidelity on archival coated paper with durable binding.",
-    "basePrice": 2200,
+    "basePrice": 675,
     "turnaround": "3–5 days",
     "image": "/images/products/magazines.png",
     "gallery": [
@@ -573,6 +588,8 @@ export const products: Product[] = [
         "Saddle Stitched (Stapled)"
       ],
       "quantities": [
+        5,
+        10,
         25,
         50,
         100,
@@ -660,7 +677,7 @@ export const products: Product[] = [
     "name": "Normal Paper Stickers",
     "shortDescription": "Mirror coat paper stickers & labeling stickers in 1\"×1\" to 6\"×6\" custom cut shapes.",
     "description": "Cost-effective, high-tack normal paper stickers with glossy or matte finish. Precision kiss-cut or die-cut in standard labeling sizes from 1\"×1\" up to 6\"×6\" for boxes, jars, pouches, and retail packaging.",
-    "basePrice": 175,
+    "basePrice": 531,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/stickers-good-vibes-diecut.jpg",
     "gallery": [
@@ -687,12 +704,13 @@ export const products: Product[] = [
         "Matte Paper"
       ],
       "quantities": [
+        30,
+        50,
         100,
-        250,
+        200,
         500,
         1000,
-        2000,
-        5000
+        2000
       ]
     }
   },
@@ -702,7 +720,7 @@ export const products: Product[] = [
     "name": "Barcode Stickers",
     "shortDescription": "High-contrast 1D & 2D QR code / Barcode labels in 1\"×1\" to 6\"×6\" & retail sizes.",
     "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners across standard retail and 1\"×1\"–6\"×6\" label formats.",
-    "basePrice": 175,
+    "basePrice": 253,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/barcode-stickers.jpg",
     "gallery": [
@@ -728,11 +746,12 @@ export const products: Product[] = [
         "N.T. Water-Resistant Poly"
       ],
       "quantities": [
+        50,
         100,
+        200,
         500,
         1000,
-        2000,
-        5000
+        2000
       ]
     }
   },
@@ -742,7 +761,7 @@ export const products: Product[] = [
     "name": "MRP Labels",
     "shortDescription": "Retail package pricing stickers (Normal Sticker) with MRP, Batch No., Mfg Date & Net Qty.",
     "description": "Official retail MRP compliance labels on high-tack Normal Sticker paper for packaged goods, food containers, cosmetics, and garments. Pre-cut from compact MRP tags up to 6\"×6\" product labels.",
-    "basePrice": 175,
+    "basePrice": 316,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/mrp-labels.jpg",
     "gallery": [
@@ -770,11 +789,12 @@ export const products: Product[] = [
         "N.T. Waterproof PVC"
       ],
       "quantities": [
+        50,
         100,
+        200,
         500,
         1000,
-        2000,
-        5000
+        2000
       ]
     }
   },
@@ -784,7 +804,7 @@ export const products: Product[] = [
     "name": "N.T. White PVC Stickers",
     "shortDescription": "Non-Tearable (N.T.) 100% waterproof, oil-proof & tear-proof white PVC stickers.",
     "description": "Industrial grade Non-Tearable (N.T.) White PVC stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Pre-cut across 1\"×1\" to 6\"×6\" labeling sizes.",
-    "basePrice": 254,
+    "basePrice": 460,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/non-tearable-pvc-stickers.jpg",
     "gallery": [
@@ -813,12 +833,13 @@ export const products: Product[] = [
         "N.T. Matte White PVC"
       ],
       "quantities": [
+        30,
+        50,
         100,
-        250,
+        200,
         500,
         1000,
-        2000,
-        5000
+        2000
       ]
     }
   },
@@ -828,7 +849,7 @@ export const products: Product[] = [
     "name": "N.T. Gold Metallic Stickers",
     "shortDescription": "Non-Tearable (N.T.) reflective metallic gold stickers in 1\"×1\" to 6\"×6\" custom shapes.",
     "description": "Waterproof Non-Tearable (N.T.) gold metallic stickers that give products an instant luxury appearance. Precision cut in 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", and 6\"×6\" sizes.",
-    "basePrice": 298,
+    "basePrice": 549,
     "turnaround": "Same-day / 24 hrs",
     "image": "/fastprintsweb_photos/golsstickersingle.png",
     "gallery": [
@@ -857,11 +878,12 @@ export const products: Product[] = [
         "N.T. Brushed Matte Gold"
       ],
       "quantities": [
+        30,
+        50,
         100,
-        250,
+        200,
         500,
-        1000,
-        2000
+        1000
       ]
     }
   },
@@ -871,7 +893,7 @@ export const products: Product[] = [
     "name": "N.T. Silver Metallic Stickers",
     "shortDescription": "Non-Tearable (N.T.) chrome silver metallic stickers in 1\"×1\" to 6\"×6\" custom sizes.",
     "description": "Stunning Non-Tearable (N.T.) silver metallic stickers with ultra-smooth reflection. Widely used on electronics, appliances, artisan jars, and luxury packaging across 1\"×1\" to 6\"×6\" sizes.",
-    "basePrice": 298,
+    "basePrice": 549,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/silver-stickers.jpg",
     "gallery": [
@@ -898,11 +920,12 @@ export const products: Product[] = [
         "N.T. Brushed Matte Silver"
       ],
       "quantities": [
+        30,
+        50,
         100,
-        250,
+        200,
         500,
-        1000,
-        2000
+        1000
       ]
     }
   },
@@ -912,7 +935,7 @@ export const products: Product[] = [
     "name": "N.T. Transparent Stickers",
     "shortDescription": "Non-Tearable (N.T.) crystal clear transparent stickers in 1\"×1\" to 6\"×6\" labeling sizes.",
     "description": "Invisible-edge Non-Tearable (N.T.) transparent clear stickers that look directly printed onto glass jars, cosmetic bottles, and plastic containers across 1\"×1\" to 6\"×6\" labeling sizes.",
-    "basePrice": 254,
+    "basePrice": 460,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/transparent-logo.jpg",
     "gallery": [
@@ -939,11 +962,12 @@ export const products: Product[] = [
         "N.T. Frosted Clear"
       ],
       "quantities": [
+        30,
+        50,
         100,
-        250,
+        200,
         500,
-        1000,
-        2000
+        1000
       ]
     }
   },
@@ -951,9 +975,9 @@ export const products: Product[] = [
     "id": "bb-01",
     "slug": "bill-books",
     "name": "Bill Books & Receipt Books",
-    "shortDescription": "1/4, 1/8, A4 & A5 1+1 duplicate bill books & receipt books (10-book lots).",
+    "shortDescription": "1/4, 1/8, A4 & A5 1+1 duplicate bill books & receipt books (1 to 100-book lots).",
     "description": "Customized business invoice, cash memo, and receipt books. Printed on carbonless NCR paper (1+1 White + Pink duplicate or 1+2 triplicate) in 1/4, 1/8, A4, and A5 sizes with sequential numbering and perforation.",
-    "basePrice": 200,
+    "basePrice": 406,
     "turnaround": "2–3 days",
     "image": "/images/products/bill-book-1-6-size.jpg",
     "gallery": [
@@ -963,7 +987,7 @@ export const products: Product[] = [
     "bestseller": true,
     "highlights": [
       "1/4 Size, 1/8 Size, A4 & A5 Formats",
-      "1+1 Duplicate Sets (per 10 Books) & 1+2 Triplicate",
+      "1+1 Duplicate Sets & 1+2 Triplicate",
       "Serial Numbering & Machine Perforation included"
     ],
     "options": {
@@ -979,6 +1003,9 @@ export const products: Product[] = [
         "Single Copy (100 Leaves)"
       ],
       "quantities": [
+        1,
+        2,
+        5,
         10,
         20,
         50,
@@ -1097,7 +1124,7 @@ export const products: Product[] = [
     "name": "ID Cards (PVC Color Print)",
     "shortDescription": "CR80 credit card size rigid PVC cards · high definition dye-sublimation print.",
     "description": "Official company and school identity cards printed on standard CR80 rigid PVC. Crisp photo quality, microtext security, barcodes, and employee details that never peel or smudge.",
-    "basePrice": 60,
+    "basePrice": 157,
     "turnaround": "24–48 hrs",
     "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
     "gallery": [
@@ -1250,7 +1277,7 @@ export const products: Product[] = [
     "name": "Rubber Stamps",
     "shortDescription": "Traditional wooden handle laser-engraved vulcanized rubber stamps.",
     "description": "Classic durable rubber stamps mounted on seasoned wooden or acrylic handles. Laser engraved for ultra-sharp letterforms, signatures, proprietor seals, and company address impressions.",
-    "basePrice": 120,
+    "basePrice": 394,
     "turnaround": "Same-day (Under 2 hrs)",
     "image": "/images/products/rubber-stamp.jpg",
     "gallery": [
@@ -1287,7 +1314,7 @@ export const products: Product[] = [
     "name": "Self-Inking Seals",
     "shortDescription": "Automatic push-down self-inking seals (Round & Rectangular) · 10,000+ impressions.",
     "description": "Modern automatic self-inking stamps with integrated ink pad (Shiny / Trodat mechanism). Clean, fast stamping without a messy separate ink pad. Available in Blue, Black, and Violet ink.",
-    "basePrice": 280,
+    "basePrice": 415,
     "turnaround": "Same-day (Under 2 hrs)",
     "image": "/images/products/self-ink-seal.jpg",
     "gallery": [
@@ -1331,7 +1358,7 @@ export const products: Product[] = [
     "name": "Banners (Normal Flex / Star Flex)",
     "shortDescription": "Weatherproof outdoor flex banners with metal eyelets · per sq. ft. pricing.",
     "description": "High-durability outdoor promotional banners. Printed on tear-resistant Normal Flex or heavy-gauge glossy Star Flex with solvent/latex inks and reinforced hemmed edges with brass eyelets.",
-    "basePrice": 300,
+    "basePrice": 637,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/banner-flex-billboard-pro.jpg",
     "gallery": [
@@ -1447,7 +1474,7 @@ export const products: Product[] = [
     "name": "Sunboard (3mm & 5mm UV & Vinyl)",
     "shortDescription": "Rigid 3mm & 5mm PVC foam board via direct flatbed UV or laminated vinyl · optional studs.",
     "description": "Lightweight, waterproof rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and menus. Available in 3mm and 5mm thickness with optional 3M mounting tape or stainless steel studs.",
-    "basePrice": 85,
+    "basePrice": 219,
     "turnaround": "24 hrs",
     "image": "/images/products/sun-board.jpg",
     "gallery": [
@@ -1664,7 +1691,7 @@ export const products: Product[] = [
     "name": "Roll-Up Standees (6x3ft, 5x2ft)",
     "shortDescription": "Lightweight aluminum pull-up banner standees with Star Flex graphic and carry bag.",
     "description": "The quintessential exhibition display. Pulls up smoothly from a weighted aluminum cassette base and locks into place with an aluminum tension pole. Includes padded zip carry bag.",
-    "basePrice": 1250,
+    "basePrice": 1980,
     "turnaround": "Same-day (Under 4 hrs)",
     "image": "/images/products/rollup-standees-twin-pro.jpg",
     "gallery": [
@@ -1926,7 +1953,7 @@ export const products: Product[] = [
     "name": "Executive Diaries & Planners",
     "shortDescription": "Hardbound leatherette & Wire-O notebooks (200 pages, 78/80GSM ruled) with logo branding.",
     "description": "Luxury executive daily planners and Wire-O separator diaries in midnight navy, matte black, and warm cognac tan. Includes 200 ruled 80GSM natural-shade pages, colorful section dividers, two-year calendar, and gold/silver foil debossed or UV-printed logo.",
-    "basePrice": 280,
+    "basePrice": 525,
     "turnaround": "2–3 days",
     "image": "/images/products/diary.jpg",
     "gallery": [
@@ -1952,6 +1979,7 @@ export const products: Product[] = [
         "Wire-O Hardcover + Section Dividers"
       ],
       "quantities": [
+        1,
         5,
         10,
         25,
@@ -2002,7 +2030,7 @@ export const products: Product[] = [
     "name": "Ceramic Mug & Magic Mug Print",
     "shortDescription": "11oz (325ml) microwave & dishwasher safe glossy white, 2-tone & color-changing magic mugs.",
     "description": "Microwave and dishwasher safe 11oz (325 mL) AAA-grade ceramic photo mugs. Upload photos, corporate logos, or names with wraparound fade-proof sublimation print. Heat-reactive Magic Mug reveals hidden artwork when hot coffee or tea is poured.",
-    "basePrice": 250,
+    "basePrice": 315,
     "turnaround": "Same-day (Under 2 hrs)",
     "image": "/images/products/custom-mug-birthday.jpg",
     "gallery": [
@@ -2042,7 +2070,7 @@ export const products: Product[] = [
     "name": "Custom T-Shirt Printing",
     "shortDescription": "180–240 GSM bio-wash cotton round neck, collared polo & dry-fit t-shirts · S–3XL.",
     "description": "Custom branded corporate, event, and team t-shirts. Breathable 180GSM bio-wash combed cotton round neck, 240GSM collared polo, or moisture-wicking dry-fit with stretch-resistant DTF, embroidery, or screen print.",
-    "basePrice": 250,
+    "basePrice": 499,
     "turnaround": "24–48 hrs",
     "image": "/images/products/printed-t-shirt.jpg",
     "gallery": [
@@ -2084,7 +2112,7 @@ export const products: Product[] = [
     "name": "Custom Cap Printing",
     "shortDescription": "Branded cotton baseball caps with embroidered or heat-transfer company logo.",
     "description": "Structured 5-panel and 6-panel cotton baseball caps. Features adjustable brass buckle strap and high-density 3D embroidery or vinyl transfer logo on front.",
-    "basePrice": 180,
+    "basePrice": 308,
     "turnaround": "24–48 hrs",
     "image": "/images/products/printed-cap.jpg",
     "gallery": [
@@ -2107,6 +2135,8 @@ export const products: Product[] = [
         "Red"
       ],
       "quantities": [
+        1,
+        5,
         10,
         25,
         50,
@@ -2120,7 +2150,7 @@ export const products: Product[] = [
     "name": "Photo Frames (4x4, 6x4, A4, 12x18, PP)",
     "shortDescription": "Sleek 1-inch synthetic wood frames with unbreakable acrylic & archival print.",
     "description": "Modern photo frames for family portraits, office desk displays, and awards. Includes 1-inch synthetic wood frame in Black, Teakwood, or White, Fuji Crystal archive photo print, unbreakable clear acrylic shield, plus both wall hook and table stand.",
-    "basePrice": 250,
+    "basePrice": 408,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/photo-frames.jpg",
     "gallery": [
@@ -2201,7 +2231,7 @@ export const products: Product[] = [
     "name": "Round Badges (44mm, 58mm, 70mm)",
     "shortDescription": "Glossy button pin badges for election campaigns, college fests & events.",
     "description": "High-shine button badges with stainless steel safety pin back. Available in 44mm, 58mm, and 70mm diameter with waterproof mylar protective film.",
-    "basePrice": 25,
+    "basePrice": 366,
     "turnaround": "Same-day",
     "image": "/images/products/round-badge-58mm.jpg",
     "gallery": [
@@ -2227,6 +2257,7 @@ export const products: Product[] = [
         "Soft Matte Finish"
       ],
       "quantities": [
+        5,
         10,
         25,
         50,
@@ -2313,7 +2344,7 @@ export const products: Product[] = [
     "name": "Mouse Pad Print",
     "shortDescription": "9.25 x 7.5 in & desk-sized 3mm anti-slip rubber base mousepads · full-color sublimation.",
     "description": "Custom printed mousepads with company logo, calendars, shortcut guides, or photo artwork. 3mm thick non-slip vulcanized rubber base with micro-textured precision cloth top for smooth optical and laser tracking.",
-    "basePrice": 150,
+    "basePrice": 267,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/printed-mouse-pad.jpg",
     "gallery": [
