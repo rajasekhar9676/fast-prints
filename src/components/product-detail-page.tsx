@@ -187,7 +187,7 @@ export function ProductDetailView({ product }: { product: Product }) {
             </div>
             <div className="rounded-2xl border border-ink-100 bg-[#faf9f6] p-3">
               <MapPin className="h-4 w-4 mx-auto text-amber-600 mb-1" aria-hidden />
-              <p className="text-[11px] font-extrabold text-ink-950">BTM 2nd Stage</p>
+              <p className="text-[11px] font-extrabold text-ink-950">BTM Layout</p>
               <p className="text-[10px] text-ink-500">Pickup or Courier</p>
             </div>
           </div>
