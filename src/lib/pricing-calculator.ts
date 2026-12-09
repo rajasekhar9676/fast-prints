@@ -38,6 +38,19 @@ export function getStandardDeliveryCharge(productSlug: string, selectedUnits: nu
   return STANDARD_BANGALORE_DELIVERY;
 }
 
+/**
+ * Extracts square-foot area from strings like "3 x 2 ft", "1 x 1.5 ft", "10 x 4 ft".
+ * Returns 1 when no W x H ft dimensions are specified (e.g. "Custom Sq. Ft.").
+ */
+function parseSqFtFromSize(sizeLabel: string): number {
+  const match = sizeLabel.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*ft/i);
+  if (!match) return 1;
+  const w = Number.parseFloat(match[1]);
+  const h = Number.parseFloat(match[2]);
+  if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) return 1;
+  return Math.round(w * h * 100) / 100;
+}
+
 export type ConfiguratorInput = {
   productSlug: string;
   selectedSize: string;
@@ -218,18 +231,20 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       productSlug === "transparent-stickers" ||
       finishLower.includes("n.t.") ||
       finishLower.includes("pvc") ||
-      finishLower.includes("non-tearable");
+      finishLower.includes("non-tearable") ||
+      finishLower.includes("clear");
 
-    let basePerLabel = 2.0;
+    let basePerLabel = 1.75;
     if (selectedSize.includes('6"')) basePerLabel = 16;
     else if (selectedSize.includes('5"')) basePerLabel = 12;
     else if (selectedSize.includes('4"')) basePerLabel = 8;
     else if (selectedSize.includes('2" x 3"')) basePerLabel = 4;
     else if (selectedSize.includes('2" x 2"')) basePerLabel = 3;
     else if (selectedSize.includes('1.5"')) basePerLabel = 2.25;
+    else if (selectedSize.includes("50 x 30")) basePerLabel = 2.0;
     else basePerLabel = 1.75; // 1"x1", 50x25mm, 40x20mm, 38x25mm
 
-    const materialMultiplier = isMetallic ? 1.55 : isNonTearable ? 1.35 : 1.0;
+    const materialMultiplier = isMetallic ? 1.7 : isNonTearable ? 1.45 : 1.0;
     const volumeDiscount =
       selectedUnits >= 2000 ? 0.65 : selectedUnits >= 1000 ? 0.75 : selectedUnits >= 500 ? 0.85 : 1.0;
 
@@ -336,29 +351,135 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Banners & Vinyl Stickers
+  // Banners, Large-Format Vinyl, Frosted Film, One-Way Vision, Sunboard, Sunpack & Signages
   if (
     productSlug === "banners-vinyl-stickers" ||
     productSlug === "flex-banners" ||
     productSlug === "vinyl-stickers-large"
   ) {
-    let rate = 30;
+    const areaSqFt = parseSqFtFromSize(selectedSize);
+    const totalSqFt = areaSqFt * selectedUnits * quantity;
+    let ratePerSqFt = 50;
     if (selectedFinish.includes("Normal Flex")) {
-      if (selectedUnits >= 100) rate = 20;
-      else if (selectedUnits >= 50) rate = 30;
-      else rate = 50;
+      if (totalSqFt >= 100) ratePerSqFt = 20;
+      else if (totalSqFt >= 50) ratePerSqFt = 30;
+      else ratePerSqFt = 50;
     } else if (selectedFinish.includes("Star Flex")) {
-      if (selectedUnits >= 100) rate = 40;
-      else if (selectedUnits >= 50) rate = 50;
-      else rate = 60;
+      if (totalSqFt >= 100) ratePerSqFt = 40;
+      else if (totalSqFt >= 50) ratePerSqFt = 50;
+      else ratePerSqFt = 60;
     } else if (selectedFinish.includes("Vinyl")) {
-      if (selectedUnits >= 100) rate = 110;
-      else if (selectedUnits >= 50) rate = 120;
-      else rate = 130;
+      if (totalSqFt >= 100) ratePerSqFt = 110;
+      else if (totalSqFt >= 50) ratePerSqFt = 120;
+      else ratePerSqFt = 130;
     }
+    const unitPrice = Math.round(ratePerSqFt * areaSqFt * 100) / 100;
+    const subtotal = Math.round(unitPrice * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Frosted Glass Film & One-Way Vision Stickers (per sq. ft. + finish)
+  if (productSlug === "frosted-stickers" || productSlug === "one-way-vision-stickers") {
+    const areaSqFt = parseSqFtFromSize(selectedSize);
+    const totalSqFt = areaSqFt * selectedUnits * quantity;
+    const finishLower = selectedFinish.toLowerCase();
+    let ratePerSqFt = productSlug === "frosted-stickers" ? 55 : 75;
+    if (productSlug === "frosted-stickers") {
+      if (finishLower.includes("printed")) ratePerSqFt = totalSqFt >= 50 ? 95 : 110;
+      else if (finishLower.includes("plotter")) ratePerSqFt = totalSqFt >= 50 ? 75 : 85;
+      else ratePerSqFt = totalSqFt >= 50 ? 45 : 55;
+    } else {
+      ratePerSqFt = totalSqFt >= 100 ? 55 : totalSqFt >= 50 ? 65 : 75;
+    }
+    const unitPrice = Math.round(ratePerSqFt * areaSqFt * 100) / 100;
+    const subtotal = Math.round(unitPrice * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Sunboard 3mm / 5mm Rigid Boards
+  if (productSlug === "sunboard-prints") {
+    const areaSqFt = parseSqFtFromSize(selectedSize);
+    const totalSqFt = areaSqFt * selectedUnits * quantity;
+    const finishLower = selectedFinish.toLowerCase();
+    let ratePerSqFt = 85;
+    if (finishLower.includes("studs")) ratePerSqFt = 165;
+    else if (finishLower.includes("5mm")) ratePerSqFt = 125;
+    else ratePerSqFt = 85;
+
+    if (totalSqFt >= 100) ratePerSqFt = Math.round(ratePerSqFt * 0.82);
+    else if (totalSqFt >= 50) ratePerSqFt = Math.round(ratePerSqFt * 0.9);
+
+    const unitPrice = Math.round(ratePerSqFt * areaSqFt * 100) / 100;
+    const subtotal = Math.round(unitPrice * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Sunpack 3mm Fluted Promotional Sheets
+  if (productSlug === "sunpack-prints") {
+    let rate = 35;
+    if (selectedSize.includes("2 x 3")) rate = 85;
+    else if (selectedSize.includes("2 x 2")) rate = 58;
+    else if (selectedSize.includes("2 x 1.5")) rate = 45;
+    else rate = 35; // 1 x 1.5 ft
+
+    if (selectedUnits >= 100) rate = Math.round(rate * 0.72);
+    else if (selectedUnits >= 50) rate = Math.round(rate * 0.8);
+    else if (selectedUnits >= 25) rate = Math.round(rate * 0.9);
+
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  // Easel Stands, Canopy Tents, Engraving, 2D & 3D LED Signage
+  if (productSlug === "easel-stands") {
+    const f = selectedFinish.toLowerCase();
+    const rate = f.includes("combo") ? 1250 : f.includes("metal") ? 850 : 650;
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  if (productSlug === "canopy-tents") {
+    const isLarge = selectedSize.includes("6 x 6");
+    const f = selectedFinish.toLowerCase();
+    let rate = isLarge ? 4500 : 3500;
+    if (f.includes("4-sided") || f.includes("full")) rate = isLarge ? 8500 : 6500;
+    else if (f.includes("back wall")) rate = isLarge ? 6200 : 4800;
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  if (productSlug === "engraving-services") {
+    const s = selectedSize.toLowerCase();
+    const f = selectedFinish.toLowerCase();
+    let rate = s.includes("large") ? 850 : s.includes("medium") ? 450 : 250;
+    if (f.includes("metal")) rate += 100;
+    if (selectedUnits >= 25) rate = Math.round(rate * 0.75);
+    else if (selectedUnits >= 10) rate = Math.round(rate * 0.85);
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+  }
+
+  if (productSlug === "2d-boards" || productSlug === "3d-led-boards") {
+    if (productSlug === "3d-led-boards") {
+      const f = selectedFinish.toLowerCase();
+      const rate = f.includes("stainless") || f.includes("halo") ? 1950 : f.includes("neon") ? 1650 : 1500;
+      const subtotal = rate * selectedUnits * quantity;
+      const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+      return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+    }
+    const areaSqFt = parseSqFtFromSize(selectedSize);
+    const ratePerSqFt = selectedFinish.toLowerCase().includes("acrylic") ? 650 : 450;
+    const unitPrice = Math.round(ratePerSqFt * areaSqFt * 100) / 100;
+    const subtotal = Math.round(unitPrice * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
   // Bill Books, Receipt Books, Vouchers, Delivery Challans & Registers
@@ -528,6 +649,8 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     let rate = productSlug === "luxury-rollup-standees" ? 1850 : 1250;
     if (productSlug === "rollup-standees" && selectedSize.includes("5 x 2")) {
       rate = 1100;
+    } else if (productSlug === "luxury-rollup-standees" && selectedSize.includes("6.5 x 3.2")) {
+      rate = 2250;
     }
     if (selectedFinish.toLowerCase().includes("pet")) {
       rate += 200;

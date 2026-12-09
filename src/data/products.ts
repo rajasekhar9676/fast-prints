@@ -660,7 +660,7 @@ export const products: Product[] = [
     "name": "Normal Paper Stickers",
     "shortDescription": "Mirror coat paper stickers & labeling stickers in 1\"×1\" to 6\"×6\" custom cut shapes.",
     "description": "Cost-effective, high-tack normal paper stickers with glossy or matte finish. Precision kiss-cut or die-cut in standard labeling sizes from 1\"×1\" up to 6\"×6\" for boxes, jars, pouches, and retail packaging.",
-    "basePrice": 200,
+    "basePrice": 175,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/stickers-good-vibes-diecut.jpg",
     "gallery": [
@@ -702,7 +702,7 @@ export const products: Product[] = [
     "name": "Barcode Stickers",
     "shortDescription": "High-contrast 1D & 2D QR code / Barcode labels in 1\"×1\" to 6\"×6\" & retail sizes.",
     "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners across standard retail and 1\"×1\"–6\"×6\" label formats.",
-    "basePrice": 200,
+    "basePrice": 175,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/barcode-stickers.jpg",
     "gallery": [
@@ -742,7 +742,7 @@ export const products: Product[] = [
     "name": "MRP Labels",
     "shortDescription": "Retail package pricing stickers (Normal Sticker) with MRP, Batch No., Mfg Date & Net Qty.",
     "description": "Official retail MRP compliance labels on high-tack Normal Sticker paper for packaged goods, food containers, cosmetics, and garments. Pre-cut from compact MRP tags up to 6\"×6\" product labels.",
-    "basePrice": 200,
+    "basePrice": 175,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/mrp-labels.jpg",
     "gallery": [
@@ -784,7 +784,7 @@ export const products: Product[] = [
     "name": "N.T. White PVC Stickers",
     "shortDescription": "Non-Tearable (N.T.) 100% waterproof, oil-proof & tear-proof white PVC stickers.",
     "description": "Industrial grade Non-Tearable (N.T.) White PVC stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Pre-cut across 1\"×1\" to 6\"×6\" labeling sizes.",
-    "basePrice": 300,
+    "basePrice": 254,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/non-tearable-pvc-stickers.jpg",
     "gallery": [
@@ -828,7 +828,7 @@ export const products: Product[] = [
     "name": "N.T. Gold Metallic Stickers",
     "shortDescription": "Non-Tearable (N.T.) reflective metallic gold stickers in 1\"×1\" to 6\"×6\" custom shapes.",
     "description": "Waterproof Non-Tearable (N.T.) gold metallic stickers that give products an instant luxury appearance. Precision cut in 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", and 6\"×6\" sizes.",
-    "basePrice": 350,
+    "basePrice": 298,
     "turnaround": "Same-day / 24 hrs",
     "image": "/fastprintsweb_photos/golsstickersingle.png",
     "gallery": [
@@ -871,7 +871,7 @@ export const products: Product[] = [
     "name": "N.T. Silver Metallic Stickers",
     "shortDescription": "Non-Tearable (N.T.) chrome silver metallic stickers in 1\"×1\" to 6\"×6\" custom sizes.",
     "description": "Stunning Non-Tearable (N.T.) silver metallic stickers with ultra-smooth reflection. Widely used on electronics, appliances, artisan jars, and luxury packaging across 1\"×1\" to 6\"×6\" sizes.",
-    "basePrice": 350,
+    "basePrice": 298,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/silver-stickers.jpg",
     "gallery": [
@@ -912,7 +912,7 @@ export const products: Product[] = [
     "name": "N.T. Transparent Stickers",
     "shortDescription": "Non-Tearable (N.T.) crystal clear transparent stickers in 1\"×1\" to 6\"×6\" labeling sizes.",
     "description": "Invisible-edge Non-Tearable (N.T.) transparent clear stickers that look directly printed onto glass jars, cosmetic bottles, and plastic containers across 1\"×1\" to 6\"×6\" labeling sizes.",
-    "basePrice": 320,
+    "basePrice": 254,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/transparent-logo.jpg",
     "gallery": [
@@ -1331,7 +1331,7 @@ export const products: Product[] = [
     "name": "Banners (Normal Flex / Star Flex)",
     "shortDescription": "Weatherproof outdoor flex banners with metal eyelets · per sq. ft. pricing.",
     "description": "High-durability outdoor promotional banners. Printed on tear-resistant Normal Flex or heavy-gauge glossy Star Flex with solvent/latex inks and reinforced hemmed edges with brass eyelets.",
-    "basePrice": 15,
+    "basePrice": 300,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/banner-flex-billboard-pro.jpg",
     "gallery": [
@@ -1374,7 +1374,7 @@ export const products: Product[] = [
     "name": "Vinyl Stickers (Large Format)",
     "shortDescription": "Large format eco-solvent adhesive vinyl prints with protective lamination.",
     "description": "Wide-format self-adhesive vinyl graphics for shop shutters, counter wraps, wall murals, and promotional vehicle panels with glossy or matte anti-scratch UV lamination.",
-    "basePrice": 35,
+    "basePrice": 130,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/vinyl-sticker.jpg",
     "gallery": [
@@ -1396,9 +1396,11 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
-        2,
         5,
-        10
+        10,
+        25,
+        50,
+        100
       ]
     }
   },
@@ -1408,7 +1410,7 @@ export const products: Product[] = [
     "name": "Frosted Stickers",
     "shortDescription": "Glass privacy frosted film with precision plotter logo cutout / digital prints.",
     "description": "Elegant frosted window film providing conference room and cabin privacy while allowing natural light through. Custom computerized plotter cut with brand logo, geometric bands, or gradients.",
-    "basePrice": 45,
+    "basePrice": 55,
     "turnaround": "24–48 hrs",
     "image": "/images/products/frosted-sticker.jpg",
     "gallery": [
@@ -1431,9 +1433,11 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
-        2,
         5,
-        10
+        10,
+        25,
+        50,
+        100
       ]
     }
   },
@@ -1443,7 +1447,7 @@ export const products: Product[] = [
     "name": "Sunboard (3mm & 5mm UV & Vinyl)",
     "shortDescription": "Rigid 3mm & 5mm PVC foam board via direct flatbed UV or laminated vinyl · optional studs.",
     "description": "Lightweight, waterproof rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and menus. Available in 3mm and 5mm thickness with optional 3M mounting tape or stainless steel studs.",
-    "basePrice": 65,
+    "basePrice": 85,
     "turnaround": "24 hrs",
     "image": "/images/products/sun-board.jpg",
     "gallery": [
@@ -1485,7 +1489,7 @@ export const products: Product[] = [
     "name": "Sunpack (3mm UV Print)",
     "shortDescription": "Cost-effective 3mm fluted polypropylene sheet signs for street & pole advertising.",
     "description": "Waterproof fluted plastic sheets widely used for street pole advertisements, tuition posters, real estate directional signs, and event announcements. Direct UV printed for rain resistance.",
-    "basePrice": 25,
+    "basePrice": 35,
     "turnaround": "24 hrs",
     "image": "/images/products/sun-pack-3mm.jpg",
     "gallery": [
@@ -1522,7 +1526,7 @@ export const products: Product[] = [
     "name": "One Way Vision Stickers",
     "shortDescription": "Micro-perforated film: full graphic visibility from outside, see-through from inside.",
     "description": "Perforated one-way vision window vinyl. Displays high-impact full-color graphics to passersby outside while occupants inside maintain complete exterior visibility and shade.",
-    "basePrice": 55,
+    "basePrice": 75,
     "turnaround": "24–48 hrs",
     "image": "/images/products/one-way-vision-sticker.jpg",
     "gallery": [
@@ -1543,9 +1547,11 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
-        2,
         5,
-        10
+        10,
+        25,
+        50,
+        100
       ]
     }
   },
