@@ -164,7 +164,7 @@ export function ProductDetailView({ product }: { product: Product }) {
       {/* 2. Printo-Style 2-Column Product Hero (Sticky Left Gallery + Interactive Right Configurator) */}
       <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] xl:grid-cols-[1.08fr_0.92fr] items-start">
         {/* LEFT COLUMN (Sticky on Desktop) */}
-        <div className="space-y-4 lg:sticky lg:top-24">
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
           <ProductImageGallery
             primaryImage={product.image}
             gallery={product.gallery}
@@ -194,7 +194,7 @@ export function ProductDetailView({ product }: { product: Product }) {
         </div>
 
         {/* RIGHT COLUMN: Clean Printo-Style Header + Compact Highlights + Interactive Configurator */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="space-y-3.5 rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Link

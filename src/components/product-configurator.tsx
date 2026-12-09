@@ -11,6 +11,7 @@ import type { Product } from "@/types/product";
 import {
   Check,
   CheckCircle2,
+  ChevronDown,
   ExternalLink,
   FileCheck2,
   Loader2,
@@ -261,22 +262,28 @@ export function ProductConfigurator({ product }: { product: Product }) {
   ]);
 
   const inclGstPerUnit = Math.round(priceDetails.unitPrice * 1.18 * 100) / 100;
+  const selectClass =
+    "w-full appearance-none rounded-xl border border-ink-200 bg-white px-4 py-3 pr-10 text-xs sm:text-sm font-bold text-ink-950 transition-all hover:border-amber-400 hover:bg-amber-50/40 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-400/25 cursor-pointer";
+  const activeOptionBtn =
+    "border-amber-500 bg-amber-50 text-ink-950 ring-1 ring-amber-400/50 shadow-xs";
+  const idleOptionBtn =
+    "border-ink-200 bg-white text-ink-800 hover:border-amber-400 hover:bg-amber-50/60";
 
   return (
     <div className="space-y-4">
-      {/* Live Printo-Style Selection Header + Configurator Options */}
+      {/* Live Selection Header + Configurator Options */}
       <div className="space-y-5 rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3.5">
           <div>
             <h3 className="font-[family-name:var(--font-display)] text-base font-extrabold text-ink-950 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-brand-600" />
+              <Sparkles className="h-4 w-4 text-amber-500" />
               Configure Your Print
             </h3>
             <p className="text-xs text-ink-500 mt-0.5">
               Select dimensions, stock, and quantity tier below.
             </p>
           </div>
-          <div className="rounded-xl bg-amber-50 border border-amber-200/80 px-3 py-1.5 text-right">
+          <div className="rounded-xl bg-amber-50 border border-amber-300/80 px-3 py-1.5 text-right">
             <p className="text-[11px] font-bold text-ink-700">
               Buy {selectedUnits.toLocaleString("en-IN")} for{" "}
               <span className="font-black text-ink-950">{formatINR(priceDetails.totalWithGst)}</span>
@@ -288,34 +295,57 @@ export function ProductConfigurator({ product }: { product: Product }) {
         </div>
 
         <div className="space-y-5">
-          {/* 1. Size / Dimensions Interactive Pills */}
+          {/* 1. Size / Dimensions (Dropdown when 3+, crisp white/gold buttons for 2, light badge for 1) */}
           {product.options.sizes?.length > 0 && (
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
-                <span>Size / Format</span>
+                <label htmlFor="config-size-select">Size / Format</label>
                 <span className="text-[11px] font-semibold normal-case text-ink-500">
                   {product.options.sizes.length} option{product.options.sizes.length > 1 ? "s" : ""}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {product.options.sizes.map((size) => {
-                  const active = selectedSize === size;
-                  return (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => setSelectedSize(size)}
-                      className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
-                        active
-                          ? "border-ink-950 bg-ink-950 text-white shadow-xs"
-                          : "border-ink-200 bg-ink-50/50 text-ink-800 hover:border-amber-400 hover:bg-amber-50/40"
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  );
-                })}
-              </div>
+
+              {product.options.sizes.length === 1 ? (
+                <div className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50/60 px-3.5 py-2.5 text-xs font-bold text-ink-950">
+                  <Check className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                  <span>{product.options.sizes[0]}</span>
+                </div>
+              ) : product.options.sizes.length === 2 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {product.options.sizes.map((size) => {
+                    const active = selectedSize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setSelectedSize(size)}
+                        className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold text-left transition-all cursor-pointer ${
+                          active ? activeOptionBtn : idleOptionBtn
+                        }`}
+                      >
+                        <span className="truncate">{size}</span>
+                        {active && <Check className="h-3.5 w-3.5 text-amber-600 shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="relative">
+                  <select
+                    id="config-size-select"
+                    value={selectedSize}
+                    onChange={(e) => setSelectedSize(e.target.value)}
+                    className={selectClass}
+                  >
+                    {product.options.sizes.map((size) => (
+                      <option key={size} value={size}>
+                        {size}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+                </div>
+              )}
             </div>
           )}
 
@@ -324,18 +354,16 @@ export function ProductConfigurator({ product }: { product: Product }) {
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
                 <span>Corner Cut</span>
-                <span className="text-[11px] font-semibold normal-case text-brand-700">
+                <span className="text-[11px] font-semibold normal-case text-amber-700">
                   Square vs Die-Cut 0.6 cm Round
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={() => setCornerStyle("Standard (Square Corners)")}
                   className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-all cursor-pointer ${
-                    cornerStyle === "Standard (Square Corners)"
-                      ? "border-brand-500 bg-amber-50/70 text-ink-950 ring-1 ring-brand-500/40"
-                      : "border-ink-200 bg-white text-ink-700 hover:bg-ink-50"
+                    cornerStyle === "Standard (Square Corners)" ? activeOptionBtn : idleOptionBtn
                   }`}
                 >
                   <div className="h-5 w-8 shrink-0 border-2 border-current rounded-none opacity-80" />
@@ -349,9 +377,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   type="button"
                   onClick={() => setCornerStyle("Rounded Corners")}
                   className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-all cursor-pointer ${
-                    cornerStyle === "Rounded Corners"
-                      ? "border-brand-500 bg-amber-50/70 text-ink-950 ring-1 ring-brand-500/40"
-                      : "border-ink-200 bg-white text-ink-700 hover:bg-ink-50"
+                    cornerStyle === "Rounded Corners" ? activeOptionBtn : idleOptionBtn
                   }`}
                 >
                   <div className="h-5 w-8 shrink-0 border-2 border-current rounded-md opacity-80" />
@@ -364,27 +390,25 @@ export function ProductConfigurator({ product }: { product: Product }) {
             </div>
           )}
 
-          {/* 2. Lamination / Paper Stock Selector Pills */}
+          {/* 2. Lamination / Paper Stock Selector (Dropdown when 3+, white/gold buttons for 2, light chip for 1) */}
           {hasOptionalLamination ? (
             <div className="space-y-2.5">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
                 <span>Lamination</span>
-                <span className="text-brand-700 font-extrabold normal-case text-xs">
+                <span className="text-amber-700 font-extrabold normal-case text-xs">
                   {wantsLamination ? "With Lamination" : "No Lamination (Plain)"}
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2.5 text-xs font-bold">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
                 <button
                   type="button"
                   onClick={() => setWantsLamination(false)}
                   className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    !wantsLamination
-                      ? "border-ink-950 bg-ink-950 text-white shadow-xs"
-                      : "border-ink-200 bg-white text-ink-700 hover:bg-ink-50"
+                    !wantsLamination ? activeOptionBtn : idleOptionBtn
                   }`}
                 >
                   <span className="block font-extrabold">No Finish (Plain)</span>
-                  <span className={`text-[11px] font-medium ${!wantsLamination ? "text-amber-300" : "text-ink-500"}`}>
+                  <span className="text-[11px] font-medium text-ink-500">
                     350GSM Board
                   </span>
                 </button>
@@ -392,72 +416,116 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   type="button"
                   onClick={() => setWantsLamination(true)}
                   className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    wantsLamination
-                      ? "border-ink-950 bg-ink-950 text-white shadow-xs"
-                      : "border-ink-200 bg-white text-ink-700 hover:bg-ink-50"
+                    wantsLamination ? activeOptionBtn : idleOptionBtn
                   }`}
                 >
                   <span className="block font-extrabold">With Lamination</span>
-                  <span className={`text-[11px] font-medium ${wantsLamination ? "text-amber-300" : "text-ink-500"}`}>
+                  <span className="text-[11px] font-medium text-ink-500">
                     Matt, Glossy or Velvet
                   </span>
                 </button>
               </div>
 
               {wantsLamination && (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {availableFinishes.map((finish) => {
-                    const active = selectedFinish === finish;
-                    const swatch = getFinishSwatchColor(finish);
-                    return (
-                      <button
-                        key={finish}
-                        type="button"
-                        onClick={() => setSelectedFinish(finish)}
-                        className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
-                          active
-                            ? "border-brand-500 bg-amber-50 text-ink-950 ring-1 ring-brand-500/40"
-                            : "border-ink-200 bg-white text-ink-700 hover:border-ink-300"
-                        }`}
-                      >
-                        {swatch && <span className={`h-3 w-3 rounded-full shrink-0 ${swatch}`} />}
-                        <span>{finish}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                availableFinishes.length > 2 ? (
+                  <div className="relative mt-1">
+                    <select
+                      aria-label="Select lamination finish"
+                      value={selectedFinish}
+                      onChange={(e) => setSelectedFinish(e.target.value)}
+                      className={selectClass}
+                    >
+                      {availableFinishes.map((finish) => (
+                        <option key={finish} value={finish}>
+                          {finish}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                    {availableFinishes.map((finish) => {
+                      const active = selectedFinish === finish;
+                      const swatch = getFinishSwatchColor(finish);
+                      return (
+                        <button
+                          key={finish}
+                          type="button"
+                          onClick={() => setSelectedFinish(finish)}
+                          className={`inline-flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all cursor-pointer ${
+                            active ? activeOptionBtn : idleOptionBtn
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-2 truncate">
+                            {swatch && <span className={`h-3 w-3 rounded-full shrink-0 ${swatch}`} />}
+                            <span className="truncate">{finish}</span>
+                          </span>
+                          {active && <Check className="h-3.5 w-3.5 text-amber-600 shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )
               )}
             </div>
           ) : (
             availableFinishes?.length > 0 && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
-                  <span>Paper Stock &amp; Finish</span>
+                  <label htmlFor="config-finish-select">Paper Stock &amp; Finish</label>
                   <span className="text-[11px] font-semibold normal-case text-ink-500">
-                    {availableFinishes.length} choices
+                    {availableFinishes.length} choice{availableFinishes.length > 1 ? "s" : ""}
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {availableFinishes.map((finish) => {
-                    const active = selectedFinish === finish;
-                    const swatch = getFinishSwatchColor(finish);
-                    return (
-                      <button
-                        key={finish}
-                        type="button"
-                        onClick={() => setSelectedFinish(finish)}
-                        className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition-all cursor-pointer ${
-                          active
-                            ? "border-ink-950 bg-ink-950 text-white shadow-xs"
-                            : "border-ink-200 bg-ink-50/50 text-ink-800 hover:border-amber-400 hover:bg-amber-50/40"
-                        }`}
-                      >
-                        {swatch && <span className={`h-3 w-3 rounded-full shrink-0 ${swatch}`} />}
-                        <span>{finish}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+
+                {availableFinishes.length === 1 ? (
+                  <div className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50/60 px-3.5 py-2.5 text-xs font-bold text-ink-950">
+                    {getFinishSwatchColor(availableFinishes[0]) && (
+                      <span className={`h-3 w-3 rounded-full shrink-0 ${getFinishSwatchColor(availableFinishes[0])}`} />
+                    )}
+                    <span>{availableFinishes[0]}</span>
+                  </div>
+                ) : availableFinishes.length === 2 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {availableFinishes.map((finish) => {
+                      const active = selectedFinish === finish;
+                      const swatch = getFinishSwatchColor(finish);
+                      return (
+                        <button
+                          key={finish}
+                          type="button"
+                          onClick={() => setSelectedFinish(finish)}
+                          className={`inline-flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold text-left transition-all cursor-pointer ${
+                            active ? activeOptionBtn : idleOptionBtn
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-2 truncate">
+                            {swatch && <span className={`h-3 w-3 rounded-full shrink-0 ${swatch}`} />}
+                            <span className="truncate">{finish}</span>
+                          </span>
+                          {active && <Check className="h-3.5 w-3.5 text-amber-600 shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="relative">
+                    <select
+                      id="config-finish-select"
+                      value={selectedFinish}
+                      onChange={(e) => setSelectedFinish(e.target.value)}
+                      className={selectClass}
+                    >
+                      {availableFinishes.map((finish) => (
+                        <option key={finish} value={finish}>
+                          {finish}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+                  </div>
+                )}
               </div>
             )
           )}
@@ -467,11 +535,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
                 <span>Print Side</span>
-                <span className="text-[11px] font-semibold normal-case text-brand-700">
+                <span className="text-[11px] font-semibold normal-case text-amber-700">
                   Single vs Double-Sided
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {(
                   [
                     { value: "Single-Sided (S/S)", title: "Single-Sided", sub: "Front Side Only" },
@@ -485,15 +553,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
                       type="button"
                       onClick={() => setPrintSide(opt.value)}
                       className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                        active
-                          ? "border-ink-950 bg-ink-950 text-white shadow-xs"
-                          : "border-ink-200 bg-white text-ink-700 hover:bg-ink-50"
+                        active ? activeOptionBtn : idleOptionBtn
                       }`}
                     >
                       <span className="block text-xs font-extrabold">{opt.title}</span>
-                      <span className={`text-[11px] ${active ? "text-amber-300" : "text-ink-500"}`}>
-                        {opt.sub}
-                      </span>
+                      <span className="text-[11px] text-ink-500">{opt.sub}</span>
                     </button>
                   );
                 })}
@@ -501,69 +565,56 @@ export function ProductConfigurator({ product }: { product: Product }) {
             </div>
           )}
 
-          {/* 4. Interactive Printo-Style Quantity Tier Grid (shows per-unit rate per tier) */}
+          {/* 4. Quantity & Pricing Dropdown (clean dropdown instead of overflowing horizontal tier cards) */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
-              <span>Quantity Tier</span>
-              <span className="text-emerald-700 font-bold normal-case text-xs">
-                {minQty > 1 ? `MOQ ${minQty} · Higher qty = lower unit rate` : "Bulk savings applied"}
+            <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold uppercase tracking-wider text-ink-700">
+              <label htmlFor="config-qty-select">Quantity &amp; Pricing</label>
+              <span className="text-emerald-700 font-bold normal-case text-[11px] sm:text-xs">
+                {minQty > 1 ? `MOQ ${minQty} · Bulk savings in dropdown` : "Bulk savings in dropdown"}
               </span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {tierPreviews.map((tier, idx) => {
-                const active = selectedUnits === tier.units;
-                const isBestValue = tierPreviews.length >= 3 && idx === tierPreviews.length - 1;
-                return (
-                  <button
-                    key={tier.units}
-                    type="button"
-                    onClick={() => setSelectedUnits(tier.units)}
-                    className={`relative rounded-xl border p-2.5 text-left transition-all cursor-pointer ${
-                      active
-                        ? "border-brand-500 bg-amber-50 text-ink-950 ring-2 ring-brand-500/35 shadow-xs"
-                        : "border-ink-200 bg-white text-ink-800 hover:border-amber-300 hover:bg-amber-50/20"
-                    }`}
-                  >
-                    {isBestValue && (
-                      <span className="absolute -top-2 right-2 rounded-full bg-emerald-600 px-1.5 py-0.5 text-[9px] font-black uppercase text-white">
-                        Best Rate
-                      </span>
-                    )}
-                    <span className="block text-sm font-black text-ink-950">
-                      {tier.units.toLocaleString("en-IN")}
-                    </span>
-                    <span className="block text-[11px] font-semibold text-ink-600">
-                      ₹{tier.unitPrice}/pc <span className="text-[10px] text-ink-400">+GST</span>
-                    </span>
-                  </button>
-                );
-              })}
+            <div className="relative">
+              <select
+                id="config-qty-select"
+                value={selectedUnits}
+                onChange={(e) => setSelectedUnits(Number(e.target.value))}
+                className={selectClass}
+              >
+                {tierPreviews.map((tier, idx) => {
+                  const isBestValue = tierPreviews.length >= 3 && idx === tierPreviews.length - 1;
+                  return (
+                    <option key={tier.units} value={tier.units}>
+                      {tier.units.toLocaleString("en-IN")} units — ₹{tier.unitPrice}/pc +GST ({formatINR(tier.totalWithGst)} incl. GST)
+                      {isBestValue ? " ★ Best Rate" : ""}
+                    </option>
+                  );
+                })}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
             </div>
           </div>
 
-          {/* 5. Delivery Option (Visiting Cards) */}
+          {/* 5. Delivery Option (Visiting Cards — exact same rates preserved) */}
           {isVisitingCard && (
             <div className="space-y-2 pt-1">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
+              <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold uppercase tracking-wider text-ink-700">
                 <span>Collection / Delivery</span>
-                <span className="text-brand-700 normal-case font-extrabold">
+                <span className="text-amber-700 normal-case font-extrabold text-[11px] sm:text-xs">
                   {deliveryMode === "bangalore"
                     ? `Bangalore Courier: ₹${getVisitingCardsDeliveryCharge(selectedUnits)}`
                     : "BTM Store Pickup: Free"}
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-2.5 text-xs font-bold">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
                 <button
                   type="button"
                   onClick={() => setDeliveryMode("pickup")}
                   className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    deliveryMode === "pickup"
-                      ? "border-ink-950 bg-ink-950 text-white shadow-xs"
-                      : "border-ink-200 bg-white text-ink-700 hover:bg-ink-50"
+                    deliveryMode === "pickup" ? activeOptionBtn : idleOptionBtn
                   }`}
                 >
                   <span className="block font-extrabold">BTM Store Pickup</span>
-                  <span className={`text-[11px] font-semibold ${deliveryMode === "pickup" ? "text-emerald-300" : "text-emerald-700"}`}>
+                  <span className="text-[11px] font-semibold text-emerald-700">
                     Free Express Counter
                   </span>
                 </button>
@@ -571,13 +622,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   type="button"
                   onClick={() => setDeliveryMode("bangalore")}
                   className={`rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    deliveryMode === "bangalore"
-                      ? "border-ink-950 bg-ink-950 text-white shadow-xs"
-                      : "border-ink-200 bg-white text-ink-700 hover:bg-ink-50"
+                    deliveryMode === "bangalore" ? activeOptionBtn : idleOptionBtn
                   }`}
                 >
                   <span className="block font-extrabold">Bangalore Delivery</span>
-                  <span className={`text-[11px] font-semibold ${deliveryMode === "bangalore" ? "text-amber-300" : "text-amber-700"}`}>
+                  <span className="text-[11px] font-semibold text-amber-700">
                     +{formatINR(getVisitingCardsDeliveryCharge(selectedUnits))} for {selectedUnits}
                   </span>
                 </button>
@@ -589,9 +638,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
 
       {/* SECTION 2: Design Upload Option */}
       <div className="space-y-3 rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs">
-        <div className="flex items-center justify-between border-b border-ink-100 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3">
           <h3 className="font-[family-name:var(--font-display)] text-sm sm:text-base font-extrabold text-ink-950 flex items-center gap-2">
-            <UploadCloud className="h-4 w-4 text-brand-600" />
+            <UploadCloud className="h-4 w-4 text-amber-500" />
             Upload Design / Artwork
           </h3>
           <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
@@ -599,14 +648,12 @@ export function ProductConfigurator({ product }: { product: Product }) {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 text-xs font-extrabold">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-extrabold">
           <button
             type="button"
             onClick={() => setUploadMethod("upload")}
-            className={`py-2 px-3 rounded-xl border text-center transition-all cursor-pointer ${
-              uploadMethod === "upload"
-                ? "border-ink-950 bg-ink-950 text-white"
-                : "border-ink-200 text-ink-600 hover:bg-ink-50"
+            className={`py-2.5 px-3 rounded-xl border text-center transition-all cursor-pointer ${
+              uploadMethod === "upload" ? activeOptionBtn : idleOptionBtn
             }`}
           >
             Upload Ready File
@@ -614,10 +661,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
           <button
             type="button"
             onClick={() => setUploadMethod("whatsapp")}
-            className={`py-2 px-3 rounded-xl border text-center transition-all cursor-pointer ${
-              uploadMethod === "whatsapp"
-                ? "border-ink-950 bg-ink-950 text-white"
-                : "border-ink-200 text-ink-600 hover:bg-ink-50"
+            className={`py-2.5 px-3 rounded-xl border text-center transition-all cursor-pointer ${
+              uploadMethod === "whatsapp" ? activeOptionBtn : idleOptionBtn
             }`}
           >
             Send via WhatsApp
@@ -720,25 +765,25 @@ export function ProductConfigurator({ product }: { product: Product }) {
         )}
       </div>
 
-      {/* SECTION 3: Total & Primary Action Card */}
-      <div className="rounded-3xl border border-ink-200/80 bg-[#11100f] text-white p-5 sm:p-6 shadow-xl space-y-4">
+      {/* SECTION 3: Total & Primary Action Card (Bright Studio Golden-Yellow Theme) */}
+      <div className="rounded-3xl border border-amber-200/90 bg-gradient-to-br from-white via-amber-50/40 to-amber-50/90 text-ink-950 p-5 sm:p-6 shadow-sm space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
               Total Payable (incl. 18% GST)
             </p>
             <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
-              <span className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-black text-amber-400">
+              <span className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-black text-ink-950">
                 {formatINR(priceDetails.grandTotal)}
               </span>
               {priceDetails.compareAtUnitPrice ? (
-                <span className="text-sm text-neutral-400 line-through">
+                <span className="text-sm text-ink-400 line-through">
                   ₹{priceDetails.compareAtUnitPrice}/pc
                 </span>
               ) : null}
             </div>
-            <p className="text-xs text-neutral-300 mt-1">
-              ₹{priceDetails.unitPrice} base + ₹{priceDetails.gstAmount} GST
+            <p className="text-xs font-medium text-ink-600 mt-1">
+              ₹{priceDetails.unitPrice}/pc base + ₹{priceDetails.gstAmount} GST
               {priceDetails.deliveryCharge > 0
                 ? ` + ₹${priceDetails.deliveryCharge} Bangalore Delivery`
                 : " · Ready for production"}
@@ -751,7 +796,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
             type="button"
             onClick={handleAddToCart}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 px-5 font-extrabold text-sm sm:text-base text-ink-950 bg-amber-400 hover:bg-amber-300 transition-all active:scale-[0.99] shadow-lg cursor-pointer"
+            className="flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 px-5 font-extrabold text-sm sm:text-base text-ink-950 bg-amber-400 hover:bg-amber-500 transition-all active:scale-[0.99] shadow-md cursor-pointer"
           >
             <ShoppingCart className="h-5 w-5" />
             <span>Add to Cart — {formatINR(priceDetails.grandTotal)}</span>
@@ -761,28 +806,28 @@ export function ProductConfigurator({ product }: { product: Product }) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 hover:bg-white/15 px-4 py-3.5 text-xs sm:text-sm font-bold text-white transition"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-ink-200 bg-white hover:border-amber-400 hover:bg-amber-50 px-4 py-3.5 text-xs sm:text-sm font-bold text-ink-900 transition"
           >
-            <MessageCircle className="h-4 w-4 text-emerald-400" />
+            <MessageCircle className="h-4 w-4 text-emerald-600" />
             <span>WhatsApp Order</span>
           </a>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] text-neutral-300">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-amber-200/60 text-[11px] font-medium text-ink-600">
           <span className="inline-flex items-center gap-1.5">
             {supportsSameDay ? (
-              <Zap className="h-3.5 w-3.5 text-amber-400" />
+              <Zap className="h-3.5 w-3.5 text-amber-600" />
             ) : (
-              <Truck className="h-3.5 w-3.5 text-emerald-400" />
+              <Truck className="h-3.5 w-3.5 text-emerald-600" />
             )}
             <span>{supportsSameDay ? "Same-day before 2 PM" : `Turnaround: ${product.turnaround}`}</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
             <span>Free BTM Counter Pickup</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <PackageCheck className="h-3.5 w-3.5 text-amber-400" />
+            <PackageCheck className="h-3.5 w-3.5 text-amber-600" />
             <span>Prepress Checked</span>
           </span>
         </div>
