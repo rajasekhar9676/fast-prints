@@ -139,10 +139,10 @@ export function ProductImageGallery({
                   }}
                   onMouseEnter={() => setActiveIndex(idx)}
                   aria-label={`View image option ${idx + 1}`}
-                  className={`group relative h-16 w-16 sm:h-18 sm:w-18 shrink-0 overflow-hidden rounded-xl border-2 p-1 transition-all duration-200 focus:outline-none ${
+                  className={`group relative h-16 w-16 sm:h-18 sm:w-18 shrink-0 overflow-hidden rounded-xl border p-1 transition-all duration-200 focus:outline-none ${
                     isActive
-                      ? "border-ink-900 bg-white ring-1 ring-ink-900/20 shadow-xs"
-                      : "border-ink-200/80 bg-white hover:border-ink-400 opacity-80 hover:opacity-100"
+                      ? "border-ink-400 bg-white shadow-2xs"
+                      : "border-ink-200/80 bg-white hover:border-ink-300 opacity-80 hover:opacity-100"
                   }`}
                 >
                   <div className="relative h-full w-full overflow-hidden rounded-lg bg-ink-50/50">

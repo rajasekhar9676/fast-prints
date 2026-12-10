@@ -275,11 +275,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
 
   const inclGstPerUnit = Math.round(priceDetails.unitPrice * 1.18 * 100) / 100;
   const selectClass =
-    "w-full appearance-none rounded-xl border border-ink-200 bg-white px-4 py-3 pr-10 text-xs sm:text-sm font-semibold text-ink-950 transition-all hover:border-ink-400 focus:border-ink-900 focus:outline-none focus:ring-2 focus:ring-ink-900/10 cursor-pointer";
+    "w-full appearance-none rounded-xl border border-ink-200 bg-white px-4 py-3 pr-10 text-xs sm:text-sm font-semibold text-ink-950 transition-all hover:border-ink-300 focus:border-ink-400 focus:outline-none cursor-pointer";
   const activeOptionBtn =
-    "border-ink-900 bg-white text-ink-950 ring-1 ring-ink-900/80 shadow-xs";
+    "border-ink-400 bg-white text-ink-950 shadow-2xs";
   const idleOptionBtn =
-    "border-ink-200 bg-white text-ink-700 hover:border-ink-400 hover:bg-ink-50/40";
+    "border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50/40";
 
   return (
     <div className="space-y-4">
@@ -379,7 +379,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-5 w-8 shrink-0 border-2 border-current rounded-none opacity-80" />
+                    <div className="h-5 w-8 shrink-0 border border-current rounded-none opacity-80" />
                     <div>
                       <span className="block text-xs font-extrabold">Standard Edges</span>
                       <span className="text-[10px] text-ink-500">Crisp 90° corners</span>
@@ -396,7 +396,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-5 w-8 shrink-0 border-2 border-current rounded-md opacity-80" />
+                    <div className="h-5 w-8 shrink-0 border border-current rounded-md opacity-80" />
                     <div>
                       <span className="block text-xs font-extrabold">Rounded Corners</span>
                       <span className="text-[10px] text-ink-500">0.6 cm smooth die-cut</span>
@@ -723,7 +723,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
             {!designFile ? (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-ink-200 p-5 text-center transition-all hover:border-ink-400 hover:bg-ink-50/40 cursor-pointer"
+                className="group flex flex-col items-center justify-center rounded-2xl border border-dashed border-ink-300 p-5 text-center transition-all hover:border-ink-400 hover:bg-ink-50/40 cursor-pointer"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ink-100 text-ink-600 group-hover:bg-ink-900 group-hover:text-white transition-colors">
                   <UploadCloud className="h-5 w-5" />
