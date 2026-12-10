@@ -129,7 +129,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
 
 export function EcommerceHeroBanners() {
   const [active, setActive] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isTouching, setIsTouching] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -138,21 +138,23 @@ export function EcommerceHeroBanners() {
   const slides = FULL_WIDTH_HERO_SLIDES;
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isTouching || slides.length <= 1) return;
     const timer = setInterval(() => {
       setActive((i) => (i + 1) % slides.length);
-    }, 6000);
+    }, 4000);
     return () => clearInterval(timer);
-  }, [isPaused, slides.length]);
+  }, [active, isTouching, slides.length]);
 
   const prevSlide = () => setActive((i) => (i - 1 + slides.length) % slides.length);
   const nextSlide = () => setActive((i) => (i + 1) % slides.length);
 
   const onTouchStart = (e: React.TouchEvent) => {
+    setIsTouching(true);
     setTouchStartX(e.touches[0].clientX);
   };
 
   const onTouchEnd = (e: React.TouchEvent) => {
+    setIsTouching(false);
     if (touchStartX === null) return;
     const diff = touchStartX - e.changedTouches[0].clientX;
     if (diff > 45) {
@@ -191,33 +193,35 @@ export function EcommerceHeroBanners() {
 
   return (
     <section className="relative w-full bg-white">
-      {/* 1. FULL-WIDTH HERO BANNER SLIDER (Responsive height for mobile, clean image banners) */}
+      {/* 1. FULL-WIDTH HERO BANNER SLIDER (Auto-scrolling horizontal track across hero banners) */}
       <div
         className="relative w-full overflow-hidden bg-[#f6ede4] h-[210px] sm:h-[300px] md:h-[380px] lg:h-auto lg:aspect-[1600/538]"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
+        onTouchCancel={() => setIsTouching(false)}
       >
-        {slides.map((slide, idx) => (
-          <Link
-            key={slide.id}
-            href={slide.href}
-            className={`absolute inset-0 block transition-opacity duration-700 ease-in-out ${
-              idx === active ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-            }`}
-          >
-            <Image
-              src={slide.image}
-              alt={slide.alt}
-              fill
-              unoptimized
-              priority
-              className="object-cover object-center w-full h-full"
-              sizes="100vw"
-            />
-          </Link>
-        ))}
+        <div
+          className="absolute inset-0 flex transition-transform duration-700 ease-in-out will-change-transform"
+          style={{ transform: `translateX(-${active * 100}%)` }}
+        >
+          {slides.map((slide) => (
+            <Link
+              key={slide.id}
+              href={slide.href}
+              className="relative block h-full w-full shrink-0"
+            >
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                unoptimized
+                priority
+                className="object-cover object-center w-full h-full"
+                sizes="100vw"
+              />
+            </Link>
+          ))}
+        </div>
 
         {/* Previous / Next Arrow Navigation Controls (Hidden on mobile touch screens to prevent content blocking) */}
         <button
