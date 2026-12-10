@@ -201,7 +201,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
     gate(`/${product.slug}`, () => {
       const deliveryTag =
         deliveryMode === "bangalore"
-          ? ` · Bangalore Delivery (₹${priceDetails.deliveryCharge})`
+          ? ` · Same-Day Delivery 4–6 hrs (₹${priceDetails.deliveryCharge})`
           : " · BTM Store Pickup (Free)";
       addToCart({
         product: {
@@ -246,7 +246,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
         `• Quantity: ${selectedUnits} units\n` +
         `• Delivery: ${
           deliveryMode === "bangalore"
-            ? `Bangalore Delivery (+₹${priceDetails.deliveryCharge})`
+            ? `Same-Day Delivery 4–6 hrs (+₹${priceDetails.deliveryCharge})`
             : "Store Pickup BTM (Free)"
         }\n` +
         `• Total Payable: ${formatINR(priceDetails.grandTotal)} (inclusive of all taxes${
@@ -635,7 +635,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 }`}
               >
                 {deliveryMode === "bangalore"
-                  ? `Bangalore Delivery: +${formatINR(deliveryChargePreview)}`
+                  ? `Same-Day Delivery (4–6 hrs): +${formatINR(deliveryChargePreview)}`
                   : "BTM Store Pickup: Free"}
               </span>
             </div>
@@ -663,9 +663,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 }`}
               >
                 <div>
-                  <span className="block font-extrabold">Bangalore Delivery</span>
+                  <span className="block font-extrabold">Same-Day Delivery</span>
                   <span className="text-[11px] font-medium text-ink-500">
-                    +{formatINR(deliveryChargePreview)} courier charge
+                    +{formatINR(deliveryChargePreview)} · 4 to 6 hrs delivery
                   </span>
                 </div>
                 <SelectionIndicator active={deliveryMode === "bangalore"} />
@@ -826,7 +826,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
             <p className="text-xs font-medium text-ink-600 mt-1">
               Inclusive of all charges &amp; 18% GST
               {priceDetails.deliveryCharge > 0
-                ? ` · Includes ₹${priceDetails.deliveryCharge} Bangalore Delivery`
+                ? ` · Includes ₹${priceDetails.deliveryCharge} Same-Day Delivery (4–6 hrs)`
                 : " · Free BTM Store Pickup"}
             </p>
           </div>
