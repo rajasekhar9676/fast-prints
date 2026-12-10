@@ -1,79 +1,72 @@
 [
   {
-    "id": "digital-prints",
-    "name": "Digital Prints",
-    "tagline": "Cards, stationery, stickers & books",
-    "image": "/images/visiting-cards.png",
-    "iconColor": "bg-blue-600"
-  },
-  {
-    "id": "banners-signages",
-    "name": "Banners & Signages",
-    "tagline": "Flex banners, standees & LED signs",
-    "image": "/images/products/banner-flex-billboard-pro.jpg",
+    "id": "calendars-diaries",
+    "name": "Calendars & Diaries",
+    "tagline": "Sale of the Month · Desk calendars, wall calendars & diaries",
+    "image": "/images/products/table-calender.jpg",
     "iconColor": "bg-amber-600"
   },
   {
-    "id": "gifts-merchandise",
-    "name": "Gifts & Merchandise",
-    "tagline": "Mugs, photo frames, tees & diaries",
-    "image": "/images/smart-keychains.png",
-    "iconColor": "bg-rose-600"
-  },
-  {
-    "id": "business-essentials",
-    "name": "Business Essentials",
-    "tagline": "Cards, letterheads & IDs",
-    "image": "/images/visiting-cards.png",
+    "id": "visiting-cards",
+    "name": "Visiting Cards",
+    "tagline": "Standard, rounded corner & premium velvet/textured cards",
+    "image": "/images/products/visiting-cards-studio-pro.jpg",
     "iconColor": "bg-brand-500"
   },
   {
-    "id": "marketing-materials",
-    "name": "Marketing Materials",
-    "tagline": "Pamphlets, flyers & keychains",
+    "id": "office-stationery",
+    "name": "Office Stationery",
+    "tagline": "Letterheads, envelopes, ID cards, lanyards & certificates",
+    "image": "/images/products/letterhead-stationery-desk-pro.jpg",
+    "iconColor": "bg-blue-600"
+  },
+  {
+    "id": "flyers-brochures",
+    "name": "Flyers & Brochures",
+    "tagline": "Pamphlets, brochures, catalogues, posters & invites",
     "image": "/images/products/brochures-trifold-explore.jpg",
-    "iconColor": "bg-amber-600"
+    "iconColor": "bg-purple-600"
   },
   {
-    "id": "large-format",
-    "name": "Large Format",
-    "tagline": "Signages & wall graphics",
-    "image": "/images/products/banner-flex-billboard-pro.jpg",
-    "iconColor": "bg-violet-600"
+    "id": "stickers-labels",
+    "name": "Stickers & Labels",
+    "tagline": "Die-cut, PVC, foil, barcode & MRP stickers",
+    "image": "/images/products/stickers-good-vibes-diecut.jpg",
+    "iconColor": "bg-emerald-600"
   },
   {
-    "id": "packaging",
-    "name": "Packaging",
-    "tagline": "Presentation envelopes",
-    "image": "/images/products/presentation-envelopes-corporate-pro.jpg",
-    "iconColor": "bg-rose-600"
-  },
-  {
-    "id": "apparel",
-    "name": "Apparel & Merch",
-    "tagline": "T-shirts & branded items",
-    "image": "/images/services-overview.png",
-    "iconColor": "bg-sky-600"
-  },
-  {
-    "id": "photo-gifts",
-    "name": "Photo Gifts",
-    "tagline": "Photo & passport prints",
-    "image": "/images/photo-print.png",
+    "id": "banners-standees",
+    "name": "Banners & Standees",
+    "tagline": "Flex banners, roll-up standees, canopies & promo tables",
+    "image": "/images/products/rollup-standees-twin-pro.jpg",
     "iconColor": "bg-orange-600"
   },
   {
-    "id": "stationery",
-    "name": "Stationery",
-    "tagline": "Calendars, receipts & bills",
-    "image": "/images/products/letterhead-stationery-desk-pro.jpg",
+    "id": "boards-signs",
+    "name": "Boards & Signs",
+    "tagline": "Sunboards, sunpack, LED signs & glass films",
+    "image": "/images/products/3d-boards.jpg",
+    "iconColor": "bg-violet-600"
+  },
+  {
+    "id": "bill-books-registers",
+    "name": "Bill Books & Registers",
+    "tagline": "Carbonless bill books, vouchers, challans & registers",
+    "image": "/images/products/bill-books-invoice-pro.jpg",
     "iconColor": "bg-teal-600"
   },
   {
-    "id": "events",
-    "name": "Events & Invitations",
-    "tagline": "Invites & special print",
-    "image": "/images/products/invitation-cards-watercolor-pro.jpg",
-    "iconColor": "bg-fuchsia-600"
+    "id": "personalised-gifts",
+    "name": "Personalised Gifts",
+    "tagline": "Photo frames, mugs, t-shirts, caps, pillows & keychains",
+    "image": "/images/products/custom-mug-birthday.jpg",
+    "iconColor": "bg-rose-600"
+  },
+  {
+    "id": "stamps",
+    "name": "Stamps & Seals",
+    "tagline": "Self-inking round seals & rubber address stamps",
+    "image": "/images/products/self-ink-stamp-box.jpg",
+    "iconColor": "bg-indigo-600"
   }
 ]

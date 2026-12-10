@@ -64,17 +64,83 @@ async function readJsonFile<T>(name: string): Promise<T | null> {
 
 export async function seedDatabaseIfEmpty(): Promise<void> {
   if (!process.env.DATABASE_URL) return;
+  let productCount = 0;
   try {
-    const productCount = await prisma.product.count();
-    if (productCount > 0) return;
+    productCount = await prisma.product.count();
   } catch (err) {
     console.warn("[ensureDbSeeded] Pre-seed count check failed:", err instanceof Error ? err.message : err);
     throw err;
   }
 
+  // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
+  if (productCount > 0) {
+    const [hasRounded, hasPremium, staleNormal, deprecatedItem] = await Promise.all([
+      prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
+      prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
+      prisma.product.findUnique({ where: { slug: "normal-stickers" }, select: { basePrice: true } }),
+      prisma.product.findFirst({
+        where: {
+          slug: {
+            in: [
+              "13x19-digital-print",
+              "lamination-13x19",
+              "texture-sheet-prints-13x19",
+              "acrylic-office-name-boards",
+            ],
+          },
+        },
+        select: { id: true },
+      }),
+    ]);
+
+    const needsSync =
+      !hasRounded ||
+      !hasPremium ||
+      hasRounded.image !== "/images/products/rounded-visiting-cards-studio.jpg" ||
+      hasPremium.image !== "/images/products/premium-visiting-cards-studio.jpg" ||
+      staleNormal?.basePrice !== 531 ||
+      Boolean(deprecatedItem);
+
+    if (!needsSync) return;
+
+    await prisma.$transaction(
+      async (tx) => {
+        for (const cat of categories) {
+          const data = categoryToDb(cat);
+          await tx.category.upsert({
+            where: { id: cat.id },
+            create: data,
+            update: { name: data.name, tagline: data.tagline, image: data.image, iconColor: data.iconColor },
+          });
+        }
+        await tx.product.deleteMany({
+          where: {
+            slug: {
+              in: [
+                "13x19-digital-print",
+                "lamination-13x19",
+                "texture-sheet-prints-13x19",
+                "acrylic-office-name-boards",
+              ],
+            },
+          },
+        });
+        for (const prod of products) {
+          const data = productToDb(prod);
+          const { id: _id, ...updateFields } = data;
+          await tx.product.upsert({
+            where: { slug: prod.slug },
+            create: data,
+            update: updateFields,
+          });
+        }
+      },
+      { maxWait: 10000, timeout: 60000 },
+    );
+    return;
+  }
+
   const [
-    jsonProducts,
-    jsonCategories,
     jsonServices,
     jsonSettings,
     jsonOrders,
@@ -83,8 +149,6 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
     jsonCorporate,
     jsonUsers,
   ] = await Promise.all([
-    readJsonFile<typeof products>("products.json"),
-    readJsonFile<typeof categories>("categories.json"),
     readJsonFile<typeof services>("services.json"),
     readJsonFile<SiteSettings>("settings.json"),
     readJsonFile<Order[]>("orders.json"),
@@ -94,8 +158,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
     readJsonFile<CustomerUser[]>("users.json"),
   ]);
 
-  const seedProducts = jsonProducts ?? products;
-  const seedCategories = jsonCategories ?? categories;
+  const seedProducts = products;
+  const seedCategories = categories;
   const seedServices = jsonServices ?? services;
   const seedSettings = jsonSettings ?? defaultSettings;
 

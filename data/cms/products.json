@@ -2,15 +2,15 @@
   {
     "id": "dp-01",
     "slug": "visiting-cards",
-    "name": "Visiting Cards (300GSM Board)",
-    "shortDescription": "300gsm premium board · plain, glossy or matt lamination · standard or rounded corners.",
-    "description": "Premium corporate visiting cards printed on 300GSM thick board. Available in single-sided (S/S) or double-sided (D/S) with optional protective Glossy or Matt lamination. Standard 89mm x 51mm cut.",
-    "basePrice": 200,
-    "turnaround": "24–48 hrs",
+    "name": "Standard Visiting Cards",
+    "shortDescription": "350GSM heavy board · 3.5 × 2 in standard cut · from ₹2.36/card (incl. GST) · same-day ready.",
+    "description": "Share your contact details and showcase your brand with professionally printed 350GSM standard visiting cards. Choose single-sided (S/S) or double-sided (D/S) with plain uncoated finish or Matte / Glossy lamination in classic 3.5 × 2 in (89 × 51 mm) or square formats.",
+    "basePrice": 236,
+    "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/business-cards.png",
     "gallery": [
       "/images/products/business-cards.png",
-      "/images/products/300gsm-boards.jpg"
+      "/images/products/board-350-gsm.jpg"
     ],
     "category": "business-essentials",
     "popular": true,
@@ -19,22 +19,118 @@
     "rating": 4.9,
     "reviewCount": 1895,
     "highlights": [
-      "300GSM Heavy Cardstock",
-      "Square or Rounded Die-cut Corners",
-      "Matt or Gloss Lamination",
-      "Bulk discounts up to 1000+"
+      "Size: 3.5 × 2 in (89 × 51 mm) Standard Cut",
+      "Paper: 350GSM Heavy Coated Board · Plain, Matte or Glossy Lamination",
+      "Buy 100 for ₹236 (₹2.36/card incl. GST) · Bulk rates down to ₹1.80 + GST",
+      "Font Tip: Use bold 8 pt+ fonts · MOQ 100 cards · Same-Day before 2 PM"
     ],
     "options": {
       "sizes": [
-        "Standard (89 x 51 mm)",
-        "Rounded Corner (89 x 51 mm)",
-        "Square (55 x 55 mm)"
+        "Standard (3.5 x 2 in / 89 x 51 mm)",
+        "Square (2 x 2 in)",
+        "Mini (2.7 x 1.1 in)"
       ],
       "finishes": [
-        "Plain (Non-Laminated)",
-        "Glossy Lamination",
-        "Matt Lamination",
-        "Velvet Touch Lamination"
+        "No Lamination (Plain 350GSM)",
+        "Matt Lamination (350GSM)",
+        "Glossy Lamination (350GSM)"
+      ],
+      "quantities": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        1000,
+        1500,
+        2000
+      ]
+    }
+  },
+  {
+    "id": "dp-01b",
+    "slug": "rounded-visiting-cards",
+    "name": "Rounded Visiting Cards",
+    "shortDescription": "350GSM Art Board · smooth 0.6 cm rounded corners · ₹4.37/card (incl. GST) · ₹2.5 S/S at 1,000.",
+    "description": "Designed for conferences, exhibitions, and executive networking — sleek 350GSM cards with smooth 0.6 cm die-cut rounded corners that resist pocket wear. Print single or double-sided with optional Matte, Glossy, or Velvet lamination.",
+    "basePrice": 437,
+    "turnaround": "24–48 hrs",
+    "image": "/images/products/rounded-visiting-cards-studio.jpg",
+    "gallery": [
+      "/images/products/rounded-visiting-cards-studio.jpg",
+      "/images/products/rounded-visiting-cards-trio.jpg"
+    ],
+    "category": "business-essentials",
+    "popular": true,
+    "badge": "Rounded Corners",
+    "rating": 4.9,
+    "reviewCount": 640,
+    "highlights": [
+      "Material: 350GSM Heavy Art Board with 0.6 cm Rounded Corners",
+      "Buy 100 for ₹437 (₹4.37/card incl. GST) · 1,000 from ₹2.50 S/S & ₹3.50 D/S",
+      "Options: Plain 350GSM, Matte, Glossy & Velvet Lamination",
+      "Font Tip: Bold 8 pt+ typography · MOQ 100 cards"
+    ],
+    "options": {
+      "sizes": [
+        "Rounded (3.5 x 2 in / 89 x 51 mm)",
+        "Rounded Mini Square (2.2 x 2.2 in)"
+      ],
+      "finishes": [
+        "No Lamination (Plain 350GSM)",
+        "Matt Lamination (350GSM)",
+        "Glossy Lamination (350GSM)"
+      ],
+      "quantities": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        1000,
+        1500,
+        2000
+      ]
+    }
+  },
+  {
+    "id": "dp-01c",
+    "slug": "premium-visiting-cards",
+    "name": "Premium Visiting Cards",
+    "shortDescription": "Needle, Linen White/Cream, Linenweave/Canvas textures & Gold/Silver Metallic · from ₹5.43/card.",
+    "description": "Impress with tactile textured and shimmering metallic cards that elevate every first impression. Choose from imported Needle, Linen White, Linen Cream, and Linenweave/Canvas stocks, or signature Gold and Silver Metallic cards in single or double-sided high-definition digital print.",
+    "basePrice": 543,
+    "turnaround": "Same-day / 24 hrs",
+    "image": "/images/products/premium-visiting-cards-studio.jpg",
+    "gallery": [
+      "/images/products/premium-visiting-cards-studio.jpg",
+      "/images/products/premium-visiting-cards-navy-linen.jpg",
+      "/images/products/premium-visiting-cards-editorial-gold.jpg"
+    ],
+    "category": "business-essentials",
+    "popular": true,
+    "badge": "Premium",
+    "rating": 4.9,
+    "reviewCount": 510,
+    "highlights": [
+      "Textures: Needle, Linen White, Linen Cream & Linenweave/Canvas (from ₹5.43/card incl. GST)",
+      "Gold & Silver Metallic Stocks: Shimmering 300–350GSM finish (from ₹7.43/card incl. GST)",
+      "Bulk 1,000 Rates: Texture ₹2.5 S/S · ₹3.5 D/S | Metallic ₹3.5 S/S · ₹4.5 D/S",
+      "Sizes: Standard (3.5 × 2 in), Rounded & Square · MOQ 100 cards"
+    ],
+    "options": {
+      "sizes": [
+        "Standard (3.5 x 2 in / 89 x 51 mm)",
+        "Rounded Corner (3.5 x 2 in)",
+        "Square (2 x 2 in)"
+      ],
+      "finishes": [
+        "Needle Texture Board",
+        "Linen White Texture Board",
+        "Linen Cream Texture Board",
+        "Linenweave / Canvas Texture Board",
+        "Gold Metallic Card",
+        "Silver Metallic Card"
       ],
       "quantities": [
         100,
@@ -53,8 +149,8 @@
     "slug": "letterheads",
     "name": "Letter Heads (100GSM Bond)",
     "shortDescription": "A4 size · 100gsm executive bond paper · digital or offset multicolor print.",
-    "description": "Corporate letterheads on 100GSM Bond Paper in standard A4 size. Digital print for small runs (100–500) and multicolor offset print for bulk 1000+ quantities.",
-    "basePrice": 850,
+    "description": "Corporate letterheads on 100GSM Bond Paper in standard A4 size. Digital print from 10 pcs for startups and multicolor offset print for bulk 1000+ quantities.",
+    "basePrice": 236,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/letterhead-stationery-desk-pro.jpg",
     "gallery": [
@@ -81,6 +177,9 @@
         "120GSM Super Sunshine"
       ],
       "quantities": [
+        10,
+        25,
+        50,
         100,
         250,
         500,
@@ -91,10 +190,10 @@
   {
     "id": "dp-03",
     "slug": "envelopes",
-    "name": "Envelopes (9.5 x 4.5 inch)",
-    "shortDescription": "9.5\" x 4.5\" commercial envelopes · 100gsm sunshine paper · digital & offset print.",
-    "description": "Standard business mailing envelopes with peel-and-seal adhesive flap. Custom printed with company logo, sender details, and brand accents.",
-    "basePrice": 750,
+    "name": "Envelopes (9\"×4\", 5\"×7\", A4 / 10\"×12\")",
+    "shortDescription": "Commercial & document envelopes in 9\"×4\", 9.5\"×4.5\", 5\"×7\", and A4 / 10\"×12\" sizes.",
+    "description": "Custom branded business mailing, invite, and document envelopes with peel-and-seal flap. Printed on 100GSM Sunshine or Bond paper across standard 9\"×4\", 5\"×7\", and A4 / 10\"×12\" formats.",
+    "basePrice": 708,
     "turnaround": "24–48 hrs",
     "image": "/images/products/envelopes-window-commercial-pro.jpg",
     "gallery": [
@@ -103,19 +202,28 @@
     ],
     "category": "packaging",
     "highlights": [
-      "9.5\" x 4.5\" Standard Size",
+      "Sizes: 9\"×4\", 9.5\"×4.5\", 5\"×7\", and A4 / 10\"×12\"",
       "Self-Adhesive Peel & Seal Strip",
-      "100GSM Sunshine Paper"
+      "100GSM Sunshine & Executive Bond Paper",
+      "With or Without Address Window Cut · Peel & Seal"
     ],
     "options": {
       "sizes": [
-        "9.5 x 4.5 inch (Commercial)"
+        "9\" x 4\" (#10 Commercial)",
+        "9.5\" x 4.5\" (Standard Office)",
+        "5\" x 7\" (Compact / Invite)",
+        "A4 / 10\" x 12\" (Document Envelope)"
       ],
       "finishes": [
         "100GSM Sunshine Paper",
-        "100GSM Bond Paper"
+        "100GSM Executive Bond Paper",
+        "120GSM Smooth White Paper",
+        "100GSM Textured White Paper",
+        "With Address Window (100GSM)"
       ],
       "quantities": [
+        25,
+        50,
         100,
         250,
         500,
@@ -129,7 +237,7 @@
     "name": "Invitations",
     "shortDescription": "Wedding, corporate gala & event invites · premium metallic & texture cardstocks.",
     "description": "Bespoke invitation cards printed on imported Italian textured cardstocks, metallic pearl boards, and velvet cardstocks. Single flat cards or bi-fold cards with matching envelopes.",
-    "basePrice": 400,
+    "basePrice": 366,
     "turnaround": "24–48 hrs",
     "image": "/images/products/invitation-cards-watercolor-pro.jpg",
     "gallery": [
@@ -155,6 +263,8 @@
         "350GSM Velvet Matte"
       ],
       "quantities": [
+        10,
+        25,
         50,
         100,
         200,
@@ -166,10 +276,10 @@
     "id": "dp-05",
     "slug": "pamphlets",
     "name": "Pamphlets / Flyers",
-    "shortDescription": "A5 & A4 art paper flyers · 130gsm / 170gsm gloss or matt · single or double-sided.",
-    "description": "Vibrant marketing flyers and pamphlets for store launches, real estate promotions, and events. Printed on high-sheen 130GSM or 170GSM art paper with sharp text and bold photography.",
-    "basePrice": 450,
-    "turnaround": "24 hrs (Digital) / 3 Days (Offset)",
+    "shortDescription": "A5, A4 & DL art paper flyers · 90/100gsm, 130gsm & 170gsm gloss or matt · S/S or D/S.",
+    "description": "High-impact marketing flyers and pamphlets for store launches, real estate promotions, restaurant menus, and events. Printed in vivid full color on 100GSM, 130GSM, or 170GSM art paper in single-sided (S/S) or double-sided (D/S) from 25 to 5,000+ units.",
+    "basePrice": 226,
+    "turnaround": "Same-day / 24 hrs (Digital) · 3 Days (Offset)",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
       "/images/products/brochures-trifold-explore.jpg",
@@ -178,9 +288,9 @@
     "category": "marketing-materials",
     "bestseller": true,
     "highlights": [
-      "A5 & A4 Standard Formats",
-      "130GSM / 170GSM Gloss Art Paper",
-      "Single-sided (S/S) or Double-sided (D/S)"
+      "A5, A4 & DL (99 x 210 mm) Formats",
+      "100GSM, 130GSM Gloss & 170GSM Heavy Art Paper",
+      "Single-Sided (S/S) or Double-Sided (D/S) CMYK Print"
     ],
     "options": {
       "sizes": [
@@ -189,11 +299,15 @@
         "DL (99 x 210 mm)"
       ],
       "finishes": [
+        "100GSM Art Paper",
         "130GSM Gloss Art Paper",
-        "170GSM Premium Art Paper"
+        "170GSM Matte Art Paper"
       ],
       "quantities": [
+        25,
+        50,
         100,
+        250,
         500,
         1000,
         2000,
@@ -204,10 +318,10 @@
   {
     "id": "dp-06",
     "slug": "brochures",
-    "name": "Brochures",
-    "shortDescription": "Bi-fold & tri-fold brochures · 170gsm/250gsm art paper · gloss or matte lamination.",
-    "description": "Multi-panel brochures engineered for high sales conversions. Available in 4-panel bi-fold or 6-panel tri-fold on 170GSM or 250GSM art paper with optional protective lamination.",
-    "basePrice": 1500,
+    "name": "Brochures & Booklets",
+    "shortDescription": "4, 8 & 12-page booklets, bi-fold & tri-fold brochures · A5 / A4 / A3 · 180GSM / 300GSM cover.",
+    "description": "Multi-panel brochures and stitched booklets engineered for high sales conversions. Choose 4, 8, or 12-page layouts in A5, A4, or A3 cover formats with 180GSM inner stock and 300GSM laminated covers.",
+    "basePrice": 378,
     "turnaround": "2–3 days",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
@@ -217,25 +331,33 @@
     "category": "marketing-materials",
     "popular": true,
     "highlights": [
-      "Bi-fold (4 Panels) & Tri-fold (6 Panels)",
-      "Machine Pre-Scored Crisp Folds",
-      "170GSM / 250GSM Art Paper"
+      "4, 8 & 12-Page Booklets + Bi-Fold & Tri-Fold",
+      "A5, A4 & A3 Cover Sizes",
+      "180GSM Inside Pages & 300GSM Cover Options"
     ],
     "options": {
       "sizes": [
         "A4 Tri-Fold (6 Panels)",
-        "A4 Bi-Fold (A3 folded - 4 Panels)"
+        "A5 Size (Closed)",
+        "A4 Size (Closed)",
+        "A3 Cover / Bi-Fold"
       ],
       "finishes": [
-        "170GSM Art Paper (No Lamination)",
-        "250GSM Board with Matte Lamination",
-        "250GSM Board with Gloss Lamination"
+        "250GSM Board with Matte / Gloss Lamination",
+        "4 Pages · 180GSM Art Paper",
+        "8 Pages · 180GSM + 300GSM Cover",
+        "12 Pages · 180GSM + 300GSM Cover"
       ],
       "quantities": [
+        5,
+        10,
+        25,
+        50,
         100,
         250,
         500,
-        1000
+        1000,
+        2000
       ]
     }
   },
@@ -243,9 +365,9 @@
     "id": "dp-07",
     "slug": "posters",
     "name": "Posters",
-    "shortDescription": "A3 & 12x18 inch display posters · 170gsm / 300gsm art paper with high-gloss sheen.",
-    "description": "Eye-catching promotional posters for retail windows, notices, concerts, and campaigns. High-saturation digital print with razor-sharp detail on 170GSM or 300GSM art card.",
-    "basePrice": 60,
+    "shortDescription": "A4, A3 & 12x18 inch display posters · 170gsm / 250gsm / 300gsm art paper & lamination.",
+    "description": "Eye-catching promotional posters for retail windows, notices, concerts, and office branding. High-saturation digital print with razor-sharp detail on 170GSM, 250GSM, or 300GSM art board with optional lamination.",
+    "basePrice": 104,
     "turnaround": "Same-day",
     "image": "/images/products/posters.png",
     "gallery": [
@@ -254,21 +376,25 @@
     ],
     "category": "marketing-materials",
     "highlights": [
-      "A3 (297 x 420mm) & 12x18 inch",
-      "Rich photo-quality saturation",
-      "170GSM Art Paper or 300GSM Board"
+      "A4, A3, 12x18 & 18x24 inch Sizes",
+      "170GSM Art Paper, 250GSM Matte or 300GSM Board",
+      "Optional Protective Gloss / Matte Lamination"
     ],
     "options": {
       "sizes": [
         "A3 (297 x 420 mm)",
-        "12 x 18 inch"
+        "A4 (210 x 297 mm)",
+        "12 x 18 inch",
+        "18 x 24 inch"
       ],
       "finishes": [
-        "170GSM Gloss Paper",
+        "170GSM Gloss Art Paper",
+        "250GSM Matte Art Card",
         "300GSM Heavy Art Board",
         "300GSM with Gloss Lamination"
       ],
       "quantities": [
+        2,
         5,
         10,
         25,
@@ -283,7 +409,7 @@
     "name": "Certificates",
     "shortDescription": "A4 archival parchment & 300gsm textured cardstock · gold foil seal accents.",
     "description": "Formal certificates of appreciation, course completion, merit awards, and sports championships. Printed on heavyweight 300GSM archival textured board with optional embossed gold foil seals.",
-    "basePrice": 350,
+    "basePrice": 120,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/certificate.png",
     "gallery": [
@@ -305,6 +431,8 @@
         "Metallic Pearl Board"
       ],
       "quantities": [
+        2,
+        5,
         10,
         25,
         50,
@@ -319,7 +447,7 @@
     "name": "Tent Cards",
     "shortDescription": "350gsm rigid board triangular tabletop tent cards for restaurants, cafes & retail.",
     "description": "Double-sided self-standing tabletop tent cards. Pre-creased and scored on stiff 350GSM board with protective matt or gloss lamination for QR menus, table numbers, and promotions.",
-    "basePrice": 450,
+    "basePrice": 366,
     "turnaround": "24–48 hrs",
     "image": "/images/products/qr-code-table-stand.jpg",
     "gallery": [
@@ -342,6 +470,7 @@
         "Glossy Lamination"
       ],
       "quantities": [
+        10,
         20,
         50,
         100,
@@ -370,19 +499,23 @@
     "options": {
       "sizes": [
         "A4 Size (Closed)",
-        "A5 Size (Closed)"
+        "A5 Size (Closed)",
+        "A3 Cover"
       ],
       "finishes": [
         "8 Pages (Cover + 4 Inner)",
+        "12 Pages (Cover + 8 Inner)",
         "16 Pages (Cover + 12 Inner)",
         "24 Pages (Cover + 20 Inner)",
         "32 Pages (Cover + 28 Inner)"
       ],
       "quantities": [
-        50,
         100,
         250,
-        500
+        500,
+        1000,
+        2000,
+        4000
       ]
     }
   },
@@ -392,7 +525,7 @@
     "name": "Danglers",
     "shortDescription": "Round & custom die-cut hanging ceiling danglers with pre-punched hole & thread.",
     "description": "High-visibility ceiling danglers for supermarkets, retail showrooms, trade shows, and store sales. 350GSM heavy board with double-sided printing and die-cut shapes.",
-    "basePrice": 350,
+    "basePrice": 183,
     "turnaround": "24–48 hrs",
     "image": "/images/products/danglers.jpg",
     "gallery": [
@@ -415,6 +548,8 @@
         "Matte Lamination"
       ],
       "quantities": [
+        5,
+        10,
         25,
         50,
         100,
@@ -428,7 +563,7 @@
     "name": "Product Catalogue",
     "shortDescription": "Comprehensive corporate product catalogs · wiro bound or saddle-stitched.",
     "description": "Showcase your entire inventory with high-resolution photographic product catalogues. Printed with accurate color fidelity on archival coated paper with durable binding.",
-    "basePrice": 2200,
+    "basePrice": 675,
     "turnaround": "3–5 days",
     "image": "/images/products/magazines.png",
     "gallery": [
@@ -451,6 +586,8 @@
         "Saddle Stitched (Stapled)"
       ],
       "quantities": [
+        5,
+        10,
         25,
         50,
         100,
@@ -502,7 +639,7 @@
     "name": "Presentation Envelopes",
     "shortDescription": "7\" x 4\" royal textured envelopes for cash gifts, vouchers & executive invites.",
     "description": "Exquisite presentation envelopes crafted for corporate awards, wedding shagun, VIP passes, and gift vouchers in 7x4 inch size on 100GSM sunshine white or royal textured paper.",
-    "basePrice": 599,
+    "basePrice": 14,
     "turnaround": "24–48 hrs",
     "image": "/images/products/presentation-envelopes-corporate-pro.jpg",
     "gallery": [
@@ -536,9 +673,9 @@
     "id": "st-01",
     "slug": "normal-stickers",
     "name": "Normal Paper Stickers",
-    "shortDescription": "Mirror coat paper sheet stickers · custom kiss-cut or die-cut shapes.",
-    "description": "Cost-effective, high-tack paper stickers on 13x19 inch mirror-coat sheets. Pre-cut for easy peeling into round, square, or custom contour shapes.",
-    "basePrice": 30,
+    "shortDescription": "Mirror coat paper stickers & labeling stickers in 1\"×1\" to 6\"×6\" custom cut shapes.",
+    "description": "Cost-effective, high-tack normal paper stickers with glossy or matte finish. Precision kiss-cut or die-cut in standard labeling sizes from 1\"×1\" up to 6\"×6\" for boxes, jars, pouches, and retail packaging.",
+    "basePrice": 531,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/stickers-good-vibes-diecut.jpg",
     "gallery": [
@@ -546,24 +683,32 @@
     ],
     "category": "packaging",
     "highlights": [
-      "Mirror Coat High Gloss Paper",
-      "Precision Computer Kiss-Cutting",
+      "Mirror Coat High Gloss & Matte Paper",
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\"",
       "Strong permanent self-adhesive"
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet (Multiple labels per sheet)"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Glossy Mirror Coat",
+        "Glossy Mirror Coat Paper",
         "Matte Paper"
       ],
       "quantities": [
-        5,
-        10,
-        20,
+        30,
         50,
-        100
+        100,
+        200,
+        500,
+        1000,
+        2000
       ]
     }
   },
@@ -571,9 +716,9 @@
     "id": "st-02",
     "slug": "barcode-stickers",
     "name": "Barcode Stickers",
-    "shortDescription": "High-contrast 1D & 2D QR code / Barcode labels for inventory & retail scanning.",
-    "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners.",
-    "basePrice": 25,
+    "shortDescription": "High-contrast 1D & 2D QR code / Barcode labels in 1\"×1\" to 6\"×6\" & retail sizes.",
+    "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners across standard retail and 1\"×1\"–6\"×6\" label formats.",
+    "basePrice": 253,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/barcode-stickers.jpg",
     "gallery": [
@@ -583,24 +728,28 @@
     "highlights": [
       "100% Optical Scanner Scannable",
       "Sequential Barcode Serial Numbers supported",
-      "Smudge-proof thermal/digital print"
+      "Normal Paper & N.T. Poly Waterproof options"
     ],
     "options": {
       "sizes": [
         "50 x 25 mm Labels",
         "38 x 25 mm Labels",
-        "13 x 19 Sheet Format"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\""
       ],
       "finishes": [
-        "Semi-Gloss Paper",
-        "Water-Resistant Poly"
+        "Normal Paper Sticker",
+        "N.T. Water-Resistant Poly"
       ],
       "quantities": [
+        50,
         100,
+        200,
         500,
         1000,
-        2000,
-        5000
+        2000
       ]
     }
   },
@@ -608,9 +757,9 @@
     "id": "st-03",
     "slug": "mrp-labels",
     "name": "MRP Labels",
-    "shortDescription": "Retail package pricing stickers with MRP, Batch No., Mfg Date & Net Qty.",
-    "description": "Official retail MRP compliance labels for packaged goods, food containers, cosmetics, and garments. Pre-cut labels ready to peel and stick onto jars, boxes, and pouches.",
-    "basePrice": 25,
+    "shortDescription": "Retail package pricing stickers (Normal Sticker) with MRP, Batch No., Mfg Date & Net Qty.",
+    "description": "Official retail MRP compliance labels on high-tack Normal Sticker paper for packaged goods, food containers, cosmetics, and garments. Pre-cut from compact MRP tags up to 6\"×6\" product labels.",
+    "basePrice": 316,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/mrp-labels.jpg",
     "gallery": [
@@ -619,36 +768,41 @@
     "category": "packaging",
     "highlights": [
       "Compliant with retail packaging laws",
-      "High-tack adhesive sticks to glass, plastic & cardboard",
-      "Pre-cut for quick assembly line application"
+      "High-tack Normal Sticker adhesive for glass, plastic & cartons",
+      "Pre-cut for fast assembly line application"
     ],
     "options": {
       "sizes": [
         "40 x 20 mm",
         "50 x 30 mm",
-        "13 x 19 Sheet (Custom Grid)"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\""
       ],
       "finishes": [
-        "Standard Mirror Coat",
-        "Removable Adhesive",
-        "Waterproof PVC"
+        "Normal Paper Sticker",
+        "Removable Adhesive Paper",
+        "N.T. Waterproof PVC"
       ],
       "quantities": [
+        50,
         100,
+        200,
         500,
         1000,
-        2000,
-        5000
+        2000
       ]
     }
   },
   {
     "id": "st-04",
     "slug": "non-tearable-stickers-pvc",
-    "name": "Non-Tearable Stickers (PVC)",
-    "shortDescription": "100% waterproof, oil-proof & tear-proof synthetic PVC vinyl stickers.",
-    "description": "Industrial grade non-tearable PVC vinyl stickers engineered for shampoo bottles, frozen foods, cosmetics, outdoor equipment, and vehicle branding. 100% water and grease proof.",
-    "basePrice": 55,
+    "name": "N.T. White PVC Stickers",
+    "shortDescription": "Non-Tearable (N.T.) 100% waterproof, oil-proof & tear-proof white PVC stickers.",
+    "description": "Industrial grade Non-Tearable (N.T.) White PVC stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Pre-cut across 1\"×1\" to 6\"×6\" labeling sizes.",
+    "basePrice": 460,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/non-tearable-pvc-stickers.jpg",
     "gallery": [
@@ -658,35 +812,42 @@
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "100% Tear-Proof Synthetic Polymer",
-      "Waterproof & Freezer-Grade Adhesive",
-      "Indoor & Outdoor Durable"
+      "N.T. (Non-Tearable) 100% Synthetic White PVC",
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\"",
+      "Waterproof, Oil-Proof & Freezer-Grade Adhesive"
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet (Kiss-Cut)",
-        "Custom Individual Cut"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Gloss White PVC",
-        "Matte White PVC"
+        "N.T. Gloss White PVC",
+        "N.T. Matte White PVC"
       ],
       "quantities": [
-        5,
-        10,
-        20,
+        30,
         50,
-        100
+        100,
+        200,
+        500,
+        1000,
+        2000
       ]
     }
   },
   {
     "id": "st-05",
     "slug": "gold-stickers",
-    "name": "Gold Metallic Stickers",
-    "shortDescription": "Mirror reflective metallic gold stickers for luxury packaging & seal of quality.",
-    "description": "Reflective gold metallic stickers that give products an instant luxury appearance. Perfect for perfume bottles, premium confectionery, gift boxes, and wedding favors.",
-    "basePrice": 70,
+    "name": "N.T. Gold Metallic Stickers",
+    "shortDescription": "Non-Tearable (N.T.) reflective metallic gold stickers in 1\"×1\" to 6\"×6\" custom shapes.",
+    "description": "Waterproof Non-Tearable (N.T.) gold metallic stickers that give products an instant luxury appearance. Precision cut in 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", and 6\"×6\" sizes.",
+    "basePrice": 549,
     "turnaround": "Same-day / 24 hrs",
     "image": "/fastprintsweb_photos/golsstickersingle.png",
     "gallery": [
@@ -696,36 +857,41 @@
     "category": "packaging",
     "popular": true,
     "highlights": [
-      "Mirror Gold Foil Metallic Surface",
+      "N.T. Non-Tearable Gold Metallic Film",
       "Water & Scratch Resistant",
-      "Round, Oval or Custom Contour Cut"
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet Format",
-        "2 inch Round Labels",
-        "1.5 inch Round Labels"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Mirror Shiny Gold",
-        "Brushed Matte Gold"
+        "N.T. Mirror Shiny Gold",
+        "N.T. Brushed Matte Gold"
       ],
       "quantities": [
-        5,
-        10,
-        20,
+        30,
         50,
-        100
+        100,
+        200,
+        500,
+        1000
       ]
     }
   },
   {
     "id": "st-06",
     "slug": "silver-stickers",
-    "name": "Silver Metallic Stickers",
-    "shortDescription": "Sleek mirror chrome silver metallic stickers for electronics & modern branding.",
-    "description": "Stunning chrome silver metallic stickers with ultra-smooth reflection. Widely used on electronic appliances, machinery rating plates, artisan goods, and luxury packaging.",
-    "basePrice": 70,
+    "name": "N.T. Silver Metallic Stickers",
+    "shortDescription": "Non-Tearable (N.T.) chrome silver metallic stickers in 1\"×1\" to 6\"×6\" custom sizes.",
+    "description": "Stunning Non-Tearable (N.T.) silver metallic stickers with ultra-smooth reflection. Widely used on electronics, appliances, artisan jars, and luxury packaging across 1\"×1\" to 6\"×6\" sizes.",
+    "basePrice": 549,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/silver-stickers.jpg",
     "gallery": [
@@ -733,36 +899,41 @@
     ],
     "category": "packaging",
     "highlights": [
-      "Mirror Chrome Silver Reflective Sheen",
+      "N.T. Non-Tearable Chrome Silver Film",
       "High-Bond Synthetic Adhesive",
-      "Tear-Proof & Weather-Resistant"
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet Format",
-        "2 inch Round Labels",
-        "Custom Shape"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Mirror Shiny Silver",
-        "Brushed Matte Silver"
+        "N.T. Mirror Shiny Silver",
+        "N.T. Brushed Matte Silver"
       ],
       "quantities": [
-        5,
-        10,
-        20,
+        30,
         50,
-        100
+        100,
+        200,
+        500,
+        1000
       ]
     }
   },
   {
     "id": "st-07",
     "slug": "transparent-stickers",
-    "name": "Transparent Stickers",
-    "shortDescription": "Crystal clear transparent vinyl stickers with seamless see-through background.",
-    "description": "Invisible-edge transparent clear stickers that look directly printed onto glass jars, clear cosmetic bottles, plastic containers, and envelopes. Clean water-clear finish.",
-    "basePrice": 60,
+    "name": "N.T. Transparent Stickers",
+    "shortDescription": "Non-Tearable (N.T.) crystal clear transparent stickers in 1\"×1\" to 6\"×6\" labeling sizes.",
+    "description": "Invisible-edge Non-Tearable (N.T.) transparent clear stickers that look directly printed onto glass jars, cosmetic bottles, and plastic containers across 1\"×1\" to 6\"×6\" labeling sizes.",
+    "basePrice": 460,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/transparent-logo.jpg",
     "gallery": [
@@ -770,162 +941,41 @@
     ],
     "category": "packaging",
     "highlights": [
-      "100% Optical Clarity Clear Vinyl",
+      "N.T. 100% Tear-Proof Clear Vinyl",
       "Seamless No-Label Look",
-      "Waterproof & Oil-Resistant"
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
     ],
     "options": {
       "sizes": [
-        "13 x 19 inch Sheet Format",
-        "Custom Die-Cut Shape"
+        "1\" x 1\"",
+        "1.5\" x 1.5\"",
+        "2\" x 2\"",
+        "2\" x 3\"",
+        "4\" x 4\"",
+        "5\" x 5\"",
+        "6\" x 6\""
       ],
       "finishes": [
-        "Clear Gloss Vinyl",
-        "Frosted Clear"
+        "N.T. Clear Gloss Vinyl",
+        "N.T. Frosted Clear"
       ],
       "quantities": [
-        5,
-        10,
-        20,
-        50,
-        100
-      ]
-    }
-  },
-  {
-    "id": "bp-01",
-    "slug": "13x19-sheet-prints",
-    "name": "13 x 19 Size Sheet Prints",
-    "shortDescription": "Standard digital press sheet prints on 130gsm, 170gsm, 300gsm & 350gsm.",
-    "description": "Full commercial 13 x 19 inch (330mm x 483mm) digital press prints. The industry workhorse for graphic designers, printers, and corporate publishers for short runs from 1 to 500+ sheets.",
-    "basePrice": 25,
-    "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/300gsm-boards.jpg",
-    "gallery": [
-      "/images/products/300gsm-boards.jpg",
-      "/images/products/130gsm-papers.jpg",
-      "/images/products/170gsm-papers.jpg"
-    ],
-    "category": "digital-prints",
-    "popular": true,
-    "bestseller": true,
-    "badge": "Digital Press",
-    "highlights": [
-      "13 x 19 inch (330 x 483 mm)",
-      "130GSM Paper to 350GSM Board",
-      "Single-sided (S/S) & Double-sided (D/S)"
-    ],
-    "options": {
-      "sizes": [
-        "13 x 19 inch Sheet"
-      ],
-      "finishes": [
-        "130GSM Art Paper",
-        "170GSM Art Paper",
-        "300GSM Art Board",
-        "350GSM Heavy Board"
-      ],
-      "quantities": [
-        1,
-        5,
-        10,
-        20,
+        30,
         50,
         100,
-        200
-      ]
-    }
-  },
-  {
-    "id": "bp-02",
-    "slug": "texture-board-prints",
-    "name": "Texture Board Prints (13x19)",
-    "shortDescription": "Specialty Italian textures: Linen, Needle, Kriss Cross, Velentino & Metallic Boards.",
-    "description": "Architectural and luxury imported 13x19 inch texture boards including Classic Linen White, Lenin Cream, Kriss Cross, Needle Texture, Velentino, Toyle Moyne, Design Bag White, and HB Pearl/Ice White Metallic boards.",
-    "basePrice": 75,
-    "turnaround": "Same-day",
-    "image": "/images/products/170gsm-papers.jpg",
-    "gallery": [
-      "/images/products/170gsm-papers.jpg"
-    ],
-    "category": "digital-prints",
-    "highlights": [
-      "Imported Italian Textures",
-      "Deep tactile emboss & weave feel",
-      "Single-sided (S/S) & Double-sided (D/S)"
-    ],
-    "options": {
-      "sizes": [
-        "13 x 19 inch Sheet"
-      ],
-      "finishes": [
-        "Classic Linen White",
-        "Lenin Texture Board",
-        "Lenin Cream Texture Board",
-        "Needle Texture Board",
-        "Kriss Cross Texture Board",
-        "Velentino White",
-        "Toyle Moyne White",
-        "Design Bag White",
-        "HB Pearl White Metallic Board",
-        "HB Ice White Metallic Board"
-      ],
-      "quantities": [
-        1,
-        5,
-        10,
-        20,
-        50,
-        100
-      ]
-    }
-  },
-  {
-    "id": "bp-03",
-    "slug": "lamination-13x19",
-    "name": "13 x 19 Lamination",
-    "shortDescription": "Thermal pouch & roll lamination in Glossy or Matt finish for sheets and prints.",
-    "description": "Protective thermal lamination for 13 x 19 inch digital prints, A3, A4 certificates, menus, and posters. Shields against moisture, dust, fading, and tearing with high optical clarity.",
-    "basePrice": 20,
-    "turnaround": "Instant while you wait",
-    "image": "/images/products/300gsm-boards.jpg",
-    "gallery": [
-      "/images/products/300gsm-boards.jpg"
-    ],
-    "category": "digital-prints",
-    "highlights": [
-      "13 x 19 inch, A3 & A4",
-      "Glossy (Vibrant) or Matt (Anti-glare)",
-      "Heat-sealed moisture-tight bond"
-    ],
-    "options": {
-      "sizes": [
-        "13 x 19 inch",
-        "A3 Size (12 x 18)",
-        "A4 Size"
-      ],
-      "finishes": [
-        "Glossy Lamination",
-        "Matt Lamination",
-        "Soft Velvet Touch"
-      ],
-      "quantities": [
-        1,
-        5,
-        10,
-        25,
-        50,
-        100
+        200,
+        500,
+        1000
       ]
     }
   },
   {
     "id": "bb-01",
     "slug": "bill-books",
-    "name": "Bill Books",
-    "shortDescription": "A5 & A4 size carbonless duplicate/triplicate bill books (White + Pink + Yellow).",
-    "description": "Customized business invoice and receipt bill books. Printed on carbonless NCR paper (White top + Pink duplicate + Yellow triplicate) with machine perforation and red sequential numbering.",
-    "basePrice": 180,
+    "name": "Bill Books & Receipt Books",
+    "shortDescription": "1/4, 1/8, A4 & A5 1+1 duplicate bill books & receipt books (1 to 100-book lots).",
+    "description": "Customized business invoice, cash memo, and receipt books. Printed on carbonless NCR paper (1+1 White + Pink duplicate or 1+2 triplicate) in 1/4, 1/8, A4, and A5 sizes with sequential numbering and perforation.",
+    "basePrice": 406,
     "turnaround": "2–3 days",
     "image": "/images/products/bill-book-1-6-size.jpg",
     "gallery": [
@@ -934,23 +984,25 @@
     "category": "stationery",
     "bestseller": true,
     "highlights": [
-      "A5 & A4 Standard Sizes",
-      "1+1 Duplicate, 1+2 Triplicate, 1+3 Quadruplicate",
-      "Serial Numbering & Perforation included"
+      "1/4 Size, 1/8 Size, A4 & A5 Formats",
+      "1+1 Duplicate Sets & 1+2 Triplicate",
+      "Serial Numbering & Machine Perforation included"
     ],
     "options": {
       "sizes": [
-        "A5 Size (148 x 210 mm)",
+        "1/4 Size (Standard Bill Book)",
+        "1/8 Size (Compact Receipt / Cash Book)",
         "A4 Size (210 x 297 mm)",
-        "1/5th Size (Compact)",
-        "1/6th Size (Pocket)"
+        "A5 Size (148 x 210 mm)"
       ],
       "finishes": [
         "1+1 (Duplicate: White + Pink)",
         "1+2 (Triplicate: White + Pink + Yellow)",
-        "1+3 (Quadruplicate)"
+        "Single Copy (100 Leaves)"
       ],
       "quantities": [
+        1,
+        2,
         5,
         10,
         20,
@@ -962,9 +1014,9 @@
   {
     "id": "bb-02",
     "slug": "voucher-books",
-    "name": "Voucher Books (A5 Size)",
-    "shortDescription": "Payment, petty cash, and debit/credit vouchers in A5 size with counterfoil.",
-    "description": "Accountant and administrative payment voucher books. Standard A5 size with perforated receipt tear-off and hardboard binding for daily office bookkeeping.",
+    "name": "Voucher & Receipt Books (A5 / 1/8)",
+    "shortDescription": "Payment, receipt, petty cash & debit/credit vouchers with single-copy or 1+1 sets.",
+    "description": "Accountant and administrative payment voucher and receipt books in A5 and 1/8 sizes. Available in single-copy (100 leaves) or 1+1 carbonless duplicate sets with counterfoil and hardboard binding.",
     "basePrice": 160,
     "turnaround": "2–3 days",
     "image": "/images/products/voucher-book-a5-size.jpg",
@@ -973,20 +1025,20 @@
     ],
     "category": "stationery",
     "highlights": [
-      "A5 Standard Format",
-      "50 or 100 Sets per Book",
-      "Pre-Printed Signature Fields"
+      "A5 & 1/8 Standard Formats",
+      "Single-Copy (100 Leaves) or 1+1 Duplicate (50 Sets)",
+      "Pre-Printed Signature & Receipt Fields"
     ],
     "options": {
       "sizes": [
-        "A5 Size (148 x 210 mm)"
+        "A5 Size (148 x 210 mm)",
+        "1/8 Size (Compact)"
       ],
       "finishes": [
-        "Single Sheet Book (100 leaves)",
+        "Single Copy Book (100 leaves)",
         "Duplicate 1+1 (50 sets)"
       ],
       "quantities": [
-        5,
         10,
         20,
         50
@@ -1070,7 +1122,7 @@
     "name": "ID Cards (PVC Color Print)",
     "shortDescription": "CR80 credit card size rigid PVC cards · high definition dye-sublimation print.",
     "description": "Official company and school identity cards printed on standard CR80 rigid PVC. Crisp photo quality, microtext security, barcodes, and employee details that never peel or smudge.",
-    "basePrice": 60,
+    "basePrice": 157,
     "turnaround": "24–48 hrs",
     "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
     "gallery": [
@@ -1081,19 +1133,21 @@
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "Standard CR80 (85.6 x 54 mm)",
-      "Durable Non-Fading PVC",
-      "Single or Double-Sided Full Color"
+      "Standard CR80 (85.6 x 54 mm) · 3mm Rounded Corners",
+      "300-Micron Teslin Synthetic or 800-Micron Rigid PVC",
+      "Single or Double-Sided Full Color · Lanyard Slot Ready"
     ],
     "options": {
       "sizes": [
         "CR80 Standard (85.6 x 54 mm)"
       ],
       "finishes": [
-        "Single-Sided Print",
-        "Double-Sided Print"
+        "Single-Sided Print (800µ Rigid PVC)",
+        "Double-Sided Print (800µ Rigid PVC)",
+        "Double-Sided Teslin Synthetic + Matt Lamination"
       ],
       "quantities": [
+        1,
         5,
         10,
         25,
@@ -1221,7 +1275,7 @@
     "name": "Rubber Stamps",
     "shortDescription": "Traditional wooden handle laser-engraved vulcanized rubber stamps.",
     "description": "Classic durable rubber stamps mounted on seasoned wooden or acrylic handles. Laser engraved for ultra-sharp letterforms, signatures, proprietor seals, and company address impressions.",
-    "basePrice": 120,
+    "basePrice": 394,
     "turnaround": "Same-day (Under 2 hrs)",
     "image": "/images/products/rubber-stamp.jpg",
     "gallery": [
@@ -1258,7 +1312,7 @@
     "name": "Self-Inking Seals",
     "shortDescription": "Automatic push-down self-inking seals (Round & Rectangular) · 10,000+ impressions.",
     "description": "Modern automatic self-inking stamps with integrated ink pad (Shiny / Trodat mechanism). Clean, fast stamping without a messy separate ink pad. Available in Blue, Black, and Violet ink.",
-    "basePrice": 280,
+    "basePrice": 415,
     "turnaround": "Same-day (Under 2 hrs)",
     "image": "/images/products/self-ink-seal.jpg",
     "gallery": [
@@ -1268,21 +1322,25 @@
     "category": "business-essentials",
     "popular": true,
     "highlights": [
-      "Automatic Re-Inking Mechanism",
-      "10,000+ Clean Impressions",
-      "Round Company Seal (30mm/40mm) or Address Line"
+      "Sizes: 18×43 mm, 22×55 mm, 22×78 mm & Round 30×30 mm",
+      "Automatic Re-Inking Mechanism · 10,000+ Crisp Impressions",
+      "5 Ink Colours: Royal Blue, Black, Violet, Green & Red",
+      "Org authorization note required for Govt / Large entity official seals"
     ],
     "options": {
       "sizes": [
-        "Round 30mm Seal",
-        "Round 40mm Seal",
-        "Rectangular (45 x 15 mm)",
-        "Rectangular (60 x 20 mm)"
+        "Round 30 x 30 mm Seal",
+        "Round 42 x 42 mm Seal",
+        "Rectangle Small (18 x 55 mm)",
+        "Rectangle Medium (22 x 67 mm)",
+        "Rectangle Large (43 x 80 mm)"
       ],
       "finishes": [
-        "Blue Ink",
+        "Royal Blue Ink",
         "Black Ink",
-        "Violet Ink"
+        "Violet Ink",
+        "Green Ink",
+        "Red Ink"
       ],
       "quantities": [
         1,
@@ -1298,7 +1356,7 @@
     "name": "Banners (Normal Flex / Star Flex)",
     "shortDescription": "Weatherproof outdoor flex banners with metal eyelets · per sq. ft. pricing.",
     "description": "High-durability outdoor promotional banners. Printed on tear-resistant Normal Flex or heavy-gauge glossy Star Flex with solvent/latex inks and reinforced hemmed edges with brass eyelets.",
-    "basePrice": 15,
+    "basePrice": 637,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/banner-flex-billboard-pro.jpg",
     "gallery": [
@@ -1341,7 +1399,7 @@
     "name": "Vinyl Stickers (Large Format)",
     "shortDescription": "Large format eco-solvent adhesive vinyl prints with protective lamination.",
     "description": "Wide-format self-adhesive vinyl graphics for shop shutters, counter wraps, wall murals, and promotional vehicle panels with glossy or matte anti-scratch UV lamination.",
-    "basePrice": 35,
+    "basePrice": 130,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/vinyl-sticker.jpg",
     "gallery": [
@@ -1363,9 +1421,11 @@
       ],
       "quantities": [
         1,
-        2,
         5,
-        10
+        10,
+        25,
+        50,
+        100
       ]
     }
   },
@@ -1375,7 +1435,7 @@
     "name": "Frosted Stickers",
     "shortDescription": "Glass privacy frosted film with precision plotter logo cutout / digital prints.",
     "description": "Elegant frosted window film providing conference room and cabin privacy while allowing natural light through. Custom computerized plotter cut with brand logo, geometric bands, or gradients.",
-    "basePrice": 45,
+    "basePrice": 55,
     "turnaround": "24–48 hrs",
     "image": "/images/products/frosted-sticker.jpg",
     "gallery": [
@@ -1398,9 +1458,11 @@
       ],
       "quantities": [
         1,
-        2,
         5,
-        10
+        10,
+        25,
+        50,
+        100
       ]
     }
   },
@@ -1408,9 +1470,9 @@
     "id": "bs-04",
     "slug": "sunboard-prints",
     "name": "Sunboard (3mm & 5mm UV & Vinyl)",
-    "shortDescription": "Rigid high-density PVC foam board printed direct via flatbed UV or laminated vinyl.",
-    "description": "Lightweight, rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and promotional menus. Available in 3mm and 5mm thickness.",
-    "basePrice": 65,
+    "shortDescription": "Rigid 3mm & 5mm PVC foam board via direct flatbed UV or laminated vinyl · optional studs.",
+    "description": "Lightweight, waterproof rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and menus. Available in 3mm and 5mm thickness with optional 3M mounting tape or stainless steel studs.",
+    "basePrice": 219,
     "turnaround": "24 hrs",
     "image": "/images/products/sun-board.jpg",
     "gallery": [
@@ -1421,9 +1483,9 @@
     "category": "large-format",
     "popular": true,
     "highlights": [
-      "3mm & 5mm Rigid PVC Foam Board",
+      "3mm & 5mm Rigid Waterproof PVC Foam Board",
       "Direct Flatbed UV Print or Laminated Vinyl Mount",
-      "Waterproof and warp-resistant"
+      "Mounting Options: 3M Double Tape, SS Studs or Hanging Chain"
     ],
     "options": {
       "sizes": [
@@ -1434,9 +1496,9 @@
         "4 x 6 ft"
       ],
       "finishes": [
-        "3mm Sunboard (per sq.ft)",
-        "5mm Sunboard (per sq.ft)",
-        "Direct UV Print on Sunboard"
+        "3mm Sunboard (Double-Sided Tape)",
+        "5mm Sunboard (Wall / Heavy Display)",
+        "5mm Direct UV Print + SS Studs"
       ],
       "quantities": [
         1,
@@ -1452,7 +1514,7 @@
     "name": "Sunpack (3mm UV Print)",
     "shortDescription": "Cost-effective 3mm fluted polypropylene sheet signs for street & pole advertising.",
     "description": "Waterproof fluted plastic sheets widely used for street pole advertisements, tuition posters, real estate directional signs, and event announcements. Direct UV printed for rain resistance.",
-    "basePrice": 25,
+    "basePrice": 35,
     "turnaround": "24 hrs",
     "image": "/images/products/sun-pack-3mm.jpg",
     "gallery": [
@@ -1489,7 +1551,7 @@
     "name": "One Way Vision Stickers",
     "shortDescription": "Micro-perforated film: full graphic visibility from outside, see-through from inside.",
     "description": "Perforated one-way vision window vinyl. Displays high-impact full-color graphics to passersby outside while occupants inside maintain complete exterior visibility and shade.",
-    "basePrice": 55,
+    "basePrice": 75,
     "turnaround": "24–48 hrs",
     "image": "/images/products/one-way-vision-sticker.jpg",
     "gallery": [
@@ -1510,47 +1572,11 @@
       ],
       "quantities": [
         1,
-        2,
         5,
-        10
-      ]
-    }
-  },
-  {
-    "id": "bs-07",
-    "slug": "acrylic-office-name-boards",
-    "name": "Acrylic Office Name Boards",
-    "shortDescription": "Crystal clear cast acrylic boards with brushed stainless steel standoff studs.",
-    "description": "Executive acrylic door nameplates and reception logo boards. 5mm or 8mm optical grade acrylic with beveled polished edges, reverse UV printing, and premium architectural mounting studs.",
-    "basePrice": 650,
-    "turnaround": "24–48 hrs",
-    "image": "/images/products/acrylic-office-name-board.jpg",
-    "gallery": [
-      "/images/products/acrylic-office-name-board.jpg",
-      "/images/products/uv-print-acrylic.jpg"
-    ],
-    "category": "large-format",
-    "popular": true,
-    "highlights": [
-      "5mm & 8mm Cast Clear Acrylic",
-      "Reverse Back-Printed (Scratchproof)",
-      "Includes 4 Stainless Steel Standoff Studs"
-    ],
-    "options": {
-      "sizes": [
-        "12 x 4 inch (Door Plate)",
-        "18 x 6 inch (Cabin)",
-        "24 x 12 inch (Board)",
-        "36 x 18 inch (Reception)"
-      ],
-      "finishes": [
-        "5mm Clear with Metallic Studs",
-        "8mm Luxury Frosted Base"
-      ],
-      "quantities": [
-        1,
-        2,
-        5
+        10,
+        25,
+        50,
+        100
       ]
     }
   },
@@ -1663,7 +1689,7 @@
     "name": "Roll-Up Standees (6x3ft, 5x2ft)",
     "shortDescription": "Lightweight aluminum pull-up banner standees with Star Flex graphic and carry bag.",
     "description": "The quintessential exhibition display. Pulls up smoothly from a weighted aluminum cassette base and locks into place with an aluminum tension pole. Includes padded zip carry bag.",
-    "basePrice": 1250,
+    "basePrice": 1980,
     "turnaround": "Same-day (Under 4 hrs)",
     "image": "/images/products/rollup-standees-twin-pro.jpg",
     "gallery": [
@@ -1839,51 +1865,12 @@
     }
   },
   {
-    "id": "bs-16",
-    "slug": "acrylic-stands",
-    "name": "Acrylic Stands (A4, A5, A6)",
-    "shortDescription": "Clear tabletop acrylic T-shape and L-shape menu & poster display stands.",
-    "description": "Optically clear cast acrylic tabletop displays in standard A4, A5, and A6 paper sizes. Double-sided T-shape or slanted L-shape for restaurant menus, counter QR codes, and bank desks.",
-    "basePrice": 180,
-    "turnaround": "Same-day",
-    "image": "/images/products/a4-acrylic-stand.jpg",
-    "gallery": [
-      "/images/products/a4-acrylic-stand.jpg",
-      "/images/products/a5-acrylic-stand.jpg",
-      "/images/products/a6-acrylic-stand.jpg"
-    ],
-    "category": "large-format",
-    "highlights": [
-      "2mm & 3mm Crystal Clear Acrylic",
-      "T-Shape (Double-Sided) or L-Shape (Slanted)",
-      "Flame-Polished Glass-Like Edges"
-    ],
-    "options": {
-      "sizes": [
-        "A4 Size (210 x 297 mm)",
-        "A5 Size (148 x 210 mm)",
-        "A6 Size (105 x 148 mm)"
-      ],
-      "finishes": [
-        "T-Shape Double-Sided Base",
-        "L-Shape Slanted Single-Sided"
-      ],
-      "quantities": [
-        2,
-        5,
-        10,
-        20,
-        50
-      ]
-    }
-  },
-  {
     "id": "gm-01",
     "slug": "table-calendars",
     "name": "Tabletop Desk Calendars",
-    "shortDescription": "Custom 2027 tabletop tent & wire-o spiral desk calendars with company branding · 2 Days minimum.",
-    "description": "12-month desktop calendars customized with company logos, team photos, and brand milestones. Rigid 350GSM triangular tent stand with twin-loop wiro spiral binding.",
-    "basePrice": 150,
+    "shortDescription": "Custom A5 6-page & 12-page desk calendars · 300GSM (₹300 + ₹50 stand) & Texture Board (₹500+).",
+    "description": "Custom A5 tabletop desk calendars in 6-page or 12-page/leaf layouts. Choose crisp 300GSM Art Card with rigid stand (₹300 + ₹50 stand) or premium Texture Board editions (₹500 6-page / ₹500 + ₹200 12-page deluxe).",
+    "basePrice": 350,
     "turnaround": "2 Days minimum",
     "image": "/images/products/table-calender.jpg",
     "gallery": [
@@ -1894,19 +1881,21 @@
     "bestseller": true,
     "badge": "New 2027",
     "highlights": [
-      "12 Months + Cover Sheet",
-      "Rigid Triangular Hardboard Stand",
-      "Twin-Loop Wiro Spiral Binding",
-      "Delivery Time: 2 Days Minimum"
+      "A5 Size (6-Page or 12-Page / Leaf Layouts)",
+      "300GSM Art Card + Rigid Stand (₹300 + ₹50 Stand)",
+      "Texture Board (₹500 6-Page / ₹700 12-Page Deluxe)",
+      "Twin-Loop Wiro Spiral Binding · 2 Days Minimum"
     ],
     "options": {
       "sizes": [
-        "8.5 x 5.5 inch (Standard Desk)",
-        "6 x 8 inch Portrait"
+        "A5 Size (6-Page / Leaf)",
+        "A5 Size (12-Page / Leaf)",
+        "8.5\" x 5.5\" Standard Desk"
       ],
       "finishes": [
-        "300GSM Art Paper with Wiro",
-        "Texture Paper Deluxe Edition"
+        "300GSM Art Paper + Rigid Stand",
+        "Texture Board (6-Page Deluxe)",
+        "Texture Board + Premium Stand (12-Page)"
       ],
       "quantities": [
         10,
@@ -1921,9 +1910,9 @@
     "id": "gm-02",
     "slug": "wall-calendars",
     "name": "Wall Calendars",
-    "shortDescription": "Large format 2027 wall calendars · tin mounting or spiral wire hanger · 2 Days minimum.",
-    "description": "Single-sheet large format or 12-page monthly hanging wall calendars. Features company contact info, product photo grid, and clear daily date cells.",
-    "basePrice": 120,
+    "shortDescription": "12\"×18\" 1-Leaf (₹99), 18\"×24\" 1-Leaf (₹149) & 3\"×6\" (₹199) custom wall calendars.",
+    "description": "Custom hanging wall calendars in 12\"×18\" 1-leaf (₹99), 18\"×24\" 1-leaf (₹149), and 3\"×6\" (₹199) formats, with single-sided (S/S), multi-leaf, and premium texture board finishes.",
+    "basePrice": 99,
     "turnaround": "2 Days minimum",
     "image": "/images/products/wall-calendars.jpg",
     "gallery": [
@@ -1931,21 +1920,23 @@
     ],
     "category": "stationery",
     "highlights": [
-      "12x18 inch & 17x22 inch",
-      "Top Metal Tin Rim or Spiral Wire Hanger",
-      "High-Visibility Large Date Digits"
+      "12\"×18\" 1-Leaf (₹99) · 18\"×24\" 1-Leaf (₹149) · 3\"×6\" (₹199)",
+      "Single-Leaf S/S & Multi-Leaf Layouts",
+      "300GSM Art Card, Texture Board & Metal Tin Rim Options"
     ],
     "options": {
       "sizes": [
-        "12 x 18 inch Single Sheet",
-        "12 x 18 inch (6 Sheets Double-Sided)",
-        "17 x 22 inch Jumbo"
+        "12\" x 18\" (1-Leaf · ₹99)",
+        "18\" x 24\" (1-Leaf · ₹149)",
+        "3\" x 6\" (₹199)",
+        "12\" x 18\" (Multi-Leaf 6 Sheets)"
       ],
       "finishes": [
-        "Metal Tin Rim Top",
-        "Spiral Hanger Binding"
+        "300GSM Art Card (S/S) · Metal Rim",
+        "Texture Board Deluxe · Spiral Hanger"
       ],
       "quantities": [
+        10,
         25,
         50,
         100,
@@ -1958,9 +1949,9 @@
     "id": "gm-03",
     "slug": "diaries-planners",
     "name": "Executive Diaries & Planners",
-    "shortDescription": "Hardbound PU leatherette notebook journals with metallic foil debossed company logo.",
-    "description": "Luxury executive daily planners in midnight navy, matte black, and warm cognac brown. Features custom gold/silver foil debossed logo on cover, bookmark ribbon, and pen loop.",
-    "basePrice": 280,
+    "shortDescription": "Hardbound leatherette & Wire-O notebooks (200 pages, 78/80GSM ruled) with logo branding.",
+    "description": "Luxury executive daily planners and Wire-O separator diaries in midnight navy, matte black, and warm cognac tan. Includes 200 ruled 80GSM natural-shade pages, colorful section dividers, two-year calendar, and gold/silver foil debossed or UV-printed logo.",
+    "basePrice": 525,
     "turnaround": "2–3 days",
     "image": "/images/products/diary.jpg",
     "gallery": [
@@ -1969,21 +1960,25 @@
     "category": "stationery",
     "popular": true,
     "highlights": [
-      "Premium Leatherette Hardbound Cover",
-      "Gold / Silver Foil Logo Debossing",
-      "80GSM Natural Shade Ruled Pages with Ribbon"
+      "Hardbound Leatherette or Wire-O Spiral Binding",
+      "200 Pre-Printed Ruled Pages (80GSM Maplitho)",
+      "Gold / Silver Foil Debossing or Full-Color UV Logo"
     ],
     "options": {
       "sizes": [
         "A5 Executive Journal",
-        "B5 Daily Planner"
+        "B5 Daily Planner",
+        "A5 Corporate Wire-O (200 Pages)"
       ],
       "finishes": [
         "Matte Black Leatherette",
         "Midnight Navy Blue",
-        "Warm Cognac Tan"
+        "Warm Cognac Tan",
+        "Wire-O Hardcover + Section Dividers"
       ],
       "quantities": [
+        1,
+        5,
         10,
         25,
         50,
@@ -2031,28 +2026,30 @@
     "id": "gm-05",
     "slug": "ceramic-mug-print",
     "name": "Ceramic Mug & Magic Mug Print",
-    "shortDescription": "11oz glossy white ceramic mugs & heat-sensitive color-changing magic mugs.",
-    "description": "Microwave and dishwasher safe 11oz AAA grade ceramic mugs. Upload personal photos, corporate logos, or quotes. Magic mug reveals hidden photo when hot coffee/tea is poured in!",
-    "basePrice": 180,
+    "shortDescription": "11oz (325ml) microwave & dishwasher safe glossy white, 2-tone & color-changing magic mugs.",
+    "description": "Microwave and dishwasher safe 11oz (325 mL) AAA-grade ceramic photo mugs. Upload photos, corporate logos, or names with wraparound fade-proof sublimation print. Heat-reactive Magic Mug reveals hidden artwork when hot coffee or tea is poured.",
+    "basePrice": 315,
     "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/ceramic-mug.jpg",
+    "image": "/images/products/custom-mug-birthday.jpg",
     "gallery": [
-      "/images/products/ceramic-mug.jpg"
+      "/images/products/custom-mug-birthday.jpg",
+      "/images/products/custom-mug-couple.jpg"
     ],
     "category": "photo-gifts",
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "11oz AAA Grade Ceramic",
-      "Standard White or Heat Magic Color-Changing",
-      "Includes protective white gift packaging box"
+      "11oz (325 mL) AAA-Grade Ceramic · Dishwasher Safe",
+      "Classic White, Inside-Color 2-Tone or Black Magic Mug",
+      "Protective Individual Gift Box included"
     ],
     "options": {
       "sizes": [
         "11oz Standard Mug (325ml)"
       ],
       "finishes": [
-        "Classic White Ceramic",
+        "Classic Glossy White Ceramic",
+        "Two-Tone Colored Inside & Handle",
         "Heat-Sensitive Magic Mug (Black to Photo)"
       ],
       "quantities": [
@@ -2069,9 +2066,9 @@
     "id": "gm-06",
     "slug": "tshirt-printing",
     "name": "Custom T-Shirt Printing",
-    "shortDescription": "100% bio-wash cotton round neck & polo t-shirts with durable DTF / screen print.",
-    "description": "Custom branded corporate and event t-shirts. 180-220 GSM breathable combed cotton with high-stretch Direct-to-Film (DTF) full-color prints that never crack or fade in laundry.",
-    "basePrice": 250,
+    "shortDescription": "180–240 GSM bio-wash cotton round neck, collared polo & dry-fit t-shirts · S–3XL.",
+    "description": "Custom branded corporate, event, and team t-shirts. Breathable 180GSM bio-wash combed cotton round neck, 240GSM collared polo, or moisture-wicking dry-fit with stretch-resistant DTF, embroidery, or screen print.",
+    "basePrice": 499,
     "turnaround": "24–48 hrs",
     "image": "/images/products/printed-t-shirt.jpg",
     "gallery": [
@@ -2080,14 +2077,15 @@
     "category": "apparel",
     "popular": true,
     "highlights": [
-      "180GSM Round Neck & 220GSM Collared Polo",
-      "Full-Color Stretch-Resistant DTF Print",
-      "Unisex sizes XS to 3XL"
+      "180GSM Round Neck, 240GSM Polo & Sports Dry-Fit",
+      "Full-Color DTF Print or High-Density Logo Embroidery",
+      "Unisex Sizes XS to 3XL · Front, Back or Sleeve Print"
     ],
     "options": {
       "sizes": [
-        "Round Neck T-Shirt",
-        "Collared Polo T-Shirt"
+        "Round Neck T-Shirt (180GSM Cotton)",
+        "Collared Polo T-Shirt (240GSM Pique)",
+        "Sports Dry-Fit T-Shirt"
       ],
       "finishes": [
         "Black",
@@ -2097,6 +2095,7 @@
         "Heather Grey"
       ],
       "quantities": [
+        1,
         5,
         10,
         25,
@@ -2111,7 +2110,7 @@
     "name": "Custom Cap Printing",
     "shortDescription": "Branded cotton baseball caps with embroidered or heat-transfer company logo.",
     "description": "Structured 5-panel and 6-panel cotton baseball caps. Features adjustable brass buckle strap and high-density 3D embroidery or vinyl transfer logo on front.",
-    "basePrice": 180,
+    "basePrice": 308,
     "turnaround": "24–48 hrs",
     "image": "/images/products/printed-cap.jpg",
     "gallery": [
@@ -2134,6 +2133,8 @@
         "Red"
       ],
       "quantities": [
+        1,
+        5,
         10,
         25,
         50,
@@ -2145,10 +2146,10 @@
     "id": "gm-08",
     "slug": "photo-frames",
     "name": "Photo Frames (4x4, 6x4, A4, 12x18, PP)",
-    "shortDescription": "Sleek 1-inch synthetic wood beeding frames with unbreakable acrylic glass.",
-    "description": "Modern photo frames for family portraits, office memories, and certificates. Includes 1-inch matte black synthetic wood beeding, high-definition photo print, and table/wall mounts.",
-    "basePrice": 250,
-    "turnaround": "24 hrs",
+    "shortDescription": "Sleek 1-inch synthetic wood frames with unbreakable acrylic & archival print.",
+    "description": "Modern photo frames for family portraits, office desk displays, and awards. Includes 1-inch synthetic wood frame in Black, Teakwood, or White, Fuji Crystal archive photo print, unbreakable clear acrylic shield, plus both wall hook and table stand.",
+    "basePrice": 408,
+    "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/photo-frames.jpg",
     "gallery": [
       "/images/products/photo-frames.jpg",
@@ -2161,16 +2162,17 @@
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "1-inch Modern Synthetic Wood Beeding",
+      "1-inch Synthetic Wood Frame · Acrylic Glaze",
       "Fuji Crystal Archive Photo Print included",
-      "Both Wall Hanging Hook & Table Stand included"
+      "Wall Hanging Hook & Desk Stand included"
     ],
     "options": {
       "sizes": [
-        "4 x 4 inch",
-        "6 x 4 inch",
+        "4 x 4 inch (Tabletop)",
+        "6 x 4 inch (Postcard)",
+        "5 x 7 inch (Portrait)",
         "A4 Size (8 x 12 inch)",
-        "12 x 18 inch"
+        "12 x 18 inch (Wall Frame)"
       ],
       "finishes": [
         "Matte Black Frame",
@@ -2212,6 +2214,7 @@
         "Swivel Trigger Snap Hook"
       ],
       "quantities": [
+        10,
         25,
         50,
         100,
@@ -2226,7 +2229,7 @@
     "name": "Round Badges (44mm, 58mm, 70mm)",
     "shortDescription": "Glossy button pin badges for election campaigns, college fests & events.",
     "description": "High-shine button badges with stainless steel safety pin back. Available in 44mm, 58mm, and 70mm diameter with waterproof mylar protective film.",
-    "basePrice": 25,
+    "basePrice": 366,
     "turnaround": "Same-day",
     "image": "/images/products/round-badge-58mm.jpg",
     "gallery": [
@@ -2252,6 +2255,8 @@
         "Soft Matte Finish"
       ],
       "quantities": [
+        5,
+        10,
         25,
         50,
         100,
@@ -2335,10 +2340,10 @@
     "id": "gm-13",
     "slug": "mouse-pad-print",
     "name": "Mouse Pad Print",
-    "shortDescription": "Anti-slip rubber base desk mousepads with high-precision gaming fabric top.",
-    "description": "Custom printed mousepads with company logo, calendars, shortcut keys, or custom artwork. 3mm thick non-slip vulcanized rubber base with micro-textured precision cloth surface.",
-    "basePrice": 150,
-    "turnaround": "24 hrs",
+    "shortDescription": "9.25 x 7.5 in & desk-sized 3mm anti-slip rubber base mousepads · full-color sublimation.",
+    "description": "Custom printed mousepads with company logo, calendars, shortcut guides, or photo artwork. 3mm thick non-slip vulcanized rubber base with micro-textured precision cloth top for smooth optical and laser tracking.",
+    "basePrice": 267,
+    "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/printed-mouse-pad.jpg",
     "gallery": [
       "/images/products/printed-mouse-pad.jpg"
@@ -2346,19 +2351,20 @@
     "category": "photo-gifts",
     "highlights": [
       "3mm Anti-Skid Vulcanized Rubber Base",
-      "High-Precision Micro-Weave Fabric Surface",
-      "Fade-Proof Dye-Sublimation Print"
+      "9.25 x 7.5 in Standard & Large Desk Pad",
+      "Fade-Proof Full-Bleed Sublimation Print"
     ],
     "options": {
       "sizes": [
-        "Standard (210 x 180 mm)",
+        "Standard (9.25 x 7.5 in / 235 x 190 mm)",
         "Large Desk Pad (300 x 250 mm)"
       ],
       "finishes": [
-        "Standard Edge",
+        "Standard Precision Edge",
         "Stitched Anti-Fray Border"
       ],
       "quantities": [
+        1,
         5,
         10,
         25,

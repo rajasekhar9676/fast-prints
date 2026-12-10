@@ -187,6 +187,9 @@ const PRODUCT_SLUG_ALIASES: Record<string, string> = {
   "stickers-labels": "normal-stickers",
   "digital-print": "visiting-cards",
   "standard-visiting-cards": "visiting-cards",
+  "rounded-cards": "rounded-visiting-cards",
+  "rounded-corner-visiting-cards": "rounded-visiting-cards",
+  "premium-cards": "premium-visiting-cards",
   "bill-books": "bill-books",
   "mugs": "ceramic-mug-print",
   "magic-mugs": "ceramic-mug-print",
@@ -207,7 +210,9 @@ const PRODUCT_SLUG_ALIASES: Record<string, string> = {
 export async function getProductBySlug(slug: string): Promise<Product | undefined> {
   const all = await getProducts();
   const targetSlug = PRODUCT_SLUG_ALIASES[slug.toLowerCase()] || slug;
-  return all.find((p) => p.slug === targetSlug || p.slug === slug || p.id === slug);
+  const found = all.find((p) => p.slug === targetSlug || p.slug === slug || p.id === slug);
+  if (found) return found;
+  return staticProducts.find((p) => p.slug === targetSlug || p.slug === slug || p.id === slug);
 }
 
 export async function getCategories(): Promise<ProductCategory[]> {
@@ -311,7 +316,7 @@ export async function saveProducts(products: Product[]): Promise<void> {
       }
     });
   } catch (err) {
-      markDbFailed(err);
+    markDbFailed(err);
   }
 }
 
@@ -331,7 +336,7 @@ export async function saveCategories(categories: ProductCategory[]): Promise<voi
       }
     });
   } catch (err) {
-      markDbFailed(err);
+    markDbFailed(err);
   }
 }
 
@@ -351,7 +356,7 @@ export async function saveServices(services: Service[]): Promise<void> {
       }
     });
   } catch (err) {
-      markDbFailed(err);
+    markDbFailed(err);
   }
 }
 
@@ -391,7 +396,7 @@ export async function saveHomepageContent(content: HomepageContent): Promise<voi
       update: { content },
     });
   } catch (err) {
-      markDbFailed(err);
+    markDbFailed(err);
   }
 }
 
@@ -419,7 +424,7 @@ export async function saveTestimonialsContent(content: TestimonialsContent): Pro
       update: { content },
     });
   } catch (err) {
-      markDbFailed(err);
+    markDbFailed(err);
   }
 }
 
@@ -447,7 +452,7 @@ export async function saveCorporateContent(content: CorporateContent): Promise<v
       update: { content },
     });
   } catch (err) {
-      markDbFailed(err);
+    markDbFailed(err);
   }
 }
 
