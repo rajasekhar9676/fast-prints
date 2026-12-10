@@ -1,7 +1,6 @@
 import { ProductCard } from "@/components/product-card";
 import {
   STANDALONE_CATEGORY_VIEWS,
-  getMasterCategories,
   getMasterCategory,
   isProductInMasterCategory,
 } from "@/data/master-categories";
@@ -132,7 +131,6 @@ export async function CategoryDetailView({ rawSlug }: { rawSlug: string }) {
       ? products.filter((p) => isProductInMasterCategory(p, master.id))
       : products.filter((p) => p.category === resolvedSlug);
 
-  const masterList = getMasterCategories();
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Products", path: "/products" },
@@ -195,33 +193,6 @@ export async function CategoryDetailView({ rawSlug }: { rawSlug: string }) {
             </div>
           )}
         </div>
-      </div>
-
-      {/* Master Category Switcher Pills */}
-      <div
-        className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1 scrollbar-none whitespace-nowrap"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-      >
-        <Link
-          href="/products"
-          className="shrink-0 rounded-full border border-ink-200 bg-white px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-bold text-ink-700 hover:border-brand-400 hover:text-ink-950 transition"
-        >
-          All Products
-        </Link>
-
-        {masterList.map((m) => (
-          <Link
-            key={m.id}
-            href={resolveCategoryHref(m.slug)}
-            className={`shrink-0 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-bold transition ${
-              master?.slug === m.slug || standalone?.parentMasterId === m.id || resolvedSlug === m.slug || resolvedSlug === m.id
-                ? "bg-brand-500 text-ink-950 shadow-md shadow-brand-500/20"
-                : "border border-ink-200 bg-white text-ink-700 hover:border-brand-400 hover:text-ink-950"
-            }`}
-          >
-            {m.name}
-          </Link>
-        ))}
       </div>
 
       {/* Products Grid */}
