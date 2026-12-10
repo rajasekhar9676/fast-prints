@@ -88,10 +88,9 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Action Button */}
         <Link
           href={`/${product.slug}`}
-          className="mt-2 sm:mt-3 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-slate-900 px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold text-white transition-colors hover:bg-brand-500 hover:text-slate-950 shadow-2xs"
+          className="mt-2 sm:mt-3 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-brand-500 px-2 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-extrabold text-ink-950 transition-colors hover:bg-brand-400 shadow-2xs"
         >
-          <span className="sm:hidden">Customize</span>
-          <span className="hidden sm:inline">Customize &amp; Order</span>
+          <span>Order</span>
           <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>
