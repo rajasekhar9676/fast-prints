@@ -6,7 +6,7 @@ export const products: Product[] = [
     "slug": "visiting-cards",
     "name": "Standard Visiting Cards",
     "shortDescription": "350GSM heavy board · 3.5 × 2 in standard cut · from ₹2.36/card (incl. GST) · same-day ready.",
-    "description": "Share your contact details and showcase your brand with professionally printed 350GSM standard visiting cards. Choose single-sided (S/S) or double-sided (D/S) with plain uncoated finish or Matte / Glossy lamination in classic 3.5 × 2 in (89 × 51 mm) or square formats.",
+    "description": "Share your contact details and showcase your brand with professionally printed 350GSM standard visiting cards. Choose single-sided (S/S) or double-sided (D/S) with plain uncoated finish or Matte / Glossy lamination in classic 3.5 × 2 in (89 × 51 mm) format.",
     "basePrice": 236,
     "turnaround": "Same-day / 24 hrs",
     "image": "/images/products/business-cards.png",
@@ -28,9 +28,7 @@ export const products: Product[] = [
     ],
     "options": {
       "sizes": [
-        "Standard (3.5 x 2 in / 89 x 51 mm)",
-        "Square (2 x 2 in)",
-        "Mini (2.7 x 1.1 in)"
+        "Standard (3.5 x 2 in / 89 x 51 mm)"
       ],
       "finishes": [
         "No Lamination (Plain 350GSM)",
@@ -75,8 +73,7 @@ export const products: Product[] = [
     ],
     "options": {
       "sizes": [
-        "Rounded (3.5 x 2 in / 89 x 51 mm)",
-        "Rounded Mini Square (2.2 x 2.2 in)"
+        "Rounded (3.5 x 2 in / 89 x 51 mm)"
       ],
       "finishes": [
         "No Lamination (Plain 350GSM)",
@@ -118,13 +115,12 @@ export const products: Product[] = [
       "Textures: Needle, Linen White, Linen Cream & Linenweave/Canvas (from ₹5.43/card incl. GST)",
       "Gold & Silver Metallic Stocks: Shimmering 300–350GSM finish (from ₹7.43/card incl. GST)",
       "Bulk 1,000 Rates: Texture ₹2.5 S/S · ₹3.5 D/S | Metallic ₹3.5 S/S · ₹4.5 D/S",
-      "Sizes: Standard (3.5 × 2 in), Rounded & Square · MOQ 100 cards"
+      "Sizes: Standard (3.5 × 2 in) & Rounded Corner · MOQ 100 cards"
     ],
     "options": {
       "sizes": [
         "Standard (3.5 x 2 in / 89 x 51 mm)",
-        "Rounded Corner (3.5 x 2 in)",
-        "Square (2 x 2 in)"
+        "Rounded Corner (3.5 x 2 in)"
       ],
       "finishes": [
         "Needle Texture Board",
