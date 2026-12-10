@@ -175,18 +175,18 @@ export function ProductDetailView({ product }: { product: Product }) {
 
           {/* Compact 3-Pillar Print Studio Trust Strip */}
           <div className="grid grid-cols-3 gap-2.5 text-center">
-            <div className="rounded-2xl border border-ink-100 bg-[#faf9f6] p-3">
-              <Printer className="h-4 w-4 mx-auto text-brand-600 mb-1" aria-hidden />
+            <div className="rounded-2xl border border-ink-200/80 bg-white p-3 shadow-2xs">
+              <Printer className="h-4 w-4 mx-auto text-ink-700 mb-1" aria-hidden />
               <p className="text-[11px] font-extrabold text-ink-950">2400 DPI Print</p>
               <p className="text-[10px] text-ink-500">Digital &amp; Offset</p>
             </div>
-            <div className="rounded-2xl border border-ink-100 bg-[#faf9f6] p-3">
+            <div className="rounded-2xl border border-ink-200/80 bg-white p-3 shadow-2xs">
               <ShieldCheck className="h-4 w-4 mx-auto text-emerald-600 mb-1" aria-hidden />
               <p className="text-[11px] font-extrabold text-ink-950">Prepress Check</p>
               <p className="text-[10px] text-ink-500">Verified Before Print</p>
             </div>
-            <div className="rounded-2xl border border-ink-100 bg-[#faf9f6] p-3">
-              <MapPin className="h-4 w-4 mx-auto text-amber-600 mb-1" aria-hidden />
+            <div className="rounded-2xl border border-ink-200/80 bg-white p-3 shadow-2xs">
+              <MapPin className="h-4 w-4 mx-auto text-ink-700 mb-1" aria-hidden />
               <p className="text-[11px] font-extrabold text-ink-950">BTM Layout</p>
               <p className="text-[10px] text-ink-500">Pickup or Courier</p>
             </div>
@@ -199,7 +199,7 @@ export function ProductDetailView({ product }: { product: Product }) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Link
                 href={categoryPath}
-                className="rounded-full bg-amber-50 border border-amber-200/80 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-900 hover:bg-amber-100 transition"
+                className="rounded-full bg-white border border-ink-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink-700 hover:border-ink-400 hover:text-ink-950 transition"
               >
                 {categoryTitle}
               </Link>
@@ -242,18 +242,18 @@ export function ProductDetailView({ product }: { product: Product }) {
 
             {/* Turnaround / Same-Day Delivery Pill */}
             {supportsSameDay ? (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-xs flex items-start gap-2.5">
-                <Zap className="h-4 w-4 shrink-0 text-amber-600 fill-amber-500 mt-0.5" />
-                <p className="text-amber-950 leading-relaxed">
-                  <strong>Same-Day Delivery in Bengaluru:</strong> Order before{" "}
-                  <strong>2:00 PM</strong> for 4–6 hr express dispatch or BTM 2nd Stage pickup.
+              <div className="rounded-2xl border border-ink-200 bg-white px-4 py-3 text-xs flex items-start gap-2.5">
+                <Zap className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                <p className="text-ink-800 leading-relaxed">
+                  <strong className="text-ink-950">Same-Day Delivery in Bengaluru:</strong> Order before{" "}
+                  <strong className="text-ink-950">2:00 PM</strong> for 4–6 hr express dispatch or BTM 2nd Stage pickup.
                 </p>
               </div>
             ) : (
-              <div className="rounded-2xl border border-ink-200/80 bg-ink-50/70 px-4 py-3 text-xs flex items-start gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-brand-700 mt-0.5" />
+              <div className="rounded-2xl border border-ink-200 bg-white px-4 py-3 text-xs flex items-start gap-2.5">
+                <Clock className="h-4 w-4 shrink-0 text-ink-700 mt-0.5" />
                 <p className="text-ink-800 leading-relaxed">
-                  <strong>Production Time:</strong> {product.turnaround || "2–3 working days"} with
+                  <strong className="text-ink-950">Production Time:</strong> {product.turnaround || "2–3 working days"} with
                   color-checked finishing prior to dispatch.
                 </p>
               </div>

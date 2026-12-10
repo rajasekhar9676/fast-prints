@@ -99,7 +99,7 @@ export function ProductInfoTabs({
       <div
         role="tablist"
         aria-label="Product specifications and guidelines"
-        className="flex overflow-x-auto border-b border-ink-200/80 bg-[#faf9f6] px-3 sm:px-6 pt-3 gap-1 sm:gap-2 scrollbar-none"
+        className="flex overflow-x-auto border-b border-ink-200/80 bg-ink-50/60 px-3 sm:px-6 pt-3 gap-1 sm:gap-2 scrollbar-none"
       >
         {tabs.map(({ id, label, Icon }) => {
           const active = activeTab === id;
@@ -155,9 +155,9 @@ export function ProductInfoTabs({
               )}
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-ink-100 bg-[#faf9f6] p-5">
+            <div className="space-y-4 rounded-2xl border border-ink-200/80 bg-white p-5">
               <div className="space-y-1">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
                   Ideal Applications
                 </span>
                 <p className="text-sm font-semibold text-ink-900 leading-relaxed">{idealFor}</p>
