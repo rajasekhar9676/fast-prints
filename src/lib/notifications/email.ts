@@ -30,9 +30,9 @@ function getResend() {
 }
 
 function fromAddress() {
-  const envFrom = process.env.RESEND_FROM_EMAIL;
-  if (envFrom && !envFrom.includes("@gmail.com")) {
-    return envFrom;
+  const rawFrom = process.env.RESEND_FROM_EMAIL?.trim().replace(/^["']|["']$/g, "");
+  if (rawFrom && !rawFrom.toLowerCase().includes("@gmail.com")) {
+    return rawFrom;
   }
   return "Fast Prints <onboarding@resend.dev>";
 }
@@ -501,8 +501,9 @@ export async function sendCustomerOrderEmail(order: Order, settings: SiteSetting
     </html>
   `;
 
+  const sender = fromAddress();
   const { error } = await sendWithAttachmentFallback(resend, {
-    from: fromAddress(),
+    from: sender,
     to: order.customer.email,
     subject: `Order confirmed — ${order.orderNumber}`,
     html,
@@ -510,17 +511,19 @@ export async function sendCustomerOrderEmail(order: Order, settings: SiteSetting
   });
 
   if (error) {
-    console.warn("Customer email to target address failed (Resend Test restriction):", error.message);
+    console.warn(`Customer email failed (from: ${sender}):`, error.message);
     const ownerEmail = process.env.OWNER_NOTIFICATION_EMAIL ?? settings.email;
 
     if (ownerEmail && order.customer.email.toLowerCase() !== ownerEmail.toLowerCase()) {
-      console.log(`[TEST FALLBACK] Forwarding customer receipt to owner email: ${ownerEmail}`);
+      console.log(`[FALLBACK] Forwarding customer receipt to owner email: ${ownerEmail}`);
       const retryResult = await sendWithAttachmentFallback(resend, {
-        from: fromAddress(),
+        from: sender,
         to: ownerEmail,
         subject: `[TEST CUSTOMER RECEIPT -> ${order.customer.email}] Order confirmed — ${order.orderNumber}`,
         html: `<p style="background:#fff3cd;padding:10px;border-radius:6px;font-size:12px;color:#856404;">
-                ⚠️ <strong>TEST MODE NOTICE:</strong> In Resend test mode, emails can only be sent directly to registered owner address (${escapeHtml(ownerEmail)}). Below is the copy generated for customer: ${escapeHtml(order.customer.email)}.
+                ⚠️ <strong>DELIVERY FALLBACK NOTICE:</strong> Direct send to ${escapeHtml(order.customer.email)} failed.<br/>
+                <strong>Sender used:</strong> ${escapeHtml(sender)}<br/>
+                <strong>Resend error:</strong> ${escapeHtml(error.message)}
                </p>` + html,
         attachments,
       });
