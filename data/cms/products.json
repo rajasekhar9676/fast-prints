@@ -2368,5 +2368,36 @@
         100
       ]
     }
+  },
+  {
+    "id": "test-1",
+    "slug": "test-payment-item",
+    "name": "Test Payment Item (₹1)",
+    "shortDescription": "Temporary ₹1 dummy item for testing live Razorpay checkout.",
+    "description": "Temporary ₹1 dummy test product used only to verify online Razorpay checkout flow. Safe to remove after payment testing.",
+    "basePrice": 1,
+    "turnaround": "Test Only",
+    "image": "/images/logo/fastprints-official-logo.png",
+    "gallery": [
+      "/images/logo/fastprints-official-logo.png"
+    ],
+    "category": "digital-prints",
+    "badge": "Test ₹1",
+    "highlights": [
+      "Temporary ₹1 Razorpay Test Item",
+      "Choose BTM Store Pickup for exact ₹1.00 total",
+      "Remove anytime after verification"
+    ],
+    "options": {
+      "sizes": [
+        "Standard Test (₹1)"
+      ],
+      "finishes": [
+        "Online Payment Test"
+      ],
+      "quantities": [
+        1
+      ]
+    }
   }
 ]

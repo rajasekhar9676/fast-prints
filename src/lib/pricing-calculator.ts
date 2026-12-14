@@ -840,6 +840,18 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
+  // Temporary ₹1 Razorpay payment test item (exact ₹1.00 inclusive of taxes)
+  if (productSlug === "test-payment-item") {
+    const totalWithGst = 1 * Math.max(1, selectedUnits) * quantity;
+    const unitPrice = Math.round((1 / 1.18) * 100) / 100;
+    return {
+      unitPrice,
+      subtotal: totalWithGst,
+      gstAmount: 0,
+      totalWithGst,
+    };
+  }
+
   // Fallback to basePrice * units for any remaining products
   const fallbackUnitPrice = input.basePrice && input.basePrice > 0 ? input.basePrice : 100;
   const subtotal = fallbackUnitPrice * Math.max(1, selectedUnits) * quantity;

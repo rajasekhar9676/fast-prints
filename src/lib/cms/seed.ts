@@ -74,10 +74,11 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, staleNormal, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
+      prisma.product.findUnique({ where: { slug: "test-payment-item" }, select: { id: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "normal-stickers" }, select: { basePrice: true } }),
       prisma.product.findFirst({
         where: {
@@ -99,6 +100,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       stdSizes.some((s) => /square|mini/i.test(s)) ||
       !hasRounded ||
       !hasPremium ||
+      !hasTestItem ||
+      hasTestItem.basePrice !== 1 ||
       hasRounded.image !== "/images/products/rounded-visiting-cards-studio.jpg" ||
       hasPremium.image !== "/images/products/premium-visiting-cards-studio.jpg" ||
       staleNormal?.basePrice !== 531 ||
