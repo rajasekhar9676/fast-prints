@@ -102,6 +102,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   // Design Upload State
   const [designFile, setDesignFile] = useState<File | null>(null);
   const [designFileUrl, setDesignFileUrl] = useState<string | null>(null);
+  const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
   const [uploadingDesign, setUploadingDesign] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [uploadMethod, setUploadMethod] = useState<"upload" | "whatsapp">("upload");
@@ -164,14 +165,15 @@ export function ProductConfigurator({ product }: { product: Product }) {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       setDesignFile(file);
+      setDesignFileUrl(null);
       setUploadingDesign(true);
       setUploadError(null);
 
       try {
         const localPreview = URL.createObjectURL(file);
-        setDesignFileUrl(localPreview);
+        setLocalPreviewUrl(localPreview);
       } catch {
-        // ignore if unsupported
+        setLocalPreviewUrl(null);
       }
 
       try {
@@ -190,7 +192,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
         }
       } catch (err) {
         console.error("Design upload error:", err);
-        setUploadError("Upload network issue. Your file is selected and will be submitted with your order.");
+        setUploadError("Upload network issue. Please retry upload or submit via WhatsApp.");
       } finally {
         setUploadingDesign(false);
       }
@@ -756,9 +758,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    {designFileUrl && (
+                    {(designFileUrl || localPreviewUrl) && (
                       <a
-                        href={designFileUrl}
+                        href={designFileUrl || localPreviewUrl || "#"}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 rounded-lg bg-emerald-100 px-2 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-200"
@@ -772,6 +774,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                       onClick={() => {
                         setDesignFile(null);
                         setDesignFileUrl(null);
+                        setLocalPreviewUrl(null);
                         setUploadError(null);
                       }}
                       className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-ink-400 hover:bg-emerald-100 hover:text-ink-700 cursor-pointer"
@@ -836,11 +839,15 @@ export function ProductConfigurator({ product }: { product: Product }) {
           <button
             type="button"
             onClick={handleAddToCart}
-            disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 px-5 font-extrabold text-sm sm:text-base text-ink-950 bg-brand-500 hover:bg-brand-400 transition-all active:scale-[0.99] shadow-sm cursor-pointer"
+            disabled={loading || uploadingDesign}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 px-5 font-extrabold text-sm sm:text-base text-ink-950 bg-brand-500 hover:bg-brand-400 disabled:opacity-60 transition-all active:scale-[0.99] shadow-sm cursor-pointer"
           >
             <ShoppingCart className="h-5 w-5" />
-            <span>Add to Cart — {formatINR(priceDetails.grandTotal)}</span>
+            <span>
+              {uploadingDesign
+                ? "Uploading Artwork…"
+                : `Add to Cart — ${formatINR(priceDetails.grandTotal)}`}
+            </span>
           </button>
 
           <a

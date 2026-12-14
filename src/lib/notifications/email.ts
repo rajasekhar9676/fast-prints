@@ -1,5 +1,4 @@
-import fs from "node:fs/promises";
-import path from "node:path";
+import { readUploadedFile } from "@/lib/uploads";
 import { Resend } from "resend";
 import type { Order, SiteSettings } from "@/types/admin";
 import { formatINR } from "@/lib/currency";
@@ -77,35 +76,13 @@ function cleanOrderNotes(rawNotes?: string): string | undefined {
   return result || undefined;
 }
 
-function getCandidatePublicRoots(): string[] {
-  const cwd = process.cwd();
-  const roots = [path.join(cwd, "public")];
-  if (!cwd.endsWith("fast-prints")) {
-    roots.push(path.join(cwd, "fast-prints", "public"));
-  }
-  return Array.from(new Set(roots));
-}
-
 async function readLocalUploadBuffer(fileUrl: string): Promise<Buffer | null> {
   const cleanRel = fileUrl.split("?")[0].replace(/^\/+/, "");
   if (!cleanRel.startsWith("uploads/")) return null;
 
-  for (const publicRoot of getCandidatePublicRoots()) {
-    const uploadsRoot = path.resolve(publicRoot, "uploads");
-    const resolved = path.resolve(publicRoot, cleanRel);
-    if (!resolved.startsWith(uploadsRoot + path.sep)) {
-      continue;
-    }
-    try {
-      const stat = await fs.stat(resolved);
-      if (stat.isFile()) {
-        return await fs.readFile(resolved);
-      }
-    } catch {
-      // Try next candidate directory
-    }
-  }
-  return null;
+  const subSegments = cleanRel.replace(/^uploads\//, "").split("/").filter(Boolean);
+  const found = await readUploadedFile(subSegments);
+  return found ? found.buffer : null;
 }
 
 async function prepareOrderAttachments(order: Order): Promise<{
