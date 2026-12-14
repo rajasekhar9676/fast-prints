@@ -2,7 +2,7 @@ import { getCustomerIdFromSession } from "@/lib/auth/customer";
 import { addOrder, getUserById, updateUser } from "@/lib/cms/queries";
 import { buildPendingOrder, isValidGstNumber } from "@/lib/orders/helpers";
 import { sendOrderNotifications } from "@/lib/notifications/order-notifications";
-import { createRazorpayOrder, getRazorpayConfig } from "@/lib/razorpay";
+import { createRazorpayOrder, getRazorpayKeyId, isRazorpayConfigured } from "@/lib/razorpay";
 import type { CreateOrderPayload } from "@/types/admin";
 import { NextResponse } from "next/server";
 
@@ -50,9 +50,7 @@ export async function POST(request: Request) {
 
   const order = buildPendingOrder(body, userId);
 
-  const rzpConfig = await getRazorpayConfig();
-
-  if (!rzpConfig.enabled) {
+  if (!isRazorpayConfigured()) {
     order.paymentStatus = "paid";
     order.status = "confirmed";
     order.paidAt = new Date().toISOString();
@@ -74,6 +72,7 @@ export async function POST(request: Request) {
   }
 
   try {
+    const keyId = getRazorpayKeyId();
     const razorpayOrder = await createRazorpayOrder(order.subtotal, order.orderNumber);
     order.razorpayOrderId = razorpayOrder.id;
     await addOrder(order);
@@ -85,7 +84,7 @@ export async function POST(request: Request) {
       amount: razorpayOrder.amount,
       currency: razorpayOrder.currency,
       razorpayOrderId: razorpayOrder.id,
-      keyId: rzpConfig.keyId,
+      keyId,
       customer: order.customer,
     });
   } catch (error) {

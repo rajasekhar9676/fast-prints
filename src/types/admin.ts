@@ -62,26 +62,6 @@ export type SiteSettings = {
   parkingNote: string;
 };
 
-export type PaymentSettings = {
-  razorpayEnabled: boolean;
-  keyId: string;
-  keySecret: string;
-  webhookSecret: string;
-  updatedAt?: string;
-};
-
-export type AdminPaymentSettingsView = {
-  razorpayEnabled: boolean;
-  keyId: string;
-  hasKeySecret: boolean;
-  keySecretHint: string;
-  hasWebhookSecret: boolean;
-  webhookSecretHint: string;
-  envConfigured: boolean;
-  webhookUrl: string;
-  updatedAt?: string;
-};
-
 export type CmsSnapshot = {
   products: Product[];
   categories: ProductCategory[];

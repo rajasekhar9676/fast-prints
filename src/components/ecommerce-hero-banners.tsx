@@ -255,9 +255,8 @@ export function EcommerceHeroBanners() {
               type="button"
               aria-label={`Switch to banner ${idx + 1}`}
               onClick={() => setActive(idx)}
-              className={`h-2 sm:h-2.5 transition-all duration-300 rounded-full shadow-sm ${
-                idx === active ? "w-6 sm:w-8 bg-white" : "w-2 sm:w-2.5 bg-white/60 hover:bg-white/90"
-              }`}
+              className={`h-2 sm:h-2.5 transition-all duration-300 rounded-full shadow-sm ${idx === active ? "w-6 sm:w-8 bg-white" : "w-2 sm:w-2.5 bg-white/60 hover:bg-white/90"
+                }`}
             />
           ))}
         </div>

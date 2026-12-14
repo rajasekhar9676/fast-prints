@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   const signature = request.headers.get("x-razorpay-signature");
   const rawBody = await request.text();
 
-  if (!signature || !(await verifyWebhookSignature(rawBody, signature))) {
+  if (!signature || !verifyWebhookSignature(rawBody, signature)) {
     return NextResponse.json({ error: "Invalid webhook signature" }, { status: 400 });
   }
 

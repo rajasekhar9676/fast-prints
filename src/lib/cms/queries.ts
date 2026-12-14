@@ -1,4 +1,4 @@
-import type { Order, PaymentSettings, SiteSettings } from "@/types/admin";
+import type { Order, SiteSettings } from "@/types/admin";
 import type { CorporateContent, HomepageContent, TestimonialsContent } from "@/types/cms-content";
 import type { Product, ProductCategory, Service } from "@/types/product";
 import type { CustomerUser } from "@/types/user";
@@ -450,64 +450,6 @@ export async function saveCorporateContent(content: CorporateContent): Promise<v
       where: { id: "corporate" },
       create: { id: "corporate", content },
       update: { content },
-    });
-  } catch (err) {
-    markDbFailed(err);
-  }
-}
-
-const defaultPaymentSettings: PaymentSettings = {
-  razorpayEnabled: false,
-  keyId: "",
-  keySecret: "",
-  webhookSecret: "",
-};
-
-function normalizePaymentSettings(raw: unknown): PaymentSettings {
-  if (!raw || typeof raw !== "object") {
-    return { ...defaultPaymentSettings };
-  }
-  const obj = raw as Record<string, unknown>;
-  return {
-    razorpayEnabled: Boolean(obj.razorpayEnabled),
-    keyId: typeof obj.keyId === "string" ? obj.keyId.trim() : "",
-    keySecret: typeof obj.keySecret === "string" ? obj.keySecret.trim() : "",
-    webhookSecret: typeof obj.webhookSecret === "string" ? obj.webhookSecret.trim() : "",
-    updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt : undefined,
-  };
-}
-
-/** Reads stored Razorpay gateway settings from DB CmsDocument or local JSON fallback. */
-export async function getPaymentSettings(): Promise<PaymentSettings> {
-  if (hasDb()) {
-    try {
-      await ensureDbSeeded();
-      const doc = await prisma.cmsDocument.findUnique({ where: { id: "payment-settings" } });
-      if (doc) return normalizePaymentSettings(doc.content);
-    } catch (err) {
-      markDbFailed(err);
-    }
-  }
-  const json = await readCmsJson<PaymentSettings>(cmsFiles.paymentSettings);
-  return normalizePaymentSettings(json);
-}
-
-/** Persists Razorpay gateway settings to local JSON fallback and MySQL CmsDocument. */
-export async function savePaymentSettings(settings: PaymentSettings): Promise<void> {
-  const normalized: PaymentSettings = {
-    razorpayEnabled: Boolean(settings.razorpayEnabled),
-    keyId: settings.keyId.trim(),
-    keySecret: settings.keySecret.trim(),
-    webhookSecret: settings.webhookSecret.trim(),
-    updatedAt: settings.updatedAt ?? new Date().toISOString(),
-  };
-  await writeCmsJson(cmsFiles.paymentSettings, normalized);
-  if (!hasDb()) return;
-  try {
-    await prisma.cmsDocument.upsert({
-      where: { id: "payment-settings" },
-      create: { id: "payment-settings", content: normalized },
-      update: { content: normalized },
     });
   } catch (err) {
     markDbFailed(err);
