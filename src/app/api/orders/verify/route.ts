@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Payment verification data is incomplete" }, { status: 400 });
   }
 
-  const valid = verifyPaymentSignature(
+  const valid = await verifyPaymentSignature(
     body.razorpayOrderId,
     body.razorpayPaymentId,
     body.razorpaySignature,

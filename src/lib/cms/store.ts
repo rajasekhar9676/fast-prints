@@ -40,4 +40,5 @@ export const cmsFiles = {
   testimonials: "testimonials.json",
   corporate: "corporate.json",
   users: "users.json",
+  paymentSettings: "payment-settings.json",
 } as const;

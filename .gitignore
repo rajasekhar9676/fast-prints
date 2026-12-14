@@ -34,10 +34,11 @@ yarn-error.log*
 .env*
 !.env.example
 
-# CMS data (orders contain customer info)
+# CMS data (orders & payment settings contain sensitive info)
 /data/cms/orders.json
 /data/cms/users.json
 /data/cms/corporate-inquiries.json
+/data/cms/payment-settings.json
 
 # vercel
 .vercel
