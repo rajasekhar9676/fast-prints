@@ -346,7 +346,7 @@ export default function RateCardPage() {
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wide text-ink-900">Same-Day & 3-Day Turnaround</h4>
             <p className="text-xs text-ink-600 mt-0.5">
-              Digital prints & visiting cards ready in 24 hrs. Offset multicolor jobs take 3 working days.
+              Digital prints &amp; visiting cards dispatched same day (10 AM – 7 PM Mon–Sat). Offset multicolor jobs take 3 working days.
             </p>
           </div>
         </div>

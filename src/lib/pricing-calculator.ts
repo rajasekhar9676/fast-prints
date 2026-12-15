@@ -2,39 +2,7 @@ import { rateCardData, RateItem } from "@/data/rate-card";
 
 export const STANDARD_BANGALORE_DELIVERY = 125;
 
-export const VISITING_CARDS_BANGALORE_DELIVERY: Record<number, number> = {
-  100: 50,
-  200: 90,
-  300: 135,
-  400: 170,
-  500: 200,
-  1000: 250,
-  1500: 300,
-  2000: 350,
-};
-
-export function getVisitingCardsDeliveryCharge(units: number): number {
-  if (VISITING_CARDS_BANGALORE_DELIVERY[units] !== undefined) {
-    return VISITING_CARDS_BANGALORE_DELIVERY[units];
-  }
-  if (units >= 2000) return 350;
-  if (units >= 1500) return 300;
-  if (units >= 1000) return 250;
-  if (units >= 500) return 200;
-  if (units >= 400) return 170;
-  if (units >= 300) return 135;
-  if (units >= 200) return 90;
-  return 50;
-}
-
-export function getStandardDeliveryCharge(productSlug: string, selectedUnits: number): number {
-  const isVisitingCard =
-    productSlug === "visiting-cards" ||
-    productSlug === "rounded-visiting-cards" ||
-    productSlug === "premium-visiting-cards";
-  if (isVisitingCard) {
-    return getVisitingCardsDeliveryCharge(selectedUnits);
-  }
+export function getStandardDeliveryCharge(_productSlug?: string, _selectedUnits?: number): number {
   return STANDARD_BANGALORE_DELIVERY;
 }
 
@@ -172,7 +140,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     const totalWithGst = Math.round((subtotal + gstAmount) * 100) / 100;
     const deliveryCharge =
-      input.deliveryMode === "pickup" ? 0 : getVisitingCardsDeliveryCharge(selectedUnits) * Math.max(1, quantity);
+      input.deliveryMode === "pickup" ? 0 : STANDARD_BANGALORE_DELIVERY * Math.max(1, quantity);
     return {
       unitPrice: rate,
       compareAtUnitPrice,
@@ -286,54 +254,78 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // ID Cards (Printo teslin-id-cards: ₹156.94 incl. GST -> ₹133 ex-GST @ 1 pc, scaling down cleanly)
+  // ID Cards (Printo teslin-id-cards: Matte & Glossy finish; CR80 85 x 55 mm; 1 pc ₹156.94 incl. GST -> bulk ₹47.20 incl. GST)
   if (productSlug === "id-cards-pvc") {
-    const isDouble = isDoubleSided || selectedFinish.toLowerCase().includes("double");
+    const f = selectedFinish.toLowerCase();
+    const isDouble = isDoubleSided || f.includes("double") || f.includes("d/s");
     let rate = isDouble ? 148 : 133;
-    if (selectedUnits >= 100) rate = isDouble ? 75 : 65;
-    else if (selectedUnits >= 50) rate = isDouble ? 88 : 75;
-    else if (selectedUnits >= 25) rate = isDouble ? 105 : 90;
-    else if (selectedUnits >= 10) rate = isDouble ? 120 : 105;
+    if (selectedUnits >= 100) rate = isDouble ? 48 : 40;
+    else if (selectedUnits >= 50) rate = isDouble ? 65 : 55;
+    else if (selectedUnits >= 25) rate = isDouble ? 85 : 70;
+    else if (selectedUnits >= 10) rate = isDouble ? 105 : 90;
+    else if (selectedUnits >= 5) rate = isDouble ? 125 : 108;
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // ID Card Holders — separated pricing (minimum 10)
+  // ID Card Holders (Printo variants, MOQ 5): Flexi ₹54, Clear Acrylic ₹81.42, Opaque Frame ₹96, Metallic ₹151, Leatherette ₹164 incl. GST
   if (productSlug === "id-card-holders") {
-    const rate = selectedFinish.toLowerCase().includes("rigid") ? 15 : 10;
-    const subtotal = rate * selectedUnits * quantity;
+    const f = selectedFinish.toLowerCase();
+    let rate = 45.76; // Basic Clear Flexi (₹54 incl. GST)
+    if (f.includes("leatherette")) {
+      rate = selectedUnits >= 100 ? 105 : selectedUnits >= 25 ? 120 : 138.98;
+    } else if (f.includes("metallic")) {
+      rate = selectedUnits >= 100 ? 95 : selectedUnits >= 25 ? 110 : 127.97;
+    } else if (f.includes("opaque")) {
+      rate = selectedUnits >= 100 ? 58 : selectedUnits >= 25 ? 68 : 81.36;
+    } else if (f.includes("acrylic") || f.includes("rigid")) {
+      rate = selectedUnits >= 100 ? 48 : selectedUnits >= 25 ? 58 : 69.0;
+    } else {
+      rate = selectedUnits >= 100 ? 32 : selectedUnits >= 25 ? 38 : 45.76;
+    }
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Lanyard Tags (20mm / 16mm / 10mm) — 50 pcs minimum
+  // Lanyards (Printo satin 20mm full-color & 12mm cotton lanyards, MOQ 10)
   if (
     productSlug === "lanyards" ||
     productSlug === "id-cards-lanyards" ||
     productSlug === "lanyard-tags"
   ) {
-    let rate = 45;
-    const width = selectedSize || selectedFinish;
-    if (width.includes("20mm")) {
-      if (selectedUnits >= 1000) rate = 26;
-      else if (selectedUnits >= 500) rate = 30;
-      else if (selectedUnits >= 100) rate = 45;
-      else rate = 60;
-    } else if (width.includes("16mm")) {
-      if (selectedUnits >= 1000) rate = 21;
-      else if (selectedUnits >= 500) rate = 24;
-      else if (selectedUnits >= 100) rate = 35;
-      else rate = 50;
-    } else if (width.includes("10mm")) {
+    const sizeText = (selectedSize || selectedFinish).toLowerCase();
+    let rate = 85;
+    if (sizeText.includes("12mm") || sizeText.includes("cotton")) {
       if (selectedUnits >= 1000) rate = 18;
       else if (selectedUnits >= 500) rate = 20;
-      else if (selectedUnits >= 100) rate = 30;
-      else rate = 40;
+      else if (selectedUnits >= 250) rate = 22;
+      else if (selectedUnits >= 100) rate = 25;
+      else if (selectedUnits >= 50) rate = 28; // ₹33.04 incl. GST matching Printo Cotton Lanyard
+      else if (selectedUnits >= 25) rate = 34;
+      else rate = 42;
+    } else if (sizeText.includes("16mm")) {
+      if (selectedUnits >= 1000) rate = 21;
+      else if (selectedUnits >= 500) rate = 24;
+      else if (selectedUnits >= 250) rate = 28;
+      else if (selectedUnits >= 100) rate = 35;
+      else if (selectedUnits >= 50) rate = 45;
+      else if (selectedUnits >= 25) rate = 58;
+      else rate = 72;
+    } else {
+      // 20mm Satin Multicolor Full-Length Print (Printo 10 pcs ~₹100.30 incl. GST)
+      if (selectedUnits >= 1000) rate = 26;
+      else if (selectedUnits >= 500) rate = 30;
+      else if (selectedUnits >= 250) rate = 36;
+      else if (selectedUnits >= 100) rate = 45;
+      else if (selectedUnits >= 50) rate = 55;
+      else if (selectedUnits >= 25) rate = 68;
+      else rate = 85;
     }
-    const subtotal = rate * selectedUnits * quantity;
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
   // Button Badges (Printo round-button-badges: MOQ 5 @ ₹73.16 incl. GST -> ₹62 ex-GST, bulk drops cleanly)
@@ -474,13 +466,13 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Easel Stands, Canopy Tents, Engraving, 2D & 3D LED Signage
+  // Easel Stands (starts at ₹1,000 incl. GST per piece)
   if (productSlug === "easel-stands") {
     const f = selectedFinish.toLowerCase();
-    const rate = f.includes("combo") ? 1250 : f.includes("metal") ? 850 : 650;
-    const subtotal = rate * selectedUnits * quantity;
+    const rate = f.includes("combo") ? 1398.31 : f.includes("metal") ? 1016.95 : 847.46;
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
   if (productSlug === "canopy-tents") {
@@ -607,18 +599,21 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Envelopes (Printo 10-envelope-long: 25 pcs @ ₹28.32 incl. GST -> ₹24 ex-GST = ₹708 total; drops cleanly for 100–1000)
+  // Envelopes (90 GSM Smooth Paper: MOQ 20 @ ₹28.32 incl. GST -> ₹24 ex-GST; A6, #10, 5x7, A5, A4 sizes)
   if (productSlug === "envelopes" || productSlug === "presentation-envelopes") {
     let rate = 24;
     const f = selectedFinish.toLowerCase();
-    const premiumAdd = f.includes("textured") || f.includes("window") || f.includes("120gsm") ? 2 : 0;
+    const premiumAdd = f.includes("textured") || f.includes("window") || f.includes("120 gsm") || f.includes("120gsm") ? 2 : 0;
     if (productSlug === "presentation-envelopes") {
       rate = selectedUnits >= 500 ? 10 : selectedUnits >= 200 ? 12 : selectedUnits >= 100 ? 14 : 16;
-    } else if (selectedSize.includes("A4") || selectedSize.includes('10" x 12"')) {
+    } else if (selectedSize.includes("A4") || selectedSize.includes('10" x 12"') || selectedSize.includes("9 x 12")) {
       rate = selectedUnits >= 1000 ? 11 : selectedUnits >= 500 ? 14 : selectedUnits >= 250 ? 16 : selectedUnits >= 100 ? 22 : selectedUnits >= 50 ? 28 : 34;
+    } else if (selectedSize.includes("A5") || selectedSize.includes("5.8 x 8.3")) {
+      rate = selectedUnits >= 1000 ? 9.5 : selectedUnits >= 500 ? 11.5 : selectedUnits >= 250 ? 13.5 : selectedUnits >= 100 ? 18 : selectedUnits >= 50 ? 22 : 26;
     } else if (selectedSize.includes('5" x 7"')) {
-      rate = selectedUnits >= 1000 ? 8.5 : selectedUnits >= 500 ? 10 : selectedUnits >= 250 ? 11.5 : selectedUnits >= 100 ? 16 : 22;
+      rate = selectedUnits >= 1000 ? 8.5 : selectedUnits >= 500 ? 10 : selectedUnits >= 250 ? 11.5 : selectedUnits >= 100 ? 16 : selectedUnits >= 50 ? 20 : 24;
     } else {
+      // #10 / 9"x4" & A6: MOQ 20 at ₹24 ex-GST = ₹28.32 incl. GST
       rate = selectedUnits >= 1000 ? 7.5 : selectedUnits >= 500 ? 9 : selectedUnits >= 250 ? 11 : selectedUnits >= 100 ? 14 : selectedUnits >= 50 ? 19 : 24;
     }
     rate += premiumAdd;

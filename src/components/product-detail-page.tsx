@@ -112,9 +112,25 @@ export async function generateProductMetadata(slug: string): Promise<Metadata> {
   };
 }
 
+function getCategoryDisplay(product: Product): { title: string; path: string } {
+  const s = product.slug.toLowerCase();
+  if (s === "visiting-cards" || s === "rounded-visiting-cards" || s === "premium-visiting-cards") {
+    return { title: "Visiting Cards", path: "/category/visiting-cards" };
+  }
+  if (s.includes("calendar") || s.includes("diar")) {
+    return { title: "Calendars & Diaries", path: "/calendars-diaries" };
+  }
+  if (product.category === "business-essentials") {
+    return { title: "Office Stationery", path: "/office-stationery" };
+  }
+  return {
+    title: categoryTitles[product.category] || "Printing Services",
+    path: categoryPathMap[product.category] || `/category/${product.category}`,
+  };
+}
+
 export function ProductDetailView({ product }: { product: Product }) {
-  const categoryTitle = categoryTitles[product.category] || "Printing Services";
-  const categoryPath = categoryPathMap[product.category] || `/category/${product.category}`;
+  const { title: categoryTitle, path: categoryPath } = getCategoryDisplay(product);
   const turnaroundLower = (product.turnaround || "").toLowerCase();
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
   const idealFor =
@@ -246,15 +262,14 @@ export function ProductDetailView({ product }: { product: Product }) {
                 <Zap className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
                 <p className="text-ink-800 leading-relaxed">
                   <strong className="text-ink-950">Same-Day Delivery in Bengaluru:</strong> Order before{" "}
-                  <strong className="text-ink-950">2:00 PM</strong> for 4–6 hr express dispatch or BTM 2nd Stage pickup.
+                  <strong className="text-ink-950">2:00 PM</strong> (Store Open 10 AM – 7 PM Mon–Sat) for 4–6 hr dispatch or BTM pickup.
                 </p>
               </div>
             ) : (
               <div className="rounded-2xl border border-ink-200 bg-white px-4 py-3 text-xs flex items-start gap-2.5">
                 <Clock className="h-4 w-4 shrink-0 text-ink-700 mt-0.5" />
                 <p className="text-ink-800 leading-relaxed">
-                  <strong className="text-ink-950">Production Time:</strong> {product.turnaround || "2–3 working days"} with
-                  color-checked finishing prior to dispatch.
+                  <strong className="text-ink-950">Production Time:</strong> {product.turnaround || "2–3 working days"} · Store hours 10:00 AM – 7:00 PM (Mon–Sat).
                 </p>
               </div>
             )}

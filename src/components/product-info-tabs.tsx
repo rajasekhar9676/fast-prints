@@ -70,7 +70,7 @@ export function ProductInfoTabs({
   const faqs = [
     {
       q: `What is the minimum order quantity (MOQ) and turnaround for ${product.name}?`,
-      a: `You can start ordering ${product.name} from ${product.options.quantities?.[0] ?? 1} unit(s). Standard production turnaround is ${product.turnaround || "24–48 hrs"} with walk-in collection at BTM 2nd Stage or delivery across Bengaluru.`,
+      a: `You can start ordering ${product.name} from ${product.options.quantities?.[0] ?? 1} unit(s). Store hours are 10:00 AM – 7:00 PM (Monday to Saturday) with walk-in pickup at BTM 2nd Stage or delivery across Bengaluru.`,
     },
     {
       q: "What file formats can I upload for printing?",
@@ -162,11 +162,7 @@ export function ProductInfoTabs({
                 </span>
                 <p className="text-sm font-semibold text-ink-900 leading-relaxed">{idealFor}</p>
               </div>
-              <div className="border-t border-ink-200/70 pt-3 grid grid-cols-2 gap-3 text-xs">
-                <div>
-                  <span className="text-ink-500 block">Department</span>
-                  <span className="font-bold text-ink-950">{categoryTitle}</span>
-                </div>
+              <div className="border-t border-ink-200/70 pt-3 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                 <div>
                   <span className="text-ink-500 block">Min Order Qty</span>
                   <span className="font-bold text-ink-950">
@@ -293,7 +289,7 @@ export function ProductInfoTabs({
               return (
                 <div
                   key={faq.q}
-                  className="rounded-2xl border border-ink-200/80 bg-[#faf9f6] overflow-hidden"
+                  className="rounded-2xl border border-ink-200/80 bg-white overflow-hidden"
                 >
                   <button
                     type="button"

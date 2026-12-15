@@ -5,10 +5,10 @@ export const products: Product[] = [
     "id": "dp-01",
     "slug": "visiting-cards",
     "name": "Standard Visiting Cards",
-    "shortDescription": "350GSM heavy board · 3.5 × 2 in standard cut · from ₹2.36/card (incl. GST) · same-day ready.",
+    "shortDescription": "350GSM heavy coated board · 3.5 × 2 in standard cut · Plain, Matte or Glossy lamination.",
     "description": "Share your contact details and showcase your brand with professionally printed 350GSM standard visiting cards. Choose single-sided (S/S) or double-sided (D/S) with plain uncoated finish or Matte / Glossy lamination in classic 3.5 × 2 in (89 × 51 mm) format.",
     "basePrice": 236,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/business-cards.png",
     "gallery": [
       "/images/products/business-cards.png",
@@ -22,9 +22,9 @@ export const products: Product[] = [
     "reviewCount": 1895,
     "highlights": [
       "Size: 3.5 × 2 in (89 × 51 mm) Standard Cut",
-      "Paper: 350GSM Heavy Coated Board · Plain, Matte or Glossy Lamination",
-      "Buy 100 for ₹236 (₹2.36/card incl. GST) · Bulk rates down to ₹1.80 + GST",
-      "Font Tip: Use bold 8 pt+ fonts · MOQ 100 cards · Same-Day before 2 PM"
+      "Paper: 350GSM Heavy Coated Board",
+      "Finish Options: Plain (100+ cards) or Matte / Glossy Lamination (500+ cards)",
+      "Print Options: Single or Double-Sided Full Color"
     ],
     "options": {
       "sizes": [
@@ -51,10 +51,10 @@ export const products: Product[] = [
     "id": "dp-01b",
     "slug": "rounded-visiting-cards",
     "name": "Rounded Visiting Cards",
-    "shortDescription": "350GSM Art Board · smooth 0.6 cm rounded corners · ₹4.37/card (incl. GST) · ₹2.5 S/S at 1,000.",
-    "description": "Designed for conferences, exhibitions, and executive networking — sleek 350GSM cards with smooth 0.6 cm die-cut rounded corners that resist pocket wear. Print single or double-sided with optional Matte, Glossy, or Velvet lamination.",
+    "shortDescription": "350 GSM Ninbo Star Art Paper · smooth 0.6 cm die-cut rounded corners · single or double-sided.",
+    "description": "Designed for conferences, exhibitions, and networking — these cards are sleek, sturdy, and unforgettable. Printed on 350 GSM Ninbo Star Art Paper with smooth 0.6 cm rounded corners in standard 3.5 × 2 inches, available in single or double-sided with optional Matte, Glossy, or Velvet lamination.",
     "basePrice": 437,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/rounded-visiting-cards-studio.jpg",
     "gallery": [
       "/images/products/rounded-visiting-cards-studio.jpg",
@@ -66,10 +66,10 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 640,
     "highlights": [
-      "Material: 350GSM Heavy Art Board with 0.6 cm Rounded Corners",
-      "Buy 100 for ₹437 (₹4.37/card incl. GST) · 1,000 from ₹2.50 S/S & ₹3.50 D/S",
-      "Options: Plain 350GSM, Matte, Glossy & Velvet Lamination",
-      "Font Tip: Bold 8 pt+ typography · MOQ 100 cards"
+      "Material: 350 GSM Ninbo Star Art Paper",
+      "Finish: Smooth 0.6 cm rounded corners for a premium feel",
+      "Size: 3.5 × 2 inches (Standard) · Single or Double-Sided",
+      "Ideal for: Professionals, Sales Teams & Business Owners"
     ],
     "options": {
       "sizes": [
@@ -96,10 +96,10 @@ export const products: Product[] = [
     "id": "dp-01c",
     "slug": "premium-visiting-cards",
     "name": "Premium Visiting Cards",
-    "shortDescription": "Needle, Linen White/Cream, Linenweave/Canvas textures & Gold/Silver Metallic · from ₹5.43/card.",
+    "shortDescription": "Needle, Linen White/Cream, Linenweave/Canvas textures & Gold/Silver Metallic cardstocks.",
     "description": "Impress with tactile textured and shimmering metallic cards that elevate every first impression. Choose from imported Needle, Linen White, Linen Cream, and Linenweave/Canvas stocks, or signature Gold and Silver Metallic cards in single or double-sided high-definition digital print.",
     "basePrice": 543,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/premium-visiting-cards-studio.jpg",
     "gallery": [
       "/images/products/premium-visiting-cards-studio.jpg",
@@ -112,10 +112,10 @@ export const products: Product[] = [
     "rating": 4.9,
     "reviewCount": 510,
     "highlights": [
-      "Textures: Needle, Linen White, Linen Cream & Linenweave/Canvas (from ₹5.43/card incl. GST)",
-      "Gold & Silver Metallic Stocks: Shimmering 300–350GSM finish (from ₹7.43/card incl. GST)",
-      "Bulk 1,000 Rates: Texture ₹2.5 S/S · ₹3.5 D/S | Metallic ₹3.5 S/S · ₹4.5 D/S",
-      "Sizes: Standard (3.5 × 2 in) & Rounded Corner · MOQ 100 cards"
+      "Texture Boards: Needle, Linen White, Linen Cream & Linenweave/Canvas",
+      "Metallic Stocks: Shimmering 300–350GSM Gold & Silver Cards",
+      "Print Options: Single or Double-Sided High-Definition Digital Print",
+      "Sizes: Standard (3.5 × 2 in) & Rounded Corner Die-Cut"
     ],
     "options": {
       "sizes": [
@@ -149,7 +149,7 @@ export const products: Product[] = [
     "shortDescription": "A4 size · 100gsm executive bond paper · digital or offset multicolor print.",
     "description": "Corporate letterheads on 100GSM Bond Paper in standard A4 size. Digital print from 10 pcs for startups and multicolor offset print for bulk 1000+ quantities.",
     "basePrice": 236,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/letterhead-stationery-desk-pro.jpg",
     "gallery": [
       "/images/products/letterhead-stationery-desk-pro.jpg",
@@ -188,39 +188,40 @@ export const products: Product[] = [
   {
     "id": "dp-03",
     "slug": "envelopes",
-    "name": "Envelopes (9\"×4\", 5\"×7\", A4 / 10\"×12\")",
-    "shortDescription": "Commercial & document envelopes in 9\"×4\", 9.5\"×4.5\", 5\"×7\", and A4 / 10\"×12\" sizes.",
-    "description": "Custom branded business mailing, invite, and document envelopes with peel-and-seal flap. Printed on 100GSM Sunshine or Bond paper across standard 9\"×4\", 5\"×7\", and A4 / 10\"×12\" formats.",
-    "basePrice": 708,
-    "turnaround": "24–48 hrs",
+    "name": "Custom Printed Envelopes",
+    "shortDescription": "90 GSM smooth paper envelopes in #10 Long, A6, A5, 5×7, and A4 sizes.",
+    "description": "Custom branded business mailing, invite, and document envelopes with peel-and-seal flap. Printed on 90 GSM smooth white or sunshine paper across #10 Long, A6, 5×7, A5, and A4 formats.",
+    "basePrice": 566,
+    "turnaround": "Same-day",
     "image": "/images/products/envelopes-window-commercial-pro.jpg",
     "gallery": [
       "/images/products/envelopes-window-commercial-pro.jpg",
       "/images/products/presentation-envelopes-corporate-pro.jpg"
     ],
-    "category": "packaging",
+    "category": "stationery",
     "highlights": [
-      "Sizes: 9\"×4\", 9.5\"×4.5\", 5\"×7\", and A4 / 10\"×12\"",
+      "Material: 90 GSM Smooth White / Sunshine Paper",
+      "Sizes: #10 Long, A6, A5, 5×7 & A4 Document",
       "Self-Adhesive Peel & Seal Strip",
-      "100GSM Sunshine & Executive Bond Paper",
-      "With or Without Address Window Cut · Peel & Seal"
+      "With or Without Address Window Cut"
     ],
     "options": {
       "sizes": [
-        "9\" x 4\" (#10 Commercial)",
-        "9.5\" x 4.5\" (Standard Office)",
+        "#10 Long (9.25 x 4.25 in / 9\" x 4\")",
+        "A6 (4.1 x 5.8 in)",
+        "A5 (5.8 x 8.3 in)",
         "5\" x 7\" (Compact / Invite)",
-        "A4 / 10\" x 12\" (Document Envelope)"
+        "A4 (9 x 12 in / Document)"
       ],
       "finishes": [
-        "100GSM Sunshine Paper",
-        "100GSM Executive Bond Paper",
-        "120GSM Smooth White Paper",
-        "100GSM Textured White Paper",
-        "With Address Window (100GSM)"
+        "90 GSM Smooth White Paper",
+        "90 GSM Smooth Sunshine Paper",
+        "90 GSM Smooth White + Address Window",
+        "100 GSM Executive Bond Paper",
+        "120 GSM Smooth White Paper"
       ],
       "quantities": [
-        25,
+        20,
         50,
         100,
         250,
@@ -236,7 +237,7 @@ export const products: Product[] = [
     "shortDescription": "Wedding, corporate gala & event invites · premium metallic & texture cardstocks.",
     "description": "Bespoke invitation cards printed on imported Italian textured cardstocks, metallic pearl boards, and velvet cardstocks. Single flat cards or bi-fold cards with matching envelopes.",
     "basePrice": 366,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/invitation-cards-watercolor-pro.jpg",
     "gallery": [
       "/images/products/invitation-cards-watercolor-pro.jpg",
@@ -277,7 +278,7 @@ export const products: Product[] = [
     "shortDescription": "A5, A4 & DL art paper flyers · 90/100gsm, 130gsm & 170gsm gloss or matt · S/S or D/S.",
     "description": "High-impact marketing flyers and pamphlets for store launches, real estate promotions, restaurant menus, and events. Printed in vivid full color on 100GSM, 130GSM, or 170GSM art paper in single-sided (S/S) or double-sided (D/S) from 25 to 5,000+ units.",
     "basePrice": 226,
-    "turnaround": "Same-day / 24 hrs (Digital) · 3 Days (Offset)",
+    "turnaround": "Same-day (Digital) · 3 Days (Offset)",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
       "/images/products/brochures-trifold-explore.jpg",
@@ -408,7 +409,7 @@ export const products: Product[] = [
     "shortDescription": "A4 archival parchment & 300gsm textured cardstock · gold foil seal accents.",
     "description": "Formal certificates of appreciation, course completion, merit awards, and sports championships. Printed on heavyweight 300GSM archival textured board with optional embossed gold foil seals.",
     "basePrice": 120,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/certificate.png",
     "gallery": [
       "/images/products/certificate.png"
@@ -446,7 +447,7 @@ export const products: Product[] = [
     "shortDescription": "350gsm rigid board triangular tabletop tent cards for restaurants, cafes & retail.",
     "description": "Double-sided self-standing tabletop tent cards. Pre-creased and scored on stiff 350GSM board with protective matt or gloss lamination for QR menus, table numbers, and promotions.",
     "basePrice": 366,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/qr-code-table-stand.jpg",
     "gallery": [
       "/images/products/qr-code-table-stand.jpg",
@@ -524,7 +525,7 @@ export const products: Product[] = [
     "shortDescription": "Round & custom die-cut hanging ceiling danglers with pre-punched hole & thread.",
     "description": "High-visibility ceiling danglers for supermarkets, retail showrooms, trade shows, and store sales. 350GSM heavy board with double-sided printing and die-cut shapes.",
     "basePrice": 183,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/danglers.jpg",
     "gallery": [
       "/images/products/danglers.jpg"
@@ -638,7 +639,7 @@ export const products: Product[] = [
     "shortDescription": "7\" x 4\" royal textured envelopes for cash gifts, vouchers & executive invites.",
     "description": "Exquisite presentation envelopes crafted for corporate awards, wedding shagun, VIP passes, and gift vouchers in 7x4 inch size on 100GSM sunshine white or royal textured paper.",
     "basePrice": 14,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/presentation-envelopes-corporate-pro.jpg",
     "gallery": [
       "/images/products/presentation-envelopes-corporate-pro.jpg",
@@ -674,7 +675,7 @@ export const products: Product[] = [
     "shortDescription": "Mirror coat paper stickers & labeling stickers in 1\"×1\" to 6\"×6\" custom cut shapes.",
     "description": "Cost-effective, high-tack normal paper stickers with glossy or matte finish. Precision kiss-cut or die-cut in standard labeling sizes from 1\"×1\" up to 6\"×6\" for boxes, jars, pouches, and retail packaging.",
     "basePrice": 531,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/stickers-good-vibes-diecut.jpg",
     "gallery": [
       "/images/products/stickers-good-vibes-diecut.jpg"
@@ -717,7 +718,7 @@ export const products: Product[] = [
     "shortDescription": "High-contrast 1D & 2D QR code / Barcode labels in 1\"×1\" to 6\"×6\" & retail sizes.",
     "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners across standard retail and 1\"×1\"–6\"×6\" label formats.",
     "basePrice": 253,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/barcode-stickers.jpg",
     "gallery": [
       "/images/products/barcode-stickers.jpg"
@@ -758,7 +759,7 @@ export const products: Product[] = [
     "shortDescription": "Retail package pricing stickers (Normal Sticker) with MRP, Batch No., Mfg Date & Net Qty.",
     "description": "Official retail MRP compliance labels on high-tack Normal Sticker paper for packaged goods, food containers, cosmetics, and garments. Pre-cut from compact MRP tags up to 6\"×6\" product labels.",
     "basePrice": 316,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/mrp-labels.jpg",
     "gallery": [
       "/images/products/mrp-labels.jpg"
@@ -801,7 +802,7 @@ export const products: Product[] = [
     "shortDescription": "Non-Tearable (N.T.) 100% waterproof, oil-proof & tear-proof white PVC stickers.",
     "description": "Industrial grade Non-Tearable (N.T.) White PVC stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Pre-cut across 1\"×1\" to 6\"×6\" labeling sizes.",
     "basePrice": 460,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/non-tearable-pvc-stickers.jpg",
     "gallery": [
       "/images/products/non-tearable-pvc-stickers.jpg"
@@ -846,7 +847,7 @@ export const products: Product[] = [
     "shortDescription": "Non-Tearable (N.T.) reflective metallic gold stickers in 1\"×1\" to 6\"×6\" custom shapes.",
     "description": "Waterproof Non-Tearable (N.T.) gold metallic stickers that give products an instant luxury appearance. Precision cut in 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", and 6\"×6\" sizes.",
     "basePrice": 549,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/fastprintsweb_photos/golsstickersingle.png",
     "gallery": [
       "/fastprintsweb_photos/golsstickersingle.png",
@@ -890,7 +891,7 @@ export const products: Product[] = [
     "shortDescription": "Non-Tearable (N.T.) chrome silver metallic stickers in 1\"×1\" to 6\"×6\" custom sizes.",
     "description": "Stunning Non-Tearable (N.T.) silver metallic stickers with ultra-smooth reflection. Widely used on electronics, appliances, artisan jars, and luxury packaging across 1\"×1\" to 6\"×6\" sizes.",
     "basePrice": 549,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/silver-stickers.jpg",
     "gallery": [
       "/images/products/silver-stickers.jpg"
@@ -932,7 +933,7 @@ export const products: Product[] = [
     "shortDescription": "Non-Tearable (N.T.) crystal clear transparent stickers in 1\"×1\" to 6\"×6\" labeling sizes.",
     "description": "Invisible-edge Non-Tearable (N.T.) transparent clear stickers that look directly printed onto glass jars, cosmetic bottles, and plastic containers across 1\"×1\" to 6\"×6\" labeling sizes.",
     "basePrice": 460,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/transparent-logo.jpg",
     "gallery": [
       "/images/products/transparent-logo.jpg"
@@ -1117,32 +1118,34 @@ export const products: Product[] = [
   {
     "id": "os-01",
     "slug": "id-cards-pvc",
-    "name": "ID Cards (PVC Color Print)",
-    "shortDescription": "CR80 credit card size rigid PVC cards · high definition dye-sublimation print.",
-    "description": "Official company and school identity cards printed on standard CR80 rigid PVC. Crisp photo quality, microtext security, barcodes, and employee details that never peel or smudge.",
+    "name": "Teslin & PVC ID Cards",
+    "shortDescription": "300-micron Teslin synthetic ID cards (85 × 55 mm) · Matte or Glossy lamination.",
+    "description": "Official company, school, and membership identity cards printed on durable 300-micron Teslin synthetic card material in standard CR80 size (85 × 55 mm · 3 mm rounded corners). Choose Matte Lamination or Glossy Lamination in single or double-sided full color.",
     "basePrice": 157,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
     "gallery": [
       "/images/products/id-cards-pvc-lanyard-pro.jpg",
-      "/images/products/card-holders.jpg"
+      "/images/products/id-card-holders-pro.jpg"
     ],
-    "category": "business-essentials",
+    "category": "stationery",
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "Standard CR80 (85.6 x 54 mm) · 3mm Rounded Corners",
-      "300-Micron Teslin Synthetic or 800-Micron Rigid PVC",
+      "Standard CR80 (85 x 55 mm · 3mm Rounded Corners)",
+      "Material: 300-Micron Teslin Synthetic Core",
+      "Finishes: Matte Lamination or Glossy Lamination",
       "Single or Double-Sided Full Color · Lanyard Slot Ready"
     ],
     "options": {
       "sizes": [
-        "CR80 Standard (85.6 x 54 mm)"
+        "CR80 Standard (85 x 55 mm · 3mm Rounded Corners)"
       ],
       "finishes": [
-        "Single-Sided Print (800µ Rigid PVC)",
-        "Double-Sided Print (800µ Rigid PVC)",
-        "Double-Sided Teslin Synthetic + Matt Lamination"
+        "Matte Lamination (Single-Sided)",
+        "Matte Lamination (Double-Sided)",
+        "Glossy Lamination (Single-Sided)",
+        "Glossy Lamination (Double-Sided)"
       ],
       "quantities": [
         1,
@@ -1158,35 +1161,39 @@ export const products: Product[] = [
   {
     "id": "os-02",
     "slug": "lanyard-tags",
-    "name": "Lanyard Tags (20mm Multicolor Prints)",
-    "shortDescription": "20mm multicolor printed satin lanyard (tag) · minimum order 50 pcs · 3 Days Delivery Time.",
-    "description": "Custom printed corporate lanyards (tags) with company logos, brand name, and colors. Premium 20mm multicolor dye-sublimation satin polyester with dog hook attachment and optional safety breakaway buckle. Minimum quantity 50 pcs.",
-    "basePrice": 35,
+    "name": "Custom Printed Lanyards",
+    "shortDescription": "20mm satin full-color & 12mm cotton corporate lanyards with durable metal hooks.",
+    "description": "Custom printed corporate lanyards for offices, schools, conferences, and events. Available in 20mm satin polyester full-length dye-sublimation print, 16mm slim satin, and 12mm soft cotton with metal dog hook, swivel, oval, or safety breakaway clip.",
+    "basePrice": 33,
     "turnaround": "3 Days Delivery Time",
     "image": "/images/products/lanyard-tags-20mm.jpg",
     "gallery": [
       "/images/products/lanyard-tags-20mm.jpg",
       "/images/products/id-cards-pvc-lanyard-pro.jpg"
     ],
-    "category": "business-essentials",
+    "category": "stationery",
     "popular": true,
     "highlights": [
-      "20mm Multicolor Print Lanyard (Tag)",
-      "Minimum Order Quantity: 50 Pcs",
-      "3 Days Delivery Time",
-      "Metal Dog Hook & Breakaway Clip Options"
+      "Widths: 20mm Satin (38 in), 16mm Satin Slim & 12mm Cotton (30 in)",
+      "Print: Single-Color Cotton or Full-Color Satin Sublimation",
+      "Attachments: Metal Dog Hook, Swivel, Oval & Breakaway Clips",
+      "Available from 10 pcs up to 1,000+ Bulk Orders"
     ],
     "options": {
       "sizes": [
-        "20mm Multicolor Print (Standard)",
-        "16mm Multicolor Print (Slim)",
-        "10mm Multicolor Print"
+        "20mm Satin Full-Color (38 in)",
+        "12mm Cotton Lanyard (30 in)",
+        "16mm Satin Slim (36 in)"
       ],
       "finishes": [
         "Metal Dog Hook",
-        "Dog Hook with Safety Breakaway Release"
+        "Swivel Hook",
+        "Oval / Fish Hook",
+        "Side-Lever / Breakaway Clip"
       ],
       "quantities": [
+        10,
+        25,
         50,
         100,
         250,
@@ -1199,30 +1206,36 @@ export const products: Product[] = [
     "id": "os-03",
     "slug": "id-card-holders",
     "name": "ID Card Holders",
-    "shortDescription": "Rigid hard-plastic and soft transparent PVC badge holders (portrait & landscape) · Min. 10 pcs.",
-    "description": "Protective badge holders for employee cards and access keycards. Available in rigid crystal clear polycarbonate or soft flexible waterproof PVC vinyl in portrait or landscape orientations. Minimum order 10 pcs.",
-    "basePrice": 15,
+    "shortDescription": "Clear flexi, rigid acrylic, opaque frame, metallic & leatherette ID card holders.",
+    "description": "Protective corporate badge holders fitting standard 85 × 55 mm CR80 cards in portrait or landscape orientations. Choose flexible clear pouches, crystal-clear acrylic hard cases, opaque hard frames, brushed metallic holders, or leatherette sleeves.",
+    "basePrice": 54,
     "turnaround": "Same-day",
-    "image": "/images/products/card-holders.jpg",
+    "image": "/images/products/id-card-holders-pro.jpg",
     "gallery": [
-      "/images/products/card-holders.jpg"
+      "/images/products/id-card-holders-pro.jpg"
     ],
-    "category": "business-essentials",
+    "category": "stationery",
     "highlights": [
-      "Minimum Order Quantity: 10 Pcs",
-      "Hard Polycarbonate or Soft Vinyl",
-      "Fits Standard CR80 PVC Cards (Portrait & Landscape)"
+      "Materials: Clear Flexi PVC, Clear Acrylic, Opaque Plastic, Metallic & Leatherette",
+      "Fits Standard CR80 ID Cards (85 × 55 mm)",
+      "Portrait (Vertical) & Landscape (Horizontal) Orientations",
+      "Pre-Punched Lanyard Slot Ready"
     ],
     "options": {
       "sizes": [
-        "Portrait (Vertical)",
-        "Landscape (Horizontal)"
+        "Vertical / Portrait (85 x 55 mm)",
+        "Horizontal / Landscape (85 x 55 mm)",
+        "Oversize Vertical (110 x 70 mm)"
       ],
       "finishes": [
-        "Rigid Crystal Clear Case",
-        "Soft Transparent PVC Pouch"
+        "Basic Clear Flexi Holder",
+        "Clear Acrylic / Hard Plastic Holder",
+        "Opaque Hard Frame (Black / White)",
+        "Metallic Holder (Black / Silver / Gold)",
+        "Leatherette Premium Holder (Black)"
       ],
       "quantities": [
+        5,
         10,
         25,
         50,
@@ -1238,7 +1251,7 @@ export const products: Product[] = [
     "shortDescription": "Spring-loaded retractable cord yoyo badge reels with custom epoxy logo dome.",
     "description": "Retractable badge reels (Yoyo clips) allowing effortless tapping of RFID swipe access cards at office turnstiles. Includes belt clip and custom domed logo branding.",
     "basePrice": 25,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/yoyo-badge-reel.jpg",
     "gallery": [
       "/images/products/yoyo-badge-reel.jpg"
@@ -1355,7 +1368,7 @@ export const products: Product[] = [
     "shortDescription": "Weatherproof outdoor flex banners with metal eyelets · per sq. ft. pricing.",
     "description": "High-durability outdoor promotional banners. Printed on tear-resistant Normal Flex or heavy-gauge glossy Star Flex with solvent/latex inks and reinforced hemmed edges with brass eyelets.",
     "basePrice": 637,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/banner-flex-billboard-pro.jpg",
     "gallery": [
       "/images/products/banner-flex-billboard-pro.jpg",
@@ -1398,7 +1411,7 @@ export const products: Product[] = [
     "shortDescription": "Large format eco-solvent adhesive vinyl prints with protective lamination.",
     "description": "Wide-format self-adhesive vinyl graphics for shop shutters, counter wraps, wall murals, and promotional vehicle panels with glossy or matte anti-scratch UV lamination.",
     "basePrice": 130,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/vinyl-sticker.jpg",
     "gallery": [
       "/images/products/vinyl-sticker.jpg"
@@ -1434,7 +1447,7 @@ export const products: Product[] = [
     "shortDescription": "Glass privacy frosted film with precision plotter logo cutout / digital prints.",
     "description": "Elegant frosted window film providing conference room and cabin privacy while allowing natural light through. Custom computerized plotter cut with brand logo, geometric bands, or gradients.",
     "basePrice": 55,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/frosted-sticker.jpg",
     "gallery": [
       "/images/products/frosted-sticker.jpg"
@@ -1471,7 +1484,7 @@ export const products: Product[] = [
     "shortDescription": "Rigid 3mm & 5mm PVC foam board via direct flatbed UV or laminated vinyl · optional studs.",
     "description": "Lightweight, waterproof rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and menus. Available in 3mm and 5mm thickness with optional 3M mounting tape or stainless steel studs.",
     "basePrice": 219,
-    "turnaround": "24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/sun-board.jpg",
     "gallery": [
       "/images/products/sun-board.jpg",
@@ -1513,7 +1526,7 @@ export const products: Product[] = [
     "shortDescription": "Cost-effective 3mm fluted polypropylene sheet signs for street & pole advertising.",
     "description": "Waterproof fluted plastic sheets widely used for street pole advertisements, tuition posters, real estate directional signs, and event announcements. Direct UV printed for rain resistance.",
     "basePrice": 35,
-    "turnaround": "24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/sun-pack-3mm.jpg",
     "gallery": [
       "/images/products/sun-pack-3mm.jpg"
@@ -1550,7 +1563,7 @@ export const products: Product[] = [
     "shortDescription": "Micro-perforated film: full graphic visibility from outside, see-through from inside.",
     "description": "Perforated one-way vision window vinyl. Displays high-impact full-color graphics to passersby outside while occupants inside maintain complete exterior visibility and shade.",
     "basePrice": 75,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/one-way-vision-sticker.jpg",
     "gallery": [
       "/images/products/one-way-vision-sticker.jpg"
@@ -1584,7 +1597,7 @@ export const products: Product[] = [
     "name": "Easel Stands",
     "shortDescription": "Adjustable wooden & metal tripod easel stands for events, welcome boards & galas.",
     "description": "Classic artist tripod easel stands in natural pine wood or black metal. Sturdily supports foam board event welcome signs, portrait canvases, and restaurant chalkboard menus.",
-    "basePrice": 650,
+    "basePrice": 1000,
     "turnaround": "Same-day",
     "image": "/images/products/easel-stand.jpg",
     "gallery": [
@@ -1728,7 +1741,7 @@ export const products: Product[] = [
     "shortDescription": "Heavyweight teardrop chrome base executive roll-up displays for VIP corporate events.",
     "description": "Ultra-sleek teardrop chrome-plated aluminum cassette standee. Offers superior floor stability without protruding stabilizer feet, ideal for luxury automotive, real estate, and hotel lobbies.",
     "basePrice": 1850,
-    "turnaround": "24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/luxury-rollup-standy.jpg",
     "gallery": [
       "/images/products/luxury-rollup-standy.jpg",
@@ -1762,7 +1775,7 @@ export const products: Product[] = [
     "shortDescription": "Precision CNC laser engraving & cutting for wood, acrylic, leather & metals.",
     "description": "High-precision computer-controlled laser engraving service for corporate gifts, wooden mementos, acrylic trophies, leatherette journals, and metal plaques.",
     "basePrice": 250,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/engraving.jpg",
     "gallery": [
       "/images/products/engraving.jpg"
@@ -1866,8 +1879,8 @@ export const products: Product[] = [
     "id": "gm-01",
     "slug": "table-calendars",
     "name": "Tabletop Desk Calendars",
-    "shortDescription": "Custom A5 6-page & 12-page desk calendars · 300GSM (₹300 + ₹50 stand) & Texture Board (₹500+).",
-    "description": "Custom A5 tabletop desk calendars in 6-page or 12-page/leaf layouts. Choose crisp 300GSM Art Card with rigid stand (₹300 + ₹50 stand) or premium Texture Board editions (₹500 6-page / ₹500 + ₹200 12-page deluxe).",
+    "shortDescription": "Custom A5 6-page & 12-page desk calendars in 300GSM Art Card and Texture Board.",
+    "description": "Custom A5 tabletop desk calendars in 6-page or 12-page/leaf layouts. Choose crisp 300GSM Art Card with rigid stand or premium Texture Board editions bound in twin-loop wiro.",
     "basePrice": 350,
     "turnaround": "2 Days minimum",
     "image": "/images/products/table-calender.jpg",
@@ -1880,8 +1893,8 @@ export const products: Product[] = [
     "badge": "New 2027",
     "highlights": [
       "A5 Size (6-Page or 12-Page / Leaf Layouts)",
-      "300GSM Art Card + Rigid Stand (₹300 + ₹50 Stand)",
-      "Texture Board (₹500 6-Page / ₹700 12-Page Deluxe)",
+      "300GSM Art Card + Rigid Stand",
+      "Texture Board (6-Page & 12-Page Deluxe)",
       "Twin-Loop Wiro Spiral Binding · 2 Days Minimum"
     ],
     "options": {
@@ -1908,8 +1921,8 @@ export const products: Product[] = [
     "id": "gm-02",
     "slug": "wall-calendars",
     "name": "Wall Calendars",
-    "shortDescription": "12\"×18\" 1-Leaf (₹99), 18\"×24\" 1-Leaf (₹149) & 3\"×6\" (₹199) custom wall calendars.",
-    "description": "Custom hanging wall calendars in 12\"×18\" 1-leaf (₹99), 18\"×24\" 1-leaf (₹149), and 3\"×6\" (₹199) formats, with single-sided (S/S), multi-leaf, and premium texture board finishes.",
+    "shortDescription": "12\"×18\" 1-Leaf, 18\"×24\" 1-Leaf & 3\"×6\" custom hanging wall calendars.",
+    "description": "Custom hanging wall calendars in 12\"×18\" 1-leaf, 18\"×24\" 1-leaf, and 3\"×6\" formats, with single-sided (S/S), multi-leaf, and premium texture board finishes.",
     "basePrice": 99,
     "turnaround": "2 Days minimum",
     "image": "/images/products/wall-calendars.jpg",
@@ -1918,15 +1931,15 @@ export const products: Product[] = [
     ],
     "category": "stationery",
     "highlights": [
-      "12\"×18\" 1-Leaf (₹99) · 18\"×24\" 1-Leaf (₹149) · 3\"×6\" (₹199)",
+      "Formats: 12\"×18\" 1-Leaf, 18\"×24\" 1-Leaf & 3\"×6\"",
       "Single-Leaf S/S & Multi-Leaf Layouts",
       "300GSM Art Card, Texture Board & Metal Tin Rim Options"
     ],
     "options": {
       "sizes": [
-        "12\" x 18\" (1-Leaf · ₹99)",
-        "18\" x 24\" (1-Leaf · ₹149)",
-        "3\" x 6\" (₹199)",
+        "12\" x 18\" (1-Leaf)",
+        "18\" x 24\" (1-Leaf)",
+        "3\" x 6\" (Strip Calendar)",
         "12\" x 18\" (Multi-Leaf 6 Sheets)"
       ],
       "finishes": [
@@ -1992,7 +2005,7 @@ export const products: Product[] = [
     "shortDescription": "Metal laser-engraved executive pens & full-color printed plastic promo pens.",
     "description": "Corporate promotional ballpoint and rollerball pens customized with company name, website, and phone number. Smooth writing German refill ink.",
     "basePrice": 25,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/printed-pen.jpg",
     "gallery": [
       "/images/products/printed-pen.jpg"
@@ -2067,7 +2080,7 @@ export const products: Product[] = [
     "shortDescription": "180–240 GSM bio-wash cotton round neck, collared polo & dry-fit t-shirts · S–3XL.",
     "description": "Custom branded corporate, event, and team t-shirts. Breathable 180GSM bio-wash combed cotton round neck, 240GSM collared polo, or moisture-wicking dry-fit with stretch-resistant DTF, embroidery, or screen print.",
     "basePrice": 499,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/printed-t-shirt.jpg",
     "gallery": [
       "/images/products/printed-t-shirt.jpg"
@@ -2109,7 +2122,7 @@ export const products: Product[] = [
     "shortDescription": "Branded cotton baseball caps with embroidered or heat-transfer company logo.",
     "description": "Structured 5-panel and 6-panel cotton baseball caps. Features adjustable brass buckle strap and high-density 3D embroidery or vinyl transfer logo on front.",
     "basePrice": 308,
-    "turnaround": "24–48 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/printed-cap.jpg",
     "gallery": [
       "/images/products/printed-cap.jpg"
@@ -2147,7 +2160,7 @@ export const products: Product[] = [
     "shortDescription": "Sleek 1-inch synthetic wood frames with unbreakable acrylic & archival print.",
     "description": "Modern photo frames for family portraits, office desk displays, and awards. Includes 1-inch synthetic wood frame in Black, Teakwood, or White, Fuji Crystal archive photo print, unbreakable clear acrylic shield, plus both wall hook and table stand.",
     "basePrice": 408,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/photo-frames.jpg",
     "gallery": [
       "/images/products/photo-frames.jpg",
@@ -2192,7 +2205,7 @@ export const products: Product[] = [
     "shortDescription": "Custom dye-sublimation printed fabric ribbon keychains with steel split ring.",
     "description": "Double-sided full color satin fabric keychains. Soft on motorcycle and car ignitions, highly durable, and washable with vivid photographic branding.",
     "basePrice": 45,
-    "turnaround": "24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/satin-keychain.jpg",
     "gallery": [
       "/images/products/satin-keychain.jpg"
@@ -2270,7 +2283,7 @@ export const products: Product[] = [
     "shortDescription": "Metallic corporate employee name badges with magnetic backing or pin.",
     "description": "Brushed gold or silver metal name badges for hotel staff, corporate executives, doctors, and bank employees. Magnetic backing prevents cloth tearing on formal shirts and blazers.",
     "basePrice": 120,
-    "turnaround": "24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/name-badge.jpg",
     "gallery": [
       "/images/products/name-badge.jpg"
@@ -2307,7 +2320,7 @@ export const products: Product[] = [
     "shortDescription": "Personalized satin photo cushion pillows with soft micro-fiber filling.",
     "description": "Plush 16x16 inch square cushion pillows with edge-to-edge color sublimation photo print. Includes premium soft velvet/satin removable zip cover and hypoallergenic fiber filling.",
     "basePrice": 350,
-    "turnaround": "24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/printed-pillow.jpg",
     "gallery": [
       "/images/products/printed-pillow.jpg"
@@ -2341,7 +2354,7 @@ export const products: Product[] = [
     "shortDescription": "9.25 x 7.5 in & desk-sized 3mm anti-slip rubber base mousepads · full-color sublimation.",
     "description": "Custom printed mousepads with company logo, calendars, shortcut guides, or photo artwork. 3mm thick non-slip vulcanized rubber base with micro-textured precision cloth top for smooth optical and laser tracking.",
     "basePrice": 267,
-    "turnaround": "Same-day / 24 hrs",
+    "turnaround": "Same-day",
     "image": "/images/products/printed-mouse-pad.jpg",
     "gallery": [
       "/images/products/printed-mouse-pad.jpg"

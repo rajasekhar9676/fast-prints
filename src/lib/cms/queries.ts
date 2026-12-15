@@ -118,30 +118,34 @@ function normalizeCatalogProduct(product: Product): Product {
     };
   }
   if (product.slug === "lanyard-tags") {
-    const quantities = (product.options.quantities || []).filter((q) => q >= 50);
-    const sizes = product.options.sizes?.some((s) => s.includes("20mm"))
+    const sizes = product.options.sizes?.some((s) => s.includes("12mm Cotton"))
       ? product.options.sizes
-      : ["20mm Multicolor Print (Standard)", "16mm Multicolor Print (Slim)", "10mm Multicolor Print"];
+      : ["20mm Satin Full-Color (38 in)", "12mm Cotton Lanyard (30 in)", "16mm Satin Slim (36 in)"];
+    const quantities =
+      product.options.quantities?.length > 0
+        ? product.options.quantities
+        : [10, 25, 50, 100, 250, 500, 1000];
     return {
       ...product,
-      turnaround:
-        !product.turnaround || product.turnaround.includes("24–48") || product.turnaround.includes("24-48")
-          ? "3 Days Delivery Time"
-          : product.turnaround,
       options: {
         ...product.options,
         sizes,
-        quantities: quantities.length > 0 ? quantities : [50, 100, 250, 500, 1000],
+        quantities,
       },
     };
   }
   if (product.slug === "id-card-holders") {
-    const quantities = (product.options.quantities || []).filter((q) => q >= 10);
+    const quantities =
+      product.options.quantities?.length > 0
+        ? product.options.quantities
+        : [5, 10, 25, 50, 100, 250];
     return {
       ...product,
+      image: "/images/products/id-card-holders-pro.jpg",
+      gallery: ["/images/products/id-card-holders-pro.jpg"],
       options: {
         ...product.options,
-        quantities: quantities.length > 0 ? quantities : [10, 25, 50, 100, 250],
+        quantities,
       },
     };
   }

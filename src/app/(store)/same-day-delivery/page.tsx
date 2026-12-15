@@ -37,7 +37,7 @@ export default async function SameDayDeliveryPage() {
 
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-300 ring-1 ring-amber-400/40">
             <Zap className="h-3.5 w-3.5 text-amber-400 fill-amber-400" />
-            Express 24-Hour Service
+            Same-Day Dispatch · Store Open 10 AM – 7 PM
           </span>
 
           <h1 className="font-[family-name:var(--font-display)] text-2xl sm:text-4xl font-extrabold text-white">

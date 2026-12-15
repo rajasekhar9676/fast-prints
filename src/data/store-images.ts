@@ -37,7 +37,7 @@ export const storeImages = {
   // Office Essentials
   idCardsPVC: "/images/products/id-cards-pvc-lanyard-pro.jpg",
   lanyardTags20mm: "/images/products/lanyard-tags-20mm.jpg",
-  cardHoldersHorizontal: "/images/products/card-holders.jpg",
+  cardHoldersHorizontal: "/images/products/id-card-holders-pro.jpg",
   yoyoBadgeReels: "/images/products/yoyo-badge-reel.jpg",
   rubberStampWooden: "/images/products/rubber-stamp.jpg",
   selfInkSeal: "/images/products/self-ink-seal.jpg",

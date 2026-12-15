@@ -347,7 +347,7 @@ export function ProductsCatalogClient({
                     [
                       { id: "all", label: "All Turnarounds" },
                       { id: "same-day", label: "Same-Day Ready" },
-                      { id: "standard", label: "Standard (24–48 hrs)" },
+                      { id: "standard", label: "Custom Production (2–5 Days)" },
                     ] as const
                   ).map((item) => (
                     <button

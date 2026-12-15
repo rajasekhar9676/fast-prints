@@ -15,6 +15,7 @@ import {
   ExternalLink,
   FileCheck2,
   Loader2,
+  Mail,
   MessageCircle,
   PackageCheck,
   ShieldCheck,
@@ -28,33 +29,8 @@ import {
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-function getFinishSwatchColor(label: string): string | null {
-  const l = label.toLowerCase();
-  if (l.includes("gold")) return "bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-600";
-  if (l.includes("silver")) return "bg-gradient-to-br from-slate-200 via-slate-300 to-slate-400";
-  if (l.includes("linen cream") || l.includes("ivory")) return "bg-[#f5ebd6]";
-  if (l.includes("linen white") || l.includes("needle")) return "bg-[#fafafa] border border-ink-300";
-  if (l.includes("canvas") || l.includes("linenweave")) return "bg-[#ede8dc]";
-  if (l.includes("velvet")) return "bg-ink-900";
-  if (l.includes("matt")) return "bg-ink-400";
-  if (l.includes("gloss")) return "bg-sky-400";
-  return null;
-}
-
-/** Crisp circular radio/check indicator for white option cards. */
-function SelectionIndicator({ active }: { active: boolean }) {
-  return (
-    <span
-      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
-        active
-          ? "border-ink-950 bg-ink-950 text-white"
-          : "border-ink-300 bg-white"
-      }`}
-    >
-      {active && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
-    </span>
-  );
-}
+const MAX_ONLINE_ORDER_QTY = 1000;
+const BULK_QUOTE_SENTINEL = 1001;
 
 export function ProductConfigurator({ product }: { product: Product }) {
   const { addToCart } = useCart();
@@ -66,38 +42,68 @@ export function ProductConfigurator({ product }: { product: Product }) {
     product.slug === "premium-visiting-cards";
   const hasOptionalLamination =
     product.slug === "visiting-cards" || product.slug === "rounded-visiting-cards";
-
-  const [selectedSize, setSelectedSize] = useState(product.options.sizes[0] || "");
-  const [wantsLamination, setWantsLamination] = useState(false);
-  const [selectedFinish, setSelectedFinish] = useState(
-    hasOptionalLamination ? "No Lamination (Plain 350GSM)" : product.options.finishes[0] || ""
-  );
-  const [selectedUnits, setSelectedUnits] = useState(product.options.quantities[0] || 100);
-  const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">(
-    "Single-Sided (S/S)"
-  );
-  const [cornerStyle, setCornerStyle] = useState<"Standard (Square Corners)" | "Rounded Corners">(
-    product.slug === "rounded-visiting-cards" ? "Rounded Corners" : "Standard (Square Corners)"
-  );
-  const [deliveryMode, setDeliveryMode] = useState<"bangalore" | "pickup">("pickup");
+  // Rounded visiting cards are already round — only show corner selector on Standard & Premium cards
+  const showCornerCutSelector =
+    product.slug === "visiting-cards" || product.slug === "premium-visiting-cards";
 
   const availableFinishes = useMemo(() => {
     if (hasOptionalLamination) {
-      if (!wantsLamination) {
-        return ["No Lamination (Plain 350GSM)"];
-      }
       return product.slug === "rounded-visiting-cards"
-        ? ["Matt Lamination (350GSM)", "Glossy Lamination (350GSM)", "Velvet Touch Lamination"]
-        : ["Matt Lamination (350GSM)", "Glossy Lamination (350GSM)"];
+        ? [
+            "No Lamination (Plain 350GSM)",
+            "Matt Lamination (350GSM)",
+            "Glossy Lamination (350GSM)",
+            "Velvet Touch Lamination",
+          ]
+        : [
+            "No Lamination (Plain 350GSM)",
+            "Matt Lamination (350GSM)",
+            "Glossy Lamination (350GSM)",
+          ];
     }
     return product.options.finishes;
-  }, [hasOptionalLamination, product.slug, product.options.finishes, wantsLamination]);
+  }, [hasOptionalLamination, product.slug, product.options.finishes]);
+
+  const [selectedSize, setSelectedSize] = useState(product.options.sizes[0] || "");
+  const [selectedFinish, setSelectedFinish] = useState(
+    hasOptionalLamination ? "No Lamination (Plain 350GSM)" : product.options.finishes[0] || "",
+  );
+
+  const isLaminatedVisitingCard =
+    hasOptionalLamination &&
+    selectedFinish.toLowerCase().includes("lamination") &&
+    !selectedFinish.toLowerCase().includes("no lamination");
+
+  const effectiveQuantities = useMemo(() => {
+    const base = product.options.quantities || [1];
+    if (isLaminatedVisitingCard) {
+      const filtered = base.filter((q) => q >= 500);
+      return filtered.length > 0 ? filtered : [500, 1000, 1500, 2000];
+    }
+    return base;
+  }, [isLaminatedVisitingCard, product.options.quantities]);
+
+  const effectiveMinQty = effectiveQuantities[0] || 1;
+  const [selectedUnits, setSelectedUnits] = useState(effectiveMinQty);
+  const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">(
+    "Single-Sided (S/S)",
+  );
+  const [cornerStyle, setCornerStyle] = useState<"Standard (Square Corners)" | "Rounded Corners">(
+    product.slug === "rounded-visiting-cards" ? "Rounded Corners" : "Standard (Square Corners)",
+  );
+  const [deliveryMode, setDeliveryMode] = useState<"bangalore" | "pickup">("pickup");
 
   useEffect(() => {
     if (availableFinishes.length > 0 && !availableFinishes.includes(selectedFinish)) {
       setSelectedFinish(availableFinishes[0]);
     }
   }, [availableFinishes, selectedFinish]);
+
+  useEffect(() => {
+    if (selectedUnits < effectiveMinQty) {
+      setSelectedUnits(effectiveMinQty);
+    }
+  }, [effectiveMinQty, selectedUnits]);
 
   // Design Upload State
   const [designFile, setDesignFile] = useState<File | null>(null);
@@ -109,6 +115,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [showCartModal, setShowCartModal] = useState(false);
 
+  const isBulkQuoteMode = selectedUnits > MAX_ONLINE_ORDER_QTY;
   const deliveryChargePreview = getStandardDeliveryCharge(product.slug, selectedUnits);
 
   const priceDetails = useMemo(() => {
@@ -132,9 +139,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
     deliveryMode,
   ]);
 
-  // Compute live unit price preview across all quantity tiers
   const tierPreviews = useMemo(() => {
-    return (product.options.quantities || []).map((units) => {
+    return effectiveQuantities.map((units) => {
       const calc = calculateConfiguratorPrice({
         productSlug: product.slug,
         selectedSize,
@@ -152,11 +158,13 @@ export function ProductConfigurator({ product }: { product: Product }) {
         totalWithGst: calc.totalWithGst,
       };
     });
-  }, [product.slug, product.basePrice, product.options.quantities, selectedSize, selectedFinish, printSide]);
+  }, [effectiveQuantities, product.slug, product.basePrice, selectedSize, selectedFinish, printSide]);
+
+  const hasOverThousandTier = effectiveQuantities.some((q) => q > MAX_ONLINE_ORDER_QTY);
+  const showGenericBulkOption = !hasOverThousandTier && product.slug !== "test-payment-item";
 
   const turnaroundLower = (product.turnaround || "").toLowerCase();
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
-  const minQty = product.options.quantities?.[0] || 1;
 
   const hasBothSidesOption =
     isVisitingCard || product.slug === "brochures" || product.slug === "pamphlets";
@@ -200,6 +208,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   };
 
   const handleAddToCart = () => {
+    if (isBulkQuoteMode || uploadingDesign) return;
     gate(`/${product.slug}`, () => {
       const deliveryTag =
         deliveryMode === "bangalore"
@@ -216,7 +225,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
           hasBothSidesOption
             ? ` (${printSide === "Double-Sided (D/S)" ? "Double-Sided" : "Single-Sided"})`
             : ""
-        }${isVisitingCard ? ` · ${cornerStyle}` : ""}${deliveryTag}`,
+        }${showCornerCutSelector ? ` · ${cornerStyle}` : ""}${deliveryTag}`,
         selectedUnits,
         unitPrice: priceDetails.grandTotal,
         deliveryCharge: priceDetails.deliveryCharge,
@@ -231,61 +240,65 @@ export function ProductConfigurator({ product }: { product: Product }) {
     });
   };
 
-  const whatsappUrl = useMemo(() => {
-    const text = encodeURIComponent(
-      `Hi Fast Prints, I want to order ${product.name} / send my design:\n` +
-        `• Product: ${product.name}\n` +
-        `• Size: ${selectedSize}\n` +
-        (isVisitingCard ? `• Corner Style: ${cornerStyle}\n` : "") +
-        `• Finish / Material: ${selectedFinish}\n` +
-        (hasBothSidesOption
-          ? `• Print Sides: ${
-              printSide === "Double-Sided (D/S)"
-                ? "Double-Sided (Front & Back)"
-                : "Single-Sided (Front Only)"
-            }\n`
-          : "") +
-        `• Quantity: ${selectedUnits} units\n` +
-        `• Delivery: ${
-          deliveryMode === "bangalore"
-            ? `Same-Day Delivery 4–6 hrs (+₹${priceDetails.deliveryCharge})`
-            : "Store Pickup BTM (Free)"
-        }\n` +
-        `• Total Payable: ${formatINR(priceDetails.grandTotal)} (inclusive of all taxes${
-          priceDetails.deliveryCharge > 0 ? " & delivery" : ""
-        })\n` +
-        `• Artwork: ${
-          designFile ? `Uploaded ${designFile.name}` : "Sharing file directly on WhatsApp"
-        }\n` +
-        `Please confirm soft proof & delivery!`
+  const qtyDisplayText =
+    selectedUnits === BULK_QUOTE_SENTINEL ? "1,000+ units" : `${selectedUnits.toLocaleString("en-IN")} units`;
+
+  const inquiryBody = useMemo(() => {
+    return (
+      `Hi Fast Prints Team,\n\nI would like a quotation / to place an order for:\n` +
+      `• Product: ${product.name}\n` +
+      (selectedSize ? `• Size / Format: ${selectedSize}\n` : "") +
+      (showCornerCutSelector ? `• Corner Cut: ${cornerStyle}\n` : "") +
+      (selectedFinish ? `• Material / Finish: ${selectedFinish}\n` : "") +
+      (hasBothSidesOption
+        ? `• Print Side: ${
+            printSide === "Double-Sided (D/S)"
+              ? "Double-Sided (Front & Back)"
+              : "Single-Sided (Front Only)"
+          }\n`
+        : "") +
+      `• Quantity: ${qtyDisplayText}\n` +
+      `• Delivery: ${
+        deliveryMode === "bangalore"
+          ? `Same-Day Delivery 4–6 hrs (+₹${priceDetails.deliveryCharge})`
+          : "BTM Store Pickup (Free)"
+      }\n` +
+      (isBulkQuoteMode
+        ? `• Pricing: Requesting bulk quotation (1,000+ units)\n`
+        : `• Estimated Total: ${formatINR(priceDetails.grandTotal)} (inclusive of all taxes${
+            priceDetails.deliveryCharge > 0 ? " & delivery" : ""
+          })\n`) +
+      `• Artwork: ${designFile ? `Uploaded ${designFile.name}` : "Will share artwork on Email / WhatsApp"}\n\n` +
+      `Please share final confirmation & timeline.`
     );
-    return `https://wa.me/916366912357?text=${text}`;
   }, [
     product.name,
     selectedSize,
+    showCornerCutSelector,
     cornerStyle,
     selectedFinish,
     hasBothSidesOption,
     printSide,
-    selectedUnits,
+    qtyDisplayText,
     deliveryMode,
-    designFile,
-    priceDetails.grandTotal,
     priceDetails.deliveryCharge,
-    isVisitingCard,
+    priceDetails.grandTotal,
+    isBulkQuoteMode,
+    designFile,
   ]);
+
+  const whatsappUrl = `https://wa.me/916366912357?text=${encodeURIComponent(inquiryBody)}`;
+  const emailQuoteUrl = `mailto:fastprintsdigital@gmail.com?subject=${encodeURIComponent(
+    `Bulk Quote Request — ${product.name} (${qtyDisplayText})`,
+  )}&body=${encodeURIComponent(inquiryBody)}`;
 
   const inclGstPerUnit = Math.round(priceDetails.unitPrice * 1.18 * 100) / 100;
   const selectClass =
     "w-full appearance-none rounded-xl border border-ink-200 bg-white px-4 py-3 pr-10 text-xs sm:text-sm font-semibold text-ink-950 transition-all hover:border-ink-300 focus:border-ink-400 focus:outline-none cursor-pointer";
-  const activeOptionBtn =
-    "border-ink-400 bg-white text-ink-950 shadow-2xs";
-  const idleOptionBtn =
-    "border-ink-200 bg-white text-ink-700 hover:border-ink-300 hover:bg-ink-50/40";
 
   return (
     <div className="space-y-4">
-      {/* Live Selection Header + Configurator Options */}
+      {/* SECTION 1: Configure Your Print (Dropdown-Based Clean White UI) */}
       <div className="space-y-5 rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3.5">
           <div>
@@ -294,312 +307,163 @@ export function ProductConfigurator({ product }: { product: Product }) {
               Configure Your Print
             </h3>
             <p className="text-xs text-ink-500 mt-0.5">
-              Select dimensions, stock, and quantity tier below.
+              Choose specifications and quantity from the dropdowns below.
             </p>
           </div>
           <div className="rounded-xl bg-white border border-ink-200 px-3.5 py-2 text-right shadow-2xs">
-            <p className="text-[11px] font-semibold text-ink-600">
-              Buy {selectedUnits.toLocaleString("en-IN")} for{" "}
-              <span className="font-extrabold text-ink-950">{formatINR(priceDetails.totalWithGst)}</span>
-            </p>
-            <p className="text-[10px] font-medium text-ink-500">
-              ₹{inclGstPerUnit.toFixed(2)} / unit · All taxes incl.
-            </p>
+            {isBulkQuoteMode ? (
+              <>
+                <p className="text-[11px] font-bold text-ink-950">Bulk Order ({qtyDisplayText})</p>
+                <p className="text-[10px] font-medium text-ink-500">Quotation via Email / WhatsApp</p>
+              </>
+            ) : (
+              <>
+                <p className="text-[11px] font-semibold text-ink-600">
+                  Buy {selectedUnits.toLocaleString("en-IN")} for{" "}
+                  <span className="font-extrabold text-ink-950">
+                    {formatINR(priceDetails.totalWithGst)}
+                  </span>
+                </p>
+                <p className="text-[10px] font-medium text-ink-500">
+                  ₹{inclGstPerUnit.toFixed(2)} / unit · All taxes incl.
+                </p>
+              </>
+            )}
           </div>
         </div>
 
-        <div className="space-y-5">
-          {/* 1. Size / Dimensions (Dropdown when 3+, crisp white buttons for 2, clean chip for 1) */}
+        <div className="space-y-4">
+          {/* 1. Size / Format Dropdown */}
           {product.options.sizes?.length > 0 && (
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
                 <label htmlFor="config-size-select">Size / Format</label>
                 <span className="text-[11px] font-medium normal-case text-ink-500">
                   {product.options.sizes.length} option{product.options.sizes.length > 1 ? "s" : ""}
                 </span>
               </div>
+              <div className="relative">
+                <select
+                  id="config-size-select"
+                  value={selectedSize}
+                  onChange={(e) => setSelectedSize(e.target.value)}
+                  className={selectClass}
+                >
+                  {product.options.sizes.map((size) => (
+                    <option key={size} value={size}>
+                      {size}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+              </div>
+            </div>
+          )}
 
-              {product.options.sizes.length === 1 ? (
-                <div className="inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-xs font-bold text-ink-950 shadow-2xs">
-                  <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                  <span>{product.options.sizes[0]}</span>
-                </div>
-              ) : product.options.sizes.length === 2 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {product.options.sizes.map((size) => {
-                    const active = selectedSize === size;
+          {/* 2. Corner Cut Dropdown (Hidden on already-rounded cards) */}
+          {showCornerCutSelector && (
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
+                <label htmlFor="config-corner-select">Corner Cut</label>
+                <span className="text-[11px] font-medium normal-case text-ink-500">
+                  Standard 90° vs 0.6 cm Round
+                </span>
+              </div>
+              <div className="relative">
+                <select
+                  id="config-corner-select"
+                  value={cornerStyle}
+                  onChange={(e) =>
+                    setCornerStyle(
+                      e.target.value as "Standard (Square Corners)" | "Rounded Corners",
+                    )
+                  }
+                  className={selectClass}
+                >
+                  <option value="Standard (Square Corners)">Standard Edges (Crisp 90° Corners)</option>
+                  <option value="Rounded Corners">Rounded Corners (0.6 cm Smooth Die-Cut)</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+              </div>
+            </div>
+          )}
+
+          {/* 3. Lamination / Paper Stock & Material Dropdown */}
+          {availableFinishes?.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
+                <label htmlFor="config-finish-select">
+                  {hasOptionalLamination ? "Lamination & Board Finish" : "Material & Finish"}
+                </label>
+                <span className="text-[11px] font-medium normal-case text-ink-500">
+                  {hasOptionalLamination
+                    ? isLaminatedVisitingCard
+                      ? "MOQ 500 for Lamination"
+                      : "Plain starts at 100 · Lamination MOQ 500"
+                    : `${availableFinishes.length} choice${availableFinishes.length > 1 ? "s" : ""}`}
+                </span>
+              </div>
+              <div className="relative">
+                <select
+                  id="config-finish-select"
+                  value={selectedFinish}
+                  onChange={(e) => setSelectedFinish(e.target.value)}
+                  className={selectClass}
+                >
+                  {availableFinishes.map((finish) => {
+                    const isLamOption =
+                      hasOptionalLamination &&
+                      finish.toLowerCase().includes("lamination") &&
+                      !finish.toLowerCase().includes("no lamination");
                     return (
-                      <button
-                        key={size}
-                        type="button"
-                        onClick={() => setSelectedSize(size)}
-                        className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold text-left transition-all cursor-pointer ${
-                          active ? activeOptionBtn : idleOptionBtn
-                        }`}
-                      >
-                        <span className="truncate">{size}</span>
-                        <SelectionIndicator active={active} />
-                      </button>
+                      <option key={finish} value={finish}>
+                        {finish}
+                        {isLamOption ? " (Min. 500 cards)" : ""}
+                      </option>
                     );
                   })}
-                </div>
-              ) : (
-                <div className="relative">
-                  <select
-                    id="config-size-select"
-                    value={selectedSize}
-                    onChange={(e) => setSelectedSize(e.target.value)}
-                    className={selectClass}
-                  >
-                    {product.options.sizes.map((size) => (
-                      <option key={size} value={size}>
-                        {size}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* 1.5 Corner Style Toggle (Visiting Cards) */}
-          {isVisitingCard && (
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
-                <span>Corner Cut</span>
-                <span className="text-[11px] font-medium normal-case text-ink-500">
-                  Square vs Die-Cut 0.6 cm Round
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setCornerStyle("Standard (Square Corners)")}
-                  className={`flex items-center justify-between gap-3 rounded-xl border p-3 text-left transition-all cursor-pointer ${
-                    cornerStyle === "Standard (Square Corners)" ? activeOptionBtn : idleOptionBtn
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-5 w-8 shrink-0 border border-current rounded-none opacity-80" />
-                    <div>
-                      <span className="block text-xs font-extrabold">Standard Edges</span>
-                      <span className="text-[10px] text-ink-500">Crisp 90° corners</span>
-                    </div>
-                  </div>
-                  <SelectionIndicator active={cornerStyle === "Standard (Square Corners)"} />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setCornerStyle("Rounded Corners")}
-                  className={`flex items-center justify-between gap-3 rounded-xl border p-3 text-left transition-all cursor-pointer ${
-                    cornerStyle === "Rounded Corners" ? activeOptionBtn : idleOptionBtn
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-5 w-8 shrink-0 border border-current rounded-md opacity-80" />
-                    <div>
-                      <span className="block text-xs font-extrabold">Rounded Corners</span>
-                      <span className="text-[10px] text-ink-500">0.6 cm smooth die-cut</span>
-                    </div>
-                  </div>
-                  <SelectionIndicator active={cornerStyle === "Rounded Corners"} />
-                </button>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
               </div>
             </div>
           )}
 
-          {/* 2. Lamination / Paper Stock Selector (Dropdown when 3+, white buttons for 2, clean chip for 1) */}
-          {hasOptionalLamination ? (
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
-                <span>Lamination</span>
-                <span className="text-ink-500 font-medium normal-case text-[11px]">
-                  {wantsLamination ? "With Lamination" : "No Lamination (Plain)"}
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
-                <button
-                  type="button"
-                  onClick={() => setWantsLamination(false)}
-                  className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    !wantsLamination ? activeOptionBtn : idleOptionBtn
-                  }`}
-                >
-                  <div>
-                    <span className="block font-extrabold">No Finish (Plain)</span>
-                    <span className="text-[11px] font-medium text-ink-500">
-                      350GSM Board
-                    </span>
-                  </div>
-                  <SelectionIndicator active={!wantsLamination} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setWantsLamination(true)}
-                  className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                    wantsLamination ? activeOptionBtn : idleOptionBtn
-                  }`}
-                >
-                  <div>
-                    <span className="block font-extrabold">With Lamination</span>
-                    <span className="text-[11px] font-medium text-ink-500">
-                      Matt, Glossy or Velvet
-                    </span>
-                  </div>
-                  <SelectionIndicator active={wantsLamination} />
-                </button>
-              </div>
-
-              {wantsLamination && (
-                availableFinishes.length > 2 ? (
-                  <div className="relative mt-1">
-                    <select
-                      aria-label="Select lamination finish"
-                      value={selectedFinish}
-                      onChange={(e) => setSelectedFinish(e.target.value)}
-                      className={selectClass}
-                    >
-                      {availableFinishes.map((finish) => (
-                        <option key={finish} value={finish}>
-                          {finish}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                    {availableFinishes.map((finish) => {
-                      const active = selectedFinish === finish;
-                      const swatch = getFinishSwatchColor(finish);
-                      return (
-                        <button
-                          key={finish}
-                          type="button"
-                          onClick={() => setSelectedFinish(finish)}
-                          className={`inline-flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition-all cursor-pointer ${
-                            active ? activeOptionBtn : idleOptionBtn
-                          }`}
-                        >
-                          <span className="inline-flex items-center gap-2 truncate">
-                            {swatch && <span className={`h-3 w-3 rounded-full shrink-0 ${swatch}`} />}
-                            <span className="truncate">{finish}</span>
-                          </span>
-                          <SelectionIndicator active={active} />
-                        </button>
-                      );
-                    })}
-                  </div>
-                )
-              )}
-            </div>
-          ) : (
-            availableFinishes?.length > 0 && (
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
-                  <label htmlFor="config-finish-select">Paper Stock &amp; Finish</label>
-                  <span className="text-[11px] font-medium normal-case text-ink-500">
-                    {availableFinishes.length} choice{availableFinishes.length > 1 ? "s" : ""}
-                  </span>
-                </div>
-
-                {availableFinishes.length === 1 ? (
-                  <div className="inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-xs font-bold text-ink-950 shadow-2xs">
-                    {getFinishSwatchColor(availableFinishes[0]) && (
-                      <span className={`h-3 w-3 rounded-full shrink-0 ${getFinishSwatchColor(availableFinishes[0])}`} />
-                    )}
-                    <span>{availableFinishes[0]}</span>
-                  </div>
-                ) : availableFinishes.length === 2 ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {availableFinishes.map((finish) => {
-                      const active = selectedFinish === finish;
-                      const swatch = getFinishSwatchColor(finish);
-                      return (
-                        <button
-                          key={finish}
-                          type="button"
-                          onClick={() => setSelectedFinish(finish)}
-                          className={`inline-flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold text-left transition-all cursor-pointer ${
-                            active ? activeOptionBtn : idleOptionBtn
-                          }`}
-                        >
-                          <span className="inline-flex items-center gap-2 truncate">
-                            {swatch && <span className={`h-3 w-3 rounded-full shrink-0 ${swatch}`} />}
-                            <span className="truncate">{finish}</span>
-                          </span>
-                          <SelectionIndicator active={active} />
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="relative">
-                    <select
-                      id="config-finish-select"
-                      value={selectedFinish}
-                      onChange={(e) => setSelectedFinish(e.target.value)}
-                      className={selectClass}
-                    >
-                      {availableFinishes.map((finish) => (
-                        <option key={finish} value={finish}>
-                          {finish}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
-                  </div>
-                )}
-              </div>
-            )
-          )}
-
-          {/* 3. Print Sides */}
+          {/* 4. Print Side Dropdown */}
           {hasBothSidesOption && (
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
-                <span>Print Side</span>
+                <label htmlFor="config-side-select">Print Side</label>
                 <span className="text-[11px] font-medium normal-case text-ink-500">
                   Single vs Double-Sided
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {(
-                  [
-                    { value: "Single-Sided (S/S)", title: "Single-Sided", sub: "Front Side Only" },
-                    { value: "Double-Sided (D/S)", title: "Double-Sided", sub: "Front & Back Color" },
-                  ] as const
-                ).map((opt) => {
-                  const active = printSide === opt.value;
-                  return (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() => setPrintSide(opt.value)}
-                      className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                        active ? activeOptionBtn : idleOptionBtn
-                      }`}
-                    >
-                      <div>
-                        <span className="block text-xs font-extrabold">{opt.title}</span>
-                        <span className="text-[11px] text-ink-500">{opt.sub}</span>
-                      </div>
-                      <SelectionIndicator active={active} />
-                    </button>
-                  );
-                })}
+              <div className="relative">
+                <select
+                  id="config-side-select"
+                  value={printSide}
+                  onChange={(e) =>
+                    setPrintSide(e.target.value as "Single-Sided (S/S)" | "Double-Sided (D/S)")
+                  }
+                  className={selectClass}
+                >
+                  <option value="Single-Sided (S/S)">Single-Sided (Front Only)</option>
+                  <option value="Double-Sided (D/S)">Double-Sided (Front &amp; Back Color)</option>
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
               </div>
             </div>
           )}
 
-          {/* 4. Quantity & Pricing Dropdown (clean prices without GST clutter; note below) */}
-          <div className="space-y-2">
+          {/* 5. Quantity & Price Dropdown */}
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold uppercase tracking-wider text-ink-700">
               <label htmlFor="config-qty-select">Quantity &amp; Price</label>
               <span className="text-emerald-700 font-semibold normal-case text-[11px] sm:text-xs">
-                {minQty > 1 ? `MOQ ${minQty} · Bulk savings available` : "Bulk savings available"}
+                {isLaminatedVisitingCard
+                  ? "MOQ 500 (Lamination) · 1,000+ via Quote"
+                  : effectiveMinQty > 1
+                    ? `MOQ ${effectiveMinQty} · 1,000+ via Quote`
+                    : "1,000+ units via Email / WhatsApp Quote"}
               </span>
             </div>
             <div className="relative">
@@ -609,28 +473,35 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 onChange={(e) => setSelectedUnits(Number(e.target.value))}
                 className={selectClass}
               >
-                {tierPreviews.map((tier, idx) => {
-                  const isBestValue = tierPreviews.length >= 3 && idx === tierPreviews.length - 1;
-                  return (
-                    <option key={tier.units} value={tier.units}>
-                      {tier.units.toLocaleString("en-IN")} units — {formatINR(tier.totalWithGst)} (₹{tier.unitWithGst.toFixed(2)}/pc)
-                      {isBestValue ? " ★ Best Value" : ""}
-                    </option>
-                  );
-                })}
+                {tierPreviews.map((tier) => (
+                  <option key={tier.units} value={tier.units}>
+                    {tier.units > MAX_ONLINE_ORDER_QTY
+                      ? `${tier.units.toLocaleString("en-IN")} units — Bulk Quotation (Email / WhatsApp)`
+                      : `${tier.units.toLocaleString("en-IN")} units — ${formatINR(tier.totalWithGst)} (₹${tier.unitWithGst.toFixed(2)}/pc)`}
+                  </option>
+                ))}
+                {showGenericBulkOption && (
+                  <option value={BULK_QUOTE_SENTINEL}>
+                    1,000+ units — Bulk Quotation (Email / WhatsApp)
+                  </option>
+                )}
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
             </div>
             <p className="text-[11px] font-medium text-ink-500 flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-              <span>Inclusive of all charges &amp; 18% GST · Prepress check included.</span>
+              <span>
+                {isBulkQuoteMode
+                  ? "Orders above 1,000 units are handled via custom Email or WhatsApp quotation."
+                  : "Inclusive of all charges & 18% GST · Prepress check included."}
+              </span>
             </p>
           </div>
 
-          {/* 5. Collection / Delivery Option (Shown on ALL products: BTM Pickup Free vs Bangalore Courier) */}
-          <div className="space-y-2 pt-1">
+          {/* 6. Collection / Delivery Dropdown */}
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold uppercase tracking-wider text-ink-700">
-              <span>Collection / Delivery</span>
+              <label htmlFor="config-delivery-select">Collection / Delivery</label>
               <span
                 className={`normal-case font-semibold text-[11px] sm:text-xs ${
                   deliveryMode === "bangalore" ? "text-ink-700" : "text-emerald-700"
@@ -641,43 +512,25 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   : "BTM Store Pickup: Free"}
               </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setDeliveryMode("pickup")}
-                className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                  deliveryMode === "pickup" ? activeOptionBtn : idleOptionBtn
-                }`}
+            <div className="relative">
+              <select
+                id="config-delivery-select"
+                value={deliveryMode}
+                onChange={(e) => setDeliveryMode(e.target.value as "bangalore" | "pickup")}
+                className={selectClass}
               >
-                <div>
-                  <span className="block font-extrabold">BTM Store Pickup</span>
-                  <span className="text-[11px] font-semibold text-emerald-700">
-                    Free Express Counter (₹0)
-                  </span>
-                </div>
-                <SelectionIndicator active={deliveryMode === "pickup"} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setDeliveryMode("bangalore")}
-                className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
-                  deliveryMode === "bangalore" ? activeOptionBtn : idleOptionBtn
-                }`}
-              >
-                <div>
-                  <span className="block font-extrabold">Same-Day Delivery</span>
-                  <span className="text-[11px] font-medium text-ink-500">
-                    +{formatINR(deliveryChargePreview)} · 4 to 6 hrs delivery
-                  </span>
-                </div>
-                <SelectionIndicator active={deliveryMode === "bangalore"} />
-              </button>
+                <option value="pickup">BTM Store Pickup — Free (₹0 · 10 AM – 7 PM)</option>
+                <option value="bangalore">
+                  Same-Day Delivery (4 to 6 hrs delivery) — +{formatINR(deliveryChargePreview)}
+                </option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* SECTION 2: Design Upload Option */}
+      {/* SECTION 2: Design Upload Option (Dropdown + Dropzone) */}
       <div className="space-y-3 rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3">
           <h3 className="font-[family-name:var(--font-display)] text-sm sm:text-base font-extrabold text-ink-950 flex items-center gap-2">
@@ -689,27 +542,17 @@ export function ProductConfigurator({ product }: { product: Product }) {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-extrabold">
-          <button
-            type="button"
-            onClick={() => setUploadMethod("upload")}
-            className={`flex items-center justify-between gap-2 py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer ${
-              uploadMethod === "upload" ? activeOptionBtn : idleOptionBtn
-            }`}
+        <div className="relative">
+          <select
+            aria-label="Artwork submission method"
+            value={uploadMethod}
+            onChange={(e) => setUploadMethod(e.target.value as "upload" | "whatsapp")}
+            className={selectClass}
           >
-            <span>Upload Ready File</span>
-            <SelectionIndicator active={uploadMethod === "upload"} />
-          </button>
-          <button
-            type="button"
-            onClick={() => setUploadMethod("whatsapp")}
-            className={`flex items-center justify-between gap-2 py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer ${
-              uploadMethod === "whatsapp" ? activeOptionBtn : idleOptionBtn
-            }`}
-          >
-            <span>Send via WhatsApp</span>
-            <SelectionIndicator active={uploadMethod === "whatsapp"} />
-          </button>
+            <option value="upload">Upload Ready Print File (PDF, AI, CDR, PNG, JPG)</option>
+            <option value="whatsapp">Send Design via WhatsApp</option>
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
         </div>
 
         {uploadMethod === "upload" ? (
@@ -794,7 +637,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
         ) : (
           <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 text-xs text-emerald-900 space-y-2">
             <p className="leading-relaxed">
-              Need help creating artwork? Place your order and send your logo or text on WhatsApp for a free soft proof from our BTM team.
+              Need help creating artwork? Share your logo or text via WhatsApp for a free soft proof from our BTM team.
             </p>
             <a
               href={whatsappUrl}
@@ -809,57 +652,94 @@ export function ProductConfigurator({ product }: { product: Product }) {
         )}
       </div>
 
-      {/* SECTION 3: Total & Primary Action Card (Clean White Studio Theme) */}
+      {/* SECTION 3: Total & Action Card (Checkout <= 1,000 | Quotation via Mail / WhatsApp > 1,000) */}
       <div className="rounded-3xl border border-ink-200/80 bg-white text-ink-950 p-5 sm:p-6 shadow-xs space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
-              Total Payable
-            </p>
-            <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
-              <span className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-black text-ink-950">
-                {formatINR(priceDetails.grandTotal)}
-              </span>
-              {priceDetails.compareAtUnitPrice ? (
-                <span className="text-sm text-ink-400 line-through">
-                  ₹{priceDetails.compareAtUnitPrice}/pc
-                </span>
-              ) : null}
+        {isBulkQuoteMode ? (
+          <>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
+                Bulk Order Quotation
+              </p>
+              <h4 className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-black text-ink-950 mt-1">
+                {qtyDisplayText} — Request Quote
+              </h4>
+              <p className="text-xs font-medium text-ink-600 mt-1">
+                For quantities above 1,000 units, please request a custom bulk quote via Email or WhatsApp.
+              </p>
             </div>
-            <p className="text-xs font-medium text-ink-600 mt-1">
-              Inclusive of all charges &amp; 18% GST
-              {priceDetails.deliveryCharge > 0
-                ? ` · Includes ₹${priceDetails.deliveryCharge} Same-Day Delivery (4–6 hrs)`
-                : " · Free BTM Store Pickup"}
-            </p>
-          </div>
-        </div>
 
-        <div className="grid gap-2.5 sm:grid-cols-[1fr_auto]">
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            disabled={loading || uploadingDesign}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 px-5 font-extrabold text-sm sm:text-base text-ink-950 bg-brand-500 hover:bg-brand-400 disabled:opacity-60 transition-all active:scale-[0.99] shadow-sm cursor-pointer"
-          >
-            <ShoppingCart className="h-5 w-5" />
-            <span>
-              {uploadingDesign
-                ? "Uploading Artwork…"
-                : `Add to Cart — ${formatINR(priceDetails.grandTotal)}`}
-            </span>
-          </button>
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <a
+                href={emailQuoteUrl}
+                className="flex items-center justify-center gap-2 rounded-2xl py-3.5 px-5 font-extrabold text-sm text-ink-950 bg-brand-500 hover:bg-brand-400 transition-all shadow-sm"
+              >
+                <Mail className="h-4 w-4" />
+                <span>Quote via Email</span>
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-2xl border border-ink-200 bg-white hover:border-ink-400 hover:bg-ink-50 py-3.5 px-5 font-extrabold text-sm text-ink-900 transition"
+              >
+                <MessageCircle className="h-4 w-4 text-emerald-600" />
+                <span>Quote via WhatsApp</span>
+              </a>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
+                  Total Payable
+                </p>
+                <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
+                  <span className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-black text-ink-950">
+                    {formatINR(priceDetails.grandTotal)}
+                  </span>
+                  {priceDetails.compareAtUnitPrice ? (
+                    <span className="text-sm text-ink-400 line-through">
+                      ₹{priceDetails.compareAtUnitPrice}/pc
+                    </span>
+                  ) : null}
+                </div>
+                <p className="text-xs font-medium text-ink-600 mt-1">
+                  Inclusive of all charges &amp; 18% GST
+                  {priceDetails.deliveryCharge > 0
+                    ? ` · Includes ₹${priceDetails.deliveryCharge} Same-Day Delivery (4–6 hrs)`
+                    : " · Free BTM Store Pickup"}
+                </p>
+              </div>
+            </div>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-ink-200 bg-white hover:border-ink-400 hover:bg-ink-50 px-4 py-3.5 text-xs sm:text-sm font-bold text-ink-900 transition"
-          >
-            <MessageCircle className="h-4 w-4 text-emerald-600" />
-            <span>WhatsApp Order</span>
-          </a>
-        </div>
+            <div className="grid gap-2.5 sm:grid-cols-[1fr_auto]">
+              <button
+                type="button"
+                onClick={handleAddToCart}
+                disabled={loading || uploadingDesign}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 px-5 font-extrabold text-sm sm:text-base text-ink-950 bg-brand-500 hover:bg-brand-400 disabled:opacity-60 transition-all active:scale-[0.99] shadow-sm cursor-pointer"
+              >
+                <ShoppingCart className="h-5 w-5" />
+                <span>
+                  {uploadingDesign
+                    ? "Uploading Artwork…"
+                    : `Add to Cart — ${formatINR(priceDetails.grandTotal)}`}
+                </span>
+              </button>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-ink-200 bg-white hover:border-ink-400 hover:bg-ink-50 px-4 py-3.5 text-xs sm:text-sm font-bold text-ink-900 transition"
+              >
+                <MessageCircle className="h-4 w-4 text-emerald-600" />
+                <span>WhatsApp Order</span>
+              </a>
+            </div>
+          </>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-ink-100 text-[11px] font-medium text-ink-600">
           <span className="inline-flex items-center gap-1.5">
@@ -868,7 +748,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
             ) : (
               <Truck className="h-3.5 w-3.5 text-emerald-600" />
             )}
-            <span>{supportsSameDay ? "Same-day before 2 PM" : `Turnaround: ${product.turnaround}`}</span>
+            <span>
+              {supportsSameDay ? "Same-day (Mon–Sat, 10 AM – 7 PM)" : `Turnaround: ${product.turnaround}`}
+            </span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />

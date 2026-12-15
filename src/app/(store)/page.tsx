@@ -94,7 +94,7 @@ const DEPARTMENT_RUNWAY = [
 const FEATURED_HIGHLIGHT_ROWS = [
   {
     title: "Rounded Corner Visiting Cards",
-    meta: "350GSM Die-Cut Smooth Corners · Matt, Glossy or Plain · ₹2.5 S/S (1,000)",
+    meta: "350 GSM Ninbo Star Art Paper · Smooth 0.6 cm Rounded Corners · Single or Double-Sided",
     href: "/rounded-visiting-cards",
     image: "/images/products/rounded-visiting-cards-studio.jpg",
   },
