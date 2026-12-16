@@ -488,27 +488,7 @@ export async function sendCustomerOrderEmail(order: Order, settings: SiteSetting
   });
 
   if (error) {
-    console.warn(`Customer email failed (from: ${sender}):`, error.message);
-    const ownerEmail = process.env.OWNER_NOTIFICATION_EMAIL ?? settings.email;
-
-    if (ownerEmail && order.customer.email.toLowerCase() !== ownerEmail.toLowerCase()) {
-      console.log(`[FALLBACK] Forwarding customer receipt to owner email: ${ownerEmail}`);
-      const retryResult = await sendWithAttachmentFallback(resend, {
-        from: sender,
-        to: ownerEmail,
-        subject: `[TEST CUSTOMER RECEIPT -> ${order.customer.email}] Order confirmed — ${order.orderNumber}`,
-        html: `<p style="background:#fff3cd;padding:10px;border-radius:6px;font-size:12px;color:#856404;">
-                ⚠️ <strong>DELIVERY FALLBACK NOTICE:</strong> Direct send to ${escapeHtml(order.customer.email)} failed.<br/>
-                <strong>Sender used:</strong> ${escapeHtml(sender)}<br/>
-                <strong>Resend error:</strong> ${escapeHtml(error.message)}
-               </p>` + html,
-        attachments,
-      });
-      if (!retryResult.error) {
-        return { sent: true as const, redirectedToOwner: true };
-      }
-    }
-
+    console.warn(`Customer email failed (from: ${sender}, to: ${order.customer.email}):`, error.message);
     return { sent: false as const, reason: "api_error" as const };
   }
 
