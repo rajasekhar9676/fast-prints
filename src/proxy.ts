@@ -1,11 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-/**
- * Site-wide maintenance switch.
- * Defaults to active (`true`) until `MAINTENANCE_MODE=false` is set in environment variables.
- */
-const MAINTENANCE_ENABLED = process.env.MAINTENANCE_MODE !== "false";
-
 const BYPASS_PREFIXES = [
   "/maintenance",
   "/admin",
@@ -24,7 +18,11 @@ const BYPASS_EXACT = new Set([
 ]);
 
 export function proxy(request: NextRequest) {
-  if (!MAINTENANCE_ENABLED) {
+  /**
+   * Site-wide maintenance switch evaluated per request.
+   * Active until `MAINTENANCE_MODE=false` is explicitly set in environment variables.
+   */
+  if (process.env.MAINTENANCE_MODE === "false") {
     return NextResponse.next();
   }
 
@@ -40,9 +38,11 @@ export function proxy(request: NextRequest) {
 
   const url = request.nextUrl.clone();
   url.pathname = "/maintenance";
-  return NextResponse.rewrite(url);
+  const response = NextResponse.rewrite(url);
+  response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+  return response;
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image).*)"],
+  matcher: ["/", "/((?!_next/static|_next/image|favicon.ico|icon.png).*)"],
 };
