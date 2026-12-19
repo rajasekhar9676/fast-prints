@@ -399,7 +399,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     slug: "banners-signages",
     tagline: "Banners & Standees plus Sunboards, Sunpack, Glass Films & 2D/3D LED Boards.",
     description:
-      "Large-format outdoor and retail branding in Bengaluru: Flex banners, roll-up standees, canopy tents & promo tables, paired with 3mm/5mm sunboards, sunpack sheets, frosted glass films, laser engraving & 2D/3D LED signs.",
+      "Large-format outdoor and retail branding in Bengaluru: Black Back & Star Flex banners, Photomatt PP film roll-up standees, canopy tents & promo tables, paired with 5mm mounted sunboards, sunpack sheets, frosted glass films, laser engraving & 2D/3D LED signs.",
     badge: "Banners · Standees · Boards",
     iconName: "Megaphone",
     heroImage: "/images/products/banner-flex-billboard-pro.jpg",
@@ -633,7 +633,7 @@ export const STANDALONE_CATEGORY_VIEWS: Record<string, StandaloneSubCategorySect
   "boards-signs": {
     id: "boards-signs",
     name: "Boards & Signs",
-    tagline: "3mm/5mm Sunboards, Sunpack, 2D/3D LED Boards, Frosted Glass Films & Engraving.",
+    tagline: "5mm Sunboards, Sunpack, 2D/3D LED Boards, Frosted Glass Films & Engraving.",
     badge: "06 · Signage & Displays",
     heroImage: "/images/products/3d-boards.jpg",
     parentMasterId: "banners-signages",

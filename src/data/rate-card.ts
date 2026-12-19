@@ -47,11 +47,15 @@ export const rateCardData: RateItem[] = [
   { id: "vc-1000-lam", category: "Visiting Cards", particulars: "VISITING CARD", qualityOrPaper: "300GSM BOARD- WITH LAMINATION GLOSSY / MATT", quantity: "1000 Units", quantityNumber: 1000, rateSS: 1.5, rateDS: 2, gstRate: "18%", unitLabel: "per unit" },
 
   // --- LETTER HEAD & ENVELOPE (Digital) ---
-  { id: "lh-100", category: "Letterheads & Envelopes", particulars: "LETTER HEAD-", qualityOrPaper: "A4 SIZE - 100GSM BOND - DIGITAL PRINT", quantity: "100 Units", quantityNumber: 100, rateSS: 8.5, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
-  { id: "lh-500", category: "Letterheads & Envelopes", particulars: "LETTER HEAD-", qualityOrPaper: "A4 SIZE - 100GSM BOND - DIGITAL PRINT", quantity: "500 Units", quantityNumber: 500, rateSS: 8, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
-  { id: "env-100", category: "Letterheads & Envelopes", particulars: "ENVELOPE", qualityOrPaper: "9.5 X 4.5 - 100GSM - DIGITAL PRINT", quantity: "100 Units", quantityNumber: 100, rateSS: 12, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
-  { id: "env-500", category: "Letterheads & Envelopes", particulars: "ENVELOPE", qualityOrPaper: "9.5 X 4.5 - 100GSM - DIGITAL PRINT", quantity: "500 Units", quantityNumber: 500, rateSS: 9, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
-  { id: "env-1000", category: "Letterheads & Envelopes", particulars: "ENVELOPE", qualityOrPaper: "9.5 X 4.5 - 100GSM - DIGITAL PRINT", quantity: "1000 Units", quantityNumber: 1000, rateSS: 7.5, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
+  { id: "lh-500", category: "Letterheads & Envelopes", particulars: "LETTER HEAD-", qualityOrPaper: "A4 SIZE - 100GSM EXECUTIVE BOND ONLY - DIGITAL PRINT", quantity: "500 Units", quantityNumber: 500, rateSS: 6.5, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
+  { id: "lh-1000", category: "Letterheads & Envelopes", particulars: "LETTER HEAD-", qualityOrPaper: "A4 SIZE - 100GSM EXECUTIVE BOND ONLY - DIGITAL PRINT", quantity: "1000 Units", quantityNumber: 1000, rateSS: 5.5, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
+  { id: "env-25", category: "Letterheads & Envelopes", particulars: "ENVELOPE (9x4.5 / 5x7 / 9x6)", qualityOrPaper: "100GSM SUNSHINE PAPER - S/S DIGITAL PRINT", quantity: "25 Units", quantityNumber: 25, rateSS: 25, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
+  { id: "env-50", category: "Letterheads & Envelopes", particulars: "ENVELOPE (9x4.5 / 5x7 / 9x6)", qualityOrPaper: "100GSM SUNSHINE PAPER - S/S DIGITAL PRINT", quantity: "50 Units", quantityNumber: 50, rateSS: 22, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
+  { id: "env-100", category: "Letterheads & Envelopes", particulars: "ENVELOPE (9x4.5 / 5x7 / 9x6)", qualityOrPaper: "100GSM SUNSHINE PAPER - S/S DIGITAL PRINT", quantity: "100 Units", quantityNumber: 100, rateSS: 20, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
+  { id: "env-500", category: "Letterheads & Envelopes", particulars: "ENVELOPE (9x4.5 / 5x7 / 9x6)", qualityOrPaper: "100GSM SUNSHINE PAPER - S/S DIGITAL PRINT", quantity: "500 Units", quantityNumber: 500, rateSS: 12, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
+  { id: "env-1000", category: "Letterheads & Envelopes", particulars: "ENVELOPE (9x4.5 / 5x7 / 9x6)", qualityOrPaper: "100GSM SUNSHINE PAPER - S/S DIGITAL PRINT", quantity: "1000 Units", quantityNumber: 1000, rateSS: 10, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
+  { id: "env-a4-25", category: "Letterheads & Envelopes", particulars: "ENVELOPE (A4)", qualityOrPaper: "A4 - 100GSM SUNSHINE PAPER - S/S DIGITAL PRINT", quantity: "25 Units", quantityNumber: 25, rateSS: 35, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
+  { id: "env-a4-1000", category: "Letterheads & Envelopes", particulars: "ENVELOPE (A4)", qualityOrPaper: "A4 - 100GSM SUNSHINE PAPER - S/S DIGITAL PRINT", quantity: "1000 Units", quantityNumber: 1000, rateSS: 20, rateDS: null, gstRate: "18%", unitLabel: "per unit" },
 
   // --- 13 X 19 SIZE - DIGITAL PRINT ---
   { id: "dp1319-350-1", category: "13 x 19 Digital Prints", particulars: "13 X 19 SIZE - DIGITAL PRINT", qualityOrPaper: "350- S/S- DIGITAL PRINT", quantity: "1 SHEET", quantityNumber: 1, rateSS: 60, rateDS: 70, gstRate: "18%", unitLabel: "per sheet" },
@@ -103,23 +107,25 @@ export const rateCardData: RateItem[] = [
   { id: "seal-selfink-lg", category: "Seals & Stamps", particulars: "SEAL", qualityOrPaper: "SELF INK - SEAL (LARGE)", quantity: "1 PC", quantityNumber: 1, rateSS: 750, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
 
   // --- ID CARDS & LANYARDS ---
-  { id: "id-pvc", category: "ID Cards & Lanyards", particulars: "ID CARDS", qualityOrPaper: "(PVC) -D/S - MULTICOLOR PRINT", quantity: "1 PC", quantityNumber: 1, rateSS: 100, rateDS: 100, gstRate: "18%", unitLabel: "per pc" },
-  { id: "id-holder", category: "ID Cards & Lanyards", particulars: "HOLDER", qualityOrPaper: "WHITE", quantity: "1 PC", quantityNumber: 1, rateSS: 10, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "id-pvc-1", category: "ID Cards & Lanyards", particulars: "ID CARDS (800 MICRON PVC)", qualityOrPaper: "(800 MICRON PVC) - D/S - MULTICOLOR PRINT", quantity: "1 PC", quantityNumber: 1, rateSS: 150, rateDS: 150, gstRate: "18%", unitLabel: "per pc" },
+  { id: "id-pvc-10", category: "ID Cards & Lanyards", particulars: "ID CARDS (800 MICRON PVC)", qualityOrPaper: "(800 MICRON PVC) - D/S - MULTICOLOR PRINT", quantity: "10 PCS", quantityNumber: 10, rateSS: 125, rateDS: 125, gstRate: "18%", unitLabel: "per pc" },
+  { id: "id-pvc-50", category: "ID Cards & Lanyards", particulars: "ID CARDS (800 MICRON PVC)", qualityOrPaper: "(800 MICRON PVC) - D/S - MULTICOLOR PRINT", quantity: "50 PCS", quantityNumber: 50, rateSS: 100, rateDS: 100, gstRate: "18%", unitLabel: "per pc" },
+  { id: "id-pvc-100", category: "ID Cards & Lanyards", particulars: "ID CARDS (800 MICRON PVC)", qualityOrPaper: "(800 MICRON PVC) - D/S - MULTICOLOR PRINT", quantity: "100 PCS", quantityNumber: 100, rateSS: 90, rateDS: 90, gstRate: "18%", unitLabel: "per pc" },
+  { id: "id-holder-10", category: "ID Cards & Lanyards", particulars: "HOLDER", qualityOrPaper: "STANDARD ID CARD HOLDER", quantity: "10 PCS", quantityNumber: 10, rateSS: 20, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "id-holder-100", category: "ID Cards & Lanyards", particulars: "HOLDER", qualityOrPaper: "STANDARD ID CARD HOLDER", quantity: "100 PCS", quantityNumber: 100, rateSS: 12.5, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "id-holder-metal-10", category: "ID Cards & Lanyards", particulars: "GOLD / SILVER METAL HOLDER", qualityOrPaper: "GOLD / SILVER METAL HOLDER", quantity: "10 PCS", quantityNumber: 10, rateSS: 50, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
 
-  { id: "lan-20mm-50", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "20MM - MULTILCOLOR PRINT", quantity: "50 PCS", quantityNumber: 50, rateSS: 60, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-  { id: "lan-20mm-100", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "20MM - MULTILCOLOR PRINT", quantity: "100 PCS", quantityNumber: 100, rateSS: 45, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-  { id: "lan-20mm-500", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "20MM - MULTILCOLOR PRINT", quantity: "500 PCS", quantityNumber: 500, rateSS: 30, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-  { id: "lan-20mm-1000", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "20MM - MULTILCOLOR PRINT", quantity: "1000 PCS", quantityNumber: 1000, rateSS: 26, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-20mm-50", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "20MM - MULTICOLOR PRINT", quantity: "50 PCS", quantityNumber: 50, rateSS: 60, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-20mm-100", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "20MM - MULTICOLOR PRINT", quantity: "100 PCS", quantityNumber: 100, rateSS: 35, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-20mm-250", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "20MM - MULTICOLOR PRINT", quantity: "250 PCS", quantityNumber: 250, rateSS: 35, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-20mm-500", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "20MM - MULTICOLOR PRINT", quantity: "500 PCS", quantityNumber: 500, rateSS: 28, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-20mm-1000", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "20MM - MULTICOLOR PRINT", quantity: "1000 PCS", quantityNumber: 1000, rateSS: 25, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
 
-  { id: "lan-16mm-50", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "16MM - MULTILCOLOR PRINT", quantity: "50 PCS", quantityNumber: 50, rateSS: 50, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-  { id: "lan-16mm-100", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "16MM - MULTILCOLOR PRINT", quantity: "100 PCS", quantityNumber: 100, rateSS: 35, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-  { id: "lan-16mm-500", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "16MM - MULTILCOLOR PRINT", quantity: "500 PCS", quantityNumber: 500, rateSS: 24, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-  { id: "lan-16mm-1000", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "16MM - MULTILCOLOR PRINT", quantity: "1000 PCS", quantityNumber: 1000, rateSS: 21, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-
-  { id: "lan-10mm-50", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "10MM - MULTILCOLOR PRINT", quantity: "50 PCS", quantityNumber: 50, rateSS: 40, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-  { id: "lan-10mm-100", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "10MM - MULTILCOLOR PRINT", quantity: "100 PCS", quantityNumber: 100, rateSS: 30, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-  { id: "lan-10mm-500", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "10MM - MULTILCOLOR PRINT", quantity: "500 PCS", quantityNumber: 500, rateSS: 20, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
-  { id: "lan-10mm-1000", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "10MM - MULTILCOLOR PRINT", quantity: "1000 PCS", quantityNumber: 1000, rateSS: 18, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-16mm-50", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "16MM - MULTICOLOR PRINT", quantity: "50 PCS", quantityNumber: 50, rateSS: 55, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-16mm-100", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "16MM - MULTICOLOR PRINT", quantity: "100 PCS", quantityNumber: 100, rateSS: 30, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-16mm-250", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "16MM - MULTICOLOR PRINT", quantity: "250 PCS", quantityNumber: 250, rateSS: 30, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-16mm-500", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "16MM - MULTICOLOR PRINT", quantity: "500 PCS", quantityNumber: 500, rateSS: 24, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
+  { id: "lan-16mm-1000", category: "ID Cards & Lanyards", particulars: "LANYARD (TAG)", qualityOrPaper: "16MM - MULTICOLOR PRINT", quantity: "1000 PCS", quantityNumber: 1000, rateSS: 22, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
 
   // --- MUGS & MAGIC MUGS ---
   { id: "mug-1", category: "Mugs & Drinkware", particulars: "MUG", qualityOrPaper: "11HZ - CERAMIC MUG - MULTICOLOR", quantity: "1 PC", quantityNumber: 1, rateSS: 300, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
@@ -171,9 +177,9 @@ export const rateCardData: RateItem[] = [
   { id: "lam-a5-1000", category: "Lamination", particulars: "LAMINATION", qualityOrPaper: "A5 SIZE", quantity: "1000 PCS", quantityNumber: 1000, rateSS: 12, rateDS: null, gstRate: "18%", unitLabel: "per pc" },
 
   // --- BANNERS & VINYL STICKERS ---
-  { id: "bnr-norm-10", category: "Banners & Vinyl", particulars: "BANNER", qualityOrPaper: "NORMAL FLEX BANNER", quantity: "10 SQFT", quantityNumber: 10, rateSS: 50, rateDS: null, gstRate: "18%", unitLabel: "per sqft" },
-  { id: "bnr-norm-50", category: "Banners & Vinyl", particulars: "BANNER", qualityOrPaper: "NORMAL FLEX BANNER", quantity: "50 SQFT", quantityNumber: 50, rateSS: 30, rateDS: null, gstRate: "18%", unitLabel: "per sqft" },
-  { id: "bnr-norm-100", category: "Banners & Vinyl", particulars: "BANNER", qualityOrPaper: "NORMAL FLEX BANNER", quantity: "100 SQFT", quantityNumber: 100, rateSS: 20, rateDS: null, gstRate: "18%", unitLabel: "per sqft" },
+  { id: "bnr-norm-10", category: "Banners & Vinyl", particulars: "BANNER", qualityOrPaper: "BLACK BACK BANNER", quantity: "10 SQFT", quantityNumber: 10, rateSS: 50, rateDS: null, gstRate: "18%", unitLabel: "per sqft" },
+  { id: "bnr-norm-50", category: "Banners & Vinyl", particulars: "BANNER", qualityOrPaper: "BLACK BACK BANNER", quantity: "50 SQFT", quantityNumber: 50, rateSS: 30, rateDS: null, gstRate: "18%", unitLabel: "per sqft" },
+  { id: "bnr-norm-100", category: "Banners & Vinyl", particulars: "BANNER", qualityOrPaper: "BLACK BACK BANNER", quantity: "100 SQFT", quantityNumber: 100, rateSS: 20, rateDS: null, gstRate: "18%", unitLabel: "per sqft" },
 
   { id: "bnr-star-10", category: "Banners & Vinyl", particulars: "BANNER", qualityOrPaper: "STAR FLEX BANNER", quantity: "10 SQFT", quantityNumber: 10, rateSS: 60, rateDS: null, gstRate: "18%", unitLabel: "per sqft" },
   { id: "bnr-star-50", category: "Banners & Vinyl", particulars: "BANNER", qualityOrPaper: "STAR FLEX BANNER", quantity: "50 SQFT", quantityNumber: 50, rateSS: 50, rateDS: null, gstRate: "18%", unitLabel: "per sqft" },
@@ -188,7 +194,7 @@ export const rateCardData: RateItem[] = [
   { id: "q-backlight", category: "Display & Signage Quotes", particulars: "BACKLIGHT (LIGHTING BOARD)", qualityOrPaper: "Illuminated Backlit Signboard", quantity: "QUOTE", isQuoteOnly: true, gstRate: "18%" },
   { id: "q-3d-led", category: "Display & Signage Quotes", particulars: "3D LED BOARD", qualityOrPaper: "3D Acrylic / Channel Letter LED", quantity: "QUOTE", isQuoteOnly: true, gstRate: "18%" },
   { id: "q-2d-led", category: "Display & Signage Quotes", particulars: "2D LED BOARD", qualityOrPaper: "2D Flat Glow LED Board", quantity: "QUOTE", isQuoteOnly: true, gstRate: "18%" },
-  { id: "q-rollup", category: "Display & Signage Quotes", particulars: "ROLLUP STANDEE WITH STAR FLEX BANNER", qualityOrPaper: "Aluminum Rollup Base + Star Flex", quantity: "QUOTE", isQuoteOnly: true, gstRate: "18%" },
+  { id: "q-rollup", category: "Display & Signage Quotes", particulars: "ROLLUP STANDEE (PHOTOMATT PP FILM MATTE FINISH)", qualityOrPaper: "Aluminum Rollup Base + Photomatt PP Film Matte Finish", quantity: "QUOTE", isQuoteOnly: true, gstRate: "18%" },
   { id: "q-acrylic", category: "Display & Signage Quotes", particulars: "ACRYLIC OFFICE NAME BOARD", qualityOrPaper: "Stud-mounted Premium Acrylic Board", quantity: "QUOTE", isQuoteOnly: true, gstRate: "18%" },
   { id: "q-canopy", category: "Display & Signage Quotes", particulars: "CANOPY", qualityOrPaper: "Event & Promotional Tent Canopy", quantity: "QUOTE", isQuoteOnly: true, gstRate: "18%" },
   { id: "q-promo-table", category: "Display & Signage Quotes", particulars: "PROMO TABLE", qualityOrPaper: "Portable Counter / Promo Table", quantity: "QUOTE", isQuoteOnly: true, gstRate: "18%" },

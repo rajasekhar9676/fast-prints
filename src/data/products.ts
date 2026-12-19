@@ -146,9 +146,9 @@ export const products: Product[] = [
     "id": "dp-02",
     "slug": "letterheads",
     "name": "Letter Heads (100GSM Bond)",
-    "shortDescription": "A4 size · 100gsm executive bond paper · digital or offset multicolor print.",
-    "description": "Corporate letterheads on 100GSM Bond Paper in standard A4 size. Digital print from 10 pcs for startups and multicolor offset print for bulk 1000+ quantities.",
-    "basePrice": 236,
+    "shortDescription": "A4 size · 100GSM Executive Bond Paper only · S/S digital print.",
+    "description": "Corporate letterheads printed single-sided (S/S Digital Print) exclusively on 100GSM Executive Bond Paper in standard A4 size (210 x 297 mm). Available in 500 and 1,000 quantity lots with bulk quotation support above 1,000.",
+    "basePrice": 3835,
     "turnaround": "Same-day",
     "image": "/images/products/letterhead-stationery-desk-pro.jpg",
     "gallery": [
@@ -161,25 +161,18 @@ export const products: Product[] = [
     "rating": 4.8,
     "reviewCount": 420,
     "highlights": [
-      "A4 Size (210 x 297mm)",
-      "100GSM Royal Executive Bond",
-      "Smooth ink absorbency & laser printer safe"
+      "A4 Size (210 x 297 mm)",
+      "100GSM Executive Bond Paper Only",
+      "Single-Sided (S/S) Digital Print · Laser Printer Safe"
     ],
     "options": {
       "sizes": [
         "A4 (210 x 297 mm)"
       ],
       "finishes": [
-        "100GSM Executive Bond Paper",
-        "100GSM Alabaster White",
-        "120GSM Super Sunshine"
+        "100GSM Executive Bond Paper (S/S Digital Print)"
       ],
       "quantities": [
-        10,
-        25,
-        50,
-        100,
-        250,
         500,
         1000
       ]
@@ -189,9 +182,9 @@ export const products: Product[] = [
     "id": "dp-03",
     "slug": "envelopes",
     "name": "Custom Printed Envelopes",
-    "shortDescription": "90 GSM smooth paper envelopes in #10 Long, A6, A5, 5×7, and A4 sizes.",
-    "description": "Custom branded business mailing, invite, and document envelopes with peel-and-seal flap. Printed on 90 GSM smooth white or sunshine paper across #10 Long, A6, 5×7, A5, and A4 formats.",
-    "basePrice": 566,
+    "shortDescription": "100GSM Sunshine Paper envelopes · 9\"×4.5\", 5\"×7\", 9\"×6\" & A4 · S/S digital print.",
+    "description": "Custom branded business mailing, invite, and document envelopes printed single-sided (S/S Digital Print) on 100GSM Sunshine Paper across 9\"×4.5\", 5\"×7\", 9\"×6\", and A4 document formats.",
+    "basePrice": 738,
     "turnaround": "Same-day",
     "image": "/images/products/envelopes-window-commercial-pro.jpg",
     "gallery": [
@@ -200,31 +193,24 @@ export const products: Product[] = [
     ],
     "category": "stationery",
     "highlights": [
-      "Material: 90 GSM Smooth White / Sunshine Paper",
-      "Sizes: #10 Long, A6, A5, 5×7 & A4 Document",
-      "Self-Adhesive Peel & Seal Strip",
-      "With or Without Address Window Cut"
+      "Material: 100GSM Sunshine Paper (S/S Digital Print)",
+      "Sizes: 9\" × 4.5\", 5\" × 7\", 9\" × 6\" & A4 Document",
+      "MOQ 25 pcs · Bulk discounts at 500 & 1,000 units"
     ],
     "options": {
       "sizes": [
-        "#10 Long (9.25 x 4.25 in / 9\" x 4\")",
-        "A6 (4.1 x 5.8 in)",
-        "A5 (5.8 x 8.3 in)",
+        "9\" x 4.5\" (Standard Commercial)",
         "5\" x 7\" (Compact / Invite)",
-        "A4 (9 x 12 in / Document)"
+        "9\" x 6\" (Catalog / Half-A4)",
+        "A4 (Document Envelope)"
       ],
       "finishes": [
-        "90 GSM Smooth White Paper",
-        "90 GSM Smooth Sunshine Paper",
-        "90 GSM Smooth White + Address Window",
-        "100 GSM Executive Bond Paper",
-        "120 GSM Smooth White Paper"
+        "100GSM Sunshine Paper (S/S Digital Print)"
       ],
       "quantities": [
-        20,
+        25,
         50,
         100,
-        250,
         500,
         1000
       ]
@@ -275,9 +261,9 @@ export const products: Product[] = [
     "id": "dp-05",
     "slug": "pamphlets",
     "name": "Pamphlets / Flyers",
-    "shortDescription": "A5, A4 & DL art paper flyers · 90/100gsm, 130gsm & 170gsm gloss or matt · S/S or D/S.",
-    "description": "High-impact marketing flyers and pamphlets for store launches, real estate promotions, restaurant menus, and events. Printed in vivid full color on 100GSM, 130GSM, or 170GSM art paper in single-sided (S/S) or double-sided (D/S) from 25 to 5,000+ units.",
-    "basePrice": 226,
+    "shortDescription": "A5 & A4 130GSM art paper flyers · S/S or D/S digital print · optional Tri-Fold.",
+    "description": "High-impact marketing flyers and pamphlets for store launches, real estate promotions, restaurant menus, and events. Printed in vivid full color on 130GSM Art Paper in A5 or A4 sizes, single-sided (S/S) or double-sided (D/S), with optional Tri-Fold creasing.",
+    "basePrice": 708,
     "turnaround": "Same-day (Digital) · 3 Days (Offset)",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
@@ -287,30 +273,24 @@ export const products: Product[] = [
     "category": "marketing-materials",
     "bestseller": true,
     "highlights": [
-      "A5, A4 & DL (99 x 210 mm) Formats",
-      "100GSM, 130GSM Gloss & 170GSM Heavy Art Paper",
-      "Single-Sided (S/S) or Double-Sided (D/S) CMYK Print"
+      "A5 (148 x 210 mm) & A4 (210 x 297 mm) Formats",
+      "130GSM Gloss Art Paper · Digital Print",
+      "Single-Sided (S/S) or Double-Sided (D/S) · Optional Tri-Fold"
     ],
     "options": {
       "sizes": [
         "A5 (148 x 210 mm)",
-        "A4 (210 x 297 mm)",
-        "DL (99 x 210 mm)"
+        "A4 (210 x 297 mm)"
       ],
       "finishes": [
-        "100GSM Art Paper",
-        "130GSM Gloss Art Paper",
-        "170GSM Matte Art Paper"
+        "130GSM Art Paper (Digital Print)",
+        "130GSM Art Paper + Tri-Fold (+₹2/pc)"
       ],
       "quantities": [
-        25,
         50,
         100,
-        250,
         500,
-        1000,
-        2000,
-        5000
+        1000
       ]
     }
   },
@@ -318,9 +298,9 @@ export const products: Product[] = [
     "id": "dp-06",
     "slug": "brochures",
     "name": "Brochures & Booklets",
-    "shortDescription": "4, 8 & 12-page booklets, bi-fold & tri-fold brochures · A5 / A4 / A3 · 180GSM / 300GSM cover.",
-    "description": "Multi-panel brochures and stitched booklets engineered for high sales conversions. Choose 4, 8, or 12-page layouts in A5, A4, or A3 cover formats with 180GSM inner stock and 300GSM laminated covers.",
-    "basePrice": 378,
+    "shortDescription": "170GSM Art Paper 4-page A3 Fold D/S brochures plus 8 & 12-page stitched booklets.",
+    "description": "Multi-panel brochures and stitched booklets engineered for high sales conversions. Featuring crisp 170GSM Art Paper 4-page A3 folded double-sided brochures alongside 8 and 12-page booklets.",
+    "basePrice": 384,
     "turnaround": "2–3 days",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
@@ -330,20 +310,18 @@ export const products: Product[] = [
     "category": "marketing-materials",
     "popular": true,
     "highlights": [
-      "4, 8 & 12-Page Booklets + Bi-Fold & Tri-Fold",
-      "A5, A4 & A3 Cover Sizes",
-      "180GSM Inside Pages & 300GSM Cover Options"
+      "170GSM Art Paper · 4 Pages (A3 Size Fold · D/S Digital Print)",
+      "A5, A4 & A3 Cover Booklet Formats",
+      "Available from 5 pcs · Bulk 1,000+ Quote Ready"
     ],
     "options": {
       "sizes": [
-        "A4 Tri-Fold (6 Panels)",
-        "A5 Size (Closed)",
+        "A3 Size (Fold · 4 Pages)",
         "A4 Size (Closed)",
-        "A3 Cover / Bi-Fold"
+        "A5 Size (Closed)"
       ],
       "finishes": [
-        "250GSM Board with Matte / Gloss Lamination",
-        "4 Pages · 180GSM Art Paper",
+        "170GSM Art Paper · 4 Pages (D/S Digital Print)",
         "8 Pages · 180GSM + 300GSM Cover",
         "12 Pages · 180GSM + 300GSM Cover"
       ],
@@ -352,11 +330,7 @@ export const products: Product[] = [
         10,
         25,
         50,
-        100,
-        250,
-        500,
-        1000,
-        2000
+        100
       ]
     }
   },
@@ -406,9 +380,9 @@ export const products: Product[] = [
     "id": "dp-08",
     "slug": "certificates",
     "name": "Certificates",
-    "shortDescription": "A4 archival parchment & 300gsm textured cardstock · gold foil seal accents.",
-    "description": "Formal certificates of appreciation, course completion, merit awards, and sports championships. Printed on heavyweight 300GSM archival textured board with optional embossed gold foil seals.",
-    "basePrice": 120,
+    "shortDescription": "A4 digital certificates on 300GSM heavy cardstock · MOQ 2 pcs with bulk tiers.",
+    "description": "Formal certificates of appreciation, course completion, merit awards, and sports championships. Printed on heavyweight 300GSM archival textured board in crisp A4 format.",
+    "basePrice": 118,
     "turnaround": "Same-day",
     "image": "/images/products/certificate.png",
     "gallery": [
@@ -416,7 +390,7 @@ export const products: Product[] = [
     ],
     "category": "business-essentials",
     "highlights": [
-      "A4 Standard (210 x 297mm)",
+      "A4 Standard (210 x 297 mm)",
       "Archival 300GSM Non-Yellowing Card",
       "Variable serial numbers & recipient names"
     ],
@@ -431,12 +405,12 @@ export const products: Product[] = [
       ],
       "quantities": [
         2,
-        5,
         10,
-        25,
         50,
         100,
-        250
+        250,
+        500,
+        1000
       ]
     }
   },
@@ -636,9 +610,9 @@ export const products: Product[] = [
     "id": "dp-14",
     "slug": "presentation-envelopes",
     "name": "Presentation Envelopes",
-    "shortDescription": "7\" x 4\" royal textured envelopes for cash gifts, vouchers & executive invites.",
-    "description": "Exquisite presentation envelopes crafted for corporate awards, wedding shagun, VIP passes, and gift vouchers in 7x4 inch size on 100GSM sunshine white or royal textured paper.",
-    "basePrice": 14,
+    "shortDescription": "10\" x 4\" 100GSM Sunshine Paper presentation envelopes · MOQ 100 pcs.",
+    "description": "Crisp corporate presentation envelopes in 10\" × 4\" size printed on 100GSM Sunshine Paper for welcome kits, awards, gift vouchers, and executive communications.",
+    "basePrice": 1770,
     "turnaround": "Same-day",
     "image": "/images/products/presentation-envelopes-corporate-pro.jpg",
     "gallery": [
@@ -647,23 +621,22 @@ export const products: Product[] = [
     ],
     "category": "packaging",
     "highlights": [
-      "7\" x 4\" Classic Shagun / Gift Size",
-      "Premium Forest Green, Navy or White Stock",
-      "Gold Foil Bordering Options"
+      "10\" x 4\" Standard Presentation Size",
+      "100GSM Sunshine Paper Only",
+      "Volume pricing from 100 to 500+ pcs"
     ],
     "options": {
       "sizes": [
-        "7 x 4 inch Standard"
+        "10\" x 4\" Standard Presentation"
       ],
       "finishes": [
-        "Royal Forest Green Board",
-        "Classic Navy & Gold",
-        "100GSM Sunshine White"
+        "100GSM Sunshine Paper Only"
       ],
       "quantities": [
-        50,
         100,
         200,
+        300,
+        400,
         500
       ]
     }
@@ -972,9 +945,9 @@ export const products: Product[] = [
     "id": "bb-01",
     "slug": "bill-books",
     "name": "Bill Books & Receipt Books",
-    "shortDescription": "1/4, 1/8, A4 & A5 1+1 duplicate bill books & receipt books (1 to 100-book lots).",
-    "description": "Customized business invoice, cash memo, and receipt books. Printed on carbonless NCR paper (1+1 White + Pink duplicate or 1+2 triplicate) in 1/4, 1/8, A4, and A5 sizes with sequential numbering and perforation.",
-    "basePrice": 406,
+    "shortDescription": "A4 & A5 1+1 (White + Pink 75GSM) bill books with wrapper · 100 sets per book · paper binding.",
+    "description": "Customized business invoice, cash memo, and receipt books. Printed on 75GSM White + 75GSM Pink paper in 1+1 duplicate format with wrapper and neat paper binding (100 sets per book) across A4 and A5 sizes.",
+    "basePrice": 589,
     "turnaround": "2–3 days",
     "image": "/images/products/bill-book-1-6-size.jpg",
     "gallery": [
@@ -983,40 +956,32 @@ export const products: Product[] = [
     "category": "stationery",
     "bestseller": true,
     "highlights": [
-      "1/4 Size, 1/8 Size, A4 & A5 Formats",
-      "1+1 Duplicate Sets & 1+2 Triplicate",
-      "Serial Numbering & Machine Perforation included"
+      "A4 (210 x 297 mm) & A5 (148.5 x 210 mm) Sizes",
+      "White Paper 75GSM + Pink Paper 75GSM (1+1 · 100 Sets)",
+      "Wrapper Cover & Paper Binding · Serial Numbering Ready"
     ],
     "options": {
       "sizes": [
-        "1/4 Size (Standard Bill Book)",
-        "1/8 Size (Compact Receipt / Cash Book)",
-        "A4 Size (210 x 297 mm)",
-        "A5 Size (148 x 210 mm)"
+        "A4 Size (210 x 297 mm · 100 Sets)",
+        "A5 Size (148.5 x 210 mm · 100 Sets)"
       ],
       "finishes": [
-        "1+1 (Duplicate: White + Pink)",
-        "1+2 (Triplicate: White + Pink + Yellow)",
-        "Single Copy (100 Leaves)"
+        "1+1 White + Pink (75GSM) + Wrapper · Paper Binding"
       ],
       "quantities": [
         1,
         2,
-        5,
-        10,
-        20,
-        50,
-        100
+        10
       ]
     }
   },
   {
     "id": "bb-02",
     "slug": "voucher-books",
-    "name": "Voucher & Receipt Books (A5 / 1/8)",
-    "shortDescription": "Payment, receipt, petty cash & debit/credit vouchers with single-copy or 1+1 sets.",
-    "description": "Accountant and administrative payment voucher and receipt books in A5 and 1/8 sizes. Available in single-copy (100 leaves) or 1+1 carbonless duplicate sets with counterfoil and hardboard binding.",
-    "basePrice": 160,
+    "name": "Voucher & Receipt Books (A5)",
+    "shortDescription": "A5 single-copy 75GSM white bond voucher books (100 leaves) · MOQ 10 books.",
+    "description": "Accountant and administrative payment voucher and receipt books in A5 size. Printed on 75GSM White Bond paper in single-copy format (100 leaves per book) with perforated tearing and binding.",
+    "basePrice": 1770,
     "turnaround": "2–3 days",
     "image": "/images/products/voucher-book-a5-size.jpg",
     "gallery": [
@@ -1024,23 +989,21 @@ export const products: Product[] = [
     ],
     "category": "stationery",
     "highlights": [
-      "A5 & 1/8 Standard Formats",
-      "Single-Copy (100 Leaves) or 1+1 Duplicate (50 Sets)",
+      "A5 Size (148.5 x 210 mm)",
+      "75GSM White Bond Paper · Single Copy (100 Leaves)",
       "Pre-Printed Signature & Receipt Fields"
     ],
     "options": {
       "sizes": [
-        "A5 Size (148 x 210 mm)",
-        "1/8 Size (Compact)"
+        "A5 Size (148.5 x 210 mm)"
       ],
       "finishes": [
-        "Single Copy Book (100 leaves)",
-        "Duplicate 1+1 (50 sets)"
+        "White Paper 75GSM Bond · Single Copy (100 Leaves)"
       ],
       "quantities": [
         10,
         20,
-        50
+        100
       ]
     }
   },
@@ -1118,10 +1081,10 @@ export const products: Product[] = [
   {
     "id": "os-01",
     "slug": "id-cards-pvc",
-    "name": "Teslin & PVC ID Cards",
-    "shortDescription": "300-micron Teslin synthetic ID cards (85 × 55 mm) · Matte or Glossy lamination.",
-    "description": "Official company, school, and membership identity cards printed on durable 300-micron Teslin synthetic card material in standard CR80 size (85 × 55 mm · 3 mm rounded corners). Choose Matte Lamination or Glossy Lamination in single or double-sided full color.",
-    "basePrice": 157,
+    "name": "PVC ID Cards (800 Micron)",
+    "shortDescription": "800-micron rigid PVC ID cards (CR80 85 × 55 mm) · Double-Sided (D/S) full-color print.",
+    "description": "Official company, school, and membership identity cards printed double-sided (D/S) on heavy-duty 800-micron PVC card stock in standard CR80 size (85 × 55 mm). Matte or glossy protective finish included.",
+    "basePrice": 177,
     "turnaround": "Same-day",
     "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
     "gallery": [
@@ -1132,29 +1095,23 @@ export const products: Product[] = [
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "Standard CR80 (85 x 55 mm · 3mm Rounded Corners)",
-      "Material: 300-Micron Teslin Synthetic Core",
-      "Finishes: Matte Lamination or Glossy Lamination",
-      "Single or Double-Sided Full Color · Lanyard Slot Ready"
+      "Standard CR80 (85 x 55 mm) · 800 Micron Rigid PVC",
+      "Double-Sided (D/S) Full-Color Print",
+      "Matte or Glossy Protective Finish · Lanyard Slot Ready"
     ],
     "options": {
       "sizes": [
-        "CR80 Standard (85 x 55 mm · 3mm Rounded Corners)"
+        "CR80 Standard (85 x 55 mm · 800 Micron PVC)"
       ],
       "finishes": [
-        "Matte Lamination (Single-Sided)",
-        "Matte Lamination (Double-Sided)",
-        "Glossy Lamination (Single-Sided)",
-        "Glossy Lamination (Double-Sided)"
+        "800 Micron PVC (D/S Print · Matte)",
+        "800 Micron PVC (D/S Print · Glossy)"
       ],
       "quantities": [
         1,
-        5,
         10,
-        25,
         50,
-        100,
-        250
+        100
       ]
     }
   },
@@ -1162,9 +1119,9 @@ export const products: Product[] = [
     "id": "os-02",
     "slug": "lanyard-tags",
     "name": "Custom Printed Lanyards",
-    "shortDescription": "20mm satin full-color & 12mm cotton corporate lanyards with durable metal hooks.",
-    "description": "Custom printed corporate lanyards for offices, schools, conferences, and events. Available in 20mm satin polyester full-length dye-sublimation print, 16mm slim satin, and 12mm soft cotton with metal dog hook, swivel, oval, or safety breakaway clip.",
-    "basePrice": 33,
+    "shortDescription": "20mm & 16mm multicolor custom printed satin lanyards with durable metal hooks (MOQ 50).",
+    "description": "Custom multicolor printed corporate lanyards for offices, schools, conferences, and events. Available in 20mm and 16mm widths with metal dog hook, swivel, oval, or safety breakaway clip.",
+    "basePrice": 65,
     "turnaround": "3 Days Delivery Time",
     "image": "/images/products/lanyard-tags-20mm.jpg",
     "gallery": [
@@ -1174,16 +1131,15 @@ export const products: Product[] = [
     "category": "stationery",
     "popular": true,
     "highlights": [
-      "Widths: 20mm Satin (38 in), 16mm Satin Slim & 12mm Cotton (30 in)",
-      "Print: Single-Color Cotton or Full-Color Satin Sublimation",
+      "Widths: 20mm & 16mm Full-Color Satin Print",
+      "Vibrant Multicolor Dye-Sublimation Printing",
       "Attachments: Metal Dog Hook, Swivel, Oval & Breakaway Clips",
-      "Available from 10 pcs up to 1,000+ Bulk Orders"
+      "MOQ 50 pcs · Bulk Pricing up to 1,000+ pcs"
     ],
     "options": {
       "sizes": [
-        "20mm Satin Full-Color (38 in)",
-        "12mm Cotton Lanyard (30 in)",
-        "16mm Satin Slim (36 in)"
+        "20mm Multicolor Print",
+        "16mm Multicolor Print"
       ],
       "finishes": [
         "Metal Dog Hook",
@@ -1192,8 +1148,6 @@ export const products: Product[] = [
         "Side-Lever / Breakaway Clip"
       ],
       "quantities": [
-        10,
-        25,
         50,
         100,
         250,
@@ -1206,9 +1160,9 @@ export const products: Product[] = [
     "id": "os-03",
     "slug": "id-card-holders",
     "name": "ID Card Holders",
-    "shortDescription": "Clear flexi, rigid acrylic, opaque frame, metallic & leatherette ID card holders.",
-    "description": "Protective corporate badge holders fitting standard 85 × 55 mm CR80 cards in portrait or landscape orientations. Choose flexible clear pouches, crystal-clear acrylic hard cases, opaque hard frames, brushed metallic holders, or leatherette sleeves.",
-    "basePrice": 54,
+    "shortDescription": "Standard ID card holders & premium Gold / Silver Metal holders (CR80 85 × 55 mm).",
+    "description": "Protective corporate badge holders fitting standard 85 × 55 mm CR80 ID cards in portrait or landscape orientation. Choose standard durable holders or premium Gold / Silver brushed metal holders.",
+    "basePrice": 236,
     "turnaround": "Same-day",
     "image": "/images/products/id-card-holders-pro.jpg",
     "gallery": [
@@ -1216,31 +1170,24 @@ export const products: Product[] = [
     ],
     "category": "stationery",
     "highlights": [
-      "Materials: Clear Flexi PVC, Clear Acrylic, Opaque Plastic, Metallic & Leatherette",
+      "Options: Standard Rigid Holder & Gold / Silver Metal Holder",
       "Fits Standard CR80 ID Cards (85 × 55 mm)",
-      "Portrait (Vertical) & Landscape (Horizontal) Orientations",
-      "Pre-Punched Lanyard Slot Ready"
+      "Portrait (Vertical) & Landscape (Horizontal) Orientations"
     ],
     "options": {
       "sizes": [
         "Vertical / Portrait (85 x 55 mm)",
-        "Horizontal / Landscape (85 x 55 mm)",
-        "Oversize Vertical (110 x 70 mm)"
+        "Horizontal / Landscape (85 x 55 mm)"
       ],
       "finishes": [
-        "Basic Clear Flexi Holder",
-        "Clear Acrylic / Hard Plastic Holder",
-        "Opaque Hard Frame (Black / White)",
-        "Metallic Holder (Black / Silver / Gold)",
-        "Leatherette Premium Holder (Black)"
+        "Standard ID Card Holder",
+        "Gold / Silver Metal Holder"
       ],
       "quantities": [
-        5,
         10,
         25,
         50,
-        100,
-        250
+        100
       ]
     }
   },
@@ -1364,9 +1311,9 @@ export const products: Product[] = [
   {
     "id": "bs-01",
     "slug": "flex-banners",
-    "name": "Banners (Normal Flex / Star Flex)",
-    "shortDescription": "Weatherproof outdoor flex banners with metal eyelets · per sq. ft. pricing.",
-    "description": "High-durability outdoor promotional banners. Printed on tear-resistant Normal Flex or heavy-gauge glossy Star Flex with solvent/latex inks and reinforced hemmed edges with brass eyelets.",
+    "name": "Banners (Black Back Flex / Star Flex)",
+    "shortDescription": "Weatherproof outdoor black back banners & glossy star flex with metal eyelets.",
+    "description": "High-durability outdoor promotional banners. Printed on opaque tear-resistant Black Back Banner flex (prevents light bleed-through) or heavy-gauge glossy Star Flex with reinforced hemmed edges and brass eyelets.",
     "basePrice": 637,
     "turnaround": "Same-day",
     "image": "/images/products/banner-flex-billboard-pro.jpg",
@@ -1379,7 +1326,7 @@ export const products: Product[] = [
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "Normal Flex (economical) & Star Flex (heavy gloss)",
+      "Black Back Banner (light-blocking opaque) & Star Flex",
       "Brass Corner Eyelets included",
       "Per Sq. Ft. Transparent Rates"
     ],
@@ -1393,7 +1340,7 @@ export const products: Product[] = [
         "Custom Sq. Ft."
       ],
       "finishes": [
-        "Normal Flex (per sq.ft)",
+        "Black Back Banner (per sq.ft)",
         "Star Flex Glossy (per sq.ft)"
       ],
       "quantities": [
@@ -1480,23 +1427,22 @@ export const products: Product[] = [
   {
     "id": "bs-04",
     "slug": "sunboard-prints",
-    "name": "Sunboard (3mm & 5mm UV & Vinyl)",
-    "shortDescription": "Rigid 3mm & 5mm PVC foam board via direct flatbed UV or laminated vinyl · optional studs.",
-    "description": "Lightweight, waterproof rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and menus. Available in 3mm and 5mm thickness with optional 3M mounting tape or stainless steel studs.",
-    "basePrice": 219,
+    "name": "Sunboard (5mm Vinyl Mounted)",
+    "shortDescription": "Rigid 5mm PVC foam board mounted with high-resolution laminated vinyl sticker.",
+    "description": "Lightweight, waterproof 5mm rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and menus with precision laminated vinyl mounting.",
+    "basePrice": 266,
     "turnaround": "Same-day",
     "image": "/images/products/sun-board.jpg",
     "gallery": [
       "/images/products/sun-board.jpg",
-      "/images/products/sun-board-3mm.jpg",
       "/images/products/sun-board-5mm.jpg"
     ],
     "category": "large-format",
     "popular": true,
     "highlights": [
-      "3mm & 5mm Rigid Waterproof PVC Foam Board",
-      "Direct Flatbed UV Print or Laminated Vinyl Mount",
-      "Mounting Options: 3M Double Tape, SS Studs or Hanging Chain"
+      "5mm Rigid Waterproof PVC Foam Board",
+      "High-Resolution Laminated Vinyl Sticker Mount",
+      "Available with Double-Sided Wall Mounting Tape"
     ],
     "options": {
       "sizes": [
@@ -1507,9 +1453,8 @@ export const products: Product[] = [
         "4 x 6 ft"
       ],
       "finishes": [
-        "3mm Sunboard (Double-Sided Tape)",
-        "5mm Sunboard (Wall / Heavy Display)",
-        "5mm Direct UV Print + SS Studs"
+        "5mm Sunboard with Vinyl Sticker",
+        "5mm Sunboard (Wall Display + Double-Sided Tape)"
       ],
       "quantities": [
         1,
@@ -1594,10 +1539,10 @@ export const products: Product[] = [
   {
     "id": "bs-08",
     "slug": "easel-stands",
-    "name": "Easel Stands",
-    "shortDescription": "Adjustable wooden & metal tripod easel stands for events, welcome boards & galas.",
-    "description": "Classic artist tripod easel stands in natural pine wood or black metal. Sturdily supports foam board event welcome signs, portrait canvases, and restaurant chalkboard menus.",
-    "basePrice": 1000,
+    "name": "Wooden Easel Stands & 5mm Sunboard",
+    "shortDescription": "Wooden tripod easel stand (₹1,100 + GST) or bundled with 2×3 ft 5mm Sunboard vinyl mount.",
+    "description": "Classic 5ft adjustable natural pinewood tripod easel stand for events, welcome boards, and storefront displays. Order the wooden easel stand on its own (₹1,100 + GST), the 2×3 ft 5mm mounted sunboard with vinyl sticker (₹1,062 incl. GST), or the complete Easel + 2×3 ft Mounted Sunboard Combo (₹2,360 incl. GST).",
+    "basePrice": 1298,
     "turnaround": "Same-day",
     "image": "/images/products/easel-stand.jpg",
     "gallery": [
@@ -1605,18 +1550,18 @@ export const products: Product[] = [
     ],
     "category": "large-format",
     "highlights": [
-      "5ft Height Adjustable Tripod Legs",
-      "Natural Seasoned Pinewood or Black Metal",
-      "Folds flat for portable transport"
+      "5ft Natural Seasoned Pinewood Tripod Easel (No Metal)",
+      "Optional 5mm Sunboard (2×3 ft) Mounted with Vinyl Sticker",
+      "Complete Combo: Wooden Easel + 2×3 ft Mounted Board"
     ],
     "options": {
       "sizes": [
-        "5 Feet Standard Tripod"
+        "5 Feet Tripod / 2 x 3 ft Mounted Board"
       ],
       "finishes": [
-        "Natural Wooden Easel",
-        "Black Lightweight Metal Easel",
-        "Easel + Mounted Board Combo"
+        "Natural Wooden Easel Stand Only",
+        "5mm Sunboard (2 x 3 ft) with Vinyl Sticker Only",
+        "Easel + Mounted 5mm Sunboard (2 x 3 ft Vinyl Combo)"
       ],
       "quantities": [
         1,
@@ -1698,8 +1643,8 @@ export const products: Product[] = [
     "id": "bs-11",
     "slug": "rollup-standees",
     "name": "Roll-Up Standees (6x3ft, 5x2ft)",
-    "shortDescription": "Lightweight aluminum pull-up banner standees with Star Flex graphic and carry bag.",
-    "description": "The quintessential exhibition display. Pulls up smoothly from a weighted aluminum cassette base and locks into place with an aluminum tension pole. Includes padded zip carry bag.",
+    "shortDescription": "Aluminum pull-up banner standees with Photomatt PP Film Matte Finish graphic & carry bag.",
+    "description": "The quintessential exhibition display. Pulls up smoothly from a weighted aluminum cassette base and locks into place with an aluminum tension pole, printed on glare-free Photomatt PP Film with Matte Finish. Includes padded zip carry bag.",
     "basePrice": 1980,
     "turnaround": "Same-day (Under 4 hrs)",
     "image": "/images/products/rollup-standees-twin-pro.jpg",
@@ -1714,7 +1659,7 @@ export const products: Product[] = [
     "badge": "Express 4hr",
     "highlights": [
       "6x3ft (Standard) & 5x2ft (Compact)",
-      "Wrinkle-free high-resolution Star Flex banner",
+      "Photomatt PP Film with Smooth Matte Finish (Zero Glare)",
       "Includes padded zipper travel bag"
     ],
     "options": {
@@ -1723,7 +1668,7 @@ export const products: Product[] = [
         "5 x 2 ft (Compact)"
       ],
       "finishes": [
-        "Star Flex Media",
+        "Photomatt PP Film with Matte Finish",
         "Non-Curl PET Greyback Media"
       ],
       "quantities": [
@@ -1879,9 +1824,9 @@ export const products: Product[] = [
     "id": "gm-01",
     "slug": "table-calendars",
     "name": "Tabletop Desk Calendars",
-    "shortDescription": "Custom A5 6-page & 12-page desk calendars in 300GSM Art Card and Texture Board.",
-    "description": "Custom A5 tabletop desk calendars in 6-page or 12-page/leaf layouts. Choose crisp 300GSM Art Card with rigid stand or premium Texture Board editions bound in twin-loop wiro.",
-    "basePrice": 350,
+    "shortDescription": "3\"×6\" Table Top & A5 6-Page D/S / 12-Page S/S 300GSM calendars.",
+    "description": "Custom desktop calendars available in compact 3\"×6\" Table Top format (S/S digital print on 300GSM Texture / Stand Board from 1 pc) and A5 corporate editions in 6-page Double-Sided (D/S) or 12-page Single-Sided (S/S) 300GSM layouts.",
+    "basePrice": 117,
     "turnaround": "2 Days minimum",
     "image": "/images/products/table-calender.jpg",
     "gallery": [
@@ -1892,28 +1837,26 @@ export const products: Product[] = [
     "bestseller": true,
     "badge": "New 2027",
     "highlights": [
-      "A5 Size (6-Page or 12-Page / Leaf Layouts)",
-      "300GSM Art Card + Rigid Stand",
-      "Texture Board (6-Page & 12-Page Deluxe)",
-      "Twin-Loop Wiro Spiral Binding · 2 Days Minimum"
+      "3\" × 6\" Table Top (S/S Digital Print · Starts from 1 pc)",
+      "A5 Size (6 Pages D/S Print or 12 Pages S/S Print · 300GSM)",
+      "Texture Board / Stand Board Deluxe · Bulk Rates up to 1,000+"
     ],
     "options": {
       "sizes": [
-        "A5 Size (6-Page / Leaf)",
-        "A5 Size (12-Page / Leaf)",
-        "8.5\" x 5.5\" Standard Desk"
+        "3\" x 6\" Table Top (S/S Digital · 300GSM Stand Board)",
+        "A5 Size · 6 Pages D/S Print (300GSM)",
+        "A5 Size · 12 Pages S/S Print (300GSM)"
       ],
       "finishes": [
-        "300GSM Art Paper + Rigid Stand",
-        "Texture Board (6-Page Deluxe)",
-        "Texture Board + Premium Stand (12-Page)"
+        "300GSM Stand / Art Board",
+        "300GSM Texture Board Deluxe"
       ],
       "quantities": [
-        10,
-        25,
+        1,
         50,
         100,
-        250
+        500,
+        1000
       ]
     }
   },
@@ -1921,9 +1864,9 @@ export const products: Product[] = [
     "id": "gm-02",
     "slug": "wall-calendars",
     "name": "Wall Calendars",
-    "shortDescription": "12\"×18\" 1-Leaf, 18\"×24\" 1-Leaf & 3\"×6\" custom hanging wall calendars.",
-    "description": "Custom hanging wall calendars in 12\"×18\" 1-leaf, 18\"×24\" 1-leaf, and 3\"×6\" formats, with single-sided (S/S), multi-leaf, and premium texture board finishes.",
-    "basePrice": 99,
+    "shortDescription": "12\"×18\" & 12\"×28\" 300GSM S/S laminated wall calendars plus 180GSM 6 & 12-page editions.",
+    "description": "Custom hanging wall calendars in 12\"×18\" and 12\"×28\" single-sheet 300GSM S/S digital print with protective lamination, plus 12\"×18\" multi-page 180GSM D/S calendars in 6-page and 12-page corporate formats.",
+    "basePrice": 47,
     "turnaround": "2 Days minimum",
     "image": "/images/products/wall-calendars.jpg",
     "gallery": [
@@ -1931,28 +1874,26 @@ export const products: Product[] = [
     ],
     "category": "stationery",
     "highlights": [
-      "Formats: 12\"×18\" 1-Leaf, 18\"×24\" 1-Leaf & 3\"×6\"",
-      "Single-Leaf S/S & Multi-Leaf Layouts",
-      "300GSM Art Card, Texture Board & Metal Tin Rim Options"
+      "12\" × 18\" & 12\" × 28\" (300GSM S/S Digital Print with Lamination)",
+      "12\" × 18\" Multi-Page (180GSM D/S Print · 6 & 12 Pages)",
+      "Volume Tiers at 50, 100, 500 & 1,000+ Quantities"
     ],
     "options": {
       "sizes": [
-        "12\" x 18\" (1-Leaf)",
-        "18\" x 24\" (1-Leaf)",
-        "3\" x 6\" (Strip Calendar)",
-        "12\" x 18\" (Multi-Leaf 6 Sheets)"
+        "12\" x 18\" (300GSM S/S · With Lamination)",
+        "12\" x 28\" (300GSM S/S · With Lamination)",
+        "12\" x 18\" · 6 Pages (180GSM D/S Print)",
+        "12\" x 18\" · 12 Pages (180GSM D/S Print)"
       ],
       "finishes": [
-        "300GSM Art Card (S/S) · Metal Rim",
-        "Texture Board Deluxe · Spiral Hanger"
+        "S/S Digital Print + Lamination (Metal Rim)",
+        "Multi-Leaf D/S Print (Spiral Hanger)"
       ],
       "quantities": [
-        10,
-        25,
         50,
         100,
-        250,
-        500
+        500,
+        1000
       ]
     }
   },
@@ -1960,9 +1901,9 @@ export const products: Product[] = [
     "id": "gm-03",
     "slug": "diaries-planners",
     "name": "Executive Diaries & Planners",
-    "shortDescription": "Hardbound leatherette & Wire-O notebooks (200 pages, 78/80GSM ruled) with logo branding.",
-    "description": "Luxury executive daily planners and Wire-O separator diaries in midnight navy, matte black, and warm cognac tan. Includes 200 ruled 80GSM natural-shade pages, colorful section dividers, two-year calendar, and gold/silver foil debossed or UV-printed logo.",
-    "basePrice": 525,
+    "shortDescription": "A5 Size 100-page ruled executive books with custom corporate branding (MOQ 50).",
+    "description": "Sleek A5 Size 100-page ruled diaries and corporate planners customized with your brand logo for onboarding kits, client gifting, and annual events.",
+    "basePrice": 207,
     "turnaround": "2–3 days",
     "image": "/images/products/diary.jpg",
     "gallery": [
@@ -1971,30 +1912,22 @@ export const products: Product[] = [
     "category": "stationery",
     "popular": true,
     "highlights": [
-      "Hardbound Leatherette or Wire-O Spiral Binding",
-      "200 Pre-Printed Ruled Pages (80GSM Maplitho)",
-      "Gold / Silver Foil Debossing or Full-Color UV Logo"
+      "A5 Size (100 Pages · Ruled Book)",
+      "Custom Corporate Logo Branding",
+      "MOQ 50 pcs (₹175 + GST) · 100 pcs (₹150 + GST)"
     ],
     "options": {
       "sizes": [
-        "A5 Executive Journal",
-        "B5 Daily Planner",
-        "A5 Corporate Wire-O (200 Pages)"
+        "A5 Size (100 Pages · Ruled Book)"
       ],
       "finishes": [
+        "Hardbound Ruled Diary (Logo Branding)",
         "Matte Black Leatherette",
-        "Midnight Navy Blue",
-        "Warm Cognac Tan",
-        "Wire-O Hardcover + Section Dividers"
+        "Midnight Navy Blue"
       ],
       "quantities": [
-        1,
-        5,
-        10,
-        25,
         50,
-        100,
-        250
+        100
       ]
     }
   },
@@ -2002,9 +1935,9 @@ export const products: Product[] = [
     "id": "gm-04",
     "slug": "pen-printing",
     "name": "Custom Pen Printing",
-    "shortDescription": "Metal laser-engraved executive pens & full-color printed plastic promo pens.",
-    "description": "Corporate promotional ballpoint and rollerball pens customized with company name, website, and phone number. Smooth writing German refill ink.",
-    "basePrice": 25,
+    "shortDescription": "Metallic laser-engraved & logo printed corporate pens (50 pcs ₹35 · 100 pcs ₹32 + GST).",
+    "description": "Corporate promotional metallic ballpoint pens customized with company name, website, and phone number. Smooth writing ink refill and executive metallic finish.",
+    "basePrice": 41,
     "turnaround": "Same-day",
     "image": "/images/products/printed-pen.jpg",
     "gallery": [
@@ -2012,17 +1945,17 @@ export const products: Product[] = [
     ],
     "category": "business-essentials",
     "highlights": [
-      "Laser Engraved Metal Pens or Screen Printed Plastic",
-      "Smooth Gel Rollerball or Ballpoint",
-      "Elegant gift clip styling"
+      "Metallic Body with Laser Engraving or Logo Print",
+      "50 pcs @ ₹35/pc + GST · 100 pcs @ ₹32/pc + GST",
+      "Smooth Refillable Ink & Gift Clip Styling"
     ],
     "options": {
       "sizes": [
-        "Standard Pen"
+        "Standard Metallic Pen"
       ],
       "finishes": [
-        "Matte Black Metal Pen (Laser Engraved)",
-        "Plastic Push Pen (Printed Logo)"
+        "Metallic Pen (Laser Engraved / Logo Print)",
+        "Matte Black Metal Pen"
       ],
       "quantities": [
         50,

@@ -80,13 +80,25 @@ export function ProductConfigurator({ product }: { product: Product }) {
       const filtered = base.filter((q) => q >= 500);
       return filtered.length > 0 ? filtered : [500, 1000, 1500, 2000];
     }
+    if (product.slug === "id-card-holders") {
+      const isMetal = selectedFinish.toLowerCase().includes("metal");
+      return isMetal ? [10, 50, 100] : [10, 25, 50, 100];
+    }
+    if (product.slug === "table-calendars") {
+      const isTableTop3x6 = selectedSize.toLowerCase().includes('3" x 6"');
+      return isTableTop3x6 ? [1, 50, 100, 500, 1000] : [50, 100, 500, 1000];
+    }
+    if (product.slug === "wall-calendars") {
+      const isMultiLeaf = selectedSize.toLowerCase().includes("page");
+      return isMultiLeaf ? [500, 1000] : [50, 100, 500, 1000];
+    }
     return base;
-  }, [isLaminatedVisitingCard, product.options.quantities]);
+  }, [isLaminatedVisitingCard, product.options.quantities, product.slug, selectedFinish, selectedSize]);
 
   const effectiveMinQty = effectiveQuantities[0] || 1;
   const [selectedUnits, setSelectedUnits] = useState(effectiveMinQty);
   const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">(
-    "Single-Sided (S/S)",
+    product.slug === "brochures" ? "Double-Sided (D/S)" : "Single-Sided (S/S)",
   );
   const [cornerStyle, setCornerStyle] = useState<"Standard (Square Corners)" | "Rounded Corners">(
     product.slug === "rounded-visiting-cards" ? "Rounded Corners" : "Standard (Square Corners)",
@@ -100,10 +112,10 @@ export function ProductConfigurator({ product }: { product: Product }) {
   }, [availableFinishes, selectedFinish]);
 
   useEffect(() => {
-    if (selectedUnits < effectiveMinQty) {
+    if (selectedUnits !== BULK_QUOTE_SENTINEL && !effectiveQuantities.includes(selectedUnits)) {
       setSelectedUnits(effectiveMinQty);
     }
-  }, [effectiveMinQty, selectedUnits]);
+  }, [effectiveMinQty, effectiveQuantities, selectedUnits]);
 
   // Design Upload State
   const [designFile, setDesignFile] = useState<File | null>(null);
@@ -212,7 +224,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
     gate(`/${product.slug}`, () => {
       const deliveryTag =
         deliveryMode === "bangalore"
-          ? ` · Same-Day Delivery 4–6 hrs (₹${priceDetails.deliveryCharge})`
+          ? ` · Standard Delivery (₹${priceDetails.deliveryCharge})`
           : " · BTM Store Pickup (Free)";
       addToCart({
         product: {
@@ -260,7 +272,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
       `• Quantity: ${qtyDisplayText}\n` +
       `• Delivery: ${
         deliveryMode === "bangalore"
-          ? `Same-Day Delivery 4–6 hrs (+₹${priceDetails.deliveryCharge})`
+          ? `Standard Delivery (+₹${priceDetails.deliveryCharge})`
           : "BTM Store Pickup (Free)"
       }\n` +
       (isBulkQuoteMode
@@ -508,7 +520,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 }`}
               >
                 {deliveryMode === "bangalore"
-                  ? `Same-Day Delivery (4–6 hrs): +${formatINR(deliveryChargePreview)}`
+                  ? `Standard Delivery: +${formatINR(deliveryChargePreview)}`
                   : "BTM Store Pickup: Free"}
               </span>
             </div>
@@ -521,7 +533,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
               >
                 <option value="pickup">BTM Store Pickup — Free (₹0 · 10 AM – 7 PM)</option>
                 <option value="bangalore">
-                  Same-Day Delivery (4 to 6 hrs delivery) — +{formatINR(deliveryChargePreview)}
+                  Standard Delivery — +{formatINR(deliveryChargePreview)}
                 </option>
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
@@ -707,7 +719,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 <p className="text-xs font-medium text-ink-600 mt-1">
                   Inclusive of all charges &amp; 18% GST
                   {priceDetails.deliveryCharge > 0
-                    ? ` · Includes ₹${priceDetails.deliveryCharge} Same-Day Delivery (4–6 hrs)`
+                    ? ` · Includes ₹${priceDetails.deliveryCharge} Standard Delivery`
                     : " · Free BTM Store Pickup"}
                 </p>
               </div>

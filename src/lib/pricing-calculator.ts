@@ -1,6 +1,6 @@
 import { rateCardData, RateItem } from "@/data/rate-card";
 
-export const STANDARD_BANGALORE_DELIVERY = 125;
+export const STANDARD_BANGALORE_DELIVERY = 150;
 
 export function getStandardDeliveryCharge(_productSlug?: string, _selectedUnits?: number): number {
   return STANDARD_BANGALORE_DELIVERY;
@@ -254,74 +254,59 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // ID Cards (Printo teslin-id-cards: Matte & Glossy finish; CR80 85 x 55 mm; 1 pc ₹156.94 incl. GST -> bulk ₹47.20 incl. GST)
+  // ID Cards (800 Micron PVC Card, D/S Print: 1->150, 10->125, 50->100, 100->90 + GST)
   if (productSlug === "id-cards-pvc") {
-    const f = selectedFinish.toLowerCase();
-    const isDouble = isDoubleSided || f.includes("double") || f.includes("d/s");
-    let rate = isDouble ? 148 : 133;
-    if (selectedUnits >= 100) rate = isDouble ? 48 : 40;
-    else if (selectedUnits >= 50) rate = isDouble ? 65 : 55;
-    else if (selectedUnits >= 25) rate = isDouble ? 85 : 70;
-    else if (selectedUnits >= 10) rate = isDouble ? 105 : 90;
-    else if (selectedUnits >= 5) rate = isDouble ? 125 : 108;
+    let rate = 150;
+    if (selectedUnits >= 100) rate = 90;
+    else if (selectedUnits >= 50) rate = 100;
+    else if (selectedUnits >= 10) rate = 125;
+    else rate = 150;
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // ID Card Holders (Printo variants, MOQ 5): Flexi ₹54, Clear Acrylic ₹81.42, Opaque Frame ₹96, Metallic ₹151, Leatherette ₹164 incl. GST
+  // ID Card Holders (Standard Holder: 10->20, 25->18, 50->15, 100->12.5 | Gold/Silver Metal: 10->50, 50->40, 100->38)
   if (productSlug === "id-card-holders") {
     const f = selectedFinish.toLowerCase();
-    let rate = 45.76; // Basic Clear Flexi (₹54 incl. GST)
-    if (f.includes("leatherette")) {
-      rate = selectedUnits >= 100 ? 105 : selectedUnits >= 25 ? 120 : 138.98;
-    } else if (f.includes("metallic")) {
-      rate = selectedUnits >= 100 ? 95 : selectedUnits >= 25 ? 110 : 127.97;
-    } else if (f.includes("opaque")) {
-      rate = selectedUnits >= 100 ? 58 : selectedUnits >= 25 ? 68 : 81.36;
-    } else if (f.includes("acrylic") || f.includes("rigid")) {
-      rate = selectedUnits >= 100 ? 48 : selectedUnits >= 25 ? 58 : 69.0;
+    const isMetal = f.includes("metal") || f.includes("gold") || f.includes("silver");
+    let rate = 20;
+    if (isMetal) {
+      if (selectedUnits >= 100) rate = 38;
+      else if (selectedUnits >= 50) rate = 40;
+      else rate = 50;
     } else {
-      rate = selectedUnits >= 100 ? 32 : selectedUnits >= 25 ? 38 : 45.76;
+      if (selectedUnits >= 100) rate = 12.5;
+      else if (selectedUnits >= 50) rate = 15;
+      else if (selectedUnits >= 25) rate = 18;
+      else rate = 20;
     }
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Lanyards (Printo satin 20mm full-color & 12mm cotton lanyards, MOQ 10)
+  // Lanyards (20mm & 16mm Multicolor Print — No 10mm)
   if (
     productSlug === "lanyards" ||
     productSlug === "id-cards-lanyards" ||
     productSlug === "lanyard-tags"
   ) {
     const sizeText = (selectedSize || selectedFinish).toLowerCase();
-    let rate = 85;
-    if (sizeText.includes("12mm") || sizeText.includes("cotton")) {
-      if (selectedUnits >= 1000) rate = 18;
-      else if (selectedUnits >= 500) rate = 20;
-      else if (selectedUnits >= 250) rate = 22;
-      else if (selectedUnits >= 100) rate = 25;
-      else if (selectedUnits >= 50) rate = 28; // ₹33.04 incl. GST matching Printo Cotton Lanyard
-      else if (selectedUnits >= 25) rate = 34;
-      else rate = 42;
-    } else if (sizeText.includes("16mm")) {
-      if (selectedUnits >= 1000) rate = 21;
+    let rate = 60;
+    if (sizeText.includes("16mm")) {
+      if (selectedUnits >= 1000) rate = 22;
       else if (selectedUnits >= 500) rate = 24;
-      else if (selectedUnits >= 250) rate = 28;
-      else if (selectedUnits >= 100) rate = 35;
-      else if (selectedUnits >= 50) rate = 45;
-      else if (selectedUnits >= 25) rate = 58;
-      else rate = 72;
+      else if (selectedUnits >= 250) rate = 30;
+      else if (selectedUnits >= 100) rate = 30;
+      else rate = 55;
     } else {
-      // 20mm Satin Multicolor Full-Length Print (Printo 10 pcs ~₹100.30 incl. GST)
-      if (selectedUnits >= 1000) rate = 26;
-      else if (selectedUnits >= 500) rate = 30;
-      else if (selectedUnits >= 250) rate = 36;
-      else if (selectedUnits >= 100) rate = 45;
-      else if (selectedUnits >= 50) rate = 55;
-      else if (selectedUnits >= 25) rate = 68;
-      else rate = 85;
+      // 20mm Multicolor Print
+      if (selectedUnits >= 1000) rate = 25;
+      else if (selectedUnits >= 500) rate = 28;
+      else if (selectedUnits >= 250) rate = 35;
+      else if (selectedUnits >= 100) rate = 35;
+      else rate = 60;
     }
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
@@ -399,7 +384,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
       return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
     }
-    // Printo Flex / Custom Banner scale: 6 sqft (3x2ft) starts at ₹540.13 (₹637.35 incl. GST), Star/Non-Tearable ₹1,052 (₹1,241.36 incl. GST)
+    // Printo Flex / Black Back Banner & Star Flex scale
     const isStar = selectedFinish.includes("Star Flex");
     const ratePerSqFt = isStar
       ? totalSqFt >= 100 ? 115 : totalSqFt >= 50 ? 140 : 175.33
@@ -430,18 +415,14 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Sunboard 3mm / 5mm Rigid Boards (Printo sunboard-signs starter ₹219.48 incl. GST -> ₹186 ex-GST)
+  // Sunboard 5mm Rigid Boards (3mm & UV Print removed; 2x3ft 5mm w/ vinyl = ₹900 ex-GST = ₹1,062 incl. GST)
   if (productSlug === "sunboard-prints") {
     const areaSqFt = parseSqFtFromSize(selectedSize);
     const totalSqFt = areaSqFt * selectedUnits * quantity;
-    const finishLower = selectedFinish.toLowerCase();
-    let ratePerSqFt = 186; // Starter 1 sq.ft / 1-unit Printo ₹186 -> ₹219.48 incl. GST
-    if (finishLower.includes("studs")) ratePerSqFt = 260;
-    else if (finishLower.includes("5mm")) ratePerSqFt = 225;
-    else ratePerSqFt = 186;
+    let ratePerSqFt = areaSqFt >= 6 ? 150 : 225;
 
-    if (totalSqFt >= 100) ratePerSqFt = Math.round(ratePerSqFt * 0.72);
-    else if (totalSqFt >= 50) ratePerSqFt = Math.round(ratePerSqFt * 0.82);
+    if (totalSqFt >= 100) ratePerSqFt = Math.round(ratePerSqFt * 0.75);
+    else if (totalSqFt >= 50) ratePerSqFt = Math.round(ratePerSqFt * 0.85);
 
     const unitPrice = Math.round(ratePerSqFt * areaSqFt * 100) / 100;
     const subtotal = Math.round(unitPrice * selectedUnits * quantity * 100) / 100;
@@ -466,10 +447,14 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Easel Stands (starts at ₹1,000 incl. GST per piece)
+  // Easel Stands (Wooden Stand ₹1,100 | 5mm Sunboard 2x3 Vinyl ₹900 (₹1,062 incl GST) | Combo ₹2,000 + 18% = ₹2,360)
   if (productSlug === "easel-stands") {
     const f = selectedFinish.toLowerCase();
-    const rate = f.includes("combo") ? 1398.31 : f.includes("metal") ? 1016.95 : 847.46;
+    const rate = f.includes("combo")
+      ? 2000
+      : f.includes("5mm sunboard") || f.includes("mounted")
+        ? 900
+        : 1100;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
@@ -514,7 +499,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Bill Books (Printo bill-book-invoice: 1 book ₹405.92 incl. GST -> ₹344 ex-GST; drops cleanly at 10+ bulk lots)
+  // Bill Books (A4: 1->499, 2->449, 10+->399 | A5: 1->449, 2->425, 10+->399) & Voucher Books (A5 Single Copy: 10->150, 20->120, 100->100)
   if (
     productSlug === "single-color-bill-books" ||
     productSlug === "bill-books" ||
@@ -523,18 +508,27 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     productSlug === "register-books"
   ) {
     let rate = 200;
-    if (productSlug === "bill-books" && selectedUnits < 10) {
-      rate = selectedSize.includes("A4") ? 420 : selectedSize.includes("1/8") ? 290 : 344;
-    } else if (selectedSize.includes("A4")) rate = 350;
-    else if (selectedSize.includes("1/4")) rate = 260;
-    else if (selectedSize.includes("A5")) rate = 200;
-    else if (selectedSize.includes("1/8")) rate = 160;
-    else if (selectedSize.includes("1/5th")) rate = 300;
-    else if (selectedSize.includes("1/6th")) rate = 280;
-    else if (selectedSize.includes("1/16th")) rate = 120;
+    if (productSlug === "voucher-books") {
+      rate = selectedUnits >= 100 ? 100 : selectedUnits >= 20 ? 120 : 150;
+    } else if (productSlug === "bill-books" || productSlug === "single-color-bill-books") {
+      if (selectedSize.includes("A5")) {
+        rate = selectedUnits >= 10 ? 399 : selectedUnits >= 2 ? 425 : 449;
+      } else {
+        // A4 Size (210 x 297 mm) 1+1 + Wrapper 100 sets
+        rate = selectedUnits >= 10 ? 399 : selectedUnits >= 2 ? 449 : 499;
+      }
+    } else {
+      if (selectedSize.includes("A4")) rate = 350;
+      else if (selectedSize.includes("1/4")) rate = 260;
+      else if (selectedSize.includes("A5")) rate = 200;
+      else if (selectedSize.includes("1/8")) rate = 160;
+      else if (selectedSize.includes("1/5th")) rate = 300;
+      else if (selectedSize.includes("1/6th")) rate = 280;
+      else if (selectedSize.includes("1/16th")) rate = 120;
 
-    if (selectedFinish.includes("1+2")) rate += 60;
-    else if (selectedFinish.toLowerCase().includes("single")) rate = Math.max(120, rate - 30);
+      if (selectedFinish.includes("1+2")) rate += 60;
+      else if (selectedFinish.toLowerCase().includes("single")) rate = Math.max(120, rate - 30);
+    }
 
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
@@ -599,76 +593,88 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Envelopes (90 GSM Smooth Paper: MOQ 20 @ ₹28.32 incl. GST -> ₹24 ex-GST; A6, #10, 5x7, A5, A4 sizes)
+  // Envelopes (100 GSM Sunshine Paper S/S Digital: 9x4.5, 5x7, 9x6 -> 25:25, 50:22, 100:20, 500:12, 1000:10 | A4 -> 25:35, 50:30, 100:25, 500:22, 1000:20)
+  // Presentation Envelopes (10x4 100GSM Sunshine Only -> 100:15, 200:12.5, 300:12.5, 400:12.5, 500:10.5)
   if (productSlug === "envelopes" || productSlug === "presentation-envelopes") {
-    let rate = 24;
-    const f = selectedFinish.toLowerCase();
-    const premiumAdd = f.includes("textured") || f.includes("window") || f.includes("120 gsm") || f.includes("120gsm") ? 2 : 0;
+    let rate = 25;
     if (productSlug === "presentation-envelopes") {
-      rate = selectedUnits >= 500 ? 10 : selectedUnits >= 200 ? 12 : selectedUnits >= 100 ? 14 : 16;
-    } else if (selectedSize.includes("A4") || selectedSize.includes('10" x 12"') || selectedSize.includes("9 x 12")) {
-      rate = selectedUnits >= 1000 ? 11 : selectedUnits >= 500 ? 14 : selectedUnits >= 250 ? 16 : selectedUnits >= 100 ? 22 : selectedUnits >= 50 ? 28 : 34;
-    } else if (selectedSize.includes("A5") || selectedSize.includes("5.8 x 8.3")) {
-      rate = selectedUnits >= 1000 ? 9.5 : selectedUnits >= 500 ? 11.5 : selectedUnits >= 250 ? 13.5 : selectedUnits >= 100 ? 18 : selectedUnits >= 50 ? 22 : 26;
-    } else if (selectedSize.includes('5" x 7"')) {
-      rate = selectedUnits >= 1000 ? 8.5 : selectedUnits >= 500 ? 10 : selectedUnits >= 250 ? 11.5 : selectedUnits >= 100 ? 16 : selectedUnits >= 50 ? 20 : 24;
-    } else {
-      // #10 / 9"x4" & A6: MOQ 20 at ₹24 ex-GST = ₹28.32 incl. GST
-      rate = selectedUnits >= 1000 ? 7.5 : selectedUnits >= 500 ? 9 : selectedUnits >= 250 ? 11 : selectedUnits >= 100 ? 14 : selectedUnits >= 50 ? 19 : 24;
-    }
-    rate += premiumAdd;
-    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
-    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
-  }
-
-  // Letterheads (Printo a4-letterheads: 10 pcs @ ₹23.60 incl. GST -> ₹20 ex-GST = ₹236; bulk 100: ₹8.5, 500: ₹8, 1000: ₹3.5)
-  if (productSlug === "letterheads") {
-    const rate =
-      selectedUnits >= 1000
-        ? 3.5
-        : selectedUnits >= 500
-          ? 8
-          : selectedUnits >= 250
-            ? 8.25
+      rate = selectedUnits >= 500 ? 10.5 : selectedUnits >= 200 ? 12.5 : 15;
+    } else if (selectedSize.includes("A4")) {
+      rate =
+        selectedUnits >= 1000
+          ? 20
+          : selectedUnits >= 500
+            ? 22
             : selectedUnits >= 100
-              ? 8.5
+              ? 25
               : selectedUnits >= 50
-                ? 12
-                : selectedUnits >= 25
-                  ? 15
-                  : 20;
+                ? 30
+                : 35;
+    } else {
+      // 9" x 4.5", 5" x 7", 9" x 6"
+      rate =
+        selectedUnits >= 1000
+          ? 10
+          : selectedUnits >= 500
+            ? 12
+            : selectedUnits >= 100
+              ? 20
+              : selectedUnits >= 50
+                ? 22
+                : 25;
+    }
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Pamphlets / Flyers (Printo flyers-and-leaflets: 25 pcs @ ₹9.03 incl. GST -> ₹7.65 ex-GST = ₹225.75; drops to ₹1.4–₹3.5 for bulk)
+  // Letterheads (100GSM Executive Bond Paper ONLY, S/S Digital Print: 500 -> 6.5, 1000 -> 5.5)
+  if (productSlug === "letterheads") {
+    const rate = selectedUnits >= 1000 ? 5.5 : 6.5;
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Pamphlets / Flyers (130GSM Art Paper Digital Print, No DL, Tri-Fold +₹2/pc)
+  // A5: 50 (12/20), 100 (10/18), 500 (8.5/16), 1000 (7.5/14) | A4: 50 (20/30), 100 (18/25), 500 (12/20), 1000 (10/18)
   if (productSlug === "pamphlets") {
-    const isA5 = selectedSize.includes("A5") || selectedSize.includes("DL");
-    const isHeavy = selectedFinish.includes("170GSM");
-    let rate = 7.65;
-    if (selectedUnits >= 5000) rate = isA5 ? 1.4 : 2.5;
-    else if (selectedUnits >= 2000) rate = isA5 ? 1.75 : 3.2;
-    else if (selectedUnits >= 1000) rate = isA5 ? 2.2 : 3.5;
-    else if (selectedUnits >= 500) rate = isA5 ? 3.0 : 4.5;
-    else if (selectedUnits >= 250) rate = isA5 ? 3.8 : 5.5;
-    else if (selectedUnits >= 100) rate = isA5 ? 4.8 : 6.5;
-    else if (selectedUnits >= 50) rate = isA5 ? 6.0 : 7.5;
-    else rate = isA5 ? 7.65 : 9.0;
-    if (isDoubleSided && selectedUnits < 1000 && selectedUnits >= 50) rate += 0.75;
-    if (isHeavy) rate += 0.5;
+    const isA4 = selectedSize.includes("A4");
+    const isTriFold = selectedFinish.toLowerCase().includes("tri-fold") || selectedFinish.toLowerCase().includes("trifold");
+    let rate = 12;
+    if (isA4) {
+      if (selectedUnits >= 1000) rate = isDoubleSided ? 18 : 10;
+      else if (selectedUnits >= 500) rate = isDoubleSided ? 20 : 12;
+      else if (selectedUnits >= 100) rate = isDoubleSided ? 25 : 18;
+      else rate = isDoubleSided ? 30 : 20;
+    } else {
+      // A5
+      if (selectedUnits >= 1000) rate = isDoubleSided ? 14 : 7.5;
+      else if (selectedUnits >= 500) rate = isDoubleSided ? 16 : 8.5;
+      else if (selectedUnits >= 100) rate = isDoubleSided ? 18 : 10;
+      else rate = isDoubleSided ? 20 : 12;
+    }
+    if (isTriFold) rate += 2;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Brochures, Magazines & Product Catalogues (Printo tri-fold-brochure 5 pcs @ ₹75.60 incl. GST -> ₹64.07 ex-GST; product-catalog 5 pcs @ ₹135 -> ₹114.40 ex-GST)
+  // Brochures (170GSM Art Paper 4 pages A3 Fold D/S: 5->65, 10->60, 25->40, 50->30, 100+->25; plus 8/12-page booklets)
   if (productSlug === "brochures" || productSlug === "magazines" || productSlug === "product-catalogue") {
     const finishLower = selectedFinish.toLowerCase();
     let rate = 18;
-    if (productSlug === "brochures" && selectedUnits < 100 && !finishLower.includes("pages")) {
-      rate = selectedUnits >= 50 ? 22 : selectedUnits >= 25 ? 32 : selectedUnits >= 10 ? 48 : 64.07;
+    if (productSlug === "brochures" && !finishLower.includes("8 pages") && !finishLower.includes("12 pages")) {
+      rate =
+        selectedUnits >= 100
+          ? 25
+          : selectedUnits >= 50
+            ? 30
+            : selectedUnits >= 25
+              ? 40
+              : selectedUnits >= 10
+                ? 60
+                : 65;
     } else if (productSlug === "product-catalogue" && selectedUnits < 25) {
       rate = selectedUnits >= 10 ? 85 : 114.4;
     } else {
@@ -695,11 +701,22 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Certificates (2 pcs ₹120.36 -> ₹51/pc), Tent Cards (10 pcs ₹365.80 -> ₹31/pc), Danglers (5 pcs ₹182.90 -> ₹31/pc), Posters (2 pcs ₹103.84 -> ₹44/pc)
+  // Certificates (2->50, 10->35, 50->25, 100->20, 250->15, 500->15, 1000->14 + GST)
   if (productSlug === "certificates" || productSlug === "tent-cards" || productSlug === "danglers" || productSlug === "posters") {
     let rate = 31;
     if (productSlug === "certificates") {
-      rate = selectedUnits >= 200 ? 20 : selectedUnits >= 100 ? 23 : selectedUnits >= 50 ? 26 : selectedUnits >= 10 ? 30 : selectedUnits >= 5 ? 40 : 51;
+      rate =
+        selectedUnits >= 1000
+          ? 14
+          : selectedUnits >= 250
+            ? 15
+            : selectedUnits >= 100
+              ? 20
+              : selectedUnits >= 50
+                ? 25
+                : selectedUnits >= 10
+                  ? 35
+                  : 50;
     } else if (productSlug === "posters") {
       const sz = selectedSize.toLowerCase();
       const basePoster = sz.includes("18 x 24") ? 85 : sz.includes("12 x 18") ? 55 : sz.includes("a4") ? 35 : 44;
@@ -743,57 +760,106 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Table Calendars (A5 6-Page / 12-Page + 300GSM / Texture Board)
+  // Table Calendars:
+  // - 3" x 6" Table Top (300GSM Texture/Stand): 1->99, 50->49, 100->39, 500->30, 1000->27
+  // - A5 6 Pages D/S (300GSM): 50->180, 100->140, 500->100, 1000->90
+  // - A5 12 Pages S/S (300GSM): 50->165, 100->155, 500->135, 1000->125
   if (productSlug === "table-calendars") {
-    const finishLower = selectedFinish.toLowerCase();
-    const isTexture = finishLower.includes("texture");
-    const is12Page = selectedSize.includes("12-Page") || finishLower.includes("12-page");
-
-    let rate = 350; // 300GSM ₹300 + ₹50 stand
-    if (isTexture && is12Page) {
-      rate = 700; // ₹500 + ₹200
-    } else if (isTexture) {
-      rate = 500; // Texture board 6-page
-    } else if (is12Page) {
-      rate = 500; // 300GSM 12-page + stand
-    }
-
-    if (selectedUnits >= 100) rate = Math.round(rate * 0.85);
-    else if (selectedUnits >= 50) rate = Math.round(rate * 0.9);
-    const subtotal = rate * selectedUnits * quantity;
-    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
-  }
-
-  // Wall Calendars (12x18 1-leaf ₹99, 18x24 1-leaf ₹149, 3x6 / Multi-leaf ₹199)
-  if (productSlug === "wall-calendars") {
-    const finishLower = selectedFinish.toLowerCase();
-    const isTexture = finishLower.includes("texture");
+    const sizeLower = selectedSize.toLowerCase();
     let rate = 99;
-    if (selectedSize.includes('3" x 6"') || selectedSize.includes("Multi-Leaf") || selectedSize.includes("6 Sheets")) {
-      rate = 199;
-    } else if (selectedSize.includes('18" x 24"')) {
-      rate = 149;
+    if (sizeLower.includes("3\" x 6\"") || sizeLower.includes("table top")) {
+      rate =
+        selectedUnits >= 1000
+          ? 27
+          : selectedUnits >= 500
+            ? 30
+            : selectedUnits >= 100
+              ? 39
+              : selectedUnits >= 50
+                ? 49
+                : 99;
+    } else if (sizeLower.includes("12 page") || sizeLower.includes("12-page")) {
+      rate =
+        selectedUnits >= 1000
+          ? 125
+          : selectedUnits >= 500
+            ? 135
+            : selectedUnits >= 100
+              ? 155
+              : 165;
     } else {
-      rate = 99;
+      // A5 Size · 6 Pages D/S Print (300GSM)
+      rate =
+        selectedUnits >= 1000
+          ? 90
+          : selectedUnits >= 500
+            ? 100
+            : selectedUnits >= 100
+              ? 140
+              : 180;
     }
-    if (isTexture) rate += 25;
-
-    if (selectedUnits >= 100) rate = Math.round(rate * 0.85);
-    else if (selectedUnits >= 50) rate = Math.round(rate * 0.9);
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Diaries & Planners (Printo corporate-hard-cover-wire-o-diaries: 1 pc ₹525.01 -> ₹444.92 ex-GST, drops for bulk)
+  // Wall Calendars:
+  // - 12" x 18" (300GSM S/S + Lam): 50->40, 100->35, 500->30, 1000->23
+  // - 12" x 28" (300GSM S/S + Lam): 50->49, 100->45, 500->40, 1000->35
+  // - 12" x 18" 6 Pages (180GSM D/S): 500->60, 1000->50
+  // - 12" x 18" 12 Pages (180GSM D/S): 500->100, 1000->90
+  if (productSlug === "wall-calendars") {
+    const sizeLower = selectedSize.toLowerCase();
+    let rate = 40;
+    if (sizeLower.includes("12 page") || sizeLower.includes("12-page")) {
+      rate = selectedUnits >= 1000 ? 90 : 100;
+    } else if (sizeLower.includes("6 page") || sizeLower.includes("6-page")) {
+      rate = selectedUnits >= 1000 ? 50 : 60;
+    } else if (sizeLower.includes("28")) {
+      rate =
+        selectedUnits >= 1000
+          ? 35
+          : selectedUnits >= 500
+            ? 40
+            : selectedUnits >= 100
+              ? 45
+              : 49;
+    } else {
+      // 12" x 18" 300GSM S/S + Lamination
+      rate =
+        selectedUnits >= 1000
+          ? 23
+          : selectedUnits >= 500
+            ? 30
+            : selectedUnits >= 100
+              ? 35
+              : 40;
+    }
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Diaries (A5 Size - 100 Pages Ruled Book: 50->175, 100->150 + GST)
   if (productSlug === "diaries-planners") {
-    let rate = 444.92;
-    if (selectedUnits >= 100) rate = 240;
-    else if (selectedUnits >= 50) rate = 265;
-    else if (selectedUnits >= 25) rate = 290;
-    else if (selectedUnits >= 10) rate = 330;
-    else if (selectedUnits >= 5) rate = 385;
+    const rate = selectedUnits >= 100 ? 150 : 175;
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Pen Metallic (50->35, 100->32, 250->30, 500->28, 1000->25 + GST)
+  if (productSlug === "pen-printing") {
+    const rate =
+      selectedUnits >= 1000
+        ? 25
+        : selectedUnits >= 500
+          ? 28
+          : selectedUnits >= 250
+            ? 30
+            : selectedUnits >= 100
+              ? 32
+              : 35;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };

@@ -74,13 +74,15 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleHolders, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleHolders, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "test-payment-item" }, select: { id: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "normal-stickers" }, select: { basePrice: true } }),
-      prisma.product.findUnique({ where: { slug: "easel-stands" }, select: { basePrice: true } }),
+      prisma.product.findUnique({ where: { slug: "easel-stands" }, select: { basePrice: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "sunboard-prints" }, select: { options: true } }),
+      prisma.product.findUnique({ where: { slug: "letterheads" }, select: { basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, basePrice: true } }),
       prisma.product.findFirst({
         where: {
@@ -107,8 +109,11 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       hasRounded.image !== "/images/products/rounded-visiting-cards-studio.jpg" ||
       hasPremium.image !== "/images/products/premium-visiting-cards-studio.jpg" ||
       staleNormal?.basePrice !== 531 ||
-      staleEasel?.basePrice !== 1000 ||
+      staleEasel?.basePrice !== 1298 ||
+      (staleSunboard?.options as { finishes?: string[] } | null)?.finishes?.some((f) => /3mm|uv/i.test(f)) ||
+      staleLetterheads?.basePrice !== 3835 ||
       staleHolders?.image !== "/images/products/id-card-holders-pro.jpg" ||
+      staleHolders?.basePrice !== 236 ||
       hasRounded.turnaround !== "Same-day" ||
       Boolean(deprecatedItem);
 
