@@ -166,6 +166,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
       return {
         units,
         unitPrice: calc.unitPrice,
+        subtotal: calc.subtotal,
         unitWithGst: Math.round(calc.unitPrice * 1.18 * 100) / 100,
         totalWithGst: calc.totalWithGst,
       };
@@ -304,7 +305,10 @@ export function ProductConfigurator({ product }: { product: Product }) {
     `Bulk Quote Request — ${product.name} (${qtyDisplayText})`,
   )}&body=${encodeURIComponent(inquiryBody)}`;
 
-  const inclGstPerUnit = Math.round(priceDetails.unitPrice * 1.18 * 100) / 100;
+  const formatUnitRate = (rate: number) => {
+    const rounded = Math.round(rate * 100) / 100;
+    return Number.isInteger(rounded) ? `${rounded}` : rounded.toFixed(2);
+  };
   const selectClass =
     "w-full appearance-none rounded-xl border border-ink-200 bg-white px-4 py-3 pr-10 text-xs sm:text-sm font-semibold text-ink-950 transition-all hover:border-ink-300 focus:border-ink-400 focus:outline-none cursor-pointer";
 
@@ -331,13 +335,15 @@ export function ProductConfigurator({ product }: { product: Product }) {
             ) : (
               <>
                 <p className="text-[11px] font-semibold text-ink-600">
-                  Buy {selectedUnits.toLocaleString("en-IN")} for{" "}
+                  {selectedUnits.toLocaleString("en-IN")} units —{" "}
                   <span className="font-extrabold text-ink-950">
-                    {formatINR(priceDetails.totalWithGst)}
+                    {formatINR(priceDetails.subtotal)}
                   </span>
+                  {priceDetails.gstAmount > 0 ? " + GST" : ""}
                 </p>
                 <p className="text-[10px] font-medium text-ink-500">
-                  ₹{inclGstPerUnit.toFixed(2)} / unit · All taxes incl.
+                  ₹{formatUnitRate(priceDetails.unitPrice)} / unit
+                  {priceDetails.gstAmount > 0 ? " + 18% GST" : " · Taxes incl."}
                 </p>
               </>
             )}
@@ -489,7 +495,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   <option key={tier.units} value={tier.units}>
                     {tier.units > MAX_ONLINE_ORDER_QTY
                       ? `${tier.units.toLocaleString("en-IN")} units — Bulk Quotation (Email / WhatsApp)`
-                      : `${tier.units.toLocaleString("en-IN")} units — ${formatINR(tier.totalWithGst)} (₹${tier.unitWithGst.toFixed(2)}/pc)`}
+                      : `${tier.units.toLocaleString("en-IN")} units — ${formatINR(tier.subtotal)} (₹${formatUnitRate(tier.unitPrice)}/pc)`}
                   </option>
                 ))}
                 {showGenericBulkOption && (
@@ -505,7 +511,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
               <span>
                 {isBulkQuoteMode
                   ? "Orders above 1,000 units are handled via custom Email or WhatsApp quotation."
-                  : "Inclusive of all charges & 18% GST · Prepress check included."}
+                  : priceDetails.gstAmount > 0
+                    ? "Base rate shown above (+ 18% GST added in order summary below)."
+                    : "Prepress check included."}
               </span>
             </p>
           </div>
@@ -701,6 +709,28 @@ export function ProductConfigurator({ product }: { product: Product }) {
           </>
         ) : (
           <>
+            {/* Base + GST + Delivery Breakdown */}
+            <div className="space-y-1.5 rounded-2xl border border-ink-100 bg-ink-50/70 px-4 py-3 text-xs">
+              <div className="flex items-center justify-between text-ink-700">
+                <span>
+                  Base Price ({selectedUnits.toLocaleString("en-IN")} × ₹{formatUnitRate(priceDetails.unitPrice)}/pc)
+                </span>
+                <span className="font-bold text-ink-950">{formatINR(priceDetails.subtotal)}</span>
+              </div>
+              {priceDetails.gstAmount > 0 && (
+                <div className="flex items-center justify-between text-ink-700">
+                  <span>GST (18%)</span>
+                  <span className="font-bold text-ink-950">+{formatINR(priceDetails.gstAmount)}</span>
+                </div>
+              )}
+              <div className="flex items-center justify-between text-ink-700">
+                <span>{priceDetails.deliveryCharge > 0 ? "Standard Delivery" : "BTM Store Pickup"}</span>
+                <span className="font-bold text-ink-950">
+                  {priceDetails.deliveryCharge > 0 ? `+${formatINR(priceDetails.deliveryCharge)}` : "Free"}
+                </span>
+              </div>
+            </div>
+
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
@@ -717,9 +747,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   ) : null}
                 </div>
                 <p className="text-xs font-medium text-ink-600 mt-1">
-                  Inclusive of all charges &amp; 18% GST
+                  Inclusive of 18% GST
                   {priceDetails.deliveryCharge > 0
-                    ? ` · Includes ₹${priceDetails.deliveryCharge} Standard Delivery`
+                    ? ` & ₹${priceDetails.deliveryCharge} Standard Delivery`
                     : " · Free BTM Store Pickup"}
                 </p>
               </div>
