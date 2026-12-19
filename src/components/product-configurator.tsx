@@ -81,19 +81,22 @@ export function ProductConfigurator({ product }: { product: Product }) {
       return filtered.length > 0 ? filtered : [500, 1000, 1500, 2000];
     }
     if (product.slug === "id-card-holders") {
-      const isMetal = selectedFinish.toLowerCase().includes("metal");
-      return isMetal ? [10, 50, 100] : [10, 25, 50, 100];
+      return [10, 25, 50, 100, 200, 300, 500];
     }
     if (product.slug === "table-calendars") {
       const isTableTop3x6 = selectedSize.toLowerCase().includes('3" x 6"');
-      return isTableTop3x6 ? [1, 50, 100, 500, 1000] : [50, 100, 500, 1000];
+      return isTableTop3x6
+        ? [1, 10, 25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
+        : [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
     }
     if (product.slug === "wall-calendars") {
       const isMultiLeaf = selectedSize.toLowerCase().includes("page");
-      return isMultiLeaf ? [500, 1000] : [50, 100, 500, 1000];
+      return isMultiLeaf
+        ? [500, 600, 700, 800, 900, 1000]
+        : [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
     }
     return base;
-  }, [isLaminatedVisitingCard, product.options.quantities, product.slug, selectedFinish, selectedSize]);
+  }, [isLaminatedVisitingCard, product.options.quantities, product.slug, selectedSize]);
 
   const effectiveMinQty = effectiveQuantities[0] || 1;
   const [selectedUnits, setSelectedUnits] = useState(effectiveMinQty);
@@ -103,7 +106,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const [cornerStyle, setCornerStyle] = useState<"Standard (Square Corners)" | "Rounded Corners">(
     product.slug === "rounded-visiting-cards" ? "Rounded Corners" : "Standard (Square Corners)",
   );
-  const [deliveryMode, setDeliveryMode] = useState<"bangalore" | "pickup">("pickup");
+  const [deliveryMode, setDeliveryMode] = useState<"bangalore" | "pickup">(
+    product.slug === "test-payment-item" ? "pickup" : "bangalore",
+  );
 
   useEffect(() => {
     if (availableFinishes.length > 0 && !availableFinishes.includes(selectedFinish)) {
@@ -539,10 +544,10 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 onChange={(e) => setDeliveryMode(e.target.value as "bangalore" | "pickup")}
                 className={selectClass}
               >
-                <option value="pickup">BTM Store Pickup — Free (₹0 · 10 AM – 7 PM)</option>
                 <option value="bangalore">
                   Standard Delivery — +{formatINR(deliveryChargePreview)}
                 </option>
+                <option value="pickup">BTM Store Pickup — Free (₹0 · 10 AM – 7 PM)</option>
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
             </div>

@@ -254,19 +254,21 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // ID Cards (800 Micron PVC Card, D/S Print: 1->150, 10->125, 50->100, 100->90 + GST)
+  // ID Cards (PVC & Teslin Card, D/S Print: 1->150, 5->140, 10->125, 25->110, 50->100, 100+->90 + GST)
   if (productSlug === "id-cards-pvc") {
     let rate = 150;
     if (selectedUnits >= 100) rate = 90;
     else if (selectedUnits >= 50) rate = 100;
+    else if (selectedUnits >= 25) rate = 110;
     else if (selectedUnits >= 10) rate = 125;
+    else if (selectedUnits >= 5) rate = 140;
     else rate = 150;
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // ID Card Holders (Standard Holder: 10->20, 25->18, 50->15, 100->12.5 | Gold/Silver Metal: 10->50, 50->40, 100->38)
+  // ID Card Holders (Standard Holder: 10->20, 25->18, 50->15, 100+->12.5 | Gold/Silver Metal: 10->50, 25->45, 50->40, 100+->38)
   if (productSlug === "id-card-holders") {
     const f = selectedFinish.toLowerCase();
     const isMetal = f.includes("metal") || f.includes("gold") || f.includes("silver");
@@ -274,6 +276,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     if (isMetal) {
       if (selectedUnits >= 100) rate = 38;
       else if (selectedUnits >= 50) rate = 40;
+      else if (selectedUnits >= 25) rate = 45;
       else rate = 50;
     } else {
       if (selectedUnits >= 100) rate = 12.5;
@@ -286,7 +289,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Lanyards (20mm & 16mm Multicolor Print — No 10mm)
+  // Lanyards (20mm & 16mm Multicolor Print — No 10mm, smooth 100-step interpolation)
   if (
     productSlug === "lanyards" ||
     productSlug === "id-cards-lanyards" ||
@@ -296,15 +299,19 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     let rate = 60;
     if (sizeText.includes("16mm")) {
       if (selectedUnits >= 1000) rate = 22;
+      else if (selectedUnits >= 600) rate = 23;
       else if (selectedUnits >= 500) rate = 24;
-      else if (selectedUnits >= 250) rate = 30;
+      else if (selectedUnits >= 400) rate = 26;
+      else if (selectedUnits >= 300) rate = 28;
       else if (selectedUnits >= 100) rate = 30;
       else rate = 55;
     } else {
       // 20mm Multicolor Print
       if (selectedUnits >= 1000) rate = 25;
+      else if (selectedUnits >= 600) rate = 26.5;
       else if (selectedUnits >= 500) rate = 28;
-      else if (selectedUnits >= 250) rate = 35;
+      else if (selectedUnits >= 400) rate = 30;
+      else if (selectedUnits >= 300) rate = 33;
       else if (selectedUnits >= 100) rate = 35;
       else rate = 60;
     }
@@ -509,13 +516,36 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
   ) {
     let rate = 200;
     if (productSlug === "voucher-books") {
-      rate = selectedUnits >= 100 ? 100 : selectedUnits >= 20 ? 120 : 150;
+      rate =
+        selectedUnits >= 100
+          ? 100
+          : selectedUnits >= 50
+            ? 110
+            : selectedUnits >= 30
+              ? 115
+              : selectedUnits >= 20
+                ? 120
+                : 150;
     } else if (productSlug === "bill-books" || productSlug === "single-color-bill-books") {
       if (selectedSize.includes("A5")) {
-        rate = selectedUnits >= 10 ? 399 : selectedUnits >= 2 ? 425 : 449;
+        rate =
+          selectedUnits >= 10
+            ? 399
+            : selectedUnits >= 5
+              ? 410
+              : selectedUnits >= 2
+                ? 425
+                : 449;
       } else {
         // A4 Size (210 x 297 mm) 1+1 + Wrapper 100 sets
-        rate = selectedUnits >= 10 ? 399 : selectedUnits >= 2 ? 449 : 499;
+        rate =
+          selectedUnits >= 10
+            ? 399
+            : selectedUnits >= 5
+              ? 425
+              : selectedUnits >= 2
+                ? 449
+                : 499;
       }
     } else {
       if (selectedSize.includes("A4")) rate = 350;
@@ -593,8 +623,8 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Envelopes (100 GSM Sunshine Paper S/S Digital: 9x4.5, 5x7, 9x6 -> 25:25, 50:22, 100:20, 500:12, 1000:10 | A4 -> 25:35, 50:30, 100:25, 500:22, 1000:20)
-  // Presentation Envelopes (10x4 100GSM Sunshine Only -> 100:15, 200:12.5, 300:12.5, 400:12.5, 500:10.5)
+  // Envelopes (100 GSM Sunshine Paper S/S Digital with smooth intermediate tiers 200..400, 600..900)
+  // Presentation Envelopes (10x4 100GSM Sunshine Only -> 100:15, 200..400:12.5, 500..1000:10.5)
   if (productSlug === "envelopes" || productSlug === "presentation-envelopes") {
     let rate = 25;
     if (productSlug === "presentation-envelopes") {
@@ -603,54 +633,106 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       rate =
         selectedUnits >= 1000
           ? 20
-          : selectedUnits >= 500
-            ? 22
-            : selectedUnits >= 100
-              ? 25
-              : selectedUnits >= 50
-                ? 30
-                : 35;
+          : selectedUnits >= 900
+            ? 20.25
+            : selectedUnits >= 800
+              ? 20.5
+              : selectedUnits >= 700
+                ? 21
+                : selectedUnits >= 600
+                  ? 21.5
+                  : selectedUnits >= 500
+                    ? 22
+                    : selectedUnits >= 400
+                      ? 23
+                      : selectedUnits >= 300
+                        ? 23.5
+                        : selectedUnits >= 200
+                          ? 24
+                          : selectedUnits >= 100
+                            ? 25
+                            : selectedUnits >= 50
+                              ? 30
+                              : 35;
     } else {
       // 9" x 4.5", 5" x 7", 9" x 6"
       rate =
         selectedUnits >= 1000
           ? 10
-          : selectedUnits >= 500
-            ? 12
-            : selectedUnits >= 100
-              ? 20
-              : selectedUnits >= 50
-                ? 22
-                : 25;
+          : selectedUnits >= 900
+            ? 10.25
+            : selectedUnits >= 800
+              ? 10.5
+              : selectedUnits >= 700
+                ? 11
+                : selectedUnits >= 600
+                  ? 11.5
+                  : selectedUnits >= 500
+                    ? 12
+                    : selectedUnits >= 400
+                      ? 14
+                      : selectedUnits >= 300
+                        ? 16
+                        : selectedUnits >= 200
+                          ? 18
+                          : selectedUnits >= 100
+                            ? 20
+                            : selectedUnits >= 50
+                              ? 22
+                              : 25;
     }
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Letterheads (100GSM Executive Bond Paper ONLY, S/S Digital Print: 500 -> 6.5, 1000 -> 5.5)
+  // Letterheads (100GSM Executive Bond Paper ONLY, S/S Digital Print: 500 -> 6.5 down to 1000 -> 5.5)
   if (productSlug === "letterheads") {
-    const rate = selectedUnits >= 1000 ? 5.5 : 6.5;
+    const rate =
+      selectedUnits >= 1000
+        ? 5.5
+        : selectedUnits >= 900
+          ? 5.6
+          : selectedUnits >= 800
+            ? 5.75
+            : selectedUnits >= 700
+              ? 6.0
+              : selectedUnits >= 600
+                ? 6.25
+                : 6.5;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Pamphlets / Flyers (130GSM Art Paper Digital Print, No DL, Tri-Fold +₹2/pc)
-  // A5: 50 (12/20), 100 (10/18), 500 (8.5/16), 1000 (7.5/14) | A4: 50 (20/30), 100 (18/25), 500 (12/20), 1000 (10/18)
+  // Pamphlets / Flyers (130GSM Art Paper Digital Print, No DL, Tri-Fold +₹2/pc, smooth intermediate steps)
   if (productSlug === "pamphlets") {
     const isA4 = selectedSize.includes("A4");
     const isTriFold = selectedFinish.toLowerCase().includes("tri-fold") || selectedFinish.toLowerCase().includes("trifold");
     let rate = 12;
     if (isA4) {
       if (selectedUnits >= 1000) rate = isDoubleSided ? 18 : 10;
+      else if (selectedUnits >= 900) rate = isDoubleSided ? 18.25 : 10.25;
+      else if (selectedUnits >= 800) rate = isDoubleSided ? 18.5 : 10.5;
+      else if (selectedUnits >= 700) rate = isDoubleSided ? 19 : 11;
+      else if (selectedUnits >= 600) rate = isDoubleSided ? 19.5 : 11.5;
       else if (selectedUnits >= 500) rate = isDoubleSided ? 20 : 12;
+      else if (selectedUnits >= 400) rate = isDoubleSided ? 21 : 13.5;
+      else if (selectedUnits >= 300) rate = isDoubleSided ? 22.5 : 15;
+      else if (selectedUnits >= 200) rate = isDoubleSided ? 23.5 : 16.5;
       else if (selectedUnits >= 100) rate = isDoubleSided ? 25 : 18;
       else rate = isDoubleSided ? 30 : 20;
     } else {
       // A5
       if (selectedUnits >= 1000) rate = isDoubleSided ? 14 : 7.5;
+      else if (selectedUnits >= 900) rate = isDoubleSided ? 14.25 : 7.6;
+      else if (selectedUnits >= 800) rate = isDoubleSided ? 14.5 : 7.8;
+      else if (selectedUnits >= 700) rate = isDoubleSided ? 15 : 8;
+      else if (selectedUnits >= 600) rate = isDoubleSided ? 15.5 : 8.25;
       else if (selectedUnits >= 500) rate = isDoubleSided ? 16 : 8.5;
+      else if (selectedUnits >= 400) rate = isDoubleSided ? 16.5 : 9;
+      else if (selectedUnits >= 300) rate = isDoubleSided ? 17 : 9.25;
+      else if (selectedUnits >= 200) rate = isDoubleSided ? 17.5 : 9.5;
       else if (selectedUnits >= 100) rate = isDoubleSided ? 18 : 10;
       else rate = isDoubleSided ? 20 : 12;
     }
@@ -660,21 +742,29 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Brochures (170GSM Art Paper 4 pages A3 Fold D/S: 5->65, 10->60, 25->40, 50->30, 100+->25; plus 8/12-page booklets)
+  // Brochures (170GSM Art Paper 4 pages A3 Fold D/S: 5->65, 10->60, 25->40, 50->30, 100->25, scaling down smoothly)
   if (productSlug === "brochures" || productSlug === "magazines" || productSlug === "product-catalogue") {
     const finishLower = selectedFinish.toLowerCase();
     let rate = 18;
     if (productSlug === "brochures" && !finishLower.includes("8 pages") && !finishLower.includes("12 pages")) {
       rate =
-        selectedUnits >= 100
-          ? 25
-          : selectedUnits >= 50
-            ? 30
-            : selectedUnits >= 25
-              ? 40
-              : selectedUnits >= 10
-                ? 60
-                : 65;
+        selectedUnits >= 500
+          ? 18
+          : selectedUnits >= 400
+            ? 20
+            : selectedUnits >= 300
+              ? 21
+              : selectedUnits >= 200
+                ? 23
+                : selectedUnits >= 100
+                  ? 25
+                  : selectedUnits >= 50
+                    ? 30
+                    : selectedUnits >= 25
+                      ? 40
+                      : selectedUnits >= 10
+                        ? 60
+                        : 65;
     } else if (productSlug === "product-catalogue" && selectedUnits < 25) {
       rate = selectedUnits >= 10 ? 85 : 114.4;
     } else {
@@ -708,15 +798,23 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       rate =
         selectedUnits >= 1000
           ? 14
-          : selectedUnits >= 250
-            ? 15
-            : selectedUnits >= 100
-              ? 20
-              : selectedUnits >= 50
-                ? 25
-                : selectedUnits >= 10
-                  ? 35
-                  : 50;
+          : selectedUnits >= 600
+            ? 14.5
+            : selectedUnits >= 250
+              ? 15
+              : selectedUnits >= 200
+                ? 17
+                : selectedUnits >= 100
+                  ? 20
+                  : selectedUnits >= 50
+                    ? 25
+                    : selectedUnits >= 25
+                      ? 30
+                      : selectedUnits >= 10
+                        ? 35
+                        : selectedUnits >= 5
+                          ? 42
+                          : 50;
     } else if (productSlug === "posters") {
       const sz = selectedSize.toLowerCase();
       const basePoster = sz.includes("18 x 24") ? 85 : sz.includes("12 x 18") ? 55 : sz.includes("a4") ? 35 : 44;
@@ -760,7 +858,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Table Calendars:
+  // Table Calendars (smooth intermediate steps 200..400, 600..900):
   // - 3" x 6" Table Top (300GSM Texture/Stand): 1->99, 50->49, 100->39, 500->30, 1000->27
   // - A5 6 Pages D/S (300GSM): 50->180, 100->140, 500->100, 1000->90
   // - A5 12 Pages S/S (300GSM): 50->165, 100->155, 500->135, 1000->125
@@ -771,39 +869,67 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       rate =
         selectedUnits >= 1000
           ? 27
-          : selectedUnits >= 500
-            ? 30
-            : selectedUnits >= 100
-              ? 39
-              : selectedUnits >= 50
-                ? 49
-                : 99;
+          : selectedUnits >= 600
+            ? 28.5
+            : selectedUnits >= 500
+              ? 30
+              : selectedUnits >= 400
+                ? 32
+                : selectedUnits >= 300
+                  ? 34
+                  : selectedUnits >= 200
+                    ? 36
+                    : selectedUnits >= 100
+                      ? 39
+                      : selectedUnits >= 50
+                        ? 49
+                        : selectedUnits >= 25
+                          ? 60
+                          : selectedUnits >= 10
+                            ? 75
+                            : 99;
     } else if (sizeLower.includes("12 page") || sizeLower.includes("12-page")) {
       rate =
         selectedUnits >= 1000
           ? 125
-          : selectedUnits >= 500
-            ? 135
-            : selectedUnits >= 100
-              ? 155
-              : 165;
+          : selectedUnits >= 600
+            ? 130
+            : selectedUnits >= 500
+              ? 135
+              : selectedUnits >= 400
+                ? 140
+                : selectedUnits >= 300
+                  ? 145
+                  : selectedUnits >= 200
+                    ? 150
+                    : selectedUnits >= 100
+                      ? 155
+                      : 165;
     } else {
       // A5 Size · 6 Pages D/S Print (300GSM)
       rate =
         selectedUnits >= 1000
           ? 90
-          : selectedUnits >= 500
-            ? 100
-            : selectedUnits >= 100
-              ? 140
-              : 180;
+          : selectedUnits >= 600
+            ? 95
+            : selectedUnits >= 500
+              ? 100
+              : selectedUnits >= 400
+                ? 110
+                : selectedUnits >= 300
+                  ? 120
+                  : selectedUnits >= 200
+                    ? 130
+                    : selectedUnits >= 100
+                      ? 140
+                      : 180;
     }
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Wall Calendars:
+  // Wall Calendars (smooth intermediate steps 200..400, 600..900):
   // - 12" x 18" (300GSM S/S + Lam): 50->40, 100->35, 500->30, 1000->23
   // - 12" x 28" (300GSM S/S + Lam): 50->49, 100->45, 500->40, 1000->35
   // - 12" x 18" 6 Pages (180GSM D/S): 500->60, 1000->50
@@ -812,35 +938,85 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     const sizeLower = selectedSize.toLowerCase();
     let rate = 40;
     if (sizeLower.includes("12 page") || sizeLower.includes("12-page")) {
-      rate = selectedUnits >= 1000 ? 90 : 100;
+      rate =
+        selectedUnits >= 1000
+          ? 90
+          : selectedUnits >= 900
+            ? 92
+            : selectedUnits >= 800
+              ? 94
+              : selectedUnits >= 700
+                ? 96
+                : selectedUnits >= 600
+                  ? 98
+                  : 100;
     } else if (sizeLower.includes("6 page") || sizeLower.includes("6-page")) {
-      rate = selectedUnits >= 1000 ? 50 : 60;
+      rate =
+        selectedUnits >= 1000
+          ? 50
+          : selectedUnits >= 900
+            ? 52
+            : selectedUnits >= 800
+              ? 54
+              : selectedUnits >= 700
+                ? 56
+                : selectedUnits >= 600
+                  ? 58
+                  : 60;
     } else if (sizeLower.includes("28")) {
       rate =
         selectedUnits >= 1000
           ? 35
-          : selectedUnits >= 500
-            ? 40
-            : selectedUnits >= 100
-              ? 45
-              : 49;
+          : selectedUnits >= 900
+            ? 36
+            : selectedUnits >= 800
+              ? 37
+              : selectedUnits >= 700
+                ? 38
+                : selectedUnits >= 600
+                  ? 39
+                  : selectedUnits >= 500
+                    ? 40
+                    : selectedUnits >= 400
+                      ? 41
+                      : selectedUnits >= 300
+                        ? 42.5
+                        : selectedUnits >= 200
+                          ? 44
+                          : selectedUnits >= 100
+                            ? 45
+                            : 49;
     } else {
       // 12" x 18" 300GSM S/S + Lamination
       rate =
         selectedUnits >= 1000
           ? 23
-          : selectedUnits >= 500
-            ? 30
-            : selectedUnits >= 100
-              ? 35
-              : 40;
+          : selectedUnits >= 900
+            ? 24
+            : selectedUnits >= 800
+              ? 25
+              : selectedUnits >= 700
+                ? 26.5
+                : selectedUnits >= 600
+                  ? 28
+                  : selectedUnits >= 500
+                    ? 30
+                    : selectedUnits >= 400
+                      ? 31
+                      : selectedUnits >= 300
+                        ? 32.5
+                        : selectedUnits >= 200
+                          ? 34
+                          : selectedUnits >= 100
+                            ? 35
+                            : 40;
     }
     const subtotal = rate * selectedUnits * quantity;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Diaries (A5 Size - 100 Pages Ruled Book: 50->175, 100->150 + GST)
+  // Diaries (A5 Size - 100 Pages Ruled Book: 50->175, 100+->150 + GST)
   if (productSlug === "diaries-planners") {
     const rate = selectedUnits >= 100 ? 150 : 175;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
@@ -848,18 +1024,22 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Pen Metallic (50->35, 100->32, 250->30, 500->28, 1000->25 + GST)
+  // Pen Metallic (50->35, 100->32, 200..250->30, 300..400->29, 500->28, 600..900->26, 1000->25 + GST)
   if (productSlug === "pen-printing") {
     const rate =
       selectedUnits >= 1000
         ? 25
-        : selectedUnits >= 500
-          ? 28
-          : selectedUnits >= 250
-            ? 30
-            : selectedUnits >= 100
-              ? 32
-              : 35;
+        : selectedUnits >= 600
+          ? 26
+          : selectedUnits >= 500
+            ? 28
+            : selectedUnits >= 300
+              ? 29
+              : selectedUnits >= 200
+                ? 30
+                : selectedUnits >= 100
+                  ? 32
+                  : 35;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };

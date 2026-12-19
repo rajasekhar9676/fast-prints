@@ -174,6 +174,10 @@ export const products: Product[] = [
       ],
       "quantities": [
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -211,7 +215,14 @@ export const products: Product[] = [
         25,
         50,
         100,
+        200,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -289,7 +300,14 @@ export const products: Product[] = [
       "quantities": [
         50,
         100,
+        200,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -330,7 +348,12 @@ export const products: Product[] = [
         10,
         25,
         50,
-        100
+        100,
+        200,
+        300,
+        400,
+        500,
+        1000
       ]
     }
   },
@@ -405,11 +428,20 @@ export const products: Product[] = [
       ],
       "quantities": [
         2,
+        5,
         10,
+        25,
         50,
         100,
+        200,
         250,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -637,7 +669,12 @@ export const products: Product[] = [
         200,
         300,
         400,
-        500
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -971,7 +1008,12 @@ export const products: Product[] = [
       "quantities": [
         1,
         2,
-        10
+        3,
+        5,
+        10,
+        20,
+        30,
+        50
       ]
     }
   },
@@ -1003,6 +1045,8 @@ export const products: Product[] = [
       "quantities": [
         10,
         20,
+        30,
+        50,
         100
       ]
     }
@@ -1081,9 +1125,9 @@ export const products: Product[] = [
   {
     "id": "os-01",
     "slug": "id-cards-pvc",
-    "name": "PVC ID Cards (800 Micron)",
-    "shortDescription": "800-micron rigid PVC ID cards (CR80 85 × 55 mm) · Double-Sided (D/S) full-color print.",
-    "description": "Official company, school, and membership identity cards printed double-sided (D/S) on heavy-duty 800-micron PVC card stock in standard CR80 size (85 × 55 mm). Matte or glossy protective finish included.",
+    "name": "PVC & Teslin ID Cards",
+    "shortDescription": "PVC & Teslin synthetic ID cards (CR80 85 × 55 mm) · Double-Sided (D/S) Matte or Glossy print.",
+    "description": "Official company, school, and membership identity cards printed double-sided (D/S) on durable PVC or Teslin synthetic card stock in standard CR80 size (85 × 55 mm · rounded corners). Available in Matte or Glossy finish.",
     "basePrice": 177,
     "turnaround": "Same-day",
     "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
@@ -1095,23 +1139,30 @@ export const products: Product[] = [
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "Standard CR80 (85 x 55 mm) · 800 Micron Rigid PVC",
-      "Double-Sided (D/S) Full-Color Print",
-      "Matte or Glossy Protective Finish · Lanyard Slot Ready"
+      "Standard CR80 (85 x 55 mm · Rounded Corners)",
+      "Materials: Durable PVC Card & Teslin Synthetic Card",
+      "Double-Sided (D/S) Full-Color Print · Matte or Glossy Finish"
     ],
     "options": {
       "sizes": [
-        "CR80 Standard (85 x 55 mm · 800 Micron PVC)"
+        "CR80 Standard (85 x 55 mm · Rounded Corners)"
       ],
       "finishes": [
-        "800 Micron PVC (D/S Print · Matte)",
-        "800 Micron PVC (D/S Print · Glossy)"
+        "PVC ID Card — Glossy Finish (D/S)",
+        "PVC ID Card — Matte Finish (D/S)",
+        "Teslin ID Card — Glossy Finish (D/S)",
+        "Teslin ID Card — Matte Finish (D/S)"
       ],
       "quantities": [
         1,
+        5,
         10,
+        25,
         50,
-        100
+        100,
+        200,
+        300,
+        500
       ]
     }
   },
@@ -1150,8 +1201,15 @@ export const products: Product[] = [
       "quantities": [
         50,
         100,
+        200,
         250,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -1187,7 +1245,10 @@ export const products: Product[] = [
         10,
         25,
         50,
-        100
+        100,
+        200,
+        300,
+        500
       ]
     }
   },
@@ -1853,9 +1914,18 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
+        10,
+        25,
         50,
         100,
+        200,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -1892,7 +1962,14 @@ export const products: Product[] = [
       "quantities": [
         50,
         100,
+        200,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -1927,7 +2004,10 @@ export const products: Product[] = [
       ],
       "quantities": [
         50,
-        100
+        100,
+        200,
+        300,
+        500
       ]
     }
   },
@@ -1960,8 +2040,15 @@ export const products: Product[] = [
       "quantities": [
         50,
         100,
+        200,
         250,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
