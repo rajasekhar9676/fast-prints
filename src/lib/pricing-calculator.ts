@@ -599,7 +599,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     let rate = 25;
     if (productSlug === "presentation-envelopes") {
       rate = selectedUnits >= 500 ? 10.5 : selectedUnits >= 200 ? 12.5 : 15;
-    } else if (selectedSize.includes("A4")) {
+    } else if (selectedSize.startsWith("A4")) {
       rate =
         selectedUnits >= 1000
           ? 20

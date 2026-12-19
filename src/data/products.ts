@@ -201,7 +201,7 @@ export const products: Product[] = [
       "sizes": [
         "9\" x 4.5\" (Standard Commercial)",
         "5\" x 7\" (Compact / Invite)",
-        "9\" x 6\" (Catalog / Half-A4)",
+        "9\" x 6\" (Catalog Envelope)",
         "A4 (Document Envelope)"
       ],
       "finishes": [
