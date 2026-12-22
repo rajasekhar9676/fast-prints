@@ -488,8 +488,8 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     subcategories: [
       {
         id: "photo-mugs",
-        name: "Photo Frames, Mugs & Pillows",
-        description: "Framed Photo Prints, Magic Mugs, Cushions & Satin Keychains",
+        name: "Photo Frames, Mugs & Keychains",
+        description: "Individual Photo Frames (4×4 to 12×18), Custom Mugs, Pillows & All Keychains",
         href: "/photo-frames",
       },
       {
@@ -508,13 +508,21 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     menuGroups: [
       {
         id: "photo-drinkware-group",
-        title: "Photo Frames, Mugs & Pillows",
+        title: "Photo Frames, Mugs & Keychains",
         href: "/photo-frames",
         productSlugs: [
           "photo-frames",
+          "photo-frame-4x6",
+          "photo-frame-5x7",
+          "photo-frame-6x8",
+          "photo-frame-a4",
+          "photo-frame-12x18",
           "ceramic-mug-print",
           "pillow-print",
           "satin-keychains",
+          "metal-keychains",
+          "acrylic-keychains",
+          "alphabet-keychains",
         ],
       },
       {
@@ -542,9 +550,17 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     ],
     productSlugs: [
       "photo-frames",
+      "photo-frame-4x6",
+      "photo-frame-5x7",
+      "photo-frame-6x8",
+      "photo-frame-a4",
+      "photo-frame-12x18",
       "ceramic-mug-print",
       "pillow-print",
       "satin-keychains",
+      "metal-keychains",
+      "acrylic-keychains",
+      "alphabet-keychains",
       "tshirt-printing",
       "cap-printing",
       "mouse-pad-print",

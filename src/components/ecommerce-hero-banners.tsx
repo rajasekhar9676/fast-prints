@@ -111,7 +111,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "photo-frames",
     name: "Photo Frames",
     href: "/photo-frames",
-    image: "/images/products/photo-frames.jpg",
+    image: "/images/products/photo-frame-4x6-single.jpg",
   },
   {
     id: "tshirts",

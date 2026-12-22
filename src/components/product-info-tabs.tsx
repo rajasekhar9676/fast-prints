@@ -5,27 +5,14 @@ import { useState } from "react";
 import {
   CheckCircle2,
   ChevronDown,
-  FileCheck,
   HelpCircle,
   Layers,
-  Ruler,
   Sparkles,
 } from "lucide-react";
 
-type TabId = "overview" | "specs" | "guidelines" | "faq";
+type TabId = "overview" | "specs" | "faq";
 
-export function ProductInfoTabs({
-  product,
-  categoryTitle,
-  idealFor,
-}: {
-  product: Product;
-  categoryTitle: string;
-  idealFor: string;
-}) {
-  const [activeTab, setActiveTab] = useState<TabId>("overview");
-  const [openFaq, setOpenFaq] = useState<number>(0);
-
+export function getDesignGuidelines(product: Product): Array<{ label: string; value: string }> {
   const isCard =
     product.slug === "visiting-cards" ||
     product.slug === "rounded-visiting-cards" ||
@@ -34,38 +21,49 @@ export function ProductInfoTabs({
     product.slug.includes("banner") ||
     product.slug.includes("standee") ||
     product.slug.includes("sunboard") ||
-    product.slug.includes("sunpack") ||
     product.slug.includes("canopy") ||
     product.slug.includes("board");
   const isSticker = product.slug.includes("sticker") || product.slug.includes("label");
 
-  const guidelines = isCard
-    ? [
-        { label: "Bleed Size", value: "3.7 × 2.2 in (94 × 56 mm) including 2.5 mm bleed on all sides; trimmed to 3.5 × 2 in (89 × 51 mm)." },
-        { label: "Safe Margin", value: "Keep logos, phone numbers, and borders at least 5 mm inside the trim line." },
-        { label: "Resolution & Color", value: "300–500 DPI in CMYK color mode for crisp rich blacks and accurate brand tones." },
-        { label: "Typography", value: "Use 6–8 pt minimum font size; convert all fonts to outlines / curves before export." },
-        { label: "QR Codes & Proof", value: "Verify all QR links, spellings, and contrast; designs print exactly as approved." },
-      ]
-    : isWideFormat
-      ? [
-          { label: "Bleed & Borders", value: "Add 1–2 inch extra bleed for hems, pockets, or eyelet folding where applicable." },
-          { label: "Resolution", value: "150–300 DPI at full scale in CMYK color profile (PDF, CDR, AI, or high-res TIFF/PNG)." },
-          { label: "Safe Margin", value: "Keep text and logos 2 inches away from grommets, corners, and standee clamp bars." },
-          { label: "Typography", value: "Convert all text to curves/outlines and embed linked bitmap images." },
-        ]
-      : isSticker
-        ? [
-            { label: "Cut Path / Contour", value: "Include a vector cutline layer for custom contour shapes, or choose square/round/rectangle grid sizes." },
-            { label: "Resolution & Mode", value: "300 DPI CMYK for clean barcode edges, micro-text legibility, and vivid metallic/PVC prints." },
-            { label: "Safe Zone", value: "Keep MRP text, barcodes, and fine borders 3 mm inside the kiss-cut edge." },
-          ]
-        : [
-            { label: "Bleed Margin", value: "Extend background colors/images 3 mm beyond the final trim size on all four sides." },
-            { label: "Resolution & Color", value: "300 DPI high-resolution CMYK files (PDF, AI, CDR, PSD, or PNG)." },
-            { label: "Fonts & Vectors", value: "Convert all text to outlines/curves and avoid hairline strokes thinner than 0.25 pt." },
-            { label: "File Check", value: "Our BTM prepress team inspects bleed, resolution & orientation before running production." },
-          ];
+  if (isCard) {
+    return [
+      { label: "Bleed Size", value: "3.7 × 2.2 in (94 × 56 mm) including 2.5 mm bleed on all sides; trimmed to 3.5 × 2 in (89 × 51 mm)." },
+      { label: "Safe Margin", value: "Keep logos, phone numbers, and borders at least 5 mm inside the trim line." },
+      { label: "Resolution & Color", value: "300–500 DPI in CMYK color mode for crisp rich blacks and accurate brand tones." },
+      { label: "Typography", value: "Use 6–8 pt minimum font size; convert all fonts to outlines / curves before export." },
+      { label: "QR Codes & Proof", value: "Verify all QR links, spellings, and contrast; designs print exactly as approved." },
+    ];
+  }
+  if (isWideFormat) {
+    return [
+      { label: "Bleed & Borders", value: "Add 1–2 inch extra bleed for hems, pockets, or eyelet folding where applicable." },
+      { label: "Resolution", value: "150–300 DPI at full scale in CMYK color profile (PDF, CDR, AI, or high-res TIFF/PNG)." },
+      { label: "Safe Margin", value: "Keep text and logos 2 inches away from grommets, corners, and standee clamp bars." },
+      { label: "Typography", value: "Convert all text to curves/outlines and embed linked bitmap images." },
+    ];
+  }
+  if (isSticker) {
+    return [
+      { label: "Cut Path / Contour", value: "Include a vector cutline layer for custom contour shapes, or choose square/round/rectangle grid sizes." },
+      { label: "Resolution & Mode", value: "300 DPI CMYK for clean barcode edges, micro-text legibility, and vivid PVC prints." },
+      { label: "Safe Zone", value: "Keep MRP text, barcodes, and fine borders 3 mm inside the kiss-cut edge." },
+    ];
+  }
+  return [
+    { label: "Bleed Margin", value: "Extend background colors/images 3 mm beyond the final trim size on all four sides." },
+    { label: "Resolution & Color", value: "300 DPI high-resolution CMYK files (PDF, AI, CDR, PSD, or PNG)." },
+    { label: "Fonts & Vectors", value: "Convert all text to outlines/curves and avoid hairline strokes thinner than 0.25 pt." },
+    { label: "File Check", value: "Our BTM prepress team inspects bleed, resolution & orientation before running production." },
+  ];
+}
+
+export function ProductInfoTabs({
+  product,
+}: {
+  product: Product;
+}) {
+  const [activeTab, setActiveTab] = useState<TabId>("overview");
+  const [openFaq, setOpenFaq] = useState<number>(0);
 
   const faqs = [
     {
@@ -89,7 +87,6 @@ export function ProductInfoTabs({
   const tabs: { id: TabId; label: string; Icon: typeof Sparkles }[] = [
     { id: "overview", label: "Overview", Icon: Sparkles },
     { id: "specs", label: "Materials & Specs", Icon: Layers },
-    { id: "guidelines", label: "Design Guidelines", Icon: Ruler },
     { id: "faq", label: "FAQs", Icon: HelpCircle },
   ];
 
@@ -126,59 +123,32 @@ export function ProductInfoTabs({
       {/* Tab Content */}
       <div className="p-5 sm:p-8">
         {activeTab === "overview" && (
-          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-start">
-            <div className="space-y-4">
-              <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-extrabold text-ink-950">
-                About {product.name}
-              </h2>
-              <p className="text-sm text-ink-700 leading-relaxed">
-                {product.description || product.shortDescription}
-              </p>
+          <div className="space-y-4">
+            <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-extrabold text-ink-950">
+              About {product.name}
+            </h2>
+            <p className="text-sm text-ink-700 leading-relaxed max-w-4xl">
+              {product.description || product.shortDescription}
+            </p>
 
-              {product.highlights && product.highlights.length > 0 && (
-                <div className="pt-2 space-y-2.5">
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-500">
-                    Key Highlights
-                  </h3>
-                  <ul className="grid gap-2.5 sm:grid-cols-2">
-                    {product.highlights.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-2.5 rounded-xl border border-ink-100 bg-ink-50/50 p-3 text-xs sm:text-sm font-medium text-ink-800"
-                      >
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" aria-hidden />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
-            <div className="space-y-4 rounded-2xl border border-ink-200/80 bg-white p-5">
-              <div className="space-y-1">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-500">
-                  Ideal Applications
-                </span>
-                <p className="text-sm font-semibold text-ink-900 leading-relaxed">{idealFor}</p>
+            {product.highlights && product.highlights.length > 0 && (
+              <div className="pt-2 space-y-2.5">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-500">
+                  Key Highlights
+                </h3>
+                <ul className="grid gap-2.5 sm:grid-cols-2">
+                  {product.highlights.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 rounded-xl border border-ink-100 bg-ink-50/50 p-3 text-xs sm:text-sm font-medium text-ink-800"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" aria-hidden />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="border-t border-ink-200/70 pt-3 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                <div>
-                  <span className="text-ink-500 block">Min Order Qty</span>
-                  <span className="font-bold text-ink-950">
-                    {product.options.quantities?.[0] ?? 1} unit(s)
-                  </span>
-                </div>
-                <div>
-                  <span className="text-ink-500 block">Turnaround</span>
-                  <span className="font-bold text-ink-950">{product.turnaround}</span>
-                </div>
-                <div>
-                  <span className="text-ink-500 block">B2B GST Ready</span>
-                  <span className="font-bold text-emerald-700">18% Tax Invoice</span>
-                </div>
-              </div>
-            </div>
+            )}
           </div>
         )}
 
@@ -243,38 +213,6 @@ export function ProductInfoTabs({
                   </div>
                 </div>
               )}
-            </div>
-          </div>
-        )}
-
-        {activeTab === "guidelines" && (
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-ink-950">
-                  Artwork &amp; Print Preparation Guidelines
-                </h2>
-                <p className="text-xs sm:text-sm text-ink-600 mt-0.5">
-                  Follow these print-ready specs so text stays tack-sharp and colors match cleanly.
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-800">
-                <FileCheck className="h-3.5 w-3.5" /> Free Prepress Check Included
-              </span>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {guidelines.map((g, idx) => (
-                <div
-                  key={g.label}
-                  className="rounded-2xl border border-ink-100 bg-ink-50/50 p-4 space-y-1"
-                >
-                  <p className="text-xs font-extrabold text-ink-950">
-                    {idx + 1}. {g.label}
-                  </p>
-                  <p className="text-xs text-ink-600 leading-relaxed">{g.value}</p>
-                </div>
-              ))}
             </div>
           </div>
         )}

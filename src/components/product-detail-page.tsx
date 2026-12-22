@@ -1,6 +1,6 @@
 import { ProductConfigurator } from "@/components/product-configurator";
 import { ProductImageGallery } from "@/components/product-image-gallery";
-import { ProductInfoTabs } from "@/components/product-info-tabs";
+import { getDesignGuidelines, ProductInfoTabs } from "@/components/product-info-tabs";
 import { getProductBySlug } from "@/lib/cms/queries";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 import type { Product } from "@/types/product";
@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import {
   ChevronRight,
   Clock,
+  FileCheck,
   MapPin,
   Printer,
   ShieldCheck,
@@ -46,21 +47,6 @@ const categoryPathMap: Record<string, string> = {
   "apparel-promotional": "/personalised-gifts",
   events: "/flyers-brochures",
   "digital-prints": "/office-stationery",
-};
-
-const idealForMap: Record<string, string> = {
-  "business-essentials": "Startups, Freelancers, Events, Corporate Teams & Small Businesses",
-  "marketing-materials": "Marketing Campaigns, Product Launches, Events & Retail Promotions",
-  "marketing-collateral": "Marketing Campaigns, Product Launches, Events & Retail Promotions",
-  "large-format": "Storefront Signages, Exhibitions, Trade Shows & Outdoor Branding",
-  "signage-displays": "Storefront Signages, Offices, Clinics & Retail Showrooms",
-  packaging: "E-Commerce Boxes, FMCG Jars, Bottle Labels & Shipping Packaging",
-  apparel: "Corporate Uniforms, Tech Conferences, College Fests & Team Merchandise",
-  "apparel-promotional": "Corporate Uniforms, Tech Conferences, College Fests & Team Merchandise",
-  "photo-gifts": "Personalised Gifting, Employee Welcome Kits, Birthdays & Client Keepsakes",
-  "photo-gifting": "Personalised Gifting, Employee Welcome Kits, Birthdays & Client Keepsakes",
-  stationery: "Offices, Accounting Departments, Clinics, Schools & Executive Desks",
-  events: "Weddings, Conferences, Seminars, Expos & Celebrations",
 };
 
 export async function generateProductMetadata(slug: string): Promise<Metadata> {
@@ -133,8 +119,7 @@ export function ProductDetailView({ product }: { product: Product }) {
   const { title: categoryTitle, path: categoryPath } = getCategoryDisplay(product);
   const turnaroundLower = (product.turnaround || "").toLowerCase();
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
-  const idealFor =
-    idealForMap[product.category] || "Startups, Businesses, Events & Personal Gifting";
+  const guidelines = getDesignGuidelines(product);
 
   const productJsonLd = buildProductJsonLd(product);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -177,10 +162,10 @@ export function ProductDetailView({ product }: { product: Product }) {
         </span>
       </nav>
 
-      {/* 2. Printo-Style 2-Column Product Hero (Sticky Left Gallery + Interactive Right Configurator) */}
+      {/* 2. Printo-Style 2-Column Product Hero */}
       <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] xl:grid-cols-[1.08fr_0.92fr] items-start">
-        {/* LEFT COLUMN (Sticky on Desktop) */}
-        <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
+        {/* LEFT COLUMN */}
+        <div className="min-w-0 space-y-4">
           <ProductImageGallery
             primaryImage={product.image}
             gallery={product.gallery}
@@ -205,6 +190,36 @@ export function ProductDetailView({ product }: { product: Product }) {
               <MapPin className="h-4 w-4 mx-auto text-ink-700 mb-1" aria-hidden />
               <p className="text-[11px] font-extrabold text-ink-950">BTM Layout</p>
               <p className="text-[10px] text-ink-500">Pickup or Courier</p>
+            </div>
+          </div>
+
+          {/* Design Guidelines Card directly under gallery to fill left column cleanly */}
+          <div className="rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3">
+              <div>
+                <h2 className="font-[family-name:var(--font-display)] text-base sm:text-lg font-extrabold text-ink-950">
+                  Design Guidelines &amp; Artwork Specs
+                </h2>
+                <p className="text-[11px] sm:text-xs text-ink-500 mt-0.5">
+                  Print-ready setup for sharp edges and accurate color
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                <FileCheck className="h-3 w-3" /> Free Prepress Check
+              </span>
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              {guidelines.map((g, idx) => (
+                <div
+                  key={g.label}
+                  className="rounded-2xl border border-ink-100 bg-ink-50/50 p-3.5 space-y-1"
+                >
+                  <p className="text-xs font-extrabold text-ink-950">
+                    {idx + 1}. {g.label}
+                  </p>
+                  <p className="text-[11px] sm:text-xs text-ink-600 leading-relaxed">{g.value}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -279,12 +294,8 @@ export function ProductDetailView({ product }: { product: Product }) {
         </div>
       </div>
 
-      {/* 3. Printo-Style Tabbed Overview / Materials / Design Guidelines / FAQs */}
-      <ProductInfoTabs
-        product={product}
-        categoryTitle={categoryTitle}
-        idealFor={idealFor}
-      />
+      {/* 3. Tabbed Overview / Materials & Specs / FAQs */}
+      <ProductInfoTabs product={product} />
     </div>
   );
 }

@@ -716,18 +716,30 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Photo Frames (Printo classic-photo-frames: ₹408.28 incl. GST -> ₹346 ex-GST starter)
-  if (productSlug === "photo-print-with-frame" || productSlug === "photo-frames") {
+  // Photo Frames (Separate Single Pages Matched to Printo: 4x4/4x6 ₹408 -> ₹346 | 5x7 ₹440 | 6x8 ₹604 -> ₹512 | A4 ₹713 -> ₹604 | 12x18 ₹1,437 -> ₹1,218)
+  if (
+    productSlug === "photo-print-with-frame" ||
+    productSlug === "photo-frames" ||
+    productSlug === "photo-frame-4x6" ||
+    productSlug === "photo-frame-5x7" ||
+    productSlug === "photo-frame-6x8" ||
+    productSlug === "photo-frame-a4" ||
+    productSlug === "photo-frame-12x18"
+  ) {
     let starter = 346;
     const sz = selectedSize.toLowerCase();
-    if (sz.includes("4 x 4")) starter = 346;
-    else if (sz.includes("4 x 6") || sz.includes("6 x 4")) starter = 390;
-    else if (sz.includes("5 x 7")) starter = 440;
-    else if (sz.includes("a4") || sz.includes("8 x 12")) starter = 550;
-    else if (sz.includes("6 x 8")) starter = 490;
-    else if (sz.includes("10 x 8")) starter = 690;
-    else if (sz.includes("12 x 18")) starter = 1100;
+    const fn = selectedFinish.toLowerCase();
+    if (productSlug === "photo-frame-12x18" || sz.includes("12 x 18")) starter = 1218;
+    else if (productSlug === "photo-frame-a4" || sz.includes("a4") || sz.includes("8.3 x 11.7")) starter = 604;
+    else if (productSlug === "photo-frame-6x8" || sz.includes("6 x 8")) starter = 512;
+    else if (productSlug === "photo-frame-5x7" || sz.includes("5 x 7")) starter = 440;
+    else if (productSlug === "photo-frame-4x6" || sz.includes("4 x 6") || sz.includes("6 x 4")) starter = 346;
     else if (sz.includes("20 x 30")) starter = 1900;
+    else if (sz.includes("10 x 8")) starter = 690;
+    else starter = 346;
+
+    if (fn.includes("goldline") || fn.includes("victorian")) starter += 150;
+
     const rate = interpolateTierRate(
       [[1, 1.0], [10, 0.95], [50, 0.88], [100, 0.82], [500, 0.75], [1000, 0.70]],
       selectedUnits,
@@ -738,17 +750,49 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Mugs & Magic Mugs (Printo custom-photo-mugs: ₹315 incl. GST -> ₹266.95 ex-GST)
+  // Mugs (Printo custom-photo-mugs: Standard 11oz ₹315 -> ₹266.95 | Inside Colour ₹299 | Magic ₹395 | Mini 6oz ₹282 | Beer 16oz ₹556)
   if (productSlug === "ceramic-magic-mugs" || productSlug === "ceramic-mug-print") {
+    const s = selectedSize.toLowerCase();
     const f = selectedFinish.toLowerCase();
-    const isMagic = f.includes("magic");
-    const isTwoTone = f.includes("two-tone") || f.includes("inside");
-    const anchors: Array<[number, number]> = isMagic
-      ? [[1, 395], [10, 320], [50, 260], [100, 240], [500, 215], [1000, 195]]
-      : isTwoTone
-        ? [[1, 299], [10, 240], [50, 200], [100, 185], [500, 170], [1000, 155]]
-        : [[1, 266.95], [10, 220], [50, 180], [100, 165], [500, 150], [1000, 135]];
+    const isBeer = s.includes("beer") || f.includes("glass");
+    const isMini = s.includes("mini");
+    const isMagic = s.includes("magic") || f.includes("magic");
+    const isTwoTone = s.includes("two-tone") || s.includes("inside") || f.includes("two-tone") || f.includes("inside");
+    const anchors: Array<[number, number]> = isBeer
+      ? [[1, 556], [10, 480], [50, 420], [100, 385], [500, 345], [1000, 315]]
+      : isMagic
+        ? [[1, 395], [10, 320], [50, 260], [100, 240], [500, 215], [1000, 195]]
+        : isTwoTone
+          ? [[1, 299], [10, 240], [50, 200], [100, 185], [500, 170], [1000, 155]]
+          : isMini
+            ? [[1, 282], [10, 235], [50, 195], [100, 180], [500, 165], [1000, 150]]
+            : [[1, 266.95], [10, 220], [50, 180], [100, 165], [500, 150], [1000, 135]];
     const rate = interpolateTierRate(anchors, selectedUnits);
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Keychains (Separate Pages Matched to Printo: Metal ₹316.24 -> ₹268 | Acrylic Shapes ₹228.92 -> ₹194 | Alphabet ₹457.84 -> ₹388)
+  if (productSlug === "metal-keychains" || productSlug === "acrylic-keychains" || productSlug === "alphabet-keychains") {
+    const s = selectedSize.toLowerCase();
+    const f = selectedFinish.toLowerCase();
+    let starter = 194;
+    if (productSlug === "metal-keychains") {
+      starter = s.includes("vintage") ? 465 : s.includes("pulse") || s.includes("glimmer") ? 330 : 268;
+      if (f.includes("both")) starter += 40;
+    } else if (productSlug === "alphabet-keychains") {
+      starter = s.includes("name cutout") ? 454 : 388;
+      if (f.includes("gold") || f.includes("clear")) starter += 40;
+    } else {
+      starter = 194;
+      if (f.includes("3mm")) starter += 40;
+    }
+    const rate = interpolateTierRate(
+      [[1, 1.0], [10, 0.90], [25, 0.82], [50, 0.74], [100, 0.66], [500, 0.58], [1000, 0.52]],
+      selectedUnits,
+      starter,
+    );
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };

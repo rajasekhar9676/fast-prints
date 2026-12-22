@@ -2658,9 +2658,9 @@ export const products: Product[] = [
   {
     "id": "gm-05",
     "slug": "ceramic-mug-print",
-    "name": "Ceramic Mug & Magic Mug Print",
-    "shortDescription": "11oz (325ml) microwave & dishwasher safe glossy white, 2-tone & color-changing magic mugs.",
-    "description": "Microwave and dishwasher safe 11oz (325 mL) AAA-grade ceramic photo mugs. Upload photos, corporate logos, or names with wraparound fade-proof sublimation print. Heat-reactive Magic Mug reveals hidden artwork when hot coffee or tea is poured.",
+    "name": "Custom Photo & Magic Mugs",
+    "shortDescription": "11oz glossy white, inside-colour two-tone, magic heat-reveal, 6oz mini & 16oz glass beer mugs.",
+    "description": "Custom-printed ceramic and glass mugs with crisp wraparound sublimation printing. Choose from 11oz (325 ml) Standard Glossy White mugs, Inside-Colour Two-Tone mugs, heat-reactive Black Magic mugs, compact 6oz Mini Coffee mugs, or 16oz Frosted / Clear Glass Beer mugs.",
     "basePrice": 315,
     "turnaround": "Same-day (Under 2 hrs)",
     "image": "/images/products/custom-mug-birthday.jpg",
@@ -2672,18 +2672,27 @@ export const products: Product[] = [
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "11oz (325 mL) AAA-Grade Ceramic · Dishwasher Safe",
-      "Classic White, Inside-Color 2-Tone or Black Magic Mug",
+      "11oz Standard, 2-Tone, Magic, 6oz Mini & 16oz Beer Mugs",
+      "Microwave & Dishwasher Safe AAA Ceramic Coating",
       "Protective Individual Gift Box included"
     ],
     "options": {
       "sizes": [
-        "11oz Standard Mug (325ml)"
+        "Standard Glossy White Mug — 11oz (325 ml)",
+        "Inside Colour Two-Tone Mug — 11oz (325 ml)",
+        "Magic Mug (Heat-Sensitive Color Changing) — 11oz",
+        "Mini Coffee Mug — 6oz (180 ml)",
+        "Frosted / Clear Glass Beer Mug — 16oz (470 ml)"
       ],
       "finishes": [
-        "Classic Glossy White Ceramic",
-        "Two-Tone Colored Inside & Handle",
-        "Heat-Sensitive Magic Mug (Black to Photo)"
+        "Standard White",
+        "Black",
+        "Red",
+        "Yellow",
+        "Green",
+        "Black & White",
+        "Frosted Glass (Beer Mug)",
+        "Clear Glass (Beer Mug)"
       ],
       "quantities": [
         1,
@@ -2826,33 +2835,300 @@ export const products: Product[] = [
   {
     "id": "gm-08",
     "slug": "photo-frames",
-    "name": "Photo Frames (4x4, 6x4, A4, 12x18, PP)",
-    "shortDescription": "Sleek 1-inch synthetic wood frames with unbreakable acrylic & archival print.",
-    "description": "Modern photo frames for family portraits, office desk displays, and awards. Includes 1-inch synthetic wood frame in Black, Teakwood, or White, Fuji Crystal archive photo print, unbreakable clear acrylic shield, plus both wall hook and table stand.",
+    "name": "Photo Frame — 4 x 4 inch (Tabletop Square)",
+    "shortDescription": "Compact 4x4 inch square synthetic wood photo frame with archival print & acrylic glaze.",
+    "description": "Sleek 4 x 4 inch tabletop square photo frame for work desks, bedside tables, and personalised gifts. Includes 1-inch synthetic wood moulding, Fuji Crystal archive photo print, unbreakable clear acrylic cover, and built-in stand & wall hook.",
     "basePrice": 408,
     "turnaround": "Same-day",
-    "image": "/images/products/photo-frames.jpg",
+    "image": "/images/products/photo-frame-4x4-single.jpg",
     "gallery": [
-      "/images/products/photo-frames.jpg",
-      "/images/products/photo-frame-4-4.jpg",
-      "/images/products/copy-of-photo-frame-6-4.jpg",
-      "/images/products/photo-frame-12-18.jpg",
-      "/images/products/photo-frame-a4.jpg"
+      "/images/products/photo-frame-4x4-single.jpg"
     ],
     "category": "photo-gifts",
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "1-inch Synthetic Wood Frame · Acrylic Glaze",
-      "Fuji Crystal Archive Photo Print included",
-      "Wall Hanging Hook & Desk Stand included"
+      "4 x 4 inch Square Tabletop Size · 1-inch Frame",
+      "Fuji Crystal Archive Print + Unbreakable Acrylic",
+      "Built-in Desk Stand & Wall Hook included"
     ],
     "options": {
       "sizes": [
-        "4 x 4 inch (Tabletop)",
-        "6 x 4 inch (Postcard)",
-        "5 x 7 inch (Portrait)",
-        "A4 Size (8 x 12 inch)",
+        "4 x 4 inch (Tabletop Square)"
+      ],
+      "finishes": [
+        "Matte Black Frame",
+        "Natural Teakwood Finish",
+        "Warm White Frame"
+      ],
+      "quantities": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "gm-17",
+    "slug": "photo-frame-4x6",
+    "name": "Photo Frame — 4 x 6 inch (Classic Desk Frame)",
+    "shortDescription": "Classic 4x6 inch portrait/landscape desk & wall frame with Fuji Crystal archival photo print.",
+    "description": "Classic 4 x 6 inch photo frame crafted for travel memories, family portraits, and corporate appreciation gifts. Features synthetic wood frame, crisp Fuji Crystal archive print, protective clear acrylic shield, easel desk stand, and wall hook.",
+    "basePrice": 408,
+    "turnaround": "Same-day",
+    "image": "/images/products/photo-frame-4x6-single.jpg",
+    "gallery": [
+      "/images/products/photo-frame-4x6-single.jpg"
+    ],
+    "category": "photo-gifts",
+    "popular": true,
+    "bestseller": false,
+    "highlights": [
+      "4 x 6 inch Classic Portrait / Landscape Size",
+      "Fuji Crystal Archive Print + Unbreakable Acrylic",
+      "Dual Desk Stand & Wall Hanging Mount"
+    ],
+    "options": {
+      "sizes": [
+        "4 x 6 inch (Classic Desk Frame)"
+      ],
+      "finishes": [
+        "Matte Black Frame",
+        "Natural Teakwood Finish",
+        "Warm White Frame"
+      ],
+      "quantities": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "gm-18",
+    "slug": "photo-frame-5x7",
+    "name": "Photo Frame — 5 x 7 inch (Portrait Frame)",
+    "shortDescription": "Medium 5x7 inch portrait/milestone tabletop & wall photo frame with teakwood & matte finishes.",
+    "description": "Versatile 5 x 7 inch photo frame sized for graduation portraits, wedding highlights, and executive desk keepsakes. Printed on archival Fuji photo paper behind crystal-clear unbreakable acrylic.",
+    "basePrice": 519,
+    "turnaround": "Same-day",
+    "image": "/images/products/photo-frame-5x7-single.jpg",
+    "gallery": [
+      "/images/products/photo-frame-5x7-single.jpg"
+    ],
+    "category": "photo-gifts",
+    "popular": false,
+    "bestseller": false,
+    "highlights": [
+      "5 x 7 inch Milestone Portrait Frame",
+      "Matte Black, Natural Teakwood or Warm White",
+      "Archival Photo Print & Desk Stand included"
+    ],
+    "options": {
+      "sizes": [
+        "5 x 7 inch (Portrait Frame)"
+      ],
+      "finishes": [
+        "Matte Black Frame",
+        "Natural Teakwood Finish",
+        "Warm White Frame"
+      ],
+      "quantities": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "gm-19",
+    "slug": "photo-frame-6x8",
+    "name": "Photo Frame — 6 x 8 inch (Medium Acrylic Frame)",
+    "shortDescription": "6x8 inch medium tabletop & wall photo frame for couple portraits, certificates & family moments.",
+    "description": "Clean 6 x 8 inch tabletop and wall gallery frame with unbreakable clear acrylic glazing and vibrant archival photo print. Ideal for reception desks, home shelves, and custom gifting.",
+    "basePrice": 604,
+    "turnaround": "Same-day",
+    "image": "/images/products/photo-frame-6x8-single.jpg",
+    "gallery": [
+      "/images/products/photo-frame-6x8-single.jpg"
+    ],
+    "category": "photo-gifts",
+    "popular": true,
+    "bestseller": false,
+    "highlights": [
+      "6 x 8 inch Medium Frame · Clear Acrylic",
+      "Vivid Archival Photo Print included",
+      "Tabletop Stand + Wall Hook Ready"
+    ],
+    "options": {
+      "sizes": [
+        "6 x 8 inch (Medium Frame)"
+      ],
+      "finishes": [
+        "Matte Black Frame",
+        "Natural Teakwood Finish",
+        "Warm White Frame"
+      ],
+      "quantities": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "gm-20",
+    "slug": "photo-frame-a4",
+    "name": "Photo Frame — A4 Size (8.3 x 11.7 in)",
+    "shortDescription": "A4 wall & award certificate frame with clear acrylic sheet and high-resolution archival print.",
+    "description": "Full A4 (8.3 x 11.7 inch) wall-mount and table-ready frame tailored for framed certificates, employee awards, studio portraits, and motivational posters.",
+    "basePrice": 713,
+    "turnaround": "Same-day",
+    "image": "/images/products/photo-frame-a4-single.jpg",
+    "gallery": [
+      "/images/products/photo-frame-a4-single.jpg"
+    ],
+    "category": "photo-gifts",
+    "popular": true,
+    "bestseller": false,
+    "highlights": [
+      "A4 Size (8.3 x 11.7 in) · Certificate & Portrait Ready",
+      "High-Resolution Print + Shatterproof Acrylic",
+      "Portrait or Landscape Wall Hanging Mount"
+    ],
+    "options": {
+      "sizes": [
+        "A4 Size (8.3 x 11.7 inch)"
+      ],
+      "finishes": [
+        "Matte Black Frame",
+        "Natural Teakwood Finish",
+        "Warm White Frame"
+      ],
+      "quantities": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "gm-21",
+    "slug": "photo-frame-12x18",
+    "name": "Photo Frame — 12 x 18 inch (A3 Wall Gallery)",
+    "shortDescription": "Large 12x18 inch wall statement photo frame for living rooms, offices, artwork & collages.",
+    "description": "Statement 12 x 18 inch large-format wall gallery frame with sturdy 1-inch synthetic wood border, ultra-sharp archival photo print, and unbreakable acrylic front shield.",
+    "basePrice": 1437,
+    "turnaround": "Same-day",
+    "image": "/images/products/photo-frame-12x18-single.jpg",
+    "gallery": [
+      "/images/products/photo-frame-12x18-single.jpg"
+    ],
+    "category": "photo-gifts",
+    "popular": true,
+    "bestseller": false,
+    "highlights": [
+      "12 x 18 inch Large Wall Gallery Statement Size",
+      "Fuji Crystal Archive Print + Unbreakable Acrylic",
+      "Reinforced Wall Hanging Brackets included"
+    ],
+    "options": {
+      "sizes": [
         "12 x 18 inch (Wall Frame)"
       ],
       "finishes": [
@@ -2889,7 +3165,7 @@ export const products: Product[] = [
   {
     "id": "gm-09",
     "slug": "satin-keychains",
-    "name": "Satin Keychains",
+    "name": "Satin Ribbon Keychains",
     "shortDescription": "Custom dye-sublimation printed fabric ribbon keychains with steel split ring.",
     "description": "Double-sided full color satin fabric keychains. Soft on motorcycle and car ignitions, highly durable, and washable with vivid photographic branding.",
     "basePrice": 45,
@@ -2913,6 +3189,177 @@ export const products: Product[] = [
         "Swivel Trigger Snap Hook"
       ],
       "quantities": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "gm-14",
+    "slug": "metal-keychains",
+    "name": "Metal Engraved Keychains",
+    "shortDescription": "Premium brushed metal & PU-leather keychains (Loop, Ace, Hut, Divagate, Pulse & Vintage) with laser engraving.",
+    "description": "Heavy-duty corporate metal keychains precision-engraved with your company logo, employee name, or brand mark. Available in Loop, Ace, Hut, Divagate, Pulse/Glimmer, and Vintage leather-accented frames.",
+    "basePrice": 316,
+    "turnaround": "Same-day",
+    "image": "/images/products/metal-keychains-pro.jpg",
+    "gallery": [
+      "/images/products/metal-keychains-pro.jpg"
+    ],
+    "category": "photo-gifts",
+    "popular": true,
+    "bestseller": false,
+    "highlights": [
+      "Permanent Fiber-Laser Logo Engraving",
+      "Loop, Ace, Hut, Divagate, Pulse & Vintage Styles",
+      "Ideal for Corporate Welcome Kits & Car Deliveries"
+    ],
+    "options": {
+      "sizes": [
+        "Loop / Ace / Hut / Divagate (Standard Metal)",
+        "Pulse / Glimmer Dual-Finish Metal",
+        "Vintage Brown Leather-Metal"
+      ],
+      "finishes": [
+        "Laser Engraved — Front Side",
+        "Laser Engraved — Both Sides"
+      ],
+      "quantities": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "gm-15",
+    "slug": "acrylic-keychains",
+    "name": "Acrylic Shape Keychains",
+    "shortDescription": "Laser-cut custom acrylic keychains in Square, Circle, Heart, Oval, Rectangle, Star & Octagon shapes.",
+    "description": "Shatter-resistant crystal-clear acrylic keychains UV-printed with vivid full-color photos or brand artwork and precision laser-cut into 7 geometric shapes with heavy-duty split rings.",
+    "basePrice": 229,
+    "turnaround": "Same-day",
+    "image": "/images/products/acrylic-keychains-pro.jpg",
+    "gallery": [
+      "/images/products/acrylic-keychains-pro.jpg"
+    ],
+    "category": "photo-gifts",
+    "popular": true,
+    "bestseller": false,
+    "highlights": [
+      "Square, Circle, Heart, Oval, Rectangle, Star & Octagon",
+      "Scratch-Resistant Full-Colour UV Photo Print",
+      "Stainless Steel Split Ring & Chain"
+    ],
+    "options": {
+      "sizes": [
+        "Square Shape (50 x 50 mm)",
+        "Circle Shape (50 mm Dia)",
+        "Heart Shape (50 mm)",
+        "Oval Shape (40 x 60 mm)",
+        "Rectangle Shape (35 x 55 mm)",
+        "Star Shape (55 mm)",
+        "Octagon Shape (50 mm)"
+      ],
+      "finishes": [
+        "2mm Clear Acrylic — UV Printed",
+        "3mm Thick Crystal Acrylic — UV Printed"
+      ],
+      "quantities": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "gm-16",
+    "slug": "alphabet-keychains",
+    "name": "Alphabet Cut & Photo Keychains (A–Z)",
+    "shortDescription": "Personalised A–Z monogram acrylic keychains with UV photo print or custom name cutout.",
+    "description": "Custom A–Z initial letter keychains cut from polished 3mm cast acrylic — personalise with a UV-printed portrait inside your letter or a custom cut-out name script.",
+    "basePrice": 458,
+    "turnaround": "Same-day",
+    "image": "/images/products/alphabet-keychains-pro.jpg",
+    "gallery": [
+      "/images/products/alphabet-keychains-pro.jpg"
+    ],
+    "category": "photo-gifts",
+    "popular": false,
+    "bestseller": false,
+    "highlights": [
+      "All A–Z Monogram Letters Available",
+      "UV Photo Inside Letter or Custom Name Cutout",
+      "Polished Laser-Cut Edges & Steel Keyring"
+    ],
+    "options": {
+      "sizes": [
+        "Alphabet A–Z with UV Photo Print",
+        "Alphabet A–Z with Custom Name Cutout"
+      ],
+      "finishes": [
+        "Frost White Acrylic — UV Printed",
+        "3mm Gold Mirror Acrylic Accent"
+      ],
+      "quantities": [
+        1,
+        2,
+        5,
         10,
         20,
         30,

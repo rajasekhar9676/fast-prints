@@ -74,7 +74,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleChallan, staleRubberStamp, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleBanner, stalePromoTable, staleFrosted, stale3DBoard, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleChallan, staleRubberStamp, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleBanner, stalePromoTable, staleFrosted, stale3DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -103,6 +103,10 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "promo-table-stands" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "frosted-stickers" }, select: { basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "3d-led-boards" }, select: { basePrice: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "photo-frames" }, select: { image: true, name: true } }),
+      prisma.product.findUnique({ where: { slug: "photo-frame-4x6" }, select: { id: true } }),
+      prisma.product.findUnique({ where: { slug: "metal-keychains" }, select: { id: true } }),
+      prisma.product.findUnique({ where: { slug: "ceramic-mug-print" }, select: { options: true } }),
       prisma.product.findFirst({
         where: {
           slug: {
@@ -169,6 +173,10 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       !((staleMagazines?.options as { bindings?: string[] } | null)?.bindings?.length) ||
       /N\.T\./i.test(staleNtStickers?.name ?? "") ||
       staleNtStickers?.basePrice !== 531 ||
+      stalePhotoFrames?.image !== "/images/products/photo-frame-4x4-single.jpg" ||
+      !hasFrame4x6 ||
+      !hasMetalKeychain ||
+      !((staleMugs?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("Beer Mug")) ||
       hasRounded.turnaround !== "Same-day" ||
       Boolean(deprecatedItem);
 

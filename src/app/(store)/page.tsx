@@ -114,7 +114,7 @@ const FEATURED_HIGHLIGHT_ROWS = [
     title: "Photo Frames & Corporate Merch",
     meta: "Custom Framing, Satin Keychains, Diaries & Branded Pens",
     href: "/photo-frames",
-    image: "/images/products/photo-frames.jpg",
+    image: "/images/products/photo-frame-4x6-single.jpg",
   },
 ];
 
