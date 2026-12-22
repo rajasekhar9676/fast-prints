@@ -31,22 +31,57 @@ import {
 import { defaultSettings, ensureDbSeeded } from "./seed";
 import { getMasterCategory, isProductInMasterCategory } from "@/data/master-categories";
 
-let dbHealthy = true;
-let lastDbCheck = 0;
-let lastDbError: string | null = null;
+type GlobalDbState = {
+  healthy: boolean;
+  lastCheck: number;
+  lastError: string | null;
+  warnedOutage: boolean;
+};
 
-function markDbFailed(err?: unknown) {
-  dbHealthy = false;
-  lastDbCheck = Date.now();
+const globalForCmsDb = globalThis as unknown as {
+  __fastprintsCmsDbState?: GlobalDbState;
+};
+
+const dbState: GlobalDbState =
+  globalForCmsDb.__fastprintsCmsDbState ??
+  (globalForCmsDb.__fastprintsCmsDbState = {
+    healthy: true,
+    lastCheck: 0,
+    lastError: null,
+    warnedOutage: false,
+  });
+
+const DB_RETRY_COOLDOWN_MS = process.env.NODE_ENV === "development" ? 120_000 : 30_000;
+
+function isDbReachabilityError(msg: string): boolean {
+  return /Can't reach database server|ECONNREFUSED|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|P1001/i.test(msg);
+}
+
+function markDbFailed(err?: unknown, silent = false) {
+  dbState.healthy = false;
+  dbState.lastCheck = Date.now();
   const msg = err instanceof Error ? err.message : err ? String(err) : "Unknown DB error";
-  lastDbError = msg;
+  dbState.lastError = msg;
+
+  if (silent) return;
+
+  if (isDbReachabilityError(msg)) {
+    // Log a single concise warning instead of console.error so Next.js Dev
+    // does not block rendering with a Console Error overlay while JSON fallback is active.
+    if (!dbState.warnedOutage) {
+      dbState.warnedOutage = true;
+      console.warn("[CMS DB FALLBACK]: Database unreachable — serving from local data/cms JSON files.");
+    }
+    return;
+  }
+
   console.error("[CMS DB ERROR]:", msg);
 }
 
 function hasDb() {
   const url = process.env.DATABASE_URL || process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL;
   if (!url) return false;
-  if (!dbHealthy && Date.now() - lastDbCheck < 10000) {
+  if (!dbState.healthy && Date.now() - dbState.lastCheck < DB_RETRY_COOLDOWN_MS) {
     return false;
   }
   return true;
@@ -82,8 +117,9 @@ export async function getDbDiagnostics(): Promise<DbDiagnostics> {
       prisma.order.count(),
       prisma.user.count(),
     ]);
-    dbHealthy = true;
-    lastDbError = null;
+    dbState.healthy = true;
+    dbState.lastError = null;
+    dbState.warnedOutage = false;
     return {
       connected: true,
       hasEnvUrl: true,
@@ -92,12 +128,12 @@ export async function getDbDiagnostics(): Promise<DbDiagnostics> {
       counts: { products, orders, users },
     };
   } catch (err) {
-    markDbFailed(err);
+    markDbFailed(err, true);
     return {
       connected: false,
       hasEnvUrl: true,
       maskedHost,
-      error: lastDbError,
+      error: dbState.lastError,
     };
   }
 }
@@ -247,8 +283,7 @@ export async function getOrders(): Promise<Order[]> {
       });
       dbOrders = rows.map(toOrder);
     } catch (err) {
-      console.error("[getOrders] Database fetch error:", err);
-      markDbFailed();
+      markDbFailed(err);
     }
   }
   const json = await readCmsJson<Order[]>(cmsFiles.orders);
@@ -564,8 +599,7 @@ export async function addOrder(order: Order): Promise<void> {
     await prisma.order.create({ data: dbData });
     console.log(`[addOrder] Successfully created order ${order.orderNumber} in database.`);
   } catch (err) {
-    console.error("[addOrder] Failed to save order to database:", err);
-    markDbFailed();
+    markDbFailed(err);
   }
 }
 
@@ -625,7 +659,7 @@ export async function updateOrder(id: string, patch: Partial<Order>): Promise<Or
       });
       console.log(`[updateOrder] Order ${id} updated in database.`);
     } catch (err) {
-      console.error(`[updateOrder] DB update error for order ${id}:`, err);
+      markDbFailed(err);
     }
   }
 
@@ -705,8 +739,7 @@ export async function createUser(user: CustomerUser): Promise<void> {
       },
     });
   } catch (err) {
-    console.error("[createUser] DB upsert error:", err);
-    markDbFailed();
+    markDbFailed(err);
   }
 }
 

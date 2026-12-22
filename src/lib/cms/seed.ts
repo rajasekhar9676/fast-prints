@@ -41,16 +41,18 @@ export const defaultSettings: SiteSettings = {
 
 const CMS_DIR = path.join(process.cwd(), "data", "cms");
 
-let seeding: Promise<void> | null = null;
+const globalForSeeding = globalThis as unknown as {
+  __fastprintsDbSeeding?: Promise<void> | null;
+};
 
 export async function ensureDbSeeded(): Promise<void> {
-  if (!seeding) {
-    seeding = seedDatabaseIfEmpty().catch((err) => {
-      seeding = null;
+  if (!globalForSeeding.__fastprintsDbSeeding) {
+    globalForSeeding.__fastprintsDbSeeding = seedDatabaseIfEmpty().catch((err) => {
+      globalForSeeding.__fastprintsDbSeeding = null;
       throw err;
     });
   }
-  await seeding;
+  await globalForSeeding.__fastprintsDbSeeding;
 }
 
 async function readJsonFile<T>(name: string): Promise<T | null> {
@@ -64,13 +66,7 @@ async function readJsonFile<T>(name: string): Promise<T | null> {
 
 export async function seedDatabaseIfEmpty(): Promise<void> {
   if (!process.env.DATABASE_URL) return;
-  let productCount = 0;
-  try {
-    productCount = await prisma.product.count();
-  } catch (err) {
-    console.warn("[ensureDbSeeded] Pre-seed count check failed:", err instanceof Error ? err.message : err);
-    throw err;
-  }
+  const productCount = await prisma.product.count();
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
