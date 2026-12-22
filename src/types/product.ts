@@ -20,6 +20,25 @@ export type ProductCategory = {
   iconColor: string;
 };
 
+export type ProductPricingRule = {
+  id: string;
+  label?: string;
+  /** Matches selectedSize (empty or "*" matches any size) */
+  size?: string;
+  /** Matches selectedFinish (empty or "*" matches any finish) */
+  finish?: string;
+  /** "all" | "ss" | "ds" */
+  side?: "all" | "ss" | "ds";
+  /** Map of quantity (or min sq.ft for per_sqft) -> per-unit / per-sqft base rate (excl. GST) */
+  tierRates: Record<string, number>;
+};
+
+export type ProductPricingConfig = {
+  mode: "per_unit" | "per_sqft";
+  gstPercent?: number;
+  rules: ProductPricingRule[];
+};
+
 export type Product = {
   id: string;
   slug: string;
@@ -42,6 +61,7 @@ export type Product = {
     sizes: string[];
     finishes: string[];
     quantities: number[];
+    pricing?: ProductPricingConfig;
   };
 };
 

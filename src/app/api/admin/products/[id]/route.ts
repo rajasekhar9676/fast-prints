@@ -1,6 +1,7 @@
 import { requireAdminApi } from "@/lib/cms/api-auth";
-import { getProducts, saveProducts } from "@/lib/cms/queries";
+import { deleteSingleProduct, getProducts, upsertSingleProduct } from "@/lib/cms/queries";
 import type { Product } from "@/types/product";
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -12,9 +13,9 @@ export async function PUT(request: Request, { params }: RouteContext) {
   const { id } = await params;
   const updated = (await request.json()) as Product;
   const products = await getProducts();
-  const index = products.findIndex((p) => p.id === id);
+  const existing = products.find((p) => p.id === id);
 
-  if (index === -1) {
+  if (!existing) {
     return NextResponse.json({ error: "Product not found" }, { status: 404 });
   }
 
@@ -22,9 +23,16 @@ export async function PUT(request: Request, { params }: RouteContext) {
     return NextResponse.json({ error: "Slug already exists" }, { status: 409 });
   }
 
-  products[index] = { ...updated, id };
-  await saveProducts(products);
-  return NextResponse.json(products[index]);
+  const nextProduct: Product = { ...updated, id };
+  await upsertSingleProduct(nextProduct);
+  revalidatePath("/", "layout");
+  revalidatePath("/products");
+  revalidatePath(`/${nextProduct.slug}`);
+  if (existing.slug !== nextProduct.slug) {
+    revalidatePath(`/${existing.slug}`);
+  }
+  revalidatePath("/admin/products");
+  return NextResponse.json(nextProduct);
 }
 
 export async function DELETE(_request: Request, { params }: RouteContext) {
@@ -32,13 +40,14 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
   if (denied) return denied;
 
   const { id } = await params;
-  const products = await getProducts();
-  const next = products.filter((p) => p.id !== id);
+  const ok = await deleteSingleProduct(id);
 
-  if (next.length === products.length) {
+  if (!ok) {
     return NextResponse.json({ error: "Product not found" }, { status: 404 });
   }
 
-  await saveProducts(next);
+  revalidatePath("/", "layout");
+  revalidatePath("/products");
+  revalidatePath("/admin/products");
   return NextResponse.json({ ok: true });
 }

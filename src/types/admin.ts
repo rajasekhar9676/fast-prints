@@ -60,6 +60,7 @@ export type SiteSettings = {
   addressLines: string[];
   mapEmbedUrl: string;
   parkingNote: string;
+  standardDeliveryCharge?: number;
 };
 
 export type CmsSnapshot = {

@@ -1,8 +1,16 @@
 import { rateCardData, RateItem } from "@/data/rate-card";
+import type { Product, ProductPricingConfig, ProductPricingRule } from "@/types/product";
 
 export const STANDARD_BANGALORE_DELIVERY = 150;
 
-export function getStandardDeliveryCharge(_productSlug?: string, _selectedUnits?: number): number {
+export function getStandardDeliveryCharge(
+  _productSlug?: string,
+  _selectedUnits?: number,
+  deliveryChargeOverride?: number,
+): number {
+  if (typeof deliveryChargeOverride === "number" && Number.isFinite(deliveryChargeOverride) && deliveryChargeOverride >= 0) {
+    return deliveryChargeOverride;
+  }
   return STANDARD_BANGALORE_DELIVERY;
 }
 
@@ -28,6 +36,8 @@ export type ConfiguratorInput = {
   printSide?: "Single-Sided (S/S)" | "Double-Sided (D/S)";
   basePrice?: number;
   deliveryMode?: "bangalore" | "pickup";
+  pricing?: ProductPricingConfig;
+  deliveryChargeOverride?: number;
 };
 
 export function calculateConfiguratorPrice(input: ConfiguratorInput): {
@@ -41,17 +51,96 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
   matchedRate?: RateItem;
 } {
   const raw = computeBaseConfiguratorPrice(input);
+  const effectiveStdDelivery = getStandardDeliveryCharge(
+    input.productSlug,
+    input.selectedUnits,
+    input.deliveryChargeOverride,
+  );
   const deliveryCharge =
-    raw.deliveryCharge !== undefined
-      ? raw.deliveryCharge
-      : input.deliveryMode === "bangalore"
-        ? getStandardDeliveryCharge(input.productSlug, input.selectedUnits) * Math.max(1, input.quantity)
-        : 0;
+    input.deliveryMode === "pickup"
+      ? 0
+      : raw.deliveryCharge !== undefined
+        ? input.deliveryChargeOverride !== undefined
+          ? effectiveStdDelivery * Math.max(1, input.quantity)
+          : raw.deliveryCharge
+        : input.deliveryMode === "bangalore"
+          ? effectiveStdDelivery * Math.max(1, input.quantity)
+          : 0;
   return {
     ...raw,
     deliveryCharge,
     grandTotal: Math.round((raw.totalWithGst + deliveryCharge) * 100) / 100,
   };
+}
+
+function resolveTierRate(tierRates: Record<string, number>, thresholdValue: number): number | null {
+  const entries = Object.entries(tierRates)
+    .map(([k, v]) => [Number(k), Number(v)] as const)
+    .filter(([k, v]) => Number.isFinite(k) && k >= 0 && Number.isFinite(v) && v >= 0)
+    .sort((a, b) => a[0] - b[0]);
+
+  if (entries.length === 0) return null;
+
+  let matched = entries[0][1];
+  for (const [tierMin, rate] of entries) {
+    if (thresholdValue >= tierMin) {
+      matched = rate;
+    } else {
+      break;
+    }
+  }
+  return matched;
+}
+
+function computePriceFromConfig(input: ConfiguratorInput, pricing: ProductPricingConfig) {
+  const isDoubleSided =
+    input.printSide === "Double-Sided (D/S)" ||
+    input.selectedFinish.includes("D/S") ||
+    input.selectedFinish.includes("Double") ||
+    input.selectedSize.includes("Duplex");
+  const sideKey: "ss" | "ds" = isDoubleSided ? "ds" : "ss";
+
+  let bestRule: ProductPricingRule | null = null;
+  let bestScore = -1;
+
+  for (const rule of pricing.rules) {
+    const ruleSize = rule.size?.trim() || "";
+    const ruleFinish = rule.finish?.trim() || "";
+    const ruleSide = rule.side || "all";
+
+    if (ruleSize && ruleSize !== "*" && ruleSize !== input.selectedSize) continue;
+    if (ruleFinish && ruleFinish !== "*" && ruleFinish !== input.selectedFinish) continue;
+    if (ruleSide !== "all" && ruleSide !== sideKey) continue;
+
+    const score =
+      (ruleSize && ruleSize !== "*" ? 4 : 0) +
+      (ruleFinish && ruleFinish !== "*" ? 2 : 0) +
+      (ruleSide !== "all" ? 1 : 0);
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestRule = rule;
+    }
+  }
+
+  if (!bestRule) return null;
+
+  const qty = Math.max(1, input.quantity);
+  const units = Math.max(1, input.selectedUnits);
+  const areaSqFt = pricing.mode === "per_sqft" ? parseSqFtFromSize(input.selectedSize) : 1;
+  const threshold = pricing.mode === "per_sqft" ? areaSqFt * units * qty : units;
+
+  const rawRate = resolveTierRate(bestRule.tierRates, threshold);
+  if (rawRate === null) return null;
+
+  const unitPrice =
+    pricing.mode === "per_sqft" ? Math.round(rawRate * areaSqFt * 100) / 100 : Math.round(rawRate * 100) / 100;
+  const subtotal = Math.round(unitPrice * units * qty * 100) / 100;
+  const gstPercent = typeof pricing.gstPercent === "number" ? pricing.gstPercent : 18;
+  const gstAmount = Math.round(subtotal * (gstPercent / 100) * 100) / 100;
+  const totalWithGst = Math.round((subtotal + gstAmount) * 100) / 100;
+
+  return { unitPrice, subtotal, gstAmount, totalWithGst };
 }
 
 function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
@@ -64,6 +153,10 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
   grandTotal?: number;
   matchedRate?: RateItem;
 } {
+  if (input.pricing && input.pricing.rules?.length > 0) {
+    const customResult = computePriceFromConfig(input, input.pricing);
+    if (customResult) return customResult;
+  }
   const { productSlug, selectedSize, selectedFinish, selectedUnits, quantity } = input;
   const isDoubleSided =
     input.printSide === "Double-Sided (D/S)" ||
@@ -426,7 +519,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
   if (productSlug === "sunboard-prints") {
     const areaSqFt = parseSqFtFromSize(selectedSize);
     const totalSqFt = areaSqFt * selectedUnits * quantity;
-    let ratePerSqFt = areaSqFt >= 6 ? 150 : 225;
+    let ratePerSqFt = areaSqFt >= 6 || totalSqFt >= 6 ? 150 : 225;
 
     if (totalSqFt >= 100) ratePerSqFt = Math.round(ratePerSqFt * 0.75);
     else if (totalSqFt >= 50) ratePerSqFt = Math.round(ratePerSqFt * 0.85);
@@ -858,37 +951,40 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Table Calendars (smooth intermediate steps 200..400, 600..900):
-  // - 3" x 6" Table Top (300GSM Texture/Stand): 1->99, 50->49, 100->39, 500->30, 1000->27
-  // - A5 6 Pages D/S (300GSM): 50->180, 100->140, 500->100, 1000->90
-  // - A5 12 Pages S/S (300GSM): 50->165, 100->155, 500->135, 1000->125
+  // Table Top Calendar 3" x 6" (Separate product: 1->99, 10->75, 25->60, 50->49, 100->39, 500->30, 1000->27)
+  if (productSlug === "table-top-calendar-3x6") {
+    const rate =
+      selectedUnits >= 1000
+        ? 27
+        : selectedUnits >= 600
+          ? 28.5
+          : selectedUnits >= 500
+            ? 30
+            : selectedUnits >= 400
+              ? 32
+              : selectedUnits >= 300
+                ? 34
+                : selectedUnits >= 200
+                  ? 36
+                  : selectedUnits >= 100
+                    ? 39
+                    : selectedUnits >= 50
+                      ? 49
+                      : selectedUnits >= 25
+                        ? 60
+                        : selectedUnits >= 10
+                          ? 75
+                          : 99;
+    const subtotal = rate * selectedUnits * quantity;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Table Calendars (A5 6-Page D/S: 50->180, 100->140, 500->100, 1000->90 | A5 12-Page S/S: 50->165, 100->155, 500->135, 1000->125)
   if (productSlug === "table-calendars") {
     const sizeLower = selectedSize.toLowerCase();
-    let rate = 99;
-    if (sizeLower.includes("3\" x 6\"") || sizeLower.includes("table top")) {
-      rate =
-        selectedUnits >= 1000
-          ? 27
-          : selectedUnits >= 600
-            ? 28.5
-            : selectedUnits >= 500
-              ? 30
-              : selectedUnits >= 400
-                ? 32
-                : selectedUnits >= 300
-                  ? 34
-                  : selectedUnits >= 200
-                    ? 36
-                    : selectedUnits >= 100
-                      ? 39
-                      : selectedUnits >= 50
-                        ? 49
-                        : selectedUnits >= 25
-                          ? 60
-                          : selectedUnits >= 10
-                            ? 75
-                            : 99;
-    } else if (sizeLower.includes("12 page") || sizeLower.includes("12-page")) {
+    let rate = 180;
+    if (sizeLower.includes("12 page") || sizeLower.includes("12-page")) {
       rate =
         selectedUnits >= 1000
           ? 125
@@ -1102,5 +1198,102 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     subtotal,
     gstAmount,
     totalWithGst: subtotal + gstAmount,
+  };
+}
+
+export const SQFT_PRICED_SLUGS = new Set([
+  "banners-vinyl-stickers",
+  "flex-banners",
+  "vinyl-stickers-large",
+  "frosted-stickers",
+  "one-way-vision-stickers",
+  "sunboard-prints",
+  "2d-boards",
+]);
+
+export function productSupportsBothSides(slug: string): boolean {
+  return (
+    slug === "visiting-cards" ||
+    slug === "rounded-visiting-cards" ||
+    slug === "premium-visiting-cards" ||
+    slug === "brochures" ||
+    slug === "pamphlets"
+  );
+}
+
+/**
+ * Generates an editable pricing matrix from a product's existing default rates
+ * (or preserves existing custom `options.pricing`).
+ */
+export function buildDefaultPricingConfigForProduct(product: Product): ProductPricingConfig {
+  const sizes = product.options.sizes?.length ? product.options.sizes : ["Standard"];
+  const finishes = product.options.finishes?.length ? product.options.finishes : ["Standard"];
+  const quantities = product.options.quantities?.length ? product.options.quantities : [1];
+  const hasBothSides = productSupportsBothSides(product.slug);
+
+  if (SQFT_PRICED_SLUGS.has(product.slug)) {
+    const areaThresholds = product.slug === "sunboard-prints" ? [1, 6, 50, 100] : [1, 50, 100];
+    const rules: ProductPricingRule[] = finishes.map((finish, fIdx) => {
+      const tierRates: Record<string, number> = {};
+      for (const sqft of areaThresholds) {
+        const res = computeBaseConfiguratorPrice({
+          productSlug: product.slug,
+          selectedSize: "Custom Sq. Ft.",
+          selectedFinish: finish,
+          selectedUnits: sqft,
+          quantity: 1,
+          basePrice: product.basePrice,
+        });
+        tierRates[String(sqft)] = res.unitPrice;
+      }
+      return {
+        id: `sqft-${fIdx}`,
+        label: finish,
+        size: "*",
+        finish,
+        side: "all",
+        tierRates,
+      };
+    });
+    return { mode: "per_sqft", gstPercent: 18, rules };
+  }
+
+  const sides: Array<"all" | "ss" | "ds"> = hasBothSides ? ["ss", "ds"] : ["all"];
+  const rules: ProductPricingRule[] = [];
+
+  for (const size of sizes) {
+    for (const finish of finishes) {
+      for (const side of sides) {
+        const tierRates: Record<string, number> = {};
+        for (const q of quantities) {
+          const res = computeBaseConfiguratorPrice({
+            productSlug: product.slug,
+            selectedSize: size,
+            selectedFinish: finish,
+            selectedUnits: q,
+            quantity: 1,
+            printSide: side === "ds" ? "Double-Sided (D/S)" : "Single-Sided (S/S)",
+            basePrice: product.basePrice,
+          });
+          tierRates[String(q)] = res.unitPrice;
+        }
+        rules.push({
+          id: `${size}::${finish}::${side}`,
+          label: `${size}${finishes.length > 1 ? ` · ${finish}` : ""}${
+            side === "ss" ? " · S/S" : side === "ds" ? " · D/S" : ""
+          }`,
+          size,
+          finish,
+          side,
+          tierRates,
+        });
+      }
+    }
+  }
+
+  return {
+    mode: "per_unit",
+    gstPercent: product.slug === "test-payment-item" ? 0 : 18,
+    rules,
   };
 }

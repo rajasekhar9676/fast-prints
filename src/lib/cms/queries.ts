@@ -105,59 +105,6 @@ export async function getDbDiagnostics(): Promise<DbDiagnostics> {
 const orderInclude = { items: true } as const;
 
 function normalizeCatalogProduct(product: Product): Product {
-  if (product.slug === "visiting-cards") {
-    const requiredQuantities = [100, 200, 300, 400, 500, 1000, 1500, 2000];
-    const existing = new Set(product.options.quantities || []);
-    const merged = Array.from(new Set([...requiredQuantities, ...existing])).sort((a, b) => a - b);
-    return {
-      ...product,
-      options: {
-        ...product.options,
-        quantities: merged,
-      },
-    };
-  }
-  if (product.slug === "lanyard-tags") {
-    const sizes = product.options.sizes?.some((s) => s.includes("12mm Cotton"))
-      ? product.options.sizes
-      : ["20mm Satin Full-Color (38 in)", "12mm Cotton Lanyard (30 in)", "16mm Satin Slim (36 in)"];
-    const quantities =
-      product.options.quantities?.length > 0
-        ? product.options.quantities
-        : [10, 25, 50, 100, 250, 500, 1000];
-    return {
-      ...product,
-      options: {
-        ...product.options,
-        sizes,
-        quantities,
-      },
-    };
-  }
-  if (product.slug === "id-card-holders") {
-    const quantities =
-      product.options.quantities?.length > 0
-        ? product.options.quantities
-        : [5, 10, 25, 50, 100, 250];
-    return {
-      ...product,
-      image: "/images/products/id-card-holders-pro.jpg",
-      gallery: ["/images/products/id-card-holders-pro.jpg"],
-      options: {
-        ...product.options,
-        quantities,
-      },
-    };
-  }
-  if (product.slug === "table-calendars" || product.slug === "wall-calendars") {
-    return {
-      ...product,
-      turnaround:
-        !product.turnaround || product.turnaround.includes("24–48") || product.turnaround.includes("2–3")
-          ? "2 Days minimum"
-          : product.turnaround,
-    };
-  }
   return product;
 }
 
@@ -204,6 +151,8 @@ const PRODUCT_SLUG_ALIASES: Record<string, string> = {
   "lamination": "certificates",
   "calendars": "table-calendars",
   "desk-calendars": "table-calendars",
+  "table-top-calendar": "table-top-calendar-3x6",
+  "3x6-calendar": "table-top-calendar-3x6",
   "diaries": "diaries-planners",
   "corporate-diaries": "diaries-planners",
   "tshirts": "tshirt-printing",
@@ -250,18 +199,39 @@ export async function getServices(): Promise<Service[]> {
 }
 
 export async function getSettings(): Promise<SiteSettings> {
+  let baseSettings: SiteSettings = defaultSettings;
+  let deliveryCharge: number | undefined;
+
   if (hasDb()) {
     try {
       await ensureDbSeeded();
-      const row = await prisma.siteSettings.findUnique({ where: { id: "default" } });
-      if (row) return toSiteSettings(row);
+      const [row, pricingDoc] = await Promise.all([
+        prisma.siteSettings.findUnique({ where: { id: "default" } }),
+        prisma.cmsDocument.findUnique({ where: { id: "pricing-settings" } }),
+      ]);
+      if (row) baseSettings = toSiteSettings(row);
+      const docContent = pricingDoc?.content as { standardDeliveryCharge?: unknown } | null;
+      if (typeof docContent?.standardDeliveryCharge === "number") {
+        deliveryCharge = docContent.standardDeliveryCharge;
+      }
+      const json = await readCmsJson<SiteSettings>(cmsFiles.settings);
+      return {
+        ...baseSettings,
+        standardDeliveryCharge:
+          deliveryCharge ??
+          (typeof json?.standardDeliveryCharge === "number" ? json.standardDeliveryCharge : 150),
+      };
     } catch (err) {
       markDbFailed(err);
       // fallback to JSON
     }
   }
   const json = await readCmsJson<SiteSettings>(cmsFiles.settings);
-  return json ?? defaultSettings;
+  return {
+    ...(json ?? defaultSettings),
+    standardDeliveryCharge:
+      typeof json?.standardDeliveryCharge === "number" ? json.standardDeliveryCharge : 150,
+  };
 }
 
 const memoryOrdersCache: Order[] = [];
@@ -302,6 +272,38 @@ export async function getOrders(): Promise<Order[]> {
   return Array.from(map.values()).sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
+}
+
+export async function upsertSingleProduct(product: Product): Promise<void> {
+  const existing = await getProducts();
+  const idx = existing.findIndex((p) => p.id === product.id);
+  const next =
+    idx === -1 ? [...existing, product] : existing.map((p) => (p.id === product.id ? product : p));
+  await writeCmsJson(cmsFiles.products, next);
+  if (!hasDb()) return;
+  try {
+    await prisma.product.upsert({
+      where: { id: product.id },
+      create: productToDb(product),
+      update: productToDb(product),
+    });
+  } catch (err) {
+    markDbFailed(err);
+  }
+}
+
+export async function deleteSingleProduct(id: string): Promise<boolean> {
+  const existing = await getProducts();
+  const next = existing.filter((p) => p.id !== id);
+  if (next.length === existing.length) return false;
+  await writeCmsJson(cmsFiles.products, next);
+  if (!hasDb()) return true;
+  try {
+    await prisma.product.deleteMany({ where: { id } });
+  } catch (err) {
+    markDbFailed(err);
+  }
+  return true;
 }
 
 export async function saveProducts(products: Product[]): Promise<void> {
@@ -366,14 +368,28 @@ export async function saveServices(services: Service[]): Promise<void> {
 
 export async function saveSettings(settings: SiteSettings): Promise<void> {
   await writeCmsJson(cmsFiles.settings, settings);
-  if (!process.env.DATABASE_URL) return;
+  if (!hasDb()) return;
   try {
     await prisma.siteSettings.upsert({
       where: { id: "default" },
       create: settingsToDb(settings),
       update: settingsToDb(settings),
     });
-  } catch { }
+    if (typeof settings.standardDeliveryCharge === "number") {
+      await prisma.cmsDocument.upsert({
+        where: { id: "pricing-settings" },
+        create: {
+          id: "pricing-settings",
+          content: { standardDeliveryCharge: settings.standardDeliveryCharge },
+        },
+        update: {
+          content: { standardDeliveryCharge: settings.standardDeliveryCharge },
+        },
+      });
+    }
+  } catch (err) {
+    markDbFailed(err);
+  }
 }
 
 export async function getHomepageContent(): Promise<HomepageContent> {

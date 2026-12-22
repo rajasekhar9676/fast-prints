@@ -1,14 +1,17 @@
 "use client";
 
-import type { Product, ProductCategory } from "@/types/product";
+import {
+  PricingMatrixEditor,
+  syncPricingWithOptions,
+} from "@/components/admin/pricing-matrix-editor";
+import { buildDefaultPricingConfigForProduct } from "@/lib/pricing-calculator";
+import type { Product, ProductCategory, ProductPricingConfig } from "@/types/product";
+import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState, useMemo } from "react";
-import { calculateConfiguratorPrice } from "@/lib/pricing-calculator";
-import { formatINR } from "@/lib/currency";
-import { Plus, X, Sparkles, Check, Info } from "lucide-react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 
 const inputClass =
-  "w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15";
+  "w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm shadow-2xs focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15";
 
 type ProductFormProps = {
   product: Product;
@@ -17,40 +20,37 @@ type ProductFormProps = {
 };
 
 const COMMON_SIZE_PRESETS = [
-  "Standard (3.5\" x 2\")",
-  "Square (2.5\" x 2.5\")",
+  'Standard (3.5 x 2 in)',
+  'Rounded (3.5 x 2 in)',
   "A4 (210 x 297 mm)",
   "A3 (297 x 420 mm)",
   "A5 (148 x 210 mm)",
-  "12\" x 18\" Digital Sheet",
-  "13\" x 19\" Super Sheet",
-  "2 x 3 ft Banner",
-  "3 x 6 ft Banner",
-  "4 x 8 ft Flex",
-  "11 oz Ceramic Mug",
-  "55mm Pin Badge",
-  "Photo Frame (4 x 6)",
-  "Photo Frame (12 x 18)",
-  "Round Seal Stamp",
-  "Self-Ink Stamp",
+  '9" x 4.5"',
+  '5" x 7"',
+  '9" x 6"',
+  '12" x 18"',
+  '18" x 24"',
+  "2 x 3 ft",
+  "3 x 2 ft",
+  "5 x 3 ft",
+  "6 x 3 ft",
+  "Custom Sq. Ft.",
 ];
 
 const COMMON_FINISH_PRESETS = [
-  "300GSM Board",
-  "350GSM Board",
-  "Matte Lamination",
-  "Gloss Lamination",
-  "Velvet / Soft Touch",
-  "Non-Tearable Sheet",
-  "Texture Paper",
-  "Star Flex Banner",
-  "Normal Flex Banner",
-  "Vinyl Sticker",
-  "Single-Sided (S/S)",
-  "Double-Sided (D/S)",
+  "No Lamination (Plain 350GSM)",
+  "Matt Lamination (350GSM)",
+  "Gloss Lamination (350GSM)",
+  "100GSM Executive Bond Paper",
+  "100GSM Sunshine Paper",
+  "130GSM Art Paper",
+  "170GSM Art Paper",
+  "5mm Sunboard with Vinyl Sticker",
+  "Photomatt PP Film with Matte Finish",
+  "Black Back Banner",
 ];
 
-const COMMON_QUANTITY_PRESETS = [1, 10, 24, 50, 100, 200, 500, 1000, 2000];
+const COMMON_QUANTITY_PRESETS = [1, 2, 5, 10, 25, 50, 100, 200, 300, 400, 500, 1000];
 
 function splitList(value: string) {
   return value
@@ -59,25 +59,24 @@ function splitList(value: string) {
     .filter(Boolean);
 }
 
-function splitNumbers(value: string) {
-  return splitList(value)
-    .map((n) => Number(n))
-    .filter((n) => !Number.isNaN(n) && n > 0);
-}
-
 export function ProductForm({ product, categories, mode }: ProductFormProps) {
   const router = useRouter();
-  const [form, setForm] = useState(product);
+  const [form, setForm] = useState<Product>(product);
 
-  // Manage options as arrays for rich chip tags
   const [sizesList, setSizesList] = useState<string[]>(
-    product.options.sizes.length ? product.options.sizes : ["Standard"]
+    product.options.sizes.length ? product.options.sizes : ["Standard"],
   );
   const [finishesList, setFinishesList] = useState<string[]>(
-    product.options.finishes.length ? product.options.finishes : ["Matte"]
+    product.options.finishes.length ? product.options.finishes : ["Standard"],
   );
   const [quantitiesList, setQuantitiesList] = useState<number[]>(
-    product.options.quantities.length ? product.options.quantities : [100, 250, 500]
+    product.options.quantities.length ? product.options.quantities : [100, 250, 500],
+  );
+
+  const [pricingConfig, setPricingConfig] = useState<ProductPricingConfig>(() =>
+    product.options.pricing?.rules?.length
+      ? product.options.pricing
+      : buildDefaultPricingConfigForProduct(product),
   );
 
   const [customSizeInput, setCustomSizeInput] = useState("");
@@ -89,7 +88,35 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
-  // Size tag helpers
+  const draftProduct = useMemo<Product>(
+    () => ({
+      ...form,
+      options: {
+        sizes: sizesList.length ? sizesList : ["Standard"],
+        finishes: finishesList.length ? finishesList : ["Standard"],
+        quantities: quantitiesList.length ? quantitiesList : [1],
+        pricing: pricingConfig,
+      },
+    }),
+    [form, sizesList, finishesList, quantitiesList, pricingConfig],
+  );
+
+  useEffect(() => {
+    setPricingConfig((prev) =>
+      syncPricingWithOptions(
+        {
+          ...form,
+          options: {
+            sizes: sizesList.length ? sizesList : ["Standard"],
+            finishes: finishesList.length ? finishesList : ["Standard"],
+            quantities: quantitiesList.length ? quantitiesList : [1],
+          },
+        },
+        prev,
+      ),
+    );
+  }, [sizesList, finishesList, quantitiesList, form.slug]);
+
   function addSize(size: string) {
     const s = size.trim();
     if (!s || sizesList.includes(s)) return;
@@ -102,7 +129,6 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
     setSizesList(sizesList.filter((item) => item !== size));
   }
 
-  // Finish tag helpers
   function addFinish(finish: string) {
     const f = finish.trim();
     if (!f || finishesList.includes(f)) return;
@@ -115,9 +141,8 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
     setFinishesList(finishesList.filter((item) => item !== finish));
   }
 
-  // Quantity tag helpers
   function addQuantity(qty: number) {
-    if (qty <= 0 || quantitiesList.includes(qty)) return;
+    if (!Number.isFinite(qty) || qty <= 0 || quantitiesList.includes(qty)) return;
     setQuantitiesList([...quantitiesList, qty].sort((a, b) => a - b));
     setCustomQtyInput("");
   }
@@ -169,8 +194,9 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
       highlights: splitList(highlights),
       options: {
         sizes: sizesList.length ? sizesList : ["Standard"],
-        finishes: finishesList.length ? finishesList : ["Matte"],
-        quantities: quantitiesList.length ? quantitiesList : [100],
+        finishes: finishesList.length ? finishesList : ["Standard"],
+        quantities: quantitiesList.length ? quantitiesList : [1],
+        pricing: pricingConfig,
       },
     };
 
@@ -204,7 +230,7 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
             className={inputClass}
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            placeholder="e.g. Visiting Cards, 13x19 Digital Print..."
+            placeholder="e.g. Visiting Cards, PVC ID Cards..."
             required
           />
         </label>
@@ -236,9 +262,10 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
         </label>
 
         <label className="block space-y-1.5 text-sm">
-          <span className="font-extrabold text-ink-900">Base Price Starting (₹)</span>
+          <span className="font-extrabold text-ink-900">Starting Price Shown on Cards (₹)</span>
           <input
             type="number"
+            min={0}
             className={inputClass}
             value={form.basePrice}
             onChange={(e) => setForm({ ...form, basePrice: Number(e.target.value) })}
@@ -246,18 +273,18 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
           />
         </label>
 
-        {/* Product Image Upload Container */}
+        {/* Product Image Upload */}
         <div className="space-y-3 rounded-2xl border border-ink-200 bg-ink-50/60 p-4 md:col-span-2">
           <div className="flex items-center justify-between">
-            <span className="font-extrabold text-ink-950 text-sm">Product Image Asset</span>
-            <span className="text-xs text-ink-500 font-medium">Upload File OR Enter Path</span>
+            <span className="font-extrabold text-ink-950 text-sm">Product Image</span>
+            <span className="text-xs text-ink-500 font-medium">Upload File or Enter Path</span>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-[1fr_120px]">
             <div className="space-y-3">
               <div>
                 <label className="block text-xs font-bold text-ink-700 mb-1">
-                  Upload Image File from Computer
+                  Upload Image File
                 </label>
                 <input
                   type="file"
@@ -273,19 +300,18 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
 
               <div>
                 <label className="block text-xs font-bold text-ink-700 mb-1">
-                  Image Path / Public URL
+                  Image Path / URL
                 </label>
                 <input
                   className={inputClass}
                   value={form.image}
                   onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  placeholder="/images/visiting-cards.png"
+                  placeholder="/images/products/..."
                   required
                 />
               </div>
             </div>
 
-            {/* Image Preview Box */}
             <div className="flex flex-col items-center justify-center rounded-xl border border-ink-200 bg-white p-2">
               <p className="text-[10px] font-bold uppercase text-ink-400 mb-1">Preview</p>
               {form.image ? (
@@ -306,7 +332,6 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
           </div>
         </div>
 
-        {/* Descriptions & Details */}
         <label className="block space-y-1.5 text-sm md:col-span-2">
           <span className="font-extrabold text-ink-900">Short Summary</span>
           <input
@@ -318,7 +343,7 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
         </label>
 
         <label className="block space-y-1.5 text-sm md:col-span-2">
-          <span className="font-extrabold text-ink-900">Full Description & Specs</span>
+          <span className="font-extrabold text-ink-900">Full Description &amp; Specs</span>
           <textarea
             className={`${inputClass} min-h-24`}
             value={form.description}
@@ -333,7 +358,7 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
             className={inputClass}
             value={form.turnaround}
             onChange={(e) => setForm({ ...form, turnaround: e.target.value })}
-            placeholder="e.g. 2–3 days or Same Day"
+            placeholder="e.g. Same-day or 2–3 days"
           />
         </label>
 
@@ -343,7 +368,7 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
             className={inputClass}
             value={form.badge ?? ""}
             onChange={(e) => setForm({ ...form, badge: e.target.value })}
-            placeholder="e.g. Bestseller, Express, 300GSM"
+            placeholder="e.g. Bestseller, New 2027"
           />
         </label>
 
@@ -353,47 +378,45 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
             className={inputClass}
             value={highlights}
             onChange={(e) => setHighlights(e.target.value)}
-            placeholder="GST Invoice, Same Day Delivery, 300GSM Board"
+            placeholder="GST Invoice, Prepress Checked, 300GSM Board"
           />
         </label>
       </div>
 
-      {/* --- RICH SIZE & VARIANT MANAGER SECTION --- */}
-      <div className="space-y-6 rounded-2xl border-2 border-brand-400/40 bg-gradient-to-br from-brand-50/20 via-white to-amber-50/20 p-5 md:p-6 shadow-xs">
-        <div className="border-b border-brand-200 pb-3">
+      {/* Size, Finish & Quantity Options */}
+      <div className="space-y-5 rounded-2xl border border-brand-300/60 bg-brand-50/15 p-5 md:p-6">
+        <div className="border-b border-ink-100 pb-3">
           <span className="text-xs font-extrabold uppercase tracking-wider text-brand-700">
-            Interactive Product Size & Variant Options
+            Sizes, Materials &amp; Pricing Matrix
           </span>
           <h3 className="text-lg font-black text-ink-950">
-            Sizes, Finishes & Quantity Tiers
+            Options &amp; Customer Rate Sheet
           </h3>
           <p className="text-xs text-ink-600 mt-0.5">
-            Add or edit all sizes and options available for this product. Customers select from these exact options on the order page!
+            Update sizes, materials, batch quantities, and per-unit or per-sq.ft rates below.
           </p>
         </div>
 
-        {/* 1. SIZES MANAGER */}
-        <div className="space-y-3 rounded-xl border border-brand-200 bg-white p-4">
+        {/* 1. SIZES */}
+        <div className="space-y-3 rounded-xl border border-ink-200 bg-white p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-brand-900">
-              📏 Configured Size Formats ({sizesList.length})
+            <span className="text-xs font-extrabold uppercase tracking-wider text-ink-900">
+              Sizes ({sizesList.length})
             </span>
-            <span className="text-[11px] text-ink-500">Click x on chip to remove size</span>
+            <span className="text-[11px] text-ink-500">Click x to remove</span>
           </div>
 
-          {/* Active Size Chips */}
           <div className="flex flex-wrap gap-2">
             {sizesList.map((size) => (
               <span
                 key={size}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-3.5 py-1.5 text-xs font-extrabold text-ink-950 shadow-xs ring-1 ring-brand-600/30"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-3 py-1.5 text-xs font-extrabold text-ink-950"
               >
                 {size}
                 <button
                   type="button"
                   onClick={() => removeSize(size)}
-                  className="hover:text-red-700 transition-colors"
-                  title="Remove size"
+                  className="hover:text-red-700 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -401,11 +424,10 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
             ))}
           </div>
 
-          {/* Add Size Input */}
-          <div className="flex gap-2 pt-1">
+          <div className="flex gap-2">
             <input
               type="text"
-              placeholder="Enter custom size (e.g., A4, 12x18 inches, 2x3 ft)..."
+              placeholder="Add custom size (e.g. A4, 12x18, 2x3 ft)..."
               value={customSizeInput}
               onChange={(e) => setCustomSizeInput(e.target.value)}
               onKeyDown={(e) => {
@@ -425,46 +447,39 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
             </button>
           </div>
 
-          {/* Presets */}
-          <div className="pt-1 border-t border-ink-100">
-            <p className="text-[11px] font-extrabold text-ink-600 mb-1.5">
-              Quick Size Presets (Click to add):
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {COMMON_SIZE_PRESETS.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => addSize(preset)}
-                  className="rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-800 hover:border-brand-400 hover:bg-brand-50 transition-colors"
-                >
-                  + {preset}
-                </button>
-              ))}
-            </div>
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {COMMON_SIZE_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => addSize(preset)}
+                className="rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-700 hover:border-brand-400 hover:bg-brand-50 cursor-pointer"
+              >
+                + {preset}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* 2. FINISHES MANAGER */}
-        <div className="space-y-3 rounded-xl border border-amber-200 bg-white p-4">
+        {/* 2. FINISHES */}
+        <div className="space-y-3 rounded-xl border border-ink-200 bg-white p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-amber-900">
-              ✨ Paper Stock & Finish Options ({finishesList.length})
+            <span className="text-xs font-extrabold uppercase tracking-wider text-ink-900">
+              Materials &amp; Finishes ({finishesList.length})
             </span>
-            <span className="text-[11px] text-ink-500">Materials & lamination</span>
           </div>
 
           <div className="flex flex-wrap gap-2">
             {finishesList.map((finish) => (
               <span
                 key={finish}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-300/80 px-3 py-1.5 text-xs font-extrabold text-amber-950 shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-200 px-3 py-1.5 text-xs font-extrabold text-amber-950"
               >
                 {finish}
                 <button
                   type="button"
                   onClick={() => removeFinish(finish)}
-                  className="hover:text-red-700"
+                  className="hover:text-red-700 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -472,10 +487,10 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
             ))}
           </div>
 
-          <div className="flex gap-2 pt-1">
+          <div className="flex gap-2">
             <input
               type="text"
-              placeholder="Enter custom finish (e.g. 350GSM Texture, Velvet)..."
+              placeholder="Add custom material or finish..."
               value={customFinishInput}
               onChange={(e) => setCustomFinishInput(e.target.value)}
               onKeyDown={(e) => {
@@ -489,51 +504,45 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
             <button
               type="button"
               onClick={() => addFinish(customFinishInput)}
-              className="rounded-xl bg-amber-500 text-ink-950 px-4 py-2 text-xs font-extrabold hover:bg-amber-400"
+              className="rounded-xl bg-amber-500 text-ink-950 px-4 py-2 text-xs font-extrabold hover:bg-amber-400 cursor-pointer"
             >
               + Add Finish
             </button>
           </div>
 
-          <div className="pt-1 border-t border-ink-100">
-            <p className="text-[11px] font-extrabold text-ink-600 mb-1.5">
-              Quick Finish Presets:
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {COMMON_FINISH_PRESETS.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => addFinish(preset)}
-                  className="rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-800 hover:border-amber-400 hover:bg-amber-50"
-                >
-                  + {preset}
-                </button>
-              ))}
-            </div>
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {COMMON_FINISH_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => addFinish(preset)}
+                className="rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-700 hover:border-amber-400 hover:bg-amber-50 cursor-pointer"
+              >
+                + {preset}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* 3. QUANTITY TIERS MANAGER */}
-        <div className="space-y-3 rounded-xl border border-emerald-200 bg-white p-4">
+        {/* 3. QUANTITIES */}
+        <div className="space-y-3 rounded-xl border border-ink-200 bg-white p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-900">
-              📦 Batch Quantity Options ({quantitiesList.length})
+            <span className="text-xs font-extrabold uppercase tracking-wider text-ink-900">
+              Quantity Tiers ({quantitiesList.length})
             </span>
-            <span className="text-[11px] text-ink-500">Order units tiers</span>
           </div>
 
           <div className="flex flex-wrap gap-2">
             {quantitiesList.map((q) => (
               <span
                 key={q}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-200 px-3 py-1 text-xs font-extrabold text-emerald-950"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-950"
               >
-                {q} units
+                {q}
                 <button
                   type="button"
                   onClick={() => removeQuantity(q)}
-                  className="hover:text-red-700"
+                  className="hover:text-red-700 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -541,80 +550,54 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
             ))}
           </div>
 
-          <div className="pt-1 border-t border-ink-100">
-            <p className="text-[11px] font-extrabold text-ink-600 mb-1.5">
-              Quick Quantity Presets:
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {COMMON_QUANTITY_PRESETS.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => addQuantity(preset)}
-                  className="rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-800 hover:border-emerald-400 hover:bg-emerald-50"
-                >
-                  + {preset} units
-                </button>
-              ))}
-            </div>
+          <div className="flex gap-2">
+            <input
+              type="number"
+              min={1}
+              placeholder="Add custom quantity (e.g. 150, 300)..."
+              value={customQtyInput}
+              onChange={(e) => setCustomQtyInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  addQuantity(Number(customQtyInput));
+                }
+              }}
+              className="flex-1 rounded-xl border border-ink-200 bg-ink-50/50 px-3.5 py-2 text-xs sm:text-sm focus:border-emerald-500 focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => addQuantity(Number(customQtyInput))}
+              className="rounded-xl bg-emerald-600 text-white px-4 py-2 text-xs font-extrabold hover:bg-emerald-500 cursor-pointer"
+            >
+              + Add Qty
+            </button>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {COMMON_QUANTITY_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => addQuantity(preset)}
+                className="rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-ink-700 hover:border-emerald-400 hover:bg-emerald-50 cursor-pointer"
+              >
+                + {preset}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* 4. LIVE RATE CALCULATOR MATRIX PREVIEW */}
-        <div className="rounded-xl border border-ink-200 bg-white p-4 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase text-ink-950 tracking-wider">
-              📊 Live Customer Price Calculation Matrix
-            </span>
-            <span className="text-[11px] text-brand-700 font-bold">
-              Inclusive of 18% GST Rate
-            </span>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="min-w-full text-xs text-left">
-              <thead>
-                <tr className="border-b border-ink-100 text-ink-500">
-                  <th className="py-1.5 px-2">Size Option</th>
-                  <th className="py-1.5 px-2">Selected Finish</th>
-                  <th className="py-1.5 px-2">Batch Quantity</th>
-                  <th className="py-1.5 px-2">Rate / Unit</th>
-                  <th className="py-1.5 px-2 font-bold text-brand-800">
-                    Customer Total (incl. 18% GST)
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {sizesList.slice(0, 4).map((size) => {
-                  const finish = finishesList[0] || "Standard";
-                  const units = quantitiesList[0] || 100;
-                  const price = calculateConfiguratorPrice({
-                    productSlug: form.slug || "visiting-cards",
-                    selectedSize: size,
-                    selectedFinish: finish,
-                    selectedUnits: units,
-                    quantity: 1,
-                  });
-
-                  return (
-                    <tr key={size} className="border-b border-ink-50">
-                      <td className="py-2 px-2 font-extrabold text-ink-950">{size}</td>
-                      <td className="py-2 px-2 text-ink-700">{finish}</td>
-                      <td className="py-2 px-2 text-ink-700">{units} units</td>
-                      <td className="py-2 px-2 text-ink-800">₹{price.unitPrice} / unit</td>
-                      <td className="py-2 px-2 font-black text-brand-700">
-                        {formatINR(price.totalWithGst)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        {/* 4. EDITABLE LIVE RATE SHEET */}
+        <PricingMatrixEditor
+          product={draftProduct}
+          pricing={pricingConfig}
+          onChange={setPricingConfig}
+          onUpdateBasePrice={(nextBase) => setForm((prev) => ({ ...prev, basePrice: nextBase }))}
+        />
       </div>
 
-      {/* Flag Checkboxes */}
+      {/* Flags */}
       <div className="flex flex-wrap gap-5 pt-2">
         <label className="inline-flex items-center gap-2 text-sm font-semibold text-ink-800 cursor-pointer">
           <input
@@ -648,8 +631,16 @@ export function ProductForm({ product, categories, mode }: ProductFormProps) {
       {error ? <p className="text-sm font-semibold text-red-600">{error}</p> : null}
 
       <div className="flex flex-wrap gap-3 pt-3">
-        <button type="submit" disabled={saving} className="btn-primary disabled:opacity-60 py-3 px-6 text-sm font-bold">
-          {saving ? "Saving Product & Sizes…" : mode === "create" ? "Create Product" : "Save Changes"}
+        <button
+          type="submit"
+          disabled={saving}
+          className="btn-primary disabled:opacity-60 py-3 px-6 text-sm font-bold"
+        >
+          {saving
+            ? "Saving Product & Prices…"
+            : mode === "create"
+              ? "Create Product"
+              : "Save Product & Live Prices"}
         </button>
         <button
           type="button"

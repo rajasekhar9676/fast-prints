@@ -1880,17 +1880,61 @@ export const products: Product[] = [
     }
   },
   {
+    "id": "gm-00",
+    "slug": "table-top-calendar-3x6",
+    "name": "Table Top Calendar (3\" × 6\")",
+    "shortDescription": "Compact 3\" × 6\" tabletop easel calendar · S/S digital print on 300GSM stand / texture board.",
+    "description": "Compact 3\" × 6\" desktop easel calendar printed single-sided (S/S Digital Print) on 300GSM Stand Board / Texture Board. Ideal for reception desks, study tables, retail counters, and personalized New Year photo gifting starting from 1 unit.",
+    "basePrice": 117,
+    "turnaround": "2 Days minimum",
+    "image": "/images/products/table-calendar-3x6-2027.jpg",
+    "gallery": [
+      "/images/products/table-calendar-3x6-2027.jpg"
+    ],
+    "category": "stationery",
+    "popular": true,
+    "badge": "New 2027",
+    "highlights": [
+      "Compact 3\" × 6\" Table Top Format (Wooden / Card Stand Ready)",
+      "Single-Sided (S/S) Digital Print on 300GSM Stand / Texture Board",
+      "Starts at 1 pc (₹99 + GST) · Bulk Tiers from 50 to 1,000+ pcs"
+    ],
+    "options": {
+      "sizes": [
+        "3\" x 6\" Table Top (S/S Digital · 300GSM Stand Board)"
+      ],
+      "finishes": [
+        "300GSM Stand / Texture Board"
+      ],
+      "quantities": [
+        1,
+        10,
+        25,
+        50,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
     "id": "gm-01",
     "slug": "table-calendars",
-    "name": "Tabletop Desk Calendars",
-    "shortDescription": "3\"×6\" Table Top & A5 6-Page D/S / 12-Page S/S 300GSM calendars.",
-    "description": "Custom desktop calendars available in compact 3\"×6\" Table Top format (S/S digital print on 300GSM Texture / Stand Board from 1 pc) and A5 corporate editions in 6-page Double-Sided (D/S) or 12-page Single-Sided (S/S) 300GSM layouts.",
-    "basePrice": 117,
+    "name": "Tabletop Desk Calendars (A5)",
+    "shortDescription": "A5 wiro-bound 6-page D/S & 12-page S/S corporate desk calendars on 300GSM board.",
+    "description": "Corporate A5 desktop tent calendars printed on crisp 300GSM Art / Texture Board with twin-loop wiro binding. Choose 6-page Double-Sided (D/S) or 12-page Single-Sided (S/S) layouts customized with your brand logo.",
+    "basePrice": 212,
     "turnaround": "2 Days minimum",
     "image": "/images/products/table-calender.jpg",
     "gallery": [
       "/images/products/table-calender.jpg",
-      "/images/products/table-calendar-3x6-2027.jpg",
       "/images/products/table-calendar-corporate-2027.jpg",
       "/images/products/table-calendar-photo-2027.jpg"
     ],
@@ -1899,13 +1943,12 @@ export const products: Product[] = [
     "bestseller": true,
     "badge": "New 2027",
     "highlights": [
-      "3\" × 6\" Table Top (S/S Digital Print · Starts from 1 pc)",
-      "A5 Size (6 Pages D/S Print or 12 Pages S/S Print · 300GSM)",
-      "Texture Board / Stand Board Deluxe · Bulk Rates up to 1,000+"
+      "A5 Size · 6 Pages D/S Print or 12 Pages S/S Print (300GSM)",
+      "Texture Board / Rigid Tent Stand with Wiro Binding",
+      "MOQ 50 pcs · Volume Tiers up to 1,000+ pcs"
     ],
     "options": {
       "sizes": [
-        "3\" x 6\" Table Top (S/S Digital · 300GSM Stand Board)",
         "A5 Size · 6 Pages D/S Print (300GSM)",
         "A5 Size · 12 Pages S/S Print (300GSM)"
       ],
@@ -1914,9 +1957,6 @@ export const products: Product[] = [
         "300GSM Texture Board Deluxe"
       ],
       "quantities": [
-        1,
-        10,
-        25,
         50,
         100,
         200,

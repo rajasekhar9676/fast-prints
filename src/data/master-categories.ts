@@ -77,9 +77,15 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     gradient: "from-amber-600 via-orange-600 to-stone-900",
     subcategories: [
       {
+        id: "table-top-calendar-3x6",
+        name: "3\" × 6\" Table Top Calendar",
+        description: "Compact 3\"×6\" Easel & Stand Board Calendar (Starts 1 pc)",
+        href: "/table-top-calendar-3x6",
+      },
+      {
         id: "table-calendars",
-        name: "Tabletop Desk Calendars",
-        description: "Wiro-Bound Custom Branded Desk Tent Calendars",
+        name: "Tabletop Desk Calendars (A5)",
+        description: "Wiro-Bound Custom Branded A5 Desk Tent Calendars",
         href: "/table-calendars",
       },
       {
@@ -106,7 +112,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         id: "calendars-group",
         title: "2027 Calendars (Sale of the Month)",
         href: "/table-calendars",
-        productSlugs: ["table-calendars", "wall-calendars"],
+        productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars"],
       },
       {
         id: "diaries-group",
@@ -116,7 +122,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
     ],
     matchingCategories: ["calendars-diaries"],
-    productSlugs: ["table-calendars", "wall-calendars", "diaries-planners", "pen-printing"],
+    productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars", "diaries-planners", "pen-printing"],
   },
   {
     id: "visiting-cards",

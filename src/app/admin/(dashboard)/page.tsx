@@ -19,7 +19,7 @@ export default async function AdminDashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { label: "Products", value: String(products.length), href: "/admin/products" },
+          { label: "Products & Prices", value: String(products.length), href: "/admin/products" },
           { label: "Categories", value: String(categories.length), href: "/admin/categories" },
           { label: "Pending orders", value: String(pendingOrders), href: "/admin/orders" },
           { label: "Order value", value: formatINR(revenue), href: "/admin/orders" },
@@ -32,14 +32,14 @@ export default async function AdminDashboardPage() {
       </div>
 
       <section className="panel-light p-6">
-        <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-ink-950">Edit storefront content</h2>
-        <p className="mt-1 text-sm text-ink-500">Manage homepage sections, reviews, and corporate copy without code.</p>
+        <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-ink-950">Quick Store Controls</h2>
+        <p className="mt-1 text-sm text-ink-500">Update product pricing, delivery charge, homepage sections, and store info without touching code.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { href: "/admin/homepage", label: "Homepage" },
-            { href: "/admin/testimonials", label: "Testimonials" },
-            { href: "/admin/corporate", label: "Corporate" },
-            { href: "/admin/settings", label: "Site settings" },
+            { href: "/admin/products", label: "Edit Product Prices" },
+            { href: "/admin/settings", label: "Delivery & Settings" },
+            { href: "/admin/homepage", label: "Homepage Content" },
+            { href: "/admin/orders", label: "Manage Orders" },
           ].map((link) => (
             <Link
               key={link.href}

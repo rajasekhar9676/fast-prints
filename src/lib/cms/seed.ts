@@ -74,7 +74,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, staleHolders, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -85,7 +85,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "letterheads" }, select: { basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "envelopes" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "id-cards-pvc" }, select: { name: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "table-calendars" }, select: { gallery: true } }),
+      prisma.product.findUnique({ where: { slug: "table-calendars" }, select: { gallery: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "table-top-calendar-3x6" }, select: { id: true } }),
       prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, basePrice: true } }),
       prisma.product.findFirst({
         where: {
@@ -119,7 +120,9 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       !((staleEnvelopes?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(200) ||
       /800 Micron|Teslin/i.test(staleIdCards?.name ?? "") ||
       ((staleIdCards?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /800 Micron|Teslin/i.test(f)) ||
-      !((staleCalendars?.gallery as string[] | null) ?? []).includes("/images/products/table-calendar-3x6-2027.jpg") ||
+      !((staleCalendars?.gallery as string[] | null) ?? []).includes("/images/products/table-calendar-corporate-2027.jpg") ||
+      ((staleCalendars?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => /3"\s*x\s*6"/i.test(s)) ||
+      !hasTableTop3x6 ||
       staleHolders?.image !== "/images/products/id-card-holders-pro.jpg" ||
       staleHolders?.basePrice !== 236 ||
       hasRounded.turnaround !== "Same-day" ||
@@ -150,7 +153,15 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
           },
         });
         for (const prod of products) {
-          const data = productToDb(prod);
+          const existingRow = await tx.product.findUnique({
+            where: { slug: prod.slug },
+            select: { options: true },
+          });
+          const existingPricing = (existingRow?.options as { pricing?: unknown } | null)?.pricing;
+          const mergedProd = existingPricing
+            ? { ...prod, options: { ...prod.options, pricing: existingPricing as typeof prod.options.pricing } }
+            : prod;
+          const data = productToDb(mergedProd);
           const { id: _id, ...updateFields } = data;
           await tx.product.upsert({
             where: { slug: prod.slug },

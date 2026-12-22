@@ -7,7 +7,11 @@ const inputClass =
   "w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm shadow-inner focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-500/15";
 
 export function SettingsForm({ initial }: { initial: SiteSettings }) {
-  const [settings, setSettings] = useState(initial);
+  const [settings, setSettings] = useState<SiteSettings>({
+    ...initial,
+    standardDeliveryCharge:
+      typeof initial.standardDeliveryCharge === "number" ? initial.standardDeliveryCharge : 150,
+  });
   const [addressText, setAddressText] = useState(initial.addressLines.join("\n"));
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
@@ -15,8 +19,10 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
   async function save() {
     setSaving(true);
     setMessage("");
+    const parsedDelivery = Number(settings.standardDeliveryCharge ?? 150);
     const payload: SiteSettings = {
       ...settings,
+      standardDeliveryCharge: Number.isFinite(parsedDelivery) && parsedDelivery >= 0 ? parsedDelivery : 150,
       addressLines: addressText.split("\n").map((l) => l.trim()).filter(Boolean),
     };
     const res = await fetch("/api/admin/settings", {
@@ -41,6 +47,33 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
         save();
       }}
     >
+      <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="text-sm font-extrabold text-ink-950">Standard Delivery Charge (₹)</p>
+            <p className="text-xs text-ink-600">
+              Applied across all product pages and checkout when customers select Standard Delivery.
+            </p>
+          </div>
+          <div className="w-40">
+            <input
+              type="number"
+              min={0}
+              step={1}
+              aria-label="Standard Delivery Charge"
+              className={inputClass}
+              value={settings.standardDeliveryCharge ?? 150}
+              onChange={(e) =>
+                setSettings({
+                  ...settings,
+                  standardDeliveryCharge: Math.max(0, Number(e.target.value) || 0),
+                })
+              }
+            />
+          </div>
+        </div>
+      </div>
+
       <label className="block space-y-1 text-sm">
         <span className="font-semibold text-ink-800">Business name</span>
         <input className={inputClass} value={settings.businessName} onChange={(e) => setSettings({ ...settings, businessName: e.target.value })} />

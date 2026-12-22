@@ -2,6 +2,7 @@
 
 import { useCart } from "@/context/cart-context";
 import { useRequireCustomerLogin } from "@/context/customer-auth-context";
+import { useOptionalStoreData } from "@/context/store-data-context";
 import { formatINR } from "@/lib/currency";
 import {
   calculateConfiguratorPrice,
@@ -35,6 +36,8 @@ const BULK_QUOTE_SENTINEL = 1001;
 export function ProductConfigurator({ product }: { product: Product }) {
   const { addToCart } = useCart();
   const { gate, loading } = useRequireCustomerLogin();
+  const storeData = useOptionalStoreData();
+  const deliveryChargeOverride = storeData?.settings?.standardDeliveryCharge;
 
   const isVisitingCard =
     product.slug === "visiting-cards" ||
@@ -47,6 +50,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
     product.slug === "visiting-cards" || product.slug === "premium-visiting-cards";
 
   const availableFinishes = useMemo(() => {
+    if (product.options.pricing?.rules?.length) {
+      return product.options.finishes;
+    }
     if (hasOptionalLamination) {
       return product.slug === "rounded-visiting-cards"
         ? [
@@ -62,11 +68,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
           ];
     }
     return product.options.finishes;
-  }, [hasOptionalLamination, product.slug, product.options.finishes]);
+  }, [hasOptionalLamination, product.slug, product.options.finishes, product.options.pricing?.rules?.length]);
 
   const [selectedSize, setSelectedSize] = useState(product.options.sizes[0] || "");
   const [selectedFinish, setSelectedFinish] = useState(
-    hasOptionalLamination ? "No Lamination (Plain 350GSM)" : product.options.finishes[0] || "",
+    product.options.finishes[0] || (hasOptionalLamination ? "No Lamination (Plain 350GSM)" : ""),
   );
 
   const isLaminatedVisitingCard =
@@ -80,20 +86,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
       const filtered = base.filter((q) => q >= 500);
       return filtered.length > 0 ? filtered : [500, 1000, 1500, 2000];
     }
-    if (product.slug === "id-card-holders") {
-      return [10, 25, 50, 100, 200, 300, 500];
-    }
-    if (product.slug === "table-calendars") {
-      const isTableTop3x6 = selectedSize.toLowerCase().includes('3" x 6"');
-      return isTableTop3x6
-        ? [1, 10, 25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
-        : [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
-    }
     if (product.slug === "wall-calendars") {
       const isMultiLeaf = selectedSize.toLowerCase().includes("page");
       return isMultiLeaf
-        ? [500, 600, 700, 800, 900, 1000]
-        : [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+        ? base.filter((q) => q >= 500)
+        : base;
     }
     return base;
   }, [isLaminatedVisitingCard, product.options.quantities, product.slug, selectedSize]);
@@ -133,7 +130,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const [showCartModal, setShowCartModal] = useState(false);
 
   const isBulkQuoteMode = selectedUnits > MAX_ONLINE_ORDER_QTY;
-  const deliveryChargePreview = getStandardDeliveryCharge(product.slug, selectedUnits);
+  const deliveryChargePreview = getStandardDeliveryCharge(
+    product.slug,
+    selectedUnits,
+    deliveryChargeOverride,
+  );
 
   const priceDetails = useMemo(() => {
     return calculateConfiguratorPrice({
@@ -145,15 +146,19 @@ export function ProductConfigurator({ product }: { product: Product }) {
       printSide,
       basePrice: product.basePrice,
       deliveryMode,
+      pricing: product.options.pricing,
+      deliveryChargeOverride,
     });
   }, [
     product.slug,
     product.basePrice,
+    product.options.pricing,
     selectedSize,
     selectedFinish,
     selectedUnits,
     printSide,
     deliveryMode,
+    deliveryChargeOverride,
   ]);
 
   const tierPreviews = useMemo(() => {
@@ -167,6 +172,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
         printSide,
         basePrice: product.basePrice,
         deliveryMode: "pickup",
+        pricing: product.options.pricing,
+        deliveryChargeOverride,
       });
       return {
         units,

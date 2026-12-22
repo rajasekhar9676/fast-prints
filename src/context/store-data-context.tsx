@@ -26,3 +26,7 @@ export function useStoreData() {
   }
   return context;
 }
+
+export function useOptionalStoreData() {
+  return useContext(StoreDataContext);
+}

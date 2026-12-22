@@ -1,6 +1,7 @@
 import { requireAdminApi } from "@/lib/cms/api-auth";
-import { getProducts, saveProducts } from "@/lib/cms/queries";
+import { getProducts, upsertSingleProduct } from "@/lib/cms/queries";
 import type { Product } from "@/types/product";
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
 export async function GET() {
@@ -21,7 +22,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Slug already exists" }, { status: 409 });
   }
 
-  products.push(product);
-  await saveProducts(products);
+  await upsertSingleProduct(product);
+  revalidatePath("/", "layout");
+  revalidatePath("/products");
+  revalidatePath(`/${product.slug}`);
+  revalidatePath("/admin/products");
   return NextResponse.json(product, { status: 201 });
 }
