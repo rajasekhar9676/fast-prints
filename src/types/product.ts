@@ -61,6 +61,10 @@ export type Product = {
     sizes: string[];
     finishes: string[];
     quantities: number[];
+    pages?: string[];
+    pagesLabel?: string;
+    bindings?: string[];
+    bindingsLabel?: string;
     pricing?: ProductPricingConfig;
   };
 };

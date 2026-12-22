@@ -241,8 +241,8 @@
     "id": "dp-04",
     "slug": "invitations",
     "name": "Invitations",
-    "shortDescription": "Wedding, corporate gala & event invites · premium metallic & texture cardstocks.",
-    "description": "Bespoke invitation cards printed on imported Italian textured cardstocks, metallic pearl boards, and velvet cardstocks. Single flat cards or bi-fold cards with matching envelopes.",
+    "shortDescription": "Wedding, engagement, birthday, baby shower & corporate invites · Flat, Folded, Rounded, Bracket & Scallop shapes.",
+    "description": "Bespoke invitations for weddings, engagements, birthdays, baby showers, business galas, and thank-you cards. Choose from A5, A6, DL & Square sizes across Flat, Folded, Rounded Corner, Bracket, or Scallop die-cut shapes in Smooth Matte, Semi Gloss, Linen Textured, Shimmer Metallic, or Raised Foil stocks.",
     "basePrice": 366,
     "turnaround": "Same-day",
     "image": "/images/products/invitation-cards-watercolor-pro.jpg",
@@ -253,20 +253,40 @@
     "category": "events",
     "popular": true,
     "highlights": [
-      "Textured & Metallic Cardstocks",
-      "Includes Matching Outer Envelope",
-      "Gold / Silver Foil Stamping available"
+      "Types: Wedding, Engagement, Birthday, Baby Shower, Corporate & Thank You Cards",
+      "Shapes: Flat, Folded (Bi-Fold), Rounded Corner, Bracket & Scallop Die-Cut",
+      "Sizes: A5, A5 Folded, DL, A6 & 6×6 Square · Smooth, Linen & Shimmer Cardstocks",
+      "Includes Plain Envelope · Custom Printed Envelope upgrade optional"
     ],
     "options": {
       "sizes": [
-        "5 x 7 inch",
-        "A5 (148 x 210 mm)",
-        "Square (6 x 6 inch)"
+        "A5 Standard (5.8 x 8.3 in)",
+        "A5 Folded (11.6 x 8.3 in Bi-Fold)",
+        "DL Standard (3.89 x 8.26 in)",
+        "A6 Standard (4.1 x 5.8 in)",
+        "Square (6 x 6 in)"
       ],
       "finishes": [
-        "Pearl Metallic Board",
-        "Linen Texture Board",
-        "350GSM Velvet Matte"
+        "Smooth Matte 300GSM (Lykam Matte)",
+        "Semi Gloss 300GSM Coated",
+        "Textured Linen Brilliant White / Ivory",
+        "Shimmer Pearl Gold / Silver Metallic",
+        "350GSM Velvet Matte + Raised Foil / Spot UV"
+      ],
+      "bindingsLabel": "Invitation Type & Shape",
+      "bindings": [
+        "Flat Card · Wedding / Engagement / Event",
+        "Flat Card · Business / Corporate Gala",
+        "Flat Card · Birthday / Baby Shower / Thank You",
+        "Rounded Corner Shape",
+        "Bracket Shape Die-Cut",
+        "Folded Invitation (Bi-Fold)",
+        "Scallop Shape Die-Cut"
+      ],
+      "pagesLabel": "Matching Envelope",
+      "pages": [
+        "Plain Matching Envelope (Included)",
+        "Custom Printed Envelope (+₹12/pc)"
       ],
       "quantities": [
         10,
@@ -294,9 +314,9 @@
   {
     "id": "dp-05",
     "slug": "pamphlets",
-    "name": "Pamphlets / Flyers",
-    "shortDescription": "A5 & A4 130GSM art paper flyers · S/S or D/S digital print · optional Tri-Fold.",
-    "description": "High-impact marketing flyers and pamphlets for store launches, real estate promotions, restaurant menus, and events. Printed in vivid full color on 130GSM Art Paper in A5 or A4 sizes, single-sided (S/S) or double-sided (D/S), with optional Tri-Fold creasing.",
+    "name": "Pamphlets & Flyers",
+    "shortDescription": "Flat single-sheet A5 & A4 flyers / pamphlets on 130GSM or 170GSM art paper · S/S or D/S digital print.",
+    "description": "Pamphlets and flyers are high-impact flat single-sheet handouts for store launches, real estate promotions, restaurant menus, and events (for multi-panel Half-Fold / Tri-Fold / Z-Fold layouts, see Folded Brochures). Printed in vivid full color on 100GSM, 130GSM, or 170GSM paper in A5 or A4 sizes, single-sided (S/S) or double-sided (D/S).",
     "basePrice": 708,
     "turnaround": "Same-day (Digital) · 3 Days (Offset)",
     "image": "/images/products/brochures-trifold-explore.jpg",
@@ -307,9 +327,9 @@
     "category": "marketing-materials",
     "bestseller": true,
     "highlights": [
-      "A5 (148 x 210 mm) & A4 (210 x 297 mm) Formats",
-      "130GSM Gloss Art Paper · Digital Print",
-      "Single-Sided (S/S) or Double-Sided (D/S) · Optional Tri-Fold"
+      "Pamphlets & Flyers (Flat Single Sheet) in A5 & A4 Formats",
+      "100GSM Maplitho, 130GSM Art Paper & 170GSM Coated Options",
+      "Single-Sided (S/S) or Double-Sided (D/S) · Optional Tri-Fold Crease"
     ],
     "options": {
       "sizes": [
@@ -318,6 +338,8 @@
       ],
       "finishes": [
         "130GSM Art Paper (Digital Print)",
+        "170GSM Gloss / Matte Art Paper",
+        "100GSM Smooth Maplitho Paper",
         "130GSM Art Paper + Tri-Fold (+₹2/pc)"
       ],
       "quantities": [
@@ -342,11 +364,11 @@
   {
     "id": "dp-06",
     "slug": "brochures",
-    "name": "Brochures & Booklets",
-    "shortDescription": "170GSM Art Paper 4-page A3 Fold D/S brochures plus 8 & 12-page stitched booklets.",
-    "description": "Multi-panel brochures and stitched booklets engineered for high sales conversions. Featuring crisp 170GSM Art Paper 4-page A3 folded double-sided brochures alongside 8 and 12-page booklets.",
+    "name": "Folded Brochures",
+    "shortDescription": "A4, A5 & DL Half-Fold, Tri-Fold, Z-Fold & Roll-Fold brochures on 170GSM, 220GSM & 300GSM coated paper.",
+    "description": "Unfold your brand story with precision-creased Folded Brochures (Half-Fold / Bi-Fold, Tri-Fold, Z-Fold & Roll-Fold) in A4, A5, and DL folded sizes on 170GSM, 220GSM, or 300GSM Art Paper with optional Matte or Glossy lamination. (For multi-page 8–64 page stitched booklets, see Product Catalogue or Magazines & Booklets.)",
     "basePrice": 384,
-    "turnaround": "2–3 days",
+    "turnaround": "Same-day / 24–48 hrs",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
       "/images/products/brochures-trifold-explore.jpg",
@@ -355,20 +377,29 @@
     "category": "marketing-materials",
     "popular": true,
     "highlights": [
-      "170GSM Art Paper · 4 Pages (A3 Size Fold · D/S Digital Print)",
-      "A5, A4 & A3 Cover Booklet Formats",
-      "Available from 5 pcs · Bulk 1,000+ Quote Ready"
+      "Folded Sizes: A4 (A3 Sheet Fold), A5 (A4 Sheet Fold) & DL",
+      "Fold Types: Half Fold (Bi-Fold), Tri-Fold, Z-Fold & Roll Fold",
+      "Papers: 170GSM, 220GSM & 300GSM Coated Art Paper · Optional Lamination"
     ],
     "options": {
       "sizes": [
-        "A3 Size (Fold · 4 Pages)",
-        "A4 Size (Closed)",
-        "A5 Size (Closed)"
+        "A4 Folded (A3 Sheet · Opens 11.7 x 16.5 in)",
+        "A5 Folded (A4 Sheet · Opens 8.3 x 11.7 in)",
+        "DL Folded (99 x 210 mm)"
       ],
       "finishes": [
-        "170GSM Art Paper · 4 Pages (D/S Digital Print)",
-        "8 Pages · 180GSM + 300GSM Cover",
-        "12 Pages · 180GSM + 300GSM Cover"
+        "170GSM Art Paper (Glossy / Matte · No Lamination)",
+        "220GSM Art Card (Glossy / Matte · No Lamination)",
+        "300GSM Heavy Art Board (No Lamination)",
+        "300GSM Art Board + Matte Lamination",
+        "300GSM Art Board + Glossy Lamination"
+      ],
+      "bindingsLabel": "Fold Type",
+      "bindings": [
+        "Half Fold (Bi-Fold · 4 Panels)",
+        "Tri-Fold (Letter Fold · 6 Panels)",
+        "Z-Fold (Accordion · 6 Panels)",
+        "Roll Fold (8 Panels)"
       ],
       "quantities": [
         5,
@@ -398,9 +429,9 @@
     "id": "dp-07",
     "slug": "posters",
     "name": "Posters",
-    "shortDescription": "A4, A3 & 12x18 inch display posters · 170gsm / 250gsm / 300gsm art paper & lamination.",
-    "description": "Eye-catching promotional posters for retail windows, notices, concerts, and office branding. High-saturation digital print with razor-sharp detail on 170GSM, 250GSM, or 300GSM art board with optional lamination.",
-    "basePrice": 104,
+    "shortDescription": "A4, A3, 12x18 & 18x24 inch posters · 170GSM Gloss, 300GSM Laminated, Photo Paper, Non-Tearable & Sunboard.",
+    "description": "High-impact display posters matched to Printo specifications across A4, A3, 12×18 and 18×24 inch formats. Available in 170GSM Glossy Coated, 300GSM Matte/Gloss Laminated Card, Premium Photo Inkjet, Non-Tearable Film, and 5mm Sunboard Mounted options starting from 1 piece.",
+    "basePrice": 52,
     "turnaround": "Same-day",
     "image": "/images/products/posters.png",
     "gallery": [
@@ -409,24 +440,27 @@
     ],
     "category": "marketing-materials",
     "highlights": [
-      "A4, A3, 12x18 & 18x24 inch Sizes",
-      "170GSM Art Paper, 250GSM Matte or 300GSM Board",
-      "Optional Protective Gloss / Matte Lamination"
+      "Starts at ₹52 incl. GST (A4 170GSM Glossy · MOQ 1 pc)",
+      "Sizes: A4, A3, 12×18 inch & 18×24 inch",
+      "170GSM Coated, 300GSM Laminated, Photo Paper, Non-Tearable & 5mm Sunboard"
     ],
     "options": {
       "sizes": [
-        "A3 (297 x 420 mm)",
         "A4 (210 x 297 mm)",
+        "A3 (297 x 420 mm)",
         "12 x 18 inch",
         "18 x 24 inch"
       ],
       "finishes": [
-        "170GSM Gloss Art Paper",
-        "250GSM Matte Art Card",
-        "300GSM Heavy Art Board",
-        "300GSM with Gloss Lamination"
+        "170GSM Glossy Coated Paper",
+        "300GSM Heavy Art Card + Matte Lamination",
+        "300GSM Heavy Art Card + Glossy Lamination",
+        "Premium Photo Paper (Matte / Glossy Inkjet)",
+        "Non-Tearable Synthetic Film Poster",
+        "5mm Sunboard Mounted Poster"
       ],
       "quantities": [
+        1,
         2,
         5,
         10,
@@ -506,30 +540,34 @@
   {
     "id": "dp-09",
     "slug": "tent-cards",
-    "name": "Tent Cards",
-    "shortDescription": "350gsm rigid board triangular tabletop tent cards for restaurants, cafes & retail.",
-    "description": "Double-sided self-standing tabletop tent cards. Pre-creased and scored on stiff 350GSM board with protective matt or gloss lamination for QR menus, table numbers, and promotions.",
+    "name": "Table Top Tent Cards",
+    "shortDescription": "300GSM Matte Board folded tabletop tent cards (A5, A4 & A6 Portrait/Landscape) · Printo-grade.",
+    "description": "Double-sided self-standing folded Table Top Tent Cards on stiff 300GSM Lykam Matte Board with optional Matte or Glossy lamination. Ideal for restaurant QR menus, cafe table promos, reception desks, and corporate events across A5, A4, and A6 Portrait/Landscape sizes.",
     "basePrice": 366,
     "turnaround": "Same-day",
-    "image": "/images/products/qr-code-table-stand.jpg",
+    "image": "/images/products/tent-cards-tabletop-pro.jpg",
     "gallery": [
-      "/images/products/qr-code-table-stand.jpg",
-      "/images/products/promo-table-stand.jpg"
+      "/images/products/tent-cards-tabletop-pro.jpg",
+      "/images/products/tent-cards-menu-pro.jpg"
     ],
     "category": "marketing-materials",
     "highlights": [
-      "Stiff 350GSM Board",
-      "Self-Standing Triangular Base",
-      "Anti-Scratch Lamination"
+      "5 Sizes: A5 Portrait/Landscape, A4 Landscape & A6 Portrait/Landscape",
+      "Stiff 300GSM Lykam Matte Board · Self-Standing Triangular Fold",
+      "No Lamination, Matte Lamination or Glossy Lamination"
     ],
     "options": {
       "sizes": [
-        "4 x 6 inch (Tabletop)",
-        "5 x 7 inch (Standard)"
+        "A5 Portrait (5.8 x 8.3 in Folded)",
+        "A5 Landscape (8.3 x 5.8 in Folded)",
+        "A4 Landscape (11.7 x 8.3 in Folded)",
+        "A6 Portrait (4.1 x 5.8 in Folded)",
+        "A6 Landscape (5.8 x 4.1 in Folded)"
       ],
       "finishes": [
-        "Matte Lamination",
-        "Glossy Lamination"
+        "300GSM Matte Board (No Lamination)",
+        "300GSM Matte Board + Matte Lamination",
+        "300GSM Matte Board + Glossy Lamination"
       ],
       "quantities": [
         10,
@@ -603,29 +641,33 @@
     "id": "dp-11",
     "slug": "danglers",
     "name": "Danglers",
-    "shortDescription": "Round & custom die-cut hanging ceiling danglers with pre-punched hole & thread.",
-    "description": "High-visibility ceiling danglers for supermarkets, retail showrooms, trade shows, and store sales. 350GSM heavy board with double-sided printing and die-cut shapes.",
-    "basePrice": 183,
+    "shortDescription": "Rectangle (A5), Square (8.25\"), Circle (8\") & custom die-cut hanging ceiling danglers with cotton rope.",
+    "description": "High-visibility double-sided ceiling danglers printed on 300GSM Lykam Matte Board with pre-punched eyelet and white cotton hanging rope. Available in Rectangle, Square, Circle, and Custom Die-Cut shapes for showrooms, retail aisles, and seasonal sales.",
+    "basePrice": 26,
     "turnaround": "Same-day",
-    "image": "/images/products/danglers.jpg",
+    "image": "/images/products/danglers-collection-pro.jpg",
     "gallery": [
+      "/images/products/danglers-collection-pro.jpg",
+      "/images/products/danglers-circle-square-pro.jpg",
       "/images/products/danglers.jpg"
     ],
     "category": "marketing-materials",
     "highlights": [
-      "Round, Square or Custom Die-Cut",
-      "Pre-Punched Hanging Eyelet",
-      "Double-Sided 350GSM Board"
+      "4 Shapes: Rectangle A5 (₹25.96), Square 8.25\" (₹37.76), Circle 8\" (₹44.84) & Custom Die-Cut",
+      "300GSM Lykam Matte Board · Pre-Punched Hole + Hanging Cotton Rope",
+      "Double-Sided Print · No Lamination, Matte or Gloss Lamination"
     ],
     "options": {
       "sizes": [
-        "8 inch Round",
-        "8 x 8 inch Square",
-        "Custom Die-Cut Shape"
+        "Rectangle Shape — A5 (5.8 x 8.3 in)",
+        "Square Shape (8.25 x 8.25 in)",
+        "Circle Shape (8 inch Diameter)",
+        "Custom Die-Cut Shape (Star / Bottle / Arrow)"
       ],
       "finishes": [
-        "Gloss Lamination",
-        "Matte Lamination"
+        "300GSM Matte Board (No Lamination) + Cotton Rope",
+        "350GSM Art Board + Matte Lamination + Rope",
+        "350GSM Art Board + Gloss Lamination + Rope"
       ],
       "quantities": [
         5,
@@ -655,9 +697,9 @@
     "id": "dp-12",
     "slug": "product-catalogue",
     "name": "Product Catalogue",
-    "shortDescription": "Comprehensive corporate product catalogs · wiro bound or saddle-stitched.",
-    "description": "Showcase your entire inventory with high-resolution photographic product catalogues. Printed with accurate color fidelity on archival coated paper with durable binding.",
-    "basePrice": 675,
+    "shortDescription": "Custom multi-page catalogues (8 to 64 pages) · 170GSM/300GSM paper, Matte/Gloss lam & Staple/Wiro/Perfect binding.",
+    "description": "Showcase your entire inventory with Printo-grade Product Catalogues in A4, A5, DL, 6×6 in & 8×8 in sizes. Choose 8, 12, 16, 24, 32, or 64 pages (including cover), 170GSM or 300GSM coated paper stocks with cover lamination, and Staple Pin, Wiro Spiral, or Perfect Spine Binding starting from 5 units.",
+    "basePrice": 135,
     "turnaround": "3–5 days",
     "image": "/images/products/magazines.png",
     "gallery": [
@@ -665,19 +707,39 @@
     ],
     "category": "marketing-materials",
     "highlights": [
-      "Saddle-Stitched or Wiro Binding",
-      "High-Density Photo Printing",
-      "Tear-Resistant Laminated Covers"
+      "Sizes: 6×6 in, A5, DL, A4 & 8×8 in · Starts at ₹135 incl. GST",
+      "Page Counts: 8, 12, 16, 24, 32 & 64 Pages (incl. cover)",
+      "Materials: 170GSM Coated, 300GSM Coated or 300GSM Cover + 170GSM Inner (Matte / Gloss Lam)",
+      "Bindings: Staple Pin (Saddle Stitch), Wiro Spiral & Perfect Binding"
     ],
     "options": {
       "sizes": [
-        "A4 Portrait",
-        "A4 Landscape",
-        "A5 Compact"
+        "6 x 6 in (Square Catalog)",
+        "A5 (5.8 x 8.3 in)",
+        "DL (3.9 x 8.3 in)",
+        "A4 (8.3 x 11.7 in)",
+        "8 x 8 in (Large Square)"
       ],
       "finishes": [
+        "170GSM Coated Paper (No Lamination)",
+        "300GSM Coated Thick Cover + 170GSM Inner (Matte Lamination)",
+        "300GSM Coated Thick Cover + 170GSM Inner (Glossy Lamination)",
+        "300GSM Coated Paper Throughout (Matte Lamination)"
+      ],
+      "bindingsLabel": "Binding Type",
+      "bindings": [
+        "Staple Pin (Saddle Stitch)",
         "Wiro Spiral Bound",
-        "Saddle Stitched (Stapled)"
+        "Perfect Binding (Softcover Spine)"
+      ],
+      "pagesLabel": "Number of Pages",
+      "pages": [
+        "8 Pages",
+        "12 Pages",
+        "16 Pages",
+        "24 Pages",
+        "32 Pages",
+        "64 Pages"
       ],
       "quantities": [
         5,

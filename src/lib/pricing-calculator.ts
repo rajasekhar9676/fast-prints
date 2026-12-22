@@ -67,6 +67,8 @@ export type ConfiguratorInput = {
   productSlug: string;
   selectedSize: string;
   selectedFinish: string;
+  selectedPages?: string;
+  selectedBinding?: string;
   selectedUnits: number;
   quantity: number; // repeat sets
   printSide?: "Single-Sided (S/S)" | "Double-Sided (D/S)";
@@ -822,10 +824,13 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Pamphlets / Flyers (130GSM Art Paper Digital Print, Tri-Fold +₹2/pc, smooth monotonic steps)
+  // Pamphlets / Flyers (Flat Single-Sheet Handouts: A5 / A4, 130GSM / 170GSM Art Paper Digital Print)
   if (productSlug === "pamphlets") {
     const isA4 = selectedSize.includes("A4");
-    const isTriFold = selectedFinish.toLowerCase().includes("tri-fold") || selectedFinish.toLowerCase().includes("trifold");
+    const finishLower = selectedFinish.toLowerCase();
+    const isTriFold = finishLower.includes("tri-fold") || finishLower.includes("trifold");
+    const is170 = finishLower.includes("170gsm");
+    const is100 = finishLower.includes("100gsm");
     const anchors: Array<[number, number]> = isA4
       ? isDoubleSided
         ? [
@@ -846,27 +851,70 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
             [600, 8.25], [700, 8], [800, 7.8], [900, 7.6], [1000, 7.5],
           ];
     let rate = interpolateTierRate(anchors, selectedUnits);
+    if (is170) rate += 2;
+    else if (is100) rate = Math.max(5.5, rate - 1);
     if (isTriFold) rate += 2;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Brochures, Magazines & Catalogues (smooth monotonic scaling up to 1,000+)
+  // Folded Brochures (Printo folded-brochures: A4 / A5 / DL · Half Fold, Tri-Fold, Z-Fold, Roll Fold)
+  // Magazines & Multi-Page Catalogues (8–64 Pages · Staple Pin, Wiro, Perfect Binding · 170GSM/300GSM)
   if (productSlug === "brochures" || productSlug === "magazines" || productSlug === "product-catalogue") {
     const finishLower = selectedFinish.toLowerCase();
+    const bindingLower = (input.selectedBinding || "").toLowerCase();
+    const pagesLower = (input.selectedPages || "").toLowerCase();
+    const sizeLower = selectedSize.toLowerCase();
     let rate = 18;
-    if (productSlug === "brochures" && !finishLower.includes("8 pages") && !finishLower.includes("12 pages")) {
-      rate = interpolateTierRate(
-        [[5, 65], [10, 60], [25, 40], [50, 30], [100, 25], [200, 23], [300, 21], [400, 20], [500, 18], [1000, 16.5]],
-        selectedUnits,
-      );
+
+    if (productSlug === "brochures") {
+      // Folded brochures (4 to 8 panels, single/double-sided folded sheets — NOT stitched booklets)
+      const isA5 = sizeLower.includes("a5");
+      const isDL = sizeLower.includes("dl");
+      const baseAnchors: Array<[number, number]> = isDL
+        ? [[5, 38], [10, 35], [25, 25], [50, 20], [100, 16], [500, 12.5], [1000, 11]]
+        : isA5
+          ? [[5, 42], [10, 39.15], [25, 28], [50, 22], [100, 18], [500, 14], [1000, 12.5]]
+          : [[5, 65], [10, 60], [25, 40], [50, 30], [100, 25], [200, 23], [300, 21], [400, 20], [500, 18], [1000, 16.5]];
+      const sideMult = input.printSide === "Single-Sided (S/S)" ? 0.85 : 1.0;
+      let foldAddon = 0;
+      if (bindingLower.includes("roll")) foldAddon = 5;
+      else if (bindingLower.includes("tri") || bindingLower.includes("z-fold")) foldAddon = 3;
+      let matAddon = 0;
+      if (finishLower.includes("300gsm")) matAddon += 8;
+      else if (finishLower.includes("220gsm")) matAddon += 4;
+      if (finishLower.includes("matte lamination") || finishLower.includes("glossy lamination")) matAddon += 6;
+      rate = interpolateTierRate(baseAnchors, selectedUnits, sideMult) + foldAddon + matAddon;
     } else if (productSlug === "product-catalogue") {
-      rate = interpolateTierRate(
-        [[5, 114.4], [10, 85], [25, 65], [100, 58], [500, 52], [1000, 48]],
-        selectedUnits,
-      );
+      // Printo product-catalog: 6x6 / A5 / DL 8 pages 170GSM Staple Pin @ MOQ 5 = ₹135 incl. GST (₹114.40 ex-GST)
+      const sizeMult = sizeLower.includes("a4") ? 1.2 : sizeLower.includes("8 x 8") ? 1.15 : 1.0;
+      let pageMult = 1.0;
+      if (pagesLower.includes("64")) pageMult = 5.2;
+      else if (pagesLower.includes("32")) pageMult = 2.95;
+      else if (pagesLower.includes("24")) pageMult = 2.35;
+      else if (pagesLower.includes("16")) pageMult = 1.7;
+      else if (pagesLower.includes("12")) pageMult = 1.35;
+
+      let matMult = 1.0;
+      if (finishLower.includes("300gsm coated paper")) matMult = 1.3;
+      else if (finishLower.includes("300gsm coated cover") || finishLower.includes("thick cover")) matMult = 1.15;
+
+      const lamAddon =
+        finishLower.includes("matte lamination") || finishLower.includes("glossy lamination") ? 10 : 0;
+      const bindSource = `${bindingLower} ${finishLower}`;
+      const bindAddon = bindSource.includes("perfect") ? 50 : bindSource.includes("wiro") ? 35 : 0;
+
+      rate =
+        interpolateTierRate(
+          [[5, 114.4], [10, 88], [25, 68], [50, 62], [100, 56], [500, 50], [1000, 45]],
+          selectedUnits,
+          sizeMult * pageMult * matMult,
+        ) +
+        lamAddon +
+        bindAddon;
     } else {
+      // Magazines & Booklets
       let baseRate = 12;
       if (finishLower.includes("32 pages")) baseRate = 68;
       else if (finishLower.includes("24 pages")) baseRate = 56;
@@ -890,29 +938,61 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Certificates, Tent Cards, Danglers & Posters
+  // Certificates, Tent Cards, Danglers & Posters (Matched to Printo catalog)
   if (productSlug === "certificates" || productSlug === "tent-cards" || productSlug === "danglers" || productSlug === "posters") {
     let rate = 31;
+    const s = selectedSize.toLowerCase();
+    const f = selectedFinish.toLowerCase();
+
     if (productSlug === "certificates") {
       rate = interpolateTierRate(
         [[2, 50], [5, 42], [10, 35], [25, 30], [50, 25], [100, 20], [200, 17], [250, 15], [500, 14.5], [1000, 14]],
         selectedUnits,
       );
     } else if (productSlug === "posters") {
-      const sz = selectedSize.toLowerCase();
-      const basePoster = sz.includes("18 x 24") ? 85 : sz.includes("12 x 18") ? 55 : sz.includes("a4") ? 35 : 44;
-      const lamBonus = selectedFinish.toLowerCase().includes("lamination") ? 10 : 0;
-      rate =
-        interpolateTierRate(
-          [[2, 1.0], [10, 0.82], [25, 0.72], [50, 0.60], [200, 0.52], [500, 0.45], [1000, 0.40]],
-          selectedUnits,
-          basePoster,
-        ) + lamBonus;
-    } else {
-      // tent-cards & danglers: Printo ₹36.58/pc incl. GST (₹31 ex-GST)
+      // Printo Posters: A4 170GSM = ₹44 ex-GST (₹51.92 incl. GST) | A3 = ₹65 | 12x18 = ₹80 | 18x24 = ₹150
+      const basePoster = s.includes("18 x 24")
+        ? 150
+        : s.includes("12 x 18")
+          ? 80
+          : s.includes("a3")
+            ? 65
+            : 44;
+      let finishAddon = 0;
+      if (f.includes("sunboard") || f.includes("5mm")) finishAddon = s.includes("a4") ? 450 : 591;
+      else if (f.includes("non-tearable")) finishAddon = s.includes("a4") ? 240 : 334;
+      else if (f.includes("photo")) finishAddon = s.includes("a4") ? 125 : 185;
+      else if (f.includes("300gsm") || f.includes("lamination")) finishAddon = 15;
       rate = interpolateTierRate(
-        [[5, 35], [10, 31], [20, 28], [50, 24], [100, 21], [200, 18], [500, 15], [1000, 13]],
+        [[1, 1.0], [5, 0.90], [10, 0.82], [25, 0.72], [50, 0.60], [200, 0.52], [500, 0.45], [1000, 0.40]],
         selectedUnits,
+        basePoster + finishAddon,
+      );
+    } else if (productSlug === "tent-cards") {
+      // Printo Table Top Tent Cards: A5 ₹31 ex-GST (₹36.58 incl. GST) | A6 ₹24 | A4 ₹48 | Lamination +₹6
+      const baseTent = s.includes("a4") ? 48 : s.includes("a6") ? 24 : 31;
+      const hasLam = f.includes("lamination") && !f.includes("no lamination");
+      const starter = baseTent + (hasLam ? 6 : 0);
+      rate = interpolateTierRate(
+        [[10, 1.0], [20, 0.90], [50, 0.77], [100, 0.68], [200, 0.58], [500, 0.48], [1000, 0.42]],
+        selectedUnits,
+        starter,
+      );
+    } else {
+      // Danglers (Printo: Rectangle A5 ₹22 -> ₹25.96 | Square 8.25" ₹32 -> ₹37.76 | Circle 8" ₹38 -> ₹44.84 | Custom Die-Cut ₹44)
+      const baseDangler = s.includes("custom")
+        ? 44
+        : s.includes("circle") || s.includes("round")
+          ? 38
+          : s.includes("square")
+            ? 32
+            : 22;
+      const hasLam = f.includes("lamination") && !f.includes("no lamination");
+      const starter = baseDangler + (hasLam ? 4 : 0);
+      rate = interpolateTierRate(
+        [[5, 1.0], [10, 0.94], [25, 0.86], [50, 0.78], [100, 0.70], [200, 0.62], [500, 0.54], [1000, 0.48]],
+        selectedUnits,
+        starter,
       );
     }
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
@@ -941,11 +1021,34 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Invitations (Printo standard-invitations: 10 pcs ₹365.80 incl. GST -> ₹31 ex-GST)
+  // Invitations (Printo: A5 Flat ₹36.58 -> ₹31 | A6 ₹27.14 -> ₹23 | DL ₹29.50 -> ₹25 | Rounded ₹42.48 -> ₹36 | Bracket ₹44.84 -> ₹38 | Folded ₹53.10 -> ₹45 | Scallop ₹55.46 -> ₹47 | Foil ₹89.68 -> ₹76)
   if (productSlug === "invitations") {
+    const s = selectedSize.toLowerCase();
+    const f = selectedFinish.toLowerCase();
+    const shape = (input.selectedBinding || "").toLowerCase();
+    const env = (input.selectedPages || "").toLowerCase();
+
+    let starter = s.includes("a6") ? 23 : s.includes("dl") ? 25 : s.includes("square") ? 34 : 31;
+    if (s.includes("folded") || shape.includes("folded")) {
+      starter = Math.max(starter + 14, 45);
+    } else if (shape.includes("scallop")) {
+      starter += 16;
+    } else if (shape.includes("bracket")) {
+      starter += 7;
+    } else if (shape.includes("rounded")) {
+      starter += 5;
+    }
+
+    if (f.includes("foil") || f.includes("spot uv")) starter += 45;
+    else if (f.includes("metallic") || f.includes("shimmer") || f.includes("pearl")) starter += 12;
+    else if (f.includes("textured") || f.includes("linen")) starter += 8;
+
+    if (env.includes("printed")) starter += 12;
+
     const rate = interpolateTierRate(
-      [[10, 31], [25, 22], [50, 15], [100, 11], [200, 8], [500, 6], [1000, 5.5]],
+      [[10, 1.0], [25, 0.72], [50, 0.50], [100, 0.36], [200, 0.27], [500, 0.21], [1000, 0.18]],
       selectedUnits,
+      starter,
     );
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;

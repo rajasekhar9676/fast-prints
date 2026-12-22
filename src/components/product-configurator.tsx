@@ -74,6 +74,10 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const [selectedFinish, setSelectedFinish] = useState(
     product.options.finishes[0] || (hasOptionalLamination ? "No Lamination (Plain 350GSM)" : ""),
   );
+  const availablePages = product.options.pages ?? [];
+  const availableBindings = product.options.bindings ?? [];
+  const [selectedPages, setSelectedPages] = useState(availablePages[0] || "");
+  const [selectedBinding, setSelectedBinding] = useState(availableBindings[0] || "");
 
   const isLaminatedVisitingCard =
     hasOptionalLamination &&
@@ -141,6 +145,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
       productSlug: product.slug,
       selectedSize,
       selectedFinish,
+      selectedPages,
+      selectedBinding,
       selectedUnits,
       quantity: 1,
       printSide,
@@ -155,6 +161,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
     product.options.pricing,
     selectedSize,
     selectedFinish,
+    selectedPages,
+    selectedBinding,
     selectedUnits,
     printSide,
     deliveryMode,
@@ -167,6 +175,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
         productSlug: product.slug,
         selectedSize,
         selectedFinish,
+        selectedPages,
+        selectedBinding,
         selectedUnits: units,
         quantity: 1,
         printSide,
@@ -183,7 +193,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
         totalWithGst: calc.totalWithGst,
       };
     });
-  }, [effectiveQuantities, product.slug, product.basePrice, selectedSize, selectedFinish, printSide]);
+  }, [effectiveQuantities, product.slug, product.basePrice, selectedSize, selectedFinish, selectedPages, selectedBinding, printSide]);
 
   const hasOverThousandTier = effectiveQuantities.some((q) => q > MAX_ONLINE_ORDER_QTY);
   const showGenericBulkOption = !hasOverThousandTier && product.slug !== "test-payment-item";
@@ -239,6 +249,16 @@ export function ProductConfigurator({ product }: { product: Product }) {
         deliveryMode === "bangalore"
           ? ` · Standard Delivery (₹${priceDetails.deliveryCharge})`
           : " · BTM Store Pickup (Free)";
+      const extraSpecs = [
+        selectedBinding ? `${selectedBinding}` : "",
+        selectedPages ? `${selectedPages}` : "",
+        hasBothSidesOption
+          ? `${printSide === "Double-Sided (D/S)" ? "Double-Sided" : "Single-Sided"}`
+          : "",
+        showCornerCutSelector ? `${cornerStyle}` : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
       addToCart({
         product: {
           ...product,
@@ -246,11 +266,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
         },
         quantity: 1,
         selectedSize,
-        selectedFinish: `${selectedFinish}${
-          hasBothSidesOption
-            ? ` (${printSide === "Double-Sided (D/S)" ? "Double-Sided" : "Single-Sided"})`
-            : ""
-        }${showCornerCutSelector ? ` · ${cornerStyle}` : ""}${deliveryTag}`,
+        selectedFinish: `${selectedFinish}${extraSpecs ? ` (${extraSpecs})` : ""}${deliveryTag}`,
         selectedUnits,
         unitPrice: priceDetails.grandTotal,
         deliveryCharge: priceDetails.deliveryCharge,
@@ -275,6 +291,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
       (selectedSize ? `• Size / Format: ${selectedSize}\n` : "") +
       (showCornerCutSelector ? `• Corner Cut: ${cornerStyle}\n` : "") +
       (selectedFinish ? `• Material / Finish: ${selectedFinish}\n` : "") +
+      (selectedBinding ? `• ${product.options.bindingsLabel || "Style / Binding"}: ${selectedBinding}\n` : "") +
+      (selectedPages ? `• ${product.options.pagesLabel || "Pages"}: ${selectedPages}\n` : "") +
       (hasBothSidesOption
         ? `• Print Side: ${
             printSide === "Double-Sided (D/S)"
@@ -302,6 +320,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
     showCornerCutSelector,
     cornerStyle,
     selectedFinish,
+    selectedBinding,
+    selectedPages,
     hasBothSidesOption,
     printSide,
     qtyDisplayText,
@@ -452,6 +472,63 @@ export function ProductConfigurator({ product }: { product: Product }) {
                       </option>
                     );
                   })}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+              </div>
+            </div>
+          )}
+
+          {/* 3.5 Optional Binding / Fold / Shape & Page Count Dropdowns */}
+          {availableBindings.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
+                <label htmlFor="config-binding-select">
+                  {product.options.bindingsLabel || "Binding / Style"}
+                </label>
+                <span className="text-[11px] font-medium normal-case text-ink-500">
+                  {availableBindings.length} option{availableBindings.length > 1 ? "s" : ""}
+                </span>
+              </div>
+              <div className="relative">
+                <select
+                  id="config-binding-select"
+                  value={selectedBinding}
+                  onChange={(e) => setSelectedBinding(e.target.value)}
+                  className={selectClass}
+                >
+                  {availableBindings.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
+              </div>
+            </div>
+          )}
+
+          {availablePages.length > 0 && (
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-ink-700">
+                <label htmlFor="config-pages-select">
+                  {product.options.pagesLabel || "Pages"}
+                </label>
+                <span className="text-[11px] font-medium normal-case text-ink-500">
+                  {availablePages.length} option{availablePages.length > 1 ? "s" : ""}
+                </span>
+              </div>
+              <div className="relative">
+                <select
+                  id="config-pages-select"
+                  value={selectedPages}
+                  onChange={(e) => setSelectedPages(e.target.value)}
+                  className={selectClass}
+                >
+                  {availablePages.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
               </div>
