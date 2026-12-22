@@ -1125,9 +1125,9 @@ export const products: Product[] = [
   {
     "id": "os-01",
     "slug": "id-cards-pvc",
-    "name": "PVC & Teslin ID Cards",
-    "shortDescription": "PVC & Teslin synthetic ID cards (CR80 85 × 55 mm) · Double-Sided (D/S) Matte or Glossy print.",
-    "description": "Official company, school, and membership identity cards printed double-sided (D/S) on durable PVC or Teslin synthetic card stock in standard CR80 size (85 × 55 mm · rounded corners). Available in Matte or Glossy finish.",
+    "name": "PVC ID Cards",
+    "shortDescription": "PVC ID cards (CR80 85 × 55 mm) · Double-Sided (D/S) Matte or Glossy print.",
+    "description": "Official company, school, and membership identity cards printed double-sided (D/S) on durable PVC card stock in standard CR80 size (85 × 55 mm · rounded corners). Available in Matte or Glossy finish.",
     "basePrice": 177,
     "turnaround": "Same-day",
     "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
@@ -1140,7 +1140,7 @@ export const products: Product[] = [
     "bestseller": true,
     "highlights": [
       "Standard CR80 (85 x 55 mm · Rounded Corners)",
-      "Materials: Durable PVC Card & Teslin Synthetic Card",
+      "Material: Durable Rigid PVC Card",
       "Double-Sided (D/S) Full-Color Print · Matte or Glossy Finish"
     ],
     "options": {
@@ -1149,9 +1149,7 @@ export const products: Product[] = [
       ],
       "finishes": [
         "PVC ID Card — Glossy Finish (D/S)",
-        "PVC ID Card — Matte Finish (D/S)",
-        "Teslin ID Card — Glossy Finish (D/S)",
-        "Teslin ID Card — Matte Finish (D/S)"
+        "PVC ID Card — Matte Finish (D/S)"
       ],
       "quantities": [
         1,
@@ -1891,7 +1889,10 @@ export const products: Product[] = [
     "turnaround": "2 Days minimum",
     "image": "/images/products/table-calender.jpg",
     "gallery": [
-      "/images/products/table-calender.jpg"
+      "/images/products/table-calender.jpg",
+      "/images/products/table-calendar-3x6-2027.jpg",
+      "/images/products/table-calendar-corporate-2027.jpg",
+      "/images/products/table-calendar-photo-2027.jpg"
     ],
     "category": "stationery",
     "popular": true,

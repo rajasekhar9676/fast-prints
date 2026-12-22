@@ -254,7 +254,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // ID Cards (PVC & Teslin Card, D/S Print: 1->150, 5->140, 10->125, 25->110, 50->100, 100+->90 + GST)
+  // ID Cards (PVC Card, D/S Print: 1->150, 5->140, 10->125, 25->110, 50->100, 100+->90 + GST)
   if (productSlug === "id-cards-pvc") {
     let rate = 150;
     if (selectedUnits >= 100) rate = 90;

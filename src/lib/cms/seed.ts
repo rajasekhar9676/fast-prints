@@ -74,7 +74,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleHolders, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, staleHolders, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -85,6 +85,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "letterheads" }, select: { basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "envelopes" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "id-cards-pvc" }, select: { name: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "table-calendars" }, select: { gallery: true } }),
       prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, basePrice: true } }),
       prisma.product.findFirst({
         where: {
@@ -116,8 +117,9 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       staleLetterheads?.basePrice !== 3835 ||
       ((staleEnvelopes?.options as { sizes?: string[]; quantities?: number[] } | null)?.sizes ?? []).some((s) => /Half-A4|#10/i.test(s)) ||
       !((staleEnvelopes?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(200) ||
-      /800 Micron/i.test(staleIdCards?.name ?? "") ||
-      ((staleIdCards?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /800 Micron/i.test(f)) ||
+      /800 Micron|Teslin/i.test(staleIdCards?.name ?? "") ||
+      ((staleIdCards?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /800 Micron|Teslin/i.test(f)) ||
+      !((staleCalendars?.gallery as string[] | null) ?? []).includes("/images/products/table-calendar-3x6-2027.jpg") ||
       staleHolders?.image !== "/images/products/id-card-holders-pro.jpg" ||
       staleHolders?.basePrice !== 236 ||
       hasRounded.turnaround !== "Same-day" ||
