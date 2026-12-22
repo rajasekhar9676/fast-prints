@@ -74,14 +74,14 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleChallan, staleRubberStamp, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleChallan, staleRubberStamp, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleBanner, stalePromoTable, staleFrosted, stale3DBoard, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "test-payment-item" }, select: { id: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "normal-stickers" }, select: { basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "easel-stands" }, select: { basePrice: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "sunboard-prints" }, select: { options: true } }),
+      prisma.product.findUnique({ where: { slug: "sunboard-prints" }, select: { image: true, basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "letterheads" }, select: { basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "envelopes" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "id-cards-pvc" }, select: { name: true, options: true } }),
@@ -99,6 +99,10 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "invitations" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "magazines" }, select: { basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "non-tearable-stickers-pvc" }, select: { name: true, basePrice: true } }),
+      prisma.product.findUnique({ where: { slug: "flex-banners" }, select: { image: true } }),
+      prisma.product.findUnique({ where: { slug: "promo-table-stands" }, select: { image: true } }),
+      prisma.product.findUnique({ where: { slug: "frosted-stickers" }, select: { basePrice: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "3d-led-boards" }, select: { basePrice: true, options: true } }),
       prisma.product.findFirst({
         where: {
           slug: {
@@ -108,6 +112,9 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
               "texture-sheet-prints-13x19",
               "acrylic-office-name-boards",
               "register-books",
+              "sunpack-prints",
+              "one-way-vision-stickers",
+              "engraving-services",
             ],
           },
         },
@@ -126,7 +133,14 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       hasPremium.image !== "/images/products/premium-visiting-cards-studio.jpg" ||
       staleNormal?.basePrice !== 531 ||
       staleEasel?.basePrice !== 1298 ||
-      (staleSunboard?.options as { finishes?: string[] } | null)?.finishes?.some((f) => /3mm|uv/i.test(f)) ||
+      staleSunboard?.image !== "/images/products/sunboard-display-pro.jpg" ||
+      staleSunboard?.basePrice !== 219 ||
+      staleBanner?.image !== "/images/products/banners-eyelets-pro.jpg" ||
+      stalePromoTable?.image !== "/images/products/promo-table-stand-pro.jpg" ||
+      staleFrosted?.basePrice !== 152 ||
+      !((staleFrosted?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("6 x 4 in")) ||
+      stale3DBoard?.basePrice !== 1770 ||
+      !((stale3DBoard?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("2 x 1 ft")) ||
       staleLetterheads?.basePrice !== 3835 ||
       ((staleEnvelopes?.options as { sizes?: string[]; quantities?: number[] } | null)?.sizes ?? []).some((s) => /Half-A4|#10/i.test(s)) ||
       !((staleEnvelopes?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(200) ||
@@ -179,6 +193,9 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
                 "texture-sheet-prints-13x19",
                 "acrylic-office-name-boards",
                 "register-books",
+                "sunpack-prints",
+                "one-way-vision-stickers",
+                "engraving-services",
               ],
             },
           },

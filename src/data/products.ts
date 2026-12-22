@@ -1752,14 +1752,14 @@ export const products: Product[] = [
   {
     "id": "bs-01",
     "slug": "flex-banners",
-    "name": "Banners (Black Back Flex / Star Flex)",
-    "shortDescription": "Weatherproof outdoor black back banners & glossy star flex with metal eyelets.",
-    "description": "High-durability outdoor promotional banners. Printed on opaque tear-resistant Black Back Banner flex (prevents light bleed-through) or heavy-gauge glossy Star Flex with reinforced hemmed edges and brass eyelets.",
+    "name": "Custom Printed Banners (Flex / Fabric)",
+    "shortDescription": "Weatherproof outdoor Black Back banners, glossy Star Flex & Fabric banners with corner eyelets.",
+    "description": "Grab attention for store launches, events, and promotions with crisp eco-solvent outdoor & indoor banners matched to Printo specifications. Printed on light-blocking Black Back Flex, glossy Star Flex, or matte Fabric with hemmed edges and optional brass eyelets.",
     "basePrice": 637,
     "turnaround": "Same-day",
-    "image": "/images/products/banner-flex-billboard-pro.jpg",
+    "image": "/images/products/banners-eyelets-pro.jpg",
     "gallery": [
-      "/images/products/banner-flex-billboard-pro.jpg",
+      "/images/products/banners-eyelets-pro.jpg",
       "/images/products/flex-banners.jpg",
       "/images/products/normal-flex-banner.jpg"
     ],
@@ -1767,22 +1767,32 @@ export const products: Product[] = [
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "Black Back Banner (light-blocking opaque) & Star Flex",
-      "Brass Corner Eyelets included",
-      "Per Sq. Ft. Transparent Rates"
+      "Starts at ₹637 incl. GST (2×3 ft / 3×2 ft Black Back Banner)",
+      "Materials: Black Back Banner Flex, Star Flex Glossy & Eco-Solvent Fabric",
+      "Finishing: Brass Corner Eyelets, Every 2 Feet Eyelets, or Plain Trimmed"
     ],
     "options": {
       "sizes": [
-        "3 x 2 ft",
-        "5 x 3 ft",
-        "6 x 4 ft",
-        "8 x 5 ft",
-        "10 x 4 ft",
+        "3 x 2 ft (6 sq.ft)",
+        "2 x 3 ft (6 sq.ft)",
+        "4 x 2 ft (8 sq.ft)",
+        "4 x 3 ft (12 sq.ft)",
+        "5 x 3 ft (15 sq.ft)",
+        "6 x 4 ft (24 sq.ft)",
+        "8 x 5 ft (40 sq.ft)",
+        "10 x 4 ft (40 sq.ft)",
         "Custom Sq. Ft."
       ],
       "finishes": [
         "Black Back Banner (per sq.ft)",
-        "Star Flex Glossy (per sq.ft)"
+        "Star Flex Glossy (per sq.ft)",
+        "Eco-Solvent Matte Fabric Banner (per sq.ft)"
+      ],
+      "bindingsLabel": "Finishing & Eyelets",
+      "bindings": [
+        "Eyelets in Corners (Included)",
+        "Eyelets Every 2 Feet (+₹50/banner)",
+        "Trimmed Without Eyelets"
       ],
       "quantities": [
         1,
@@ -1813,10 +1823,10 @@ export const products: Product[] = [
   {
     "id": "bs-02",
     "slug": "vinyl-stickers-large",
-    "name": "Vinyl Stickers (Large Format)",
-    "shortDescription": "Large format eco-solvent adhesive vinyl prints with protective lamination.",
-    "description": "Wide-format self-adhesive vinyl graphics for shop shutters, counter wraps, wall murals, and promotional vehicle panels with glossy or matte anti-scratch UV lamination.",
-    "basePrice": 130,
+    "name": "Large Format Vinyl Stickers",
+    "shortDescription": "Wide-format 3M Greyback eco-solvent vinyl prints by sq. ft. with Matte or Gloss lamination.",
+    "description": "Transform storefronts, glass partitions, walls, and counter panels with wide-format 1440DPI eco-solvent self-adhesive 3M Greyback Vinyl prints. Waterproof and anti-scratch laminated for long-lasting indoor or outdoor branding (for small 1\"×1\"–6\"×6\" packaging stickers, see Waterproof White PVC Stickers).",
+    "basePrice": 153,
     "turnaround": "Same-day",
     "image": "/images/products/vinyl-sticker.jpg",
     "gallery": [
@@ -1824,17 +1834,23 @@ export const products: Product[] = [
     ],
     "category": "large-format",
     "highlights": [
-      "High-Resolution 1440DPI Eco-Solvent",
-      "Laminated with Gloss or Matte Overcoat",
-      "Bubble-Free Permanent Grayback Adhesive"
+      "3M IJ1220 Greyback Bubble-Free Adhesive Vinyl (Eco-Solvent)",
+      "Custom Per Sq. Ft. or Ready Wall Sizes (2×3 ft to 6×4 ft)",
+      "Protective Matte / Gloss Lamination for Zero Scratches"
     ],
     "options": {
       "sizes": [
-        "Custom Dimensions (per sq. ft.)"
+        "Custom Dimensions (per sq. ft.)",
+        "2 x 3 ft (6 sq.ft)",
+        "3 x 4 ft (12 sq.ft)",
+        "4 x 4 ft (16 sq.ft)",
+        "5 x 3 ft (15 sq.ft)",
+        "6 x 4 ft (24 sq.ft)"
       ],
       "finishes": [
-        "Vinyl with Gloss Lamination",
-        "Vinyl with Matte Lamination"
+        "3M Greyback Vinyl + Gloss Lamination",
+        "3M Greyback Vinyl + Matte Lamination",
+        "Eco-Solvent White Back Vinyl (No Lamination)"
       ],
       "quantities": [
         1,
@@ -1865,10 +1881,10 @@ export const products: Product[] = [
   {
     "id": "bs-03",
     "slug": "frosted-stickers",
-    "name": "Frosted Stickers",
-    "shortDescription": "Glass privacy frosted film with precision plotter logo cutout / digital prints.",
-    "description": "Elegant frosted window film providing conference room and cabin privacy while allowing natural light through. Custom computerized plotter cut with brand logo, geometric bands, or gradients.",
-    "basePrice": 55,
+    "name": "Frosted Vinyl Decals & Glass Stickers",
+    "shortDescription": "3M sandblast frosted glass vinyl, clear vinyl & plotter logo cutouts matched to Printo.",
+    "description": "Upgrade office cabins, conference rooms, and storefront glass with Printo-grade 3M Frosted Vinyl Decals. Order by exact decal dimensions (6×4 in to 48×36 in) or custom per sq. ft. across Rectangle, Square, Circle & Custom shapes in Plain Sandblast, Plotter-Cut Logo/Stripes, Printed Frosted, or Clear Vinyl.",
+    "basePrice": 152,
     "turnaround": "Same-day",
     "image": "/images/products/frosted-sticker.jpg",
     "gallery": [
@@ -1876,18 +1892,38 @@ export const products: Product[] = [
     ],
     "category": "large-format",
     "highlights": [
-      "Subtle etched-glass sandblast aesthetic",
-      "Plotter Kiss-Cut Company Logos & Bands",
-      "Scratch-resistant & easy maintenance"
+      "Starts at ₹152 incl. GST (6×4 in Frosted Vinyl Decal)",
+      "Sizes: 6×4 in up to 48×36 in & Custom Per Sq. Ft.",
+      "Shapes: Rectangle, Square, Circle & Custom Plotter-Cut",
+      "3M Frosted Vinyl, Plotter Stripes, Printed Frosted & Clear Vinyl"
     ],
     "options": {
       "sizes": [
+        "6 x 4 in",
+        "6 x 6 in",
+        "8 x 6 in",
+        "8 x 8 in",
+        "10 x 8 in",
+        "12 x 12 in (1 x 1 ft)",
+        "18 x 12 in",
+        "24 x 18 in",
+        "36 x 24 in (3 x 2 ft)",
+        "48 x 36 in (4 x 3 ft)",
         "Custom Glass Area (per sq. ft.)"
       ],
       "finishes": [
-        "Plain Frosted Film",
-        "Plotter Cut Stripes & Logo",
-        "Printed Color Frosted"
+        "3M Frosted Glass Vinyl (Plain / Sandblast)",
+        "Plotter-Cut Frosted Stripes & Logo",
+        "Printed Color Graphic on Frosted Vinyl",
+        "Premium Clear Vinyl Decal",
+        "Photomatt PP / White Back Vinyl Decal"
+      ],
+      "bindingsLabel": "Decal Shape",
+      "bindings": [
+        "Rectangle",
+        "Square",
+        "Circle",
+        "Custom Shape Cut"
       ],
       "quantities": [
         1,
@@ -1918,136 +1954,47 @@ export const products: Product[] = [
   {
     "id": "bs-04",
     "slug": "sunboard-prints",
-    "name": "Sunboard (5mm Vinyl Mounted)",
-    "shortDescription": "Rigid 5mm PVC foam board mounted with high-resolution laminated vinyl sticker.",
-    "description": "Lightweight, waterproof 5mm rigid PVC foam board displays for point-of-sale signs, retail wall panels, expo booth backdrops, and menus with precision laminated vinyl mounting.",
-    "basePrice": 266,
+    "name": "Sunboard Display Signs (5mm)",
+    "shortDescription": "Rigid 5mm PVC foam board mounted with wide-format laminated vinyl sticker · Tape, Studs or Hanging Chain.",
+    "description": "Versatile indoor and point-of-sale display signs built on rigid 5mm Premium PVC Sunboard with crisp wide-format white vinyl mounting matched to Printo sizes (4×6 in to 4×6 ft). Choose Double-Side Tape, Stainless Steel Studs, or Hanging Chain mounting.",
+    "basePrice": 219,
     "turnaround": "Same-day",
-    "image": "/images/products/sun-board.jpg",
+    "image": "/images/products/sunboard-display-pro.jpg",
     "gallery": [
-      "/images/products/sun-board.jpg",
+      "/images/products/sunboard-display-pro.jpg",
       "/images/products/sun-board-5mm.jpg"
     ],
     "category": "large-format",
     "popular": true,
     "highlights": [
-      "5mm Rigid Waterproof PVC Foam Board",
-      "High-Resolution Laminated Vinyl Sticker Mount",
-      "Available with Double-Sided Wall Mounting Tape"
+      "Starts at ₹219 incl. GST (4×6 in 5mm Sunboard Sign)",
+      "5mm Rigid PVC Foam Board + Laminated White Vinyl Print",
+      "Mounting: Double-Side Tape, SS Studs or Hanging Chain",
+      "Sizes from 4×6 in desktop/wall signs to 4×6 ft display panels"
     ],
     "options": {
       "sizes": [
-        "Custom Sq. Ft.",
-        "1 x 1.5 ft",
-        "2 x 3 ft",
-        "4 x 2 ft",
-        "4 x 6 ft"
+        "4 x 6 in",
+        "6 x 8 in",
+        "8 x 8 in",
+        "12 x 12 in (1 x 1 ft)",
+        "12 x 18 in (1 x 1.5 ft)",
+        "18 x 24 in (1.5 x 2 ft)",
+        "24 x 36 in (2 x 3 ft)",
+        "4 x 2 ft (8 sq.ft)",
+        "4 x 6 ft (24 sq.ft)",
+        "Custom Sq. Ft."
       ],
       "finishes": [
-        "5mm Sunboard with Vinyl Sticker",
-        "5mm Sunboard (Wall Display + Double-Sided Tape)"
+        "5mm Premium Sunboard + White Vinyl (Matte Lamination)",
+        "5mm Premium Sunboard + White Vinyl (Gloss Lamination)"
       ],
-      "quantities": [
-        1,
-        2,
-        5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
-    "id": "bs-05",
-    "slug": "sunpack-prints",
-    "name": "Sunpack (3mm UV Print)",
-    "shortDescription": "Cost-effective 3mm fluted polypropylene sheet signs for street & pole advertising.",
-    "description": "Waterproof fluted plastic sheets widely used for street pole advertisements, tuition posters, real estate directional signs, and event announcements. Direct UV printed for rain resistance.",
-    "basePrice": 35,
-    "turnaround": "Same-day",
-    "image": "/images/products/sun-pack-3mm.jpg",
-    "gallery": [
-      "/images/products/sun-pack-3mm.jpg"
-    ],
-    "category": "large-format",
-    "highlights": [
-      "Lightweight Fluted Corrugated Sheet",
-      "Direct UV Weatherproof Inks",
-      "Ideal for bulk promotional pole mounting"
-    ],
-    "options": {
-      "sizes": [
-        "1 x 1.5 ft",
-        "2 x 1.5 ft",
-        "2 x 2 ft",
-        "2 x 3 ft"
-      ],
-      "finishes": [
-        "3mm White Sunpack Sheet"
-      ],
-      "quantities": [
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
-    "id": "bs-06",
-    "slug": "one-way-vision-stickers",
-    "name": "One Way Vision Stickers",
-    "shortDescription": "Micro-perforated film: full graphic visibility from outside, see-through from inside.",
-    "description": "Perforated one-way vision window vinyl. Displays high-impact full-color graphics to passersby outside while occupants inside maintain complete exterior visibility and shade.",
-    "basePrice": 75,
-    "turnaround": "Same-day",
-    "image": "/images/products/one-way-vision-sticker.jpg",
-    "gallery": [
-      "/images/products/one-way-vision-sticker.jpg"
-    ],
-    "category": "large-format",
-    "highlights": [
-      "60/40 Perforation Ratio",
-      "Maintains Indoor Privacy & Reduces Sun Glare",
-      "Removes cleanly without glass residue"
-    ],
-    "options": {
-      "sizes": [
-        "Custom Window Dimensions (per sq. ft.)"
-      ],
-      "finishes": [
-        "Standard Perforated Film (per sq.ft)"
+      "bindingsLabel": "Mounting & Accessories",
+      "bindings": [
+        "Double Side Tape (Included · No Holes)",
+        "Stainless Steel Studs Wall Mount (+₹150)",
+        "SS Hanging Chain + 2 Corner Holes (+₹120)",
+        "4 Corner Mounting Holes (No Hardware)"
       ],
       "quantities": [
         1,
@@ -2187,14 +2134,13 @@ export const products: Product[] = [
     "id": "bs-10",
     "slug": "promo-table-stands",
     "name": "Promo Table Stands",
-    "shortDescription": "Folding promotion counter tables with header banner & internal shelf for exhibitions.",
-    "description": "Portable demonstration and promotion counter tables for product tasting, leafleting, and registration. Durable plastic construction with printed front, sides, and top header signboard.",
+    "shortDescription": "Portable printed demonstration counter table with overhead header banner & storage shelf.",
+    "description": "Portable exhibition & retail demonstration counter table for product sampling, mall kiosks, registration desks, and roadshows. Includes full-color printed front/side wrap, overhead printed header board, internal storage shelf, and padded carry bag.",
     "basePrice": 2200,
     "turnaround": "2–3 days",
-    "image": "/images/products/promo-table-stand.jpg",
+    "image": "/images/products/promo-table-stand-pro.jpg",
     "gallery": [
-      "/images/products/promo-table-stand.jpg",
-      "/images/products/qr-code-table-stand.jpg"
+      "/images/products/promo-table-stand-pro.jpg"
     ],
     "category": "large-format",
     "highlights": [
@@ -2347,88 +2293,44 @@ export const products: Product[] = [
     }
   },
   {
-    "id": "bs-13",
-    "slug": "engraving-services",
-    "name": "Laser Engraving Services",
-    "shortDescription": "Precision CNC laser engraving & cutting for wood, acrylic, leather & metals.",
-    "description": "High-precision computer-controlled laser engraving service for corporate gifts, wooden mementos, acrylic trophies, leatherette journals, and metal plaques.",
-    "basePrice": 250,
-    "turnaround": "Same-day",
-    "image": "/images/products/engraving.jpg",
-    "gallery": [
-      "/images/products/engraving.jpg"
-    ],
-    "category": "large-format",
-    "highlights": [
-      "Micron-level CO2 & Fiber Laser precision",
-      "Deep wood burning, acrylic etching, metal marking",
-      "Fast prototyping & bulk production"
-    ],
-    "options": {
-      "sizes": [
-        "Small (up to 4 x 4 inch)",
-        "Medium (up to 8 x 8 inch)",
-        "Large (up to 12 x 18 inch)"
-      ],
-      "finishes": [
-        "Acrylic Etching",
-        "Natural Wood Engraving",
-        "Metal Fiber Marking"
-      ],
-      "quantities": [
-        1,
-        2,
-        5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
     "id": "bs-14",
     "slug": "3d-led-boards",
-    "name": "3D LED Boards",
-    "shortDescription": "Illuminated 3D channel letter signage with energy-saving Samsung/LG LED modules.",
-    "description": "High-impact 3D illuminated letters for storefronts, building facades, and showroom interiors. Fabricated with acrylic face, aluminum/SS returns, and waterproof LED modules.",
-    "basePrice": 1500,
-    "turnaround": "3–5 days (Site inspection available)",
+    "name": "3D LED Sign Boards",
+    "shortDescription": "Illuminated 3D Acrylic, Backlit SS Halo & Neon Flex storefront/reception boards · custom sizes.",
+    "description": "Architectural 3D illuminated sign boards for shop facades, office receptions, clinics, and commercial buildings. Built on weatherproof 3mm/4mm ACP backing with laser-cut Acrylic frontlit 3D letters, brushed Stainless Steel (SS) backlit halo letters, or custom LED Neon Flex powered by IP67 Samsung/LG LED modules.",
+    "basePrice": 1770,
+    "turnaround": "3–5 days (Site measurement available)",
     "image": "/images/products/3d-boards.jpg",
     "gallery": [
       "/images/products/3d-boards.jpg"
     ],
     "category": "large-format",
     "popular": true,
-    "badge": "Custom Quote",
+    "badge": "Custom Size",
     "highlights": [
-      "3D Acrylic & Stainless Steel Letters",
-      "Waterproof IP67 LED illumination",
-      "Frontlit, Backlit (Halo effect), or Edge-lit"
+      "Board Sizes: 2×1 ft, 3×1.5 ft, 4×2 ft, 6×2 ft, 8×3 ft or Custom per Sq. Ft.",
+      "Materials: ACP Base + 3D Acrylic Frontlit, Brushed SS Backlit Halo & LED Neon Flex",
+      "Waterproof IP67 Samsung/LG LED Modules + 12V Power Driver Included"
     ],
     "options": {
       "sizes": [
-        "Custom per running inch / sq. ft."
+        "Custom Size (per Sq. Ft.)",
+        "2 x 1 ft (24 x 12 in · Header Sign)",
+        "3 x 1.5 ft (36 x 18 in · Clinic / Office)",
+        "4 x 2 ft (48 x 24 in · Shopfront Sign)",
+        "6 x 2 ft (72 x 24 in · Showroom Fascia)",
+        "8 x 3 ft (96 x 36 in · Commercial Facade)"
       ],
       "finishes": [
-        "Acrylic Frontlit 3D",
-        "Stainless Steel Backlit Halo",
-        "Neon Flex 3D Letters"
+        "ACP Base + 3D Acrylic Frontlit LED Letters (Samsung LED)",
+        "3mm Cast Acrylic + Stainless Steel Backlit Halo Letters",
+        "Stainless Steel Brushed Gold / Silver 3D Letters",
+        "LED Neon Flex Sign on Clear Cast Acrylic Backing"
+      ],
+      "bindingsLabel": "Power & Mounting Build",
+      "bindings": [
+        "Heavy Aluminum / MS Wall Frame + 12V LED Driver (Included)",
+        "Stainless Steel Floating Studs Interior Mount (+₹350)"
       ],
       "quantities": [
         1,

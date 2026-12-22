@@ -75,7 +75,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "boards-signs",
     name: "Boards & Signs",
     href: "/boards-signs",
-    image: "/images/products/sun-board.jpg",
+    image: "/images/products/sunboard-display-pro.jpg",
   },
   {
     id: "bill-books",
