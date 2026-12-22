@@ -41,9 +41,11 @@ export const products: Product[] = [
         300,
         400,
         500,
-        1000,
-        1500,
-        2000
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -86,9 +88,11 @@ export const products: Product[] = [
         300,
         400,
         500,
-        1000,
-        1500,
-        2000
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -136,9 +140,11 @@ export const products: Product[] = [
         300,
         400,
         500,
-        1000,
-        1500,
-        2000
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -213,7 +219,13 @@ export const products: Product[] = [
       ],
       "quantities": [
         25,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
@@ -260,11 +272,24 @@ export const products: Product[] = [
       ],
       "quantities": [
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
-        500
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -299,6 +324,10 @@ export const products: Product[] = [
       ],
       "quantities": [
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
@@ -346,13 +375,23 @@ export const products: Product[] = [
       "quantities": [
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
         400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -393,9 +432,24 @@ export const products: Product[] = [
         2,
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
-        100
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -430,11 +484,16 @@ export const products: Product[] = [
         2,
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
-        250,
         300,
         400,
         500,
@@ -477,9 +536,23 @@ export const products: Product[] = [
       "quantities": [
         10,
         20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
-        200
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -516,11 +589,15 @@ export const products: Product[] = [
       ],
       "quantities": [
         100,
-        250,
+        200,
+        300,
+        400,
         500,
-        1000,
-        2000,
-        4000
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -555,10 +632,24 @@ export const products: Product[] = [
       "quantities": [
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
-        250
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -593,10 +684,24 @@ export const products: Product[] = [
       "quantities": [
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
-        250
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -634,7 +739,23 @@ export const products: Product[] = [
         5,
         10,
         20,
-        50
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -712,12 +833,22 @@ export const products: Product[] = [
       ],
       "quantities": [
         30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
+        300,
+        400,
         500,
-        1000,
-        2000
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -754,11 +885,20 @@ export const products: Product[] = [
       ],
       "quantities": [
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
+        300,
+        400,
         500,
-        1000,
-        2000
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -797,11 +937,20 @@ export const products: Product[] = [
       ],
       "quantities": [
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
+        300,
+        400,
         500,
-        1000,
-        2000
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -841,12 +990,22 @@ export const products: Product[] = [
       ],
       "quantities": [
         30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
+        300,
+        400,
         500,
-        1000,
-        2000
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -886,10 +1045,21 @@ export const products: Product[] = [
       ],
       "quantities": [
         30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -928,10 +1098,21 @@ export const products: Product[] = [
       ],
       "quantities": [
         30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -970,10 +1151,21 @@ export const products: Product[] = [
       ],
       "quantities": [
         30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
+        300,
+        400,
         500,
+        600,
+        700,
+        800,
+        900,
         1000
       ]
     }
@@ -1013,7 +1205,22 @@ export const products: Product[] = [
         10,
         20,
         30,
-        50
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1046,8 +1253,22 @@ export const products: Product[] = [
         10,
         20,
         30,
+        40,
         50,
-        100
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1082,43 +1303,23 @@ export const products: Product[] = [
         5,
         10,
         20,
-        50
-      ]
-    }
-  },
-  {
-    "id": "bb-04",
-    "slug": "register-books",
-    "name": "Register Books",
-    "shortDescription": "Heavy ledger paper registers for attendance, inventory stock & entry logs.",
-    "description": "Hardcover bound office register books for security visitor logs, staff daily attendance, asset tracking, and manufacturing inventory registers.",
-    "basePrice": 250,
-    "turnaround": "2–3 days",
-    "image": "/images/products/register-book.jpg",
-    "gallery": [
-      "/images/products/register-book.jpg"
-    ],
-    "category": "stationery",
-    "highlights": [
-      "Heavyweight Ledger Paper",
-      "Sturdy Rexine Hardboard Binding",
-      "Numbered Pages"
-    ],
-    "options": {
-      "sizes": [
-        "A4 Standard Ledger",
-        "Full Sheet Foolscap"
-      ],
-      "finishes": [
-        "100 Pages Hardbound",
-        "200 Pages Hardbound",
-        "300 Pages Hardbound"
-      ],
-      "quantities": [
-        2,
-        5,
-        10,
-        25
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1153,14 +1354,27 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
+        2,
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
-        500
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1198,9 +1412,12 @@ export const products: Product[] = [
       ],
       "quantities": [
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
-        250,
         300,
         400,
         500,
@@ -1241,22 +1458,34 @@ export const products: Product[] = [
       ],
       "quantities": [
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
-        500
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
   {
     "id": "os-04",
     "slug": "yoyo-badge-clips",
-    "name": "Yoyo Retractable Badge Clips",
-    "shortDescription": "Spring-loaded retractable cord yoyo badge reels with custom epoxy logo dome.",
-    "description": "Retractable badge reels (Yoyo clips) allowing effortless tapping of RFID swipe access cards at office turnstiles. Includes belt clip and custom domed logo branding.",
-    "basePrice": 25,
+    "name": "Standard Round Yoyo with Belt Hook & Clip",
+    "shortDescription": "Metal & plastic round retractable yoyo reel with pocket clip, belt hook & custom center vinyl sticker.",
+    "description": "Printo-grade standard round retractable yoyo badge reel made of durable metal and plastic with both pocket clip and carabiner belt hook/clip. Features a smooth retractable nylon cord and custom full-color flat vinyl sticker logo in the center (White or Black finish).",
+    "basePrice": 90,
     "turnaround": "Same-day",
     "image": "/images/products/yoyo-badge-reel.jpg",
     "gallery": [
@@ -1264,25 +1493,39 @@ export const products: Product[] = [
     ],
     "category": "business-essentials",
     "highlights": [
-      "Smooth 60cm Spring Retractable Nylon Cord",
-      "Stainless Steel Spring Reel",
-      "Custom Full-Color Logo Dome"
+      "Standard Round Metal & Plastic Body (Black / White)",
+      "Dual Attachment: Pocket Clip & Belt Hook Carabiner",
+      "Custom Printed Center Flat Vinyl Sticker",
+      "MOQ 10 pcs · Bulk Pricing up to 1,000+ pcs"
     ],
     "options": {
       "sizes": [
-        "Standard 32mm Diameter Reel"
+        "Standard Round (Metal + Plastic Reel)"
       ],
       "finishes": [
-        "Solid Black",
-        "Royal Blue",
-        "Custom Epoxy Dome Logo"
+        "Black · Pocket Clip + Belt Hook (Custom Vinyl Logo)",
+        "White · Pocket Clip + Belt Hook (Custom Vinyl Logo)"
       ],
       "quantities": [
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
-        250
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1319,7 +1562,25 @@ export const products: Product[] = [
         1,
         2,
         5,
-        10
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1363,7 +1624,25 @@ export const products: Product[] = [
         1,
         2,
         5,
-        10
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1406,7 +1685,25 @@ export const products: Product[] = [
         1,
         2,
         5,
-        10
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1438,11 +1735,27 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
+        2,
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
-        100
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1475,11 +1788,27 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
+        2,
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
-        100
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1519,7 +1848,25 @@ export const products: Product[] = [
         1,
         2,
         5,
-        10
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1553,10 +1900,24 @@ export const products: Product[] = [
       ],
       "quantities": [
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
-        250
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1587,11 +1948,27 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
+        2,
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
-        100
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1625,7 +2002,26 @@ export const products: Product[] = [
       "quantities": [
         1,
         2,
-        5
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1661,7 +2057,26 @@ export const products: Product[] = [
       "quantities": [
         1,
         2,
-        5
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1694,7 +2109,26 @@ export const products: Product[] = [
       "quantities": [
         1,
         2,
-        5
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1734,7 +2168,25 @@ export const products: Product[] = [
         1,
         2,
         5,
-        10
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1768,7 +2220,26 @@ export const products: Product[] = [
       "quantities": [
         1,
         2,
-        5
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1803,10 +2274,27 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
+        2,
         5,
         10,
-        25,
-        50
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1840,7 +2328,28 @@ export const products: Product[] = [
         "Neon Flex 3D Letters"
       ],
       "quantities": [
-        1
+        1,
+        2,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1875,7 +2384,27 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
-        2
+        2,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -1909,8 +2438,14 @@ export const products: Product[] = [
       "quantities": [
         1,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
@@ -1958,6 +2493,10 @@ export const products: Product[] = [
       ],
       "quantities": [
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
@@ -2002,6 +2541,10 @@ export const products: Product[] = [
       ],
       "quantities": [
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
@@ -2045,10 +2588,20 @@ export const products: Product[] = [
       ],
       "quantities": [
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
-        500
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -2080,9 +2633,12 @@ export const products: Product[] = [
       ],
       "quantities": [
         50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
-        250,
         300,
         400,
         500,
@@ -2129,8 +2685,24 @@ export const products: Product[] = [
         2,
         5,
         10,
-        25,
-        50
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -2168,11 +2740,27 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
+        2,
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
-        100
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -2206,11 +2794,27 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
+        2,
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
-        100
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -2255,7 +2859,25 @@ export const products: Product[] = [
         1,
         2,
         5,
-        10
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -2287,11 +2909,24 @@ export const products: Product[] = [
       ],
       "quantities": [
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
-        250,
-        500
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -2329,11 +2964,24 @@ export const products: Product[] = [
       "quantities": [
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
+        60,
+        70,
+        80,
+        90,
         100,
-        250,
-        500
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -2368,9 +3016,24 @@ export const products: Product[] = [
       "quantities": [
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
-        100
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -2404,7 +3067,25 @@ export const products: Product[] = [
         1,
         2,
         5,
-        10
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },
@@ -2437,11 +3118,27 @@ export const products: Product[] = [
       ],
       "quantities": [
         1,
+        2,
         5,
         10,
-        25,
+        20,
+        30,
+        40,
         50,
-        100
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
       ]
     }
   },

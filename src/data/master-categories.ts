@@ -233,7 +233,6 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
           "bill-books",
           "voucher-books",
           "delivery-challan-books",
-          "register-books",
         ],
       },
       {
@@ -262,7 +261,6 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "bill-books",
       "voucher-books",
       "delivery-challan-books",
-      "register-books",
       "rubber-stamps",
       "self-inking-seals",
     ],
@@ -607,7 +605,6 @@ export const STANDALONE_CATEGORY_VIEWS: Record<string, StandaloneSubCategorySect
       "bill-books",
       "voucher-books",
       "delivery-challan-books",
-      "register-books",
     ],
   },
   "stamps": {
