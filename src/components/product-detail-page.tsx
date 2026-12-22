@@ -1,6 +1,7 @@
 import { ProductConfigurator } from "@/components/product-configurator";
 import { ProductImageGallery } from "@/components/product-image-gallery";
-import { getDesignGuidelines, ProductInfoTabs } from "@/components/product-info-tabs";
+import { ProductInfoTabs } from "@/components/product-info-tabs";
+import { getDesignGuidelines } from "@/lib/design-guidelines";
 import { getProductBySlug } from "@/lib/cms/queries";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 import type { Product } from "@/types/product";
