@@ -1532,31 +1532,44 @@ export const products: Product[] = [
   {
     "id": "os-05",
     "slug": "rubber-stamps",
-    "name": "Rubber Stamps",
-    "shortDescription": "Traditional wooden handle laser-engraved vulcanized rubber stamps.",
-    "description": "Classic durable rubber stamps mounted on seasoned wooden or acrylic handles. Laser engraved for ultra-sharp letterforms, signatures, proprietor seals, and company address impressions.",
+    "name": "Pre-Ink Rubber Stamps",
+    "shortDescription": "Printo-grade pre-inked flash stamps (Rectangle S/M/L & Circle · mm sizes) in 5 ink colours.",
+    "description": "Effortless precision in every imprint. Pre-inked flash rubber stamps deliver thousands of ultra-sharp, smear-free impressions without a separate stamp pad. Available in Rectangle (Small, Medium, Large) and Circle shapes in exact millimeter measurements across 5 ink colours.",
     "basePrice": 394,
-    "turnaround": "Same-day (Under 2 hrs)",
+    "turnaround": "Same-day",
     "image": "/images/products/rubber-stamp.jpg",
     "gallery": [
-      "/images/products/rubber-stamp.jpg"
+      "/images/products/rubber-stamp.jpg",
+      "/images/products/stamp-seals.jpg"
     ],
     "category": "business-essentials",
     "highlights": [
-      "Laser Engraved Deep-Etched Rubber",
-      "Ergonomic Hardwood Handle",
-      "Proprietor, Director & Address Layouts"
+      "Rectangle Small (18×43 to 18×67 mm), Medium (20×50 to 22×78 mm) & Large (33×63 to 43×80 mm)",
+      "Circle / Round Stamps: 30 × 30 mm & 42 × 42 mm",
+      "5 Ink Colours: Royal Blue, Black, Green, Red & Navy Blue",
+      "Same-day 4–6 hr express dispatch in Bengaluru"
     ],
     "options": {
       "sizes": [
-        "Small (2 x 0.5 inch)",
-        "Medium (2.5 x 1 inch)",
-        "Large (3 x 1.5 inch)",
-        "Round (30mm)"
+        "Rectangle Small — 18 x 43 mm",
+        "Rectangle Small — 18 x 55 mm",
+        "Rectangle Small — 18 x 67 mm",
+        "Rectangle Medium — 20 x 50 mm",
+        "Rectangle Medium — 22 x 55 mm",
+        "Rectangle Medium — 22 x 67 mm",
+        "Rectangle Medium — 22 x 78 mm",
+        "Rectangle Large — 33 x 63 mm",
+        "Rectangle Large — 43 x 67 mm",
+        "Rectangle Large — 43 x 80 mm",
+        "Circle — 30 x 30 mm",
+        "Circle — 42 x 42 mm"
       ],
       "finishes": [
-        "Wooden Handle",
-        "Clear Acrylic Base"
+        "Royal Blue Ink",
+        "Black Ink",
+        "Green Ink",
+        "Red Ink",
+        "Navy Blue Ink"
       ],
       "quantities": [
         1,
@@ -1587,11 +1600,11 @@ export const products: Product[] = [
   {
     "id": "os-06",
     "slug": "self-inking-seals",
-    "name": "Self-Inking Seals",
-    "shortDescription": "Automatic push-down self-inking seals (Round & Rectangular) · 10,000+ impressions.",
-    "description": "Modern automatic self-inking stamps with integrated ink pad (Shiny / Trodat mechanism). Clean, fast stamping without a messy separate ink pad. Available in Blue, Black, and Violet ink.",
+    "name": "Self-Ink Rubber Stamps & Seals",
+    "shortDescription": "Automatic self-inking stamps (Rectangle, Circle & Dater · exact mm sizes) · 10,000+ impressions.",
+    "description": "Modern automatic self-inking stamps with built-in self-replenishing ink pads for clean, repetitive stamping without a separate ink pad. Exact millimeter sizes across Rectangle, Circle & Date Stamp shapes with 5 vibrant ink colours.",
     "basePrice": 415,
-    "turnaround": "Same-day (Under 2 hrs)",
+    "turnaround": "Same-day",
     "image": "/images/products/self-ink-seal.jpg",
     "gallery": [
       "/images/products/self-ink-seal.jpg",
@@ -1600,25 +1613,27 @@ export const products: Product[] = [
     "category": "business-essentials",
     "popular": true,
     "highlights": [
-      "Sizes: 18×43 mm, 22×55 mm, 22×78 mm & Round 30×30 mm",
+      "Rectangle (14×38, 18×47, 23×59 mm), Circle (30 / 40 mm) & Dater (30×50, 60×40 mm)",
       "Automatic Re-Inking Mechanism · 10,000+ Crisp Impressions",
-      "5 Ink Colours: Royal Blue, Black, Violet, Green & Red",
-      "Org authorization note required for Govt / Large entity official seals"
+      "5 Ink Colours: Royal Blue, Black, Green, Red & Navy Blue",
+      "Authorization letter requested for Govt / PSU / Large entity official seals"
     ],
     "options": {
       "sizes": [
-        "Round 30 x 30 mm Seal",
-        "Round 42 x 42 mm Seal",
-        "Rectangle Small (18 x 55 mm)",
-        "Rectangle Medium (22 x 67 mm)",
-        "Rectangle Large (43 x 80 mm)"
+        "Rectangle Small — 14 x 38 mm",
+        "Rectangle Medium — 18 x 47 mm",
+        "Rectangle Medium — 23 x 59 mm",
+        "Circle — 30 mm",
+        "Circle — 40 mm",
+        "Dater — 30 x 50 mm",
+        "Dater — 60 x 40 mm"
       ],
       "finishes": [
         "Royal Blue Ink",
         "Black Ink",
-        "Violet Ink",
         "Green Ink",
-        "Red Ink"
+        "Red Ink",
+        "Navy Blue Ink"
       ],
       "quantities": [
         1,

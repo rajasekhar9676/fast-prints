@@ -734,24 +734,43 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Stamps & Seals (Printo custom-rubber-stamps ₹394.12 -> ₹334 ex-GST; self-ink-rubber-stamps ₹415.36 -> ₹352 ex-GST)
+  // Stamps & Seals matched to Printo catalog (Pre-Ink from ₹394.12 -> ₹334 ex-GST | Self-Ink from ₹415.36 -> ₹352 ex-GST)
   if (productSlug === "seals-stamps" || productSlug === "rubber-stamps" || productSlug === "self-inking-seals") {
     let starter = productSlug === "self-inking-seals" ? 352 : 334;
     const f = selectedFinish.toLowerCase();
     const s = selectedSize.toLowerCase();
-    if (productSlug === "rubber-stamps") {
-      starter = s.includes("large") ? 420 : s.includes("medium") ? 375 : 334;
-      if (f.includes("acrylic")) starter += 40;
-    } else if (s.includes("18x55") || s.includes("18 x 55")) starter = 352;
-    else if (s.includes("30x30") || s.includes("30 x 30")) starter = 352;
-    else if (s.includes("22x67") || s.includes("22 x 67")) starter = 440;
-    else if (s.includes("42x42") || s.includes("42 x 42")) starter = 520;
-    else if (s.includes("43x80") || s.includes("43 x 80")) starter = 680;
-    else if (f.includes("round") || s.includes("round")) starter = productSlug === "self-inking-seals" ? 352 : 334;
-    else if (f.includes("address") || s.includes("address")) starter = 334;
-    else if (f.includes("small") || s.includes("small")) starter = 450;
-    else if (f.includes("medium") || s.includes("medium")) starter = 650;
-    else if (f.includes("large") || s.includes("large")) starter = 750;
+    const norm = s.replace(/\s+/g, "");
+
+    if (productSlug === "self-inking-seals") {
+      // Self-Ink Rubber Stamps (exact Printo sizes & prices)
+      if (norm.includes("60x40")) starter = 1100; // ₹1,298 incl. GST (Large Dater)
+      else if (norm.includes("30x50") || s.includes("dater")) starter = 969; // ₹1,143.42 incl. GST (Printo Date Stamp)
+      else if (norm.includes("40mm") || norm.includes("40x40")) starter = 750; // ₹885 incl. GST (Circle 40mm)
+      else if (norm.includes("30mm") || norm.includes("30x30") || s.includes("circle")) starter = 622; // ₹733.96 incl. GST (Printo Circle 30mm)
+      else if (norm.includes("23x59")) starter = 622; // ₹733.96 incl. GST (Printo Medium Self-ink)
+      else if (norm.includes("18x47")) starter = 500; // ₹590 incl. GST (Rectangle 18x47mm)
+      else if (norm.includes("14x38")) starter = 352; // ₹415.36 incl. GST (Printo Small Self-ink)
+      else if (s.includes("medium")) starter = 622;
+      else if (s.includes("large")) starter = 750;
+      else starter = 352;
+    } else {
+      // Pre-Ink Rubber Stamps (exact Printo sizes & prices)
+      if (norm.includes("43x80")) starter = 600; // ₹708 incl. GST (Large 43x80mm)
+      else if (norm.includes("43x67")) starter = 550; // ₹649 incl. GST (Large 43x67mm)
+      else if (norm.includes("33x63")) starter = 501; // ₹591.18 incl. GST (Printo Large Pre-ink)
+      else if (norm.includes("42x42")) starter = 450; // ₹531 incl. GST (Circle 42x42mm)
+      else if (norm.includes("22x78")) starter = 460; // ₹542.80 incl. GST (Medium 22x78mm)
+      else if (norm.includes("22x67")) starter = 420; // ₹495.60 incl. GST (Medium 22x67mm)
+      else if (norm.includes("22x55") || norm.includes("20x50")) starter = 362; // ₹427.16 incl. GST (Printo Medium Pre-ink)
+      else if (norm.includes("18x67")) starter = 350; // ₹413 incl. GST (Small 18x67mm)
+      else if (norm.includes("18x55") || norm.includes("18x43") || norm.includes("30x30")) starter = 334; // ₹394.12 incl. GST (Printo Small & Circle 30x30mm)
+      else if (s.includes("large")) starter = 501;
+      else if (s.includes("medium")) starter = 362;
+      else if (f.includes("medium")) starter = 362;
+      else if (f.includes("large")) starter = 501;
+      else starter = 334;
+    }
+
     const rate = interpolateTierRate(
       [[1, 1.0], [10, 0.94], [50, 0.88], [100, 0.84], [500, 0.78], [1000, 0.74]],
       selectedUnits,

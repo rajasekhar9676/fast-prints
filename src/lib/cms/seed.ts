@@ -74,7 +74,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleChallan, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleChallan, staleRubberStamp, staleSelfInk, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -90,6 +90,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "yoyo-badge-clips" }, select: { basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "delivery-challan-books" }, select: { options: true } }),
+      prisma.product.findUnique({ where: { slug: "rubber-stamps" }, select: { name: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "self-inking-seals" }, select: { options: true } }),
       prisma.product.findFirst({
         where: {
           slug: {
@@ -131,6 +133,9 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       staleYoyo?.basePrice !== 90 ||
       !((staleYoyo?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(1000) ||
       !((staleChallan?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(1000) ||
+      staleRubberStamp?.name !== "Pre-Ink Rubber Stamps" ||
+      !((staleRubberStamp?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("18 x 43")) ||
+      !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("14 x 38")) ||
       hasRounded.turnaround !== "Same-day" ||
       Boolean(deprecatedItem);
 
