@@ -76,8 +76,8 @@ const DEPARTMENT_RUNWAY = [
     image: "/images/products/letterhead-stationery-desk-pro.jpg",
   },
   {
-    name: "N.T. Stickers & Brochures",
-    subtitle: "White PVC, Transparent, Gold/Silver N.T. Labels (1×1 to 6×6) & Booklets",
+    name: "Stickers, Labels & Brochures",
+    subtitle: "Waterproof White PVC, Transparent, Gold/Silver Labels (1×1 to 6×6) & Booklets",
     href: "/stickers-labels",
     badge: "Precision Cut",
     image: "/images/products/non-tearable-pvc-stickers.jpg",
@@ -371,7 +371,7 @@ export default async function Home() {
           <p className="text-xs sm:text-base leading-relaxed text-neutral-600">
             Located on 20th Main Road in BTM 2nd Stage, Fast Prints is Bengaluru&apos;s one-stop
             digital, offset, and large-format printing hub. From crisp 350GSM visiting cards,
-            rounded corner cards, N.T. stickers, roll-up standees, PVC ID cards, and 20mm lanyards to
+            rounded corner cards, waterproof stickers, roll-up standees, PVC ID cards, and 20mm lanyards to
             invitations, 2027 calendars, corporate diaries, custom t-shirts, and flex banners — we
             serve startups, retail stores, schools, and businesses across BTM Layout, Koramangala,
             HSR Layout, JP Nagar, Jayanagar, and all of Bangalore with GST invoicing and fast

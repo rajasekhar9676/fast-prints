@@ -102,7 +102,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const effectiveMinQty = effectiveQuantities[0] || 1;
   const [selectedUnits, setSelectedUnits] = useState(effectiveMinQty);
   const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">(
-    product.slug === "brochures" ? "Double-Sided (D/S)" : "Single-Sided (S/S)",
+    product.slug === "brochures" || product.slug === "danglers" ? "Double-Sided (D/S)" : "Single-Sided (S/S)",
   );
   const [cornerStyle, setCornerStyle] = useState<"Standard (Square Corners)" | "Rounded Corners">(
     product.slug === "rounded-visiting-cards" ? "Rounded Corners" : "Standard (Square Corners)",
@@ -202,7 +202,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
 
   const hasBothSidesOption =
-    isVisitingCard || product.slug === "brochures" || product.slug === "pamphlets";
+    isVisitingCard || product.slug === "brochures" || product.slug === "pamphlets" || product.slug === "danglers";
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {

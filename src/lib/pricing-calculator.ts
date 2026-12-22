@@ -319,12 +319,13 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     productSlug === "silver-stickers" ||
     productSlug === "transparent-stickers"
   ) {
-    // Barcode / QR Code Labels (Printo qr-code-labels: MOQ 50 @ ₹5.05 incl. GST -> ₹4.28 ex-GST)
+    // Barcode / QR Code Labels (Printo water-proof-labels: MOQ 50 @ ₹5.05 incl. GST -> ₹4.28 ex-GST)
     if (productSlug === "barcode-stickers") {
       let mult = 1;
       if (selectedSize.includes('2" x 3"')) mult *= 1.6;
       else if (selectedSize.includes('2" x 2"')) mult *= 1.3;
-      if (selectedFinish.toLowerCase().includes("n.t.") || selectedFinish.toLowerCase().includes("poly")) {
+      const fin = selectedFinish.toLowerCase();
+      if (fin.includes("waterproof") || fin.includes("poly") || fin.includes("n.t.")) {
         mult *= 1.25;
       }
       const rate = interpolateTierRate(
@@ -337,13 +338,14 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
     }
 
-    // MRP / Price Labels (Printo price-labels: MOQ 50 @ ₹6.31 incl. GST -> ₹5.35 ex-GST)
+    // MRP / Price Labels (Printo product-packaging-labels: MOQ 50 @ ₹6.31 incl. GST -> ₹5.35 ex-GST)
     if (productSlug === "mrp-labels") {
       let mult = 1;
       if (selectedSize.includes('4"')) mult *= 2.0;
       else if (selectedSize.includes('2" x 3"')) mult *= 1.5;
       else if (selectedSize.includes('2" x 2"')) mult *= 1.25;
-      if (selectedFinish.toLowerCase().includes("n.t.") || selectedFinish.toLowerCase().includes("pvc")) {
+      const fin = selectedFinish.toLowerCase();
+      if (fin.includes("waterproof") || fin.includes("pvc") || fin.includes("n.t.")) {
         mult *= 1.3;
       }
       const rate = interpolateTierRate(
@@ -356,21 +358,19 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
     }
 
-    // Normal Paper Stickers / N.T. White & Clear Vinyl / Gold & Silver Foil Vinyl
+    // Normal Paper & Waterproof Opaque White Vinyl (₹17.70/pc -> ₹15 ex-GST)
+    // Clear Transparent Vinyl (₹15.34/pc -> ₹13 ex-GST) | Gold/Silver Foil (₹18.50/pc -> ₹15.68 ex-GST)
     const finishLower = selectedFinish.toLowerCase();
     const isMetallic =
       productSlug === "gold-stickers" ||
       productSlug === "silver-stickers" ||
       finishLower.includes("gold") ||
       finishLower.includes("silver");
-    const isNonTearable =
-      productSlug === "non-tearable-stickers-pvc" ||
+    const isTransparent =
       productSlug === "transparent-stickers" ||
-      finishLower.includes("n.t.") ||
-      finishLower.includes("pvc") ||
       finishLower.includes("clear");
 
-    const starterRate = isMetallic ? 15.5 : isNonTearable ? 13.0 : 15.0; // Printo 30-pc starter rate
+    const starterRate = isMetallic ? 15.68 : isTransparent ? 13.0 : 15.0; // Printo 30-pc starter rates
     let sizeMultiplier = 1.0;
     if (selectedSize.includes('6"')) sizeMultiplier = 2.8;
     else if (selectedSize.includes('5"')) sizeMultiplier = 2.3;
@@ -914,23 +914,29 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
         lamAddon +
         bindAddon;
     } else {
-      // Magazines & Booklets
-      let baseRate = 12;
-      if (finishLower.includes("32 pages")) baseRate = 68;
-      else if (finishLower.includes("24 pages")) baseRate = 56;
-      else if (finishLower.includes("16 pages")) baseRate = 44;
-      else if (finishLower.includes("12 pages")) baseRate = 34;
-      else if (finishLower.includes("8 pages")) baseRate = 24;
-      else if (finishLower.includes("4 pages")) baseRate = 14;
+      // Magazines & Booklets matched to Printo Booklets (8 pages 170GSM Staple Pin = ₹135 incl. GST -> ₹114.40 ex-GST @ 5 books)
+      const sizeMult = sizeLower.includes("a4") ? 1.2 : sizeLower.includes("8 x 8") ? 1.15 : 1.0;
+      let pageMult = 1.0;
+      if (pagesLower.includes("48") || finishLower.includes("48")) pageMult = 3.9;
+      else if (pagesLower.includes("32") || finishLower.includes("32")) pageMult = 2.6;
+      else if (pagesLower.includes("24") || finishLower.includes("24")) pageMult = 2.15;
+      else if (pagesLower.includes("16") || finishLower.includes("16")) pageMult = 1.65;
+      else if (pagesLower.includes("12") || finishLower.includes("12")) pageMult = 1.32;
 
-      if (selectedSize.includes("A5")) baseRate = Math.round(baseRate * 0.8);
-      else if (selectedSize.includes("A3")) baseRate = Math.round(baseRate * 1.25);
+      const matMult = finishLower.includes("300gsm") ? 1.15 : 1.0;
+      const lamAddon =
+        finishLower.includes("matte lamination") || finishLower.includes("glossy lamination") ? 10 : 0;
+      const bindSource = `${bindingLower} ${finishLower}`;
+      const bindAddon = bindSource.includes("wiro") ? 45 : bindSource.includes("perfect") ? 35 : 0;
 
-      rate = interpolateTierRate(
-        [[5, 1.0], [100, 0.96], [250, 0.94], [500, 0.90], [1000, 0.85], [2000, 0.75], [4000, 0.65]],
-        selectedUnits,
-        baseRate,
-      );
+      rate =
+        interpolateTierRate(
+          [[5, 114.4], [10, 88], [25, 68], [50, 56], [100, 48], [500, 38], [1000, 32]],
+          selectedUnits,
+          sizeMult * pageMult * matMult,
+        ) +
+        lamAddon +
+        bindAddon;
     }
 
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
@@ -979,7 +985,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
         starter,
       );
     } else {
-      // Danglers (Printo: Rectangle A5 ₹22 -> ₹25.96 | Square 8.25" ₹32 -> ₹37.76 | Circle 8" ₹38 -> ₹44.84 | Custom Die-Cut ₹44)
+      // Danglers (Printo: Rectangle A5 ₹22 S/S -> ₹25.96 | Square 8.25" ₹32 | Circle 8" ₹38 | Double-Sided +₹6/pc | Bulk 500 = ₹19 S/S -> ₹22.42)
       const baseDangler = s.includes("custom")
         ? 44
         : s.includes("circle") || s.includes("round")
@@ -987,10 +993,11 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
           : s.includes("square")
             ? 32
             : 22;
+      const sideAddon = isDoubleSided ? 6 : 0;
       const hasLam = f.includes("lamination") && !f.includes("no lamination");
-      const starter = baseDangler + (hasLam ? 4 : 0);
+      const starter = baseDangler + sideAddon + (hasLam ? 4 : 0);
       rate = interpolateTierRate(
-        [[5, 1.0], [10, 0.94], [25, 0.86], [50, 0.78], [100, 0.70], [200, 0.62], [500, 0.54], [1000, 0.48]],
+        [[5, 1.0], [10, 0.96], [25, 0.93], [50, 0.91], [100, 0.89], [200, 0.88], [500, 0.86], [1000, 0.82]],
         selectedUnits,
         starter,
       );

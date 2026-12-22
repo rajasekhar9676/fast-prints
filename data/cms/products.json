@@ -596,34 +596,60 @@
     "id": "dp-10",
     "slug": "magazines",
     "name": "Magazines & Booklets",
-    "shortDescription": "Saddle-stitched multi-page publications · 130gsm inside pages with 300gsm laminated cover.",
-    "description": "Professional saddle-stitched (center-stapled) magazines, corporate annual reports, quarterly bulletins, and event brochures with crystal-clear full-color interior pages.",
-    "basePrice": 1800,
-    "turnaround": "3–4 days",
+    "shortDescription": "Saddle-stitched, Wiro & Perfect-bound booklets (8 to 48 pages) · 170GSM art paper & 300GSM cover.",
+    "description": "Custom multi-page Magazines & Booklets matched to Printo specifications across 6×6 in, A5, DL, A4, and 8×8 in sizes. Choose 8, 12, 16, 24, 32, or 48 pages with 170GSM Coated Art inner sheets, optional 300GSM laminated cover, and Staple Pin (Saddle Stitch), Wiro Spiral, or Perfect Spine Binding starting from just 5 books.",
+    "basePrice": 135,
+    "turnaround": "Same-day / 2–3 days",
     "image": "/images/products/magazines.png",
     "gallery": [
       "/images/products/magazines.png"
     ],
     "category": "marketing-materials",
     "highlights": [
-      "A4 & A5 Standard Formats",
-      "8 to 48 Pages Saddle-Stitched",
-      "Heavy 300GSM Laminated Outer Cover"
+      "Starts at ₹135 incl. GST (8 Pages · 170GSM Staple Pin · MOQ 5 books)",
+      "Sizes: 6×6 in, A5, DL, A4 & 8×8 in · 8 to 48 Pages",
+      "Binding Types: Staple Pin, Wiro Spiral & Perfect Spine Binding",
+      "170GSM Coated Paper or 300GSM Laminated Cover + 170GSM Inner"
     ],
     "options": {
       "sizes": [
-        "A4 Size (Closed)",
-        "A5 Size (Closed)",
-        "A3 Cover"
+        "6 x 6 in (Square Booklet)",
+        "A5 (5.8 x 8.3 in)",
+        "DL (3.9 x 8.3 in)",
+        "A4 (8.3 x 11.7 in)",
+        "8 x 8 in (Large Square)"
       ],
       "finishes": [
-        "8 Pages (Cover + 4 Inner)",
-        "12 Pages (Cover + 8 Inner)",
-        "16 Pages (Cover + 12 Inner)",
-        "24 Pages (Cover + 20 Inner)",
-        "32 Pages (Cover + 28 Inner)"
+        "170GSM Coated Art Paper (No Lamination)",
+        "300GSM Heavy Cover + 170GSM Inner (Matte Lamination)",
+        "300GSM Heavy Cover + 170GSM Inner (Glossy Lamination)"
+      ],
+      "bindingsLabel": "Binding Type",
+      "bindings": [
+        "Staple Pin (Saddle Stitch)",
+        "Wiro Spiral Bound",
+        "Perfect Binding (Softcover Spine)"
+      ],
+      "pagesLabel": "Number of Pages",
+      "pages": [
+        "8 Pages",
+        "12 Pages",
+        "16 Pages",
+        "24 Pages",
+        "32 Pages",
+        "48 Pages"
       ],
       "quantities": [
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
         100,
         200,
         300,
@@ -641,8 +667,8 @@
     "id": "dp-11",
     "slug": "danglers",
     "name": "Danglers",
-    "shortDescription": "Rectangle (A5), Square (8.25\"), Circle (8\") & custom die-cut hanging ceiling danglers with cotton rope.",
-    "description": "High-visibility double-sided ceiling danglers printed on 300GSM Lykam Matte Board with pre-punched eyelet and white cotton hanging rope. Available in Rectangle, Square, Circle, and Custom Die-Cut shapes for showrooms, retail aisles, and seasonal sales.",
+    "shortDescription": "Rectangle (A5), Square (8.25\"), Circle (8\") & custom die-cut ceiling danglers · Single or Double-Sided.",
+    "description": "High-visibility retail and showroom ceiling danglers printed on rigid 300GSM Matte Board or 350GSM Laminated Art Board in Single-Sided (S/S) or Double-Sided (D/S) full color. Available in Rectangle, Square, Circle, and Custom Die-Cut shapes.",
     "basePrice": 26,
     "turnaround": "Same-day",
     "image": "/images/products/danglers-collection-pro.jpg",
@@ -653,9 +679,9 @@
     ],
     "category": "marketing-materials",
     "highlights": [
-      "4 Shapes: Rectangle A5 (₹25.96), Square 8.25\" (₹37.76), Circle 8\" (₹44.84) & Custom Die-Cut",
-      "300GSM Lykam Matte Board · Pre-Punched Hole + Hanging Cotton Rope",
-      "Double-Sided Print · No Lamination, Matte or Gloss Lamination"
+      "4 Shapes: Rectangle A5 (₹25.96 S/S), Square 8.25\" (₹37.76 S/S), Circle 8\" (₹44.84 S/S) & Custom Die-Cut",
+      "Print Options: Single-Sided (S/S) or Double-Sided (D/S)",
+      "300GSM Matte Board (Plain) or 350GSM Matte / Gloss Lamination"
     ],
     "options": {
       "sizes": [
@@ -665,9 +691,9 @@
         "Custom Die-Cut Shape (Star / Bottle / Arrow)"
       ],
       "finishes": [
-        "300GSM Matte Board (No Lamination) + Cotton Rope",
-        "350GSM Art Board + Matte Lamination + Rope",
-        "350GSM Art Board + Gloss Lamination + Rope"
+        "300GSM Matte Board (No Lamination)",
+        "350GSM Art Board + Matte Lamination",
+        "350GSM Art Board + Gloss Lamination"
       ],
       "quantities": [
         5,
@@ -928,7 +954,7 @@
     "highlights": [
       "100% Optical Scanner Scannable",
       "Sequential Barcode Serial Numbers supported",
-      "Normal Paper & N.T. Poly Waterproof options"
+      "Normal Paper & Waterproof Poly options"
     ],
     "options": {
       "sizes": [
@@ -941,7 +967,7 @@
       ],
       "finishes": [
         "Normal Paper Sticker",
-        "N.T. Water-Resistant Poly"
+        "Waterproof White Poly Stickers"
       ],
       "quantities": [
         50,
@@ -993,7 +1019,7 @@
       "finishes": [
         "Normal Paper Sticker",
         "Removable Adhesive Paper",
-        "N.T. Waterproof PVC"
+        "Waterproof White PVC Stickers"
       ],
       "quantities": [
         50,
@@ -1017,10 +1043,10 @@
   {
     "id": "st-04",
     "slug": "non-tearable-stickers-pvc",
-    "name": "N.T. White PVC Stickers",
-    "shortDescription": "Non-Tearable (N.T.) 100% waterproof, oil-proof & tear-proof white PVC stickers.",
-    "description": "Industrial grade Non-Tearable (N.T.) White PVC stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Pre-cut across 1\"×1\" to 6\"×6\" labeling sizes.",
-    "basePrice": 460,
+    "name": "Waterproof White PVC Stickers",
+    "shortDescription": "100% waterproof, oil-proof & tear-proof opaque white PVC vinyl stickers (1\"×1\" to 6\"×6\").",
+    "description": "Industrial grade waterproof White PVC vinyl stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Tear-proof and pre-cut across 1\"×1\" to 6\"×6\" labeling sizes.",
+    "basePrice": 531,
     "turnaround": "Same-day",
     "image": "/images/products/non-tearable-pvc-stickers.jpg",
     "gallery": [
@@ -1030,7 +1056,7 @@
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "N.T. (Non-Tearable) 100% Synthetic White PVC",
+      "100% Waterproof & Tear-Proof White PVC Vinyl",
       "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\"",
       "Waterproof, Oil-Proof & Freezer-Grade Adhesive"
     ],
@@ -1045,8 +1071,8 @@
         "6\" x 6\""
       ],
       "finishes": [
-        "N.T. Gloss White PVC",
-        "N.T. Matte White PVC"
+        "Waterproof Gloss White PVC",
+        "Waterproof Matte White PVC"
       ],
       "quantities": [
         30,
@@ -1072,10 +1098,10 @@
   {
     "id": "st-05",
     "slug": "gold-stickers",
-    "name": "N.T. Gold Metallic Stickers",
-    "shortDescription": "Non-Tearable (N.T.) reflective metallic gold stickers in 1\"×1\" to 6\"×6\" custom shapes.",
-    "description": "Waterproof Non-Tearable (N.T.) gold metallic stickers that give products an instant luxury appearance. Precision cut in 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", and 6\"×6\" sizes.",
-    "basePrice": 549,
+    "name": "Gold Metallic Stickers",
+    "shortDescription": "Waterproof & tear-proof reflective metallic gold vinyl stickers in 1\"×1\" to 6\"×6\" custom shapes.",
+    "description": "Waterproof tear-proof gold metallic foil stickers that give products an instant luxury appearance. Precision cut in 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", and 6\"×6\" sizes.",
+    "basePrice": 555,
     "turnaround": "Same-day",
     "image": "/fastprintsweb_photos/golsstickersingle.png",
     "gallery": [
@@ -1085,7 +1111,7 @@
     "category": "packaging",
     "popular": true,
     "highlights": [
-      "N.T. Non-Tearable Gold Metallic Film",
+      "Waterproof Tear-Proof Gold Metallic Vinyl",
       "Water & Scratch Resistant",
       "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
     ],
@@ -1100,8 +1126,8 @@
         "6\" x 6\""
       ],
       "finishes": [
-        "N.T. Mirror Shiny Gold",
-        "N.T. Brushed Matte Gold"
+        "Waterproof Mirror Shiny Gold",
+        "Waterproof Brushed Matte Gold"
       ],
       "quantities": [
         30,
@@ -1127,10 +1153,10 @@
   {
     "id": "st-06",
     "slug": "silver-stickers",
-    "name": "N.T. Silver Metallic Stickers",
-    "shortDescription": "Non-Tearable (N.T.) chrome silver metallic stickers in 1\"×1\" to 6\"×6\" custom sizes.",
-    "description": "Stunning Non-Tearable (N.T.) silver metallic stickers with ultra-smooth reflection. Widely used on electronics, appliances, artisan jars, and luxury packaging across 1\"×1\" to 6\"×6\" sizes.",
-    "basePrice": 549,
+    "name": "Silver Metallic Stickers",
+    "shortDescription": "Waterproof & tear-proof chrome silver metallic stickers in 1\"×1\" to 6\"×6\" custom sizes.",
+    "description": "Stunning waterproof tear-proof silver metallic stickers with ultra-smooth reflection. Widely used on electronics, appliances, artisan jars, and luxury packaging across 1\"×1\" to 6\"×6\" sizes.",
+    "basePrice": 555,
     "turnaround": "Same-day",
     "image": "/images/products/silver-stickers.jpg",
     "gallery": [
@@ -1138,7 +1164,7 @@
     ],
     "category": "packaging",
     "highlights": [
-      "N.T. Non-Tearable Chrome Silver Film",
+      "Waterproof Tear-Proof Chrome Silver Vinyl",
       "High-Bond Synthetic Adhesive",
       "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
     ],
@@ -1153,8 +1179,8 @@
         "6\" x 6\""
       ],
       "finishes": [
-        "N.T. Mirror Shiny Silver",
-        "N.T. Brushed Matte Silver"
+        "Waterproof Mirror Shiny Silver",
+        "Waterproof Brushed Matte Silver"
       ],
       "quantities": [
         30,
@@ -1180,9 +1206,9 @@
   {
     "id": "st-07",
     "slug": "transparent-stickers",
-    "name": "N.T. Transparent Stickers",
-    "shortDescription": "Non-Tearable (N.T.) crystal clear transparent stickers in 1\"×1\" to 6\"×6\" labeling sizes.",
-    "description": "Invisible-edge Non-Tearable (N.T.) transparent clear stickers that look directly printed onto glass jars, cosmetic bottles, and plastic containers across 1\"×1\" to 6\"×6\" labeling sizes.",
+    "name": "Transparent Clear Stickers",
+    "shortDescription": "Waterproof crystal clear transparent vinyl stickers in 1\"×1\" to 6\"×6\" labeling sizes.",
+    "description": "Invisible-edge waterproof transparent clear vinyl stickers that look directly printed onto glass jars, cosmetic bottles, and plastic containers across 1\"×1\" to 6\"×6\" labeling sizes.",
     "basePrice": 460,
     "turnaround": "Same-day",
     "image": "/images/products/transparent-logo.jpg",
@@ -1191,7 +1217,7 @@
     ],
     "category": "packaging",
     "highlights": [
-      "N.T. 100% Tear-Proof Clear Vinyl",
+      "100% Waterproof & Tear-Proof Clear Vinyl",
       "Seamless No-Label Look",
       "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
     ],
@@ -1206,8 +1232,8 @@
         "6\" x 6\""
       ],
       "finishes": [
-        "N.T. Clear Gloss Vinyl",
-        "N.T. Frosted Clear"
+        "Waterproof Clear Gloss Vinyl",
+        "Waterproof Frosted Clear Vinyl"
       ],
       "quantities": [
         30,

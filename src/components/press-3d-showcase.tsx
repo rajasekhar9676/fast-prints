@@ -348,7 +348,7 @@ export function Press3dShowcase() {
                     tf: `rotateY(180deg) translateZ(${exploded ? 115 : 88}px)`,
                   },
                   {
-                    label: "350GSM + N.T.",
+                    label: "350GSM + VINYL",
                     sub: "LAMINATED & FOIL",
                     bg: "bg-gradient-to-br from-amber-500 to-amber-600 border-amber-200 text-ink-950",
                     tf: `rotateY(90deg) translateZ(${exploded ? 115 : 88}px)`,
