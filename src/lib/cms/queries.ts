@@ -182,7 +182,7 @@ const PRODUCT_SLUG_ALIASES: Record<string, string> = {
   "magic-mugs": "ceramic-mug-print",
   "badges": "round-pin-badges",
   "banners": "flex-banners",
-  "stamps": "rubber-stamps",
+  "stamps": "self-inking-seals",
   "self-ink-stamps": "self-inking-seals",
   "lamination": "certificates",
   "calendars": "table-calendars",

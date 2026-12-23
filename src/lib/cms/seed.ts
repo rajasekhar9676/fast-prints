@@ -70,7 +70,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleChallan, staleRubberStamp, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleBanner, stalePromoTable, staleFrosted, stale3DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleBillBooks, staleChallan, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleBanner, stalePromoTable, staleFrosted, stale3DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -85,8 +85,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "table-top-calendar-3x6" }, select: { id: true } }),
       prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "yoyo-badge-clips" }, select: { basePrice: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "bill-books" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "delivery-challan-books" }, select: { options: true } }),
-      prisma.product.findUnique({ where: { slug: "rubber-stamps" }, select: { name: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "self-inking-seals" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "brochures" }, select: { name: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "product-catalogue" }, select: { basePrice: true, options: true } }),
@@ -115,6 +115,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
               "sunpack-prints",
               "one-way-vision-stickers",
               "engraving-services",
+              "rubber-stamps",
             ],
           },
         },
@@ -133,6 +134,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       hasPremium.image !== "/images/products/premium-visiting-cards-studio.jpg" ||
       staleNormal?.basePrice !== 531 ||
       staleEasel?.basePrice !== 1298 ||
+      !((staleEasel?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("4 x 3")) ||
       staleSunboard?.image !== "/images/products/sunboard-display-pro.jpg" ||
       staleSunboard?.basePrice !== 219 ||
       staleBanner?.image !== "/images/products/banners-eyelets-pro.jpg" ||
@@ -153,19 +155,21 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       staleHolders?.basePrice !== 236 ||
       staleYoyo?.basePrice !== 90 ||
       !((staleYoyo?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(1000) ||
-      !((staleChallan?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(1000) ||
-      staleRubberStamp?.name !== "Pre-Ink Rubber Stamps" ||
-      !((staleRubberStamp?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("18 x 43")) ||
+      !((staleBillBooks?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("200 x 287")) ||
+      !((staleChallan?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Wrapper Binding/i.test(f)) ||
       !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("14 x 38")) ||
       staleBrochure?.name !== "Folded Brochures" ||
-      staleCatalogue?.basePrice !== 135 ||
-      !((staleCatalogue?.options as { pages?: string[] } | null)?.pages?.length) ||
+      ((staleBrochure?.options as { bindings?: string[] } | null)?.bindings ?? []).some((b) => /Roll Fold/i.test(b)) ||
+      staleCatalogue?.basePrice !== 104 ||
+      !((staleCatalogue?.options as { pages?: string[] } | null)?.pages ?? []).includes("4 Pages") ||
+      ((staleCatalogue?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(1000) ||
       staleTent?.image !== "/images/products/tent-cards-tabletop-pro.jpg" ||
       staleDangler?.image !== "/images/products/danglers-collection-pro.jpg" ||
       staleDangler?.basePrice !== 26 ||
       ((staleDangler?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /rope/i.test(f)) ||
       !((staleInvite?.options as { bindings?: string[] } | null)?.bindings?.length) ||
       staleMagazines?.basePrice !== 135 ||
+      ((staleMagazines?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(1000) ||
       !((staleMagazines?.options as { bindings?: string[] } | null)?.bindings?.length) ||
       /N\.T\./i.test(staleNtStickers?.name ?? "") ||
       staleNtStickers?.basePrice !== 531 ||
@@ -200,6 +204,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
                 "sunpack-prints",
                 "one-way-vision-stickers",
                 "engraving-services",
+                "rubber-stamps",
               ],
             },
           },

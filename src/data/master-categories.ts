@@ -239,7 +239,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         id: "stamps-group",
         title: "Stamps & Seals",
         href: "/stamps",
-        productSlugs: ["rubber-stamps", "self-inking-seals"],
+        productSlugs: ["self-inking-seals"],
       },
     ],
     matchingCategories: [
@@ -261,7 +261,6 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "bill-books",
       "voucher-books",
       "delivery-challan-books",
-      "rubber-stamps",
       "self-inking-seals",
     ],
   },
@@ -620,11 +619,11 @@ export const STANDALONE_CATEGORY_VIEWS: Record<string, StandaloneSubCategorySect
   "stamps": {
     id: "stamps",
     name: "Stamps & Seals",
-    tagline: "Instant Self-Inking Round Company Seals & Traditional Wooden Rubber Address Stamps.",
+    tagline: "Automatic Self-Inking Round & Rectangle Office Seals with 10,000+ Crisp Impressions.",
     badge: "10 · Custom Stamps",
     heroImage: "/images/products/self-ink-stamp-box.jpg",
     parentMasterId: "office-stationery",
-    productSlugs: ["rubber-stamps", "self-inking-seals"],
+    productSlugs: ["self-inking-seals"],
   },
   "banners-standees": {
     id: "banners-standees",

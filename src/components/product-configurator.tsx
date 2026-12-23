@@ -90,14 +90,14 @@ export function ProductConfigurator({ product }: { product: Product }) {
       const filtered = base.filter((q) => q >= 500);
       return filtered.length > 0 ? filtered : [500, 1000, 1500, 2000];
     }
-    if (product.slug === "wall-calendars") {
-      const isMultiLeaf = selectedSize.toLowerCase().includes("page");
-      return isMultiLeaf
-        ? base.filter((q) => q >= 500)
-        : base;
-    }
     return base;
-  }, [isLaminatedVisitingCard, product.options.quantities, product.slug, selectedSize]);
+  }, [isLaminatedVisitingCard, product.options.quantities]);
+
+  const productMaxOnlineQty =
+    product.slug === "magazines" || product.slug === "product-catalogue"
+      ? 500
+      : MAX_ONLINE_ORDER_QTY;
+  const maxOrderLabel = productMaxOnlineQty.toLocaleString("en-IN");
 
   const effectiveMinQty = effectiveQuantities[0] || 1;
   const [selectedUnits, setSelectedUnits] = useState(effectiveMinQty);
@@ -133,7 +133,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [showCartModal, setShowCartModal] = useState(false);
 
-  const isBulkQuoteMode = selectedUnits > MAX_ONLINE_ORDER_QTY;
+  const isBulkQuoteMode = selectedUnits > productMaxOnlineQty;
   const deliveryChargePreview = getStandardDeliveryCharge(
     product.slug,
     selectedUnits,
@@ -195,8 +195,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
     });
   }, [effectiveQuantities, product.slug, product.basePrice, selectedSize, selectedFinish, selectedPages, selectedBinding, printSide]);
 
-  const hasOverThousandTier = effectiveQuantities.some((q) => q > MAX_ONLINE_ORDER_QTY);
-  const showGenericBulkOption = !hasOverThousandTier && product.slug !== "test-payment-item";
+  const hasOverMaxTier = effectiveQuantities.some((q) => q > productMaxOnlineQty);
+  const showGenericBulkOption = !hasOverMaxTier && product.slug !== "test-payment-item";
 
   const turnaroundLower = (product.turnaround || "").toLowerCase();
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
@@ -282,7 +282,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   };
 
   const qtyDisplayText =
-    selectedUnits === BULK_QUOTE_SENTINEL ? "1,000+ units" : `${selectedUnits.toLocaleString("en-IN")} units`;
+    selectedUnits === BULK_QUOTE_SENTINEL ? `${maxOrderLabel}+ units` : `${selectedUnits.toLocaleString("en-IN")} units`;
 
   const inquiryBody = useMemo(() => {
     return (
@@ -307,7 +307,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
           : "BTM Store Pickup (Free)"
       }\n` +
       (isBulkQuoteMode
-        ? `• Pricing: Requesting bulk quotation (1,000+ units)\n`
+        ? `• Pricing: Requesting bulk quotation (${maxOrderLabel}+ units)\n`
         : `• Estimated Total: ${formatINR(priceDetails.grandTotal)} (inclusive of all taxes${
             priceDetails.deliveryCharge > 0 ? " & delivery" : ""
           })\n`) +
@@ -569,8 +569,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 {isLaminatedVisitingCard
                   ? "MOQ 500 (Lamination) · 1,000+ via Quote"
                   : effectiveMinQty > 1
-                    ? `MOQ ${effectiveMinQty} · 1,000+ via Quote`
-                    : "1,000+ units via Email / WhatsApp Quote"}
+                    ? `MOQ ${effectiveMinQty} · ${maxOrderLabel}+ via Quote`
+                    : `${maxOrderLabel}+ units via Email / WhatsApp Quote`}
               </span>
             </div>
             <div className="relative">
@@ -582,14 +582,14 @@ export function ProductConfigurator({ product }: { product: Product }) {
               >
                 {tierPreviews.map((tier) => (
                   <option key={tier.units} value={tier.units}>
-                    {tier.units > MAX_ONLINE_ORDER_QTY
+                    {tier.units > productMaxOnlineQty
                       ? `${tier.units.toLocaleString("en-IN")} units — Bulk Quotation (Email / WhatsApp)`
                       : `${tier.units.toLocaleString("en-IN")} units — ${formatINR(tier.subtotal)} (₹${formatUnitRate(tier.unitPrice)}/pc)`}
                   </option>
                 ))}
                 {showGenericBulkOption && (
                   <option value={BULK_QUOTE_SENTINEL}>
-                    1,000+ units — Bulk Quotation (Email / WhatsApp)
+                    {maxOrderLabel}+ units — Bulk Quotation (Email / WhatsApp)
                   </option>
                 )}
               </select>
@@ -599,7 +599,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
               <span>
                 {isBulkQuoteMode
-                  ? "Orders above 1,000 units are handled via custom Email or WhatsApp quotation."
+                  ? `Orders above ${maxOrderLabel} units are handled via custom Email or WhatsApp quotation.`
                   : priceDetails.gstAmount > 0
                     ? "Base rate shown above (+ 18% GST added in order summary below)."
                     : "Prepress check included."}
@@ -773,7 +773,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 {qtyDisplayText} — Request Quote
               </h4>
               <p className="text-xs font-medium text-ink-600 mt-1">
-                For quantities above 1,000 units, please request a custom bulk quote via Email or WhatsApp.
+                For quantities above {maxOrderLabel} units, please request a custom bulk quote via Email or WhatsApp.
               </p>
             </div>
 

@@ -51,6 +51,25 @@ function interpolateTierRate(
 }
 
 /**
+ * Step-tier rate lookup: keeps the lower slab's unit price flat across intermediate
+ * quantities (e.g. 50–90 hold the 50 rate) until the next slab threshold (100, 500, 1000).
+ */
+function stepTierRate(
+  anchors: Array<[number, number]>,
+  value: number,
+  multiplier = 1,
+): number {
+  const sorted = [...anchors].sort((a, b) => a[0] - b[0]);
+  if (sorted.length === 0) return 0;
+  let chosen = sorted[0][1];
+  for (const [qty, rate] of sorted) {
+    if (value >= qty) chosen = rate;
+    else break;
+  }
+  return Math.round(chosen * multiplier * 100) / 100;
+}
+
+/**
  * Extracts square-foot area from strings like "3 x 2 ft", "1 x 1.5 ft", "10 x 4 ft".
  * Returns 1 when no W x H ft dimensions are specified (e.g. "Custom Sq. Ft.").
  */
@@ -578,14 +597,12 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Easel Stands (Wooden Stand ₹1,100 | 5mm Sunboard 2x3 Vinyl ₹900 (₹1,062 incl GST) | Combo ₹2,000 + 18% = ₹2,360)
+  // Easel Stands (5ft Wooden Tripod Only ₹1,100 | 5ft Tripod + 5mm Sunboard: 2x3 ft ₹2,000 | 4x3 ft ₹2,900 + GST)
   if (productSlug === "easel-stands") {
     const f = selectedFinish.toLowerCase();
-    const baseStarter = f.includes("combo")
-      ? 2000
-      : f.includes("5mm sunboard") || f.includes("mounted")
-        ? 900
-        : 1100;
+    const is4x3 = selectedSize.toLowerCase().includes("4 x 3");
+    const withSunboard = f.includes("sunboard");
+    const baseStarter = withSunboard ? (is4x3 ? 2900 : 2000) : 1100;
     const rate = interpolateTierRate(
       [[1, 1.0], [5, 0.96], [10, 0.92], [50, 0.86], [100, 0.82], [500, 0.76], [1000, 0.72]],
       selectedUnits,
@@ -670,17 +687,11 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
         [[10, 150], [20, 120], [30, 115], [50, 110], [100, 100], [200, 95], [500, 90], [1000, 85]],
         selectedUnits,
       );
-    } else if (productSlug === "delivery-challan-books") {
-      const isA4 = selectedSize.includes("A4");
-      const isTriplicate = selectedFinish.includes("1+2") || selectedFinish.toLowerCase().includes("triplicate");
-      const baseRate = interpolateTierRate(
-        isA4
-          ? [[5, 380], [10, 350], [20, 330], [50, 310], [100, 290], [200, 270], [500, 250], [1000, 230]]
-          : [[5, 220], [10, 200], [20, 190], [50, 175], [100, 160], [200, 150], [500, 140], [1000, 130]],
-        selectedUnits,
-      );
-      rate = isTriplicate ? baseRate + 40 : baseRate;
-    } else if (productSlug === "bill-books" || productSlug === "single-color-bill-books") {
+    } else if (
+      productSlug === "bill-books" ||
+      productSlug === "delivery-challan-books" ||
+      productSlug === "single-color-bill-books"
+    ) {
       if (selectedSize.includes("A5")) {
         rate = interpolateTierRate(
           [[1, 449], [2, 425], [5, 410], [10, 399], [50, 375], [100, 350], [500, 325], [1000, 300]],
@@ -921,8 +932,8 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Folded Brochures (Printo folded-brochures: A4 / A5 / DL · Half Fold, Tri-Fold, Z-Fold, Roll Fold)
-  // Magazines & Multi-Page Catalogues (8–64 Pages · Staple Pin, Wiro, Perfect Binding · 170GSM/300GSM)
+  // Folded Brochures (Half Fold, Tri-Fold, Z-Fold on A4 / A5 / DL)
+  // Magazines & Multi-Page Catalogues (4–64 Pages · Staple Pin, Wiro, Perfect Binding · 170GSM/300GSM)
   if (productSlug === "brochures" || productSlug === "magazines" || productSlug === "product-catalogue") {
     const finishLower = selectedFinish.toLowerCase();
     const bindingLower = (input.selectedBinding || "").toLowerCase();
@@ -931,7 +942,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     let rate = 18;
 
     if (productSlug === "brochures") {
-      // Folded brochures (4 to 8 panels, single/double-sided folded sheets — NOT stitched booklets)
+      // Folded brochures (Half Fold, Tri-Fold, Z-Fold — NOT stitched booklets)
       const isA5 = sizeLower.includes("a5");
       const isDL = sizeLower.includes("dl");
       const baseAnchors: Array<[number, number]> = isDL
@@ -941,15 +952,14 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
           : [[5, 65], [10, 60], [25, 40], [50, 30], [100, 25], [200, 23], [300, 21], [400, 20], [500, 18], [1000, 16.5]];
       const sideMult = input.printSide === "Single-Sided (S/S)" ? 0.85 : 1.0;
       let foldAddon = 0;
-      if (bindingLower.includes("roll")) foldAddon = 5;
-      else if (bindingLower.includes("tri") || bindingLower.includes("z-fold")) foldAddon = 3;
+      if (bindingLower.includes("tri") || bindingLower.includes("z-fold")) foldAddon = 3;
       let matAddon = 0;
       if (finishLower.includes("300gsm")) matAddon += 8;
       else if (finishLower.includes("220gsm")) matAddon += 4;
       if (finishLower.includes("matte lamination") || finishLower.includes("glossy lamination")) matAddon += 6;
       rate = interpolateTierRate(baseAnchors, selectedUnits, sideMult) + foldAddon + matAddon;
     } else if (productSlug === "product-catalogue") {
-      // Printo product-catalog: 6x6 / A5 / DL 8 pages 170GSM Staple Pin @ MOQ 5 = ₹135 incl. GST (₹114.40 ex-GST)
+      // Printo product-catalog: 4 pages = ₹104 incl. GST (₹88.14 ex-GST) | 8 pages = ₹135 incl. GST (₹114.40 ex-GST)
       const sizeMult = sizeLower.includes("a4") ? 1.2 : sizeLower.includes("8 x 8") ? 1.15 : 1.0;
       let pageMult = 1.0;
       if (pagesLower.includes("64")) pageMult = 5.2;
@@ -957,6 +967,8 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       else if (pagesLower.includes("24")) pageMult = 2.35;
       else if (pagesLower.includes("16")) pageMult = 1.7;
       else if (pagesLower.includes("12")) pageMult = 1.35;
+      else if (pagesLower.includes("8")) pageMult = 1.0;
+      else if (pagesLower.includes("4")) pageMult = 88.14 / 114.4;
 
       let matMult = 1.0;
       if (finishLower.includes("300gsm coated paper")) matMult = 1.3;
@@ -1149,26 +1161,20 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Wall Calendars (smooth monotonic scaling from 50 to 1,000):
+  // Wall Calendars (MOQ 50; step-tier slab rate stays constant until next circle: 50->99, 100->499, 500->999, 1000+):
   if (productSlug === "wall-calendars") {
     const sizeLower = selectedSize.toLowerCase();
     let anchors: Array<[number, number]>;
     if (sizeLower.includes("12 page") || sizeLower.includes("12-page")) {
-      anchors = [[50, 145], [100, 128], [500, 100], [600, 98], [700, 96], [800, 94], [900, 92], [1000, 90]];
+      anchors = [[50, 145], [100, 128], [500, 100], [1000, 90]];
     } else if (sizeLower.includes("6 page") || sizeLower.includes("6-page")) {
-      anchors = [[50, 88], [100, 76], [500, 60], [600, 58], [700, 56], [800, 54], [900, 52], [1000, 50]];
+      anchors = [[50, 88], [100, 76], [500, 60], [1000, 50]];
     } else if (sizeLower.includes("28")) {
-      anchors = [
-        [50, 49], [100, 45], [200, 44], [300, 42.5], [400, 41], [500, 40],
-        [600, 39], [700, 38], [800, 37], [900, 36], [1000, 35],
-      ];
+      anchors = [[50, 49], [100, 45], [500, 40], [1000, 35]];
     } else {
-      anchors = [
-        [50, 40], [100, 35], [200, 34], [300, 32.5], [400, 31], [500, 30],
-        [600, 28], [700, 26.5], [800, 25], [900, 24], [1000, 23],
-      ];
+      anchors = [[50, 40], [100, 35], [500, 30], [1000, 23]];
     }
-    const rate = interpolateTierRate(anchors, selectedUnits);
+    const rate = stepTierRate(anchors, selectedUnits);
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };

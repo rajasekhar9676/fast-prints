@@ -367,8 +367,8 @@ export const products: Product[] = [
     "id": "dp-06",
     "slug": "brochures",
     "name": "Folded Brochures",
-    "shortDescription": "A4, A5 & DL Half-Fold, Tri-Fold, Z-Fold & Roll-Fold brochures on 170GSM, 220GSM & 300GSM coated paper.",
-    "description": "Unfold your brand story with precision-creased Folded Brochures (Half-Fold / Bi-Fold, Tri-Fold, Z-Fold & Roll-Fold) in A4, A5, and DL folded sizes on 170GSM, 220GSM, or 300GSM Art Paper with optional Matte or Glossy lamination. (For multi-page 8–64 page stitched booklets, see Product Catalogue or Magazines & Booklets.)",
+    "shortDescription": "A4, A5 & DL Half-Fold, Tri-Fold & Z-Fold brochures on 170GSM, 220GSM & 300GSM coated paper.",
+    "description": "Unfold your brand story with precision-creased Folded Brochures (Half-Fold / Bi-Fold, Tri-Fold & Z-Fold) in A4, A5, and DL folded sizes on 170GSM, 220GSM, or 300GSM Art Paper with optional Matte or Glossy lamination. (For multi-page stitched booklets, see Product Catalogue or Magazines & Booklets.)",
     "basePrice": 384,
     "turnaround": "Same-day / 24–48 hrs",
     "image": "/images/products/brochures-trifold-explore.jpg",
@@ -380,7 +380,7 @@ export const products: Product[] = [
     "popular": true,
     "highlights": [
       "Folded Sizes: A4 (A3 Sheet Fold), A5 (A4 Sheet Fold) & DL",
-      "Fold Types: Half Fold (Bi-Fold), Tri-Fold, Z-Fold & Roll Fold",
+      "Fold Types: Half Fold (Bi-Fold), Tri-Fold & Z-Fold",
       "Papers: 170GSM, 220GSM & 300GSM Coated Art Paper · Optional Lamination"
     ],
     "options": {
@@ -400,8 +400,7 @@ export const products: Product[] = [
       "bindings": [
         "Half Fold (Bi-Fold · 4 Panels)",
         "Tri-Fold (Letter Fold · 6 Panels)",
-        "Z-Fold (Accordion · 6 Panels)",
-        "Roll Fold (8 Panels)"
+        "Z-Fold (Accordion · 6 Panels)"
       ],
       "quantities": [
         5,
@@ -656,12 +655,7 @@ export const products: Product[] = [
         200,
         300,
         400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        500
       ]
     }
   },
@@ -725,9 +719,9 @@ export const products: Product[] = [
     "id": "dp-12",
     "slug": "product-catalogue",
     "name": "Product Catalogue",
-    "shortDescription": "Custom multi-page catalogues (8 to 64 pages) · 170GSM/300GSM paper, Matte/Gloss lam & Staple/Wiro/Perfect binding.",
-    "description": "Showcase your entire inventory with Printo-grade Product Catalogues in A4, A5, DL, 6×6 in & 8×8 in sizes. Choose 8, 12, 16, 24, 32, or 64 pages (including cover), 170GSM or 300GSM coated paper stocks with cover lamination, and Staple Pin, Wiro Spiral, or Perfect Spine Binding starting from 5 units.",
-    "basePrice": 135,
+    "shortDescription": "Custom multi-page catalogues (4 to 64 pages) · 170GSM/300GSM paper, Matte/Gloss lam & Staple/Wiro/Perfect binding.",
+    "description": "Showcase your entire inventory with Printo-grade Product Catalogues in A4, A5, DL, 6×6 in & 8×8 in sizes. Choose 4, 8, 12, 16, 24, 32, or 64 pages (including cover), 170GSM or 300GSM coated paper stocks with cover lamination, and Staple Pin, Wiro Spiral, or Perfect Spine Binding starting from 5 units.",
+    "basePrice": 104,
     "turnaround": "3–5 days",
     "image": "/images/products/magazines.png",
     "gallery": [
@@ -735,8 +729,8 @@ export const products: Product[] = [
     ],
     "category": "marketing-materials",
     "highlights": [
-      "Sizes: 6×6 in, A5, DL, A4 & 8×8 in · Starts at ₹135 incl. GST",
-      "Page Counts: 8, 12, 16, 24, 32 & 64 Pages (incl. cover)",
+      "Sizes: 6×6 in, A5, DL, A4 & 8×8 in · Starts at ₹104 incl. GST (4 Pages)",
+      "Page Counts: 4, 8, 12, 16, 24, 32 & 64 Pages (incl. cover)",
       "Materials: 170GSM Coated, 300GSM Coated or 300GSM Cover + 170GSM Inner (Matte / Gloss Lam)",
       "Bindings: Staple Pin (Saddle Stitch), Wiro Spiral & Perfect Binding"
     ],
@@ -762,6 +756,7 @@ export const products: Product[] = [
       ],
       "pagesLabel": "Number of Pages",
       "pages": [
+        "4 Pages",
         "8 Pages",
         "12 Pages",
         "16 Pages",
@@ -784,12 +779,7 @@ export const products: Product[] = [
         200,
         300,
         400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        500
       ]
     }
   },
@@ -1262,8 +1252,8 @@ export const products: Product[] = [
     "id": "bb-01",
     "slug": "bill-books",
     "name": "Bill Books & Receipt Books",
-    "shortDescription": "A4 & A5 1+1 (White + Pink 75GSM) bill books with wrapper · 100 sets per book · paper binding.",
-    "description": "Customized business invoice, cash memo, and receipt books. Printed on 75GSM White + 75GSM Pink paper in 1+1 duplicate format with wrapper and neat paper binding (100 sets per book) across A4 and A5 sizes.",
+    "shortDescription": "A4 (200 x 287 mm) & A5 (140 x 205 mm) 1+1 (White + Pink 75GSM) bill books · 100 sets · wrapper binding.",
+    "description": "Customized business invoice, cash memo, and receipt books. Printed on 75GSM White + 75GSM Pink paper in 1+1 duplicate format with durable wrapper binding (100 sets per book) across A4 (200 x 287 mm) and A5 (140 x 205 mm) trimmed sizes.",
     "basePrice": 589,
     "turnaround": "2–3 days",
     "image": "/images/products/bill-book-1-6-size.jpg",
@@ -1273,17 +1263,17 @@ export const products: Product[] = [
     "category": "stationery",
     "bestseller": true,
     "highlights": [
-      "A4 (210 x 297 mm) & A5 (148.5 x 210 mm) Sizes",
+      "A4 (200 x 287 mm) & A5 (140 x 205 mm) Trimmed Sizes",
       "White Paper 75GSM + Pink Paper 75GSM (1+1 · 100 Sets)",
-      "Wrapper Cover & Paper Binding · Serial Numbering Ready"
+      "Wrapper Binding · Serial Numbering Ready"
     ],
     "options": {
       "sizes": [
-        "A4 Size (210 x 297 mm · 100 Sets)",
-        "A5 Size (148.5 x 210 mm · 100 Sets)"
+        "A4 Size (200 x 287 mm · 100 Sets)",
+        "A5 Size (140 x 205 mm · 100 Sets)"
       ],
       "finishes": [
-        "1+1 White + Pink (75GSM) + Wrapper · Paper Binding"
+        "1+1 White + Pink (75GSM) · Wrapper Binding"
       ],
       "quantities": [
         1,
@@ -1364,9 +1354,9 @@ export const products: Product[] = [
     "id": "bb-03",
     "slug": "delivery-challan-books",
     "name": "Delivery Challan Books",
-    "shortDescription": "Goods dispatch delivery challan books with vehicle, LR, and receiver stamp fields.",
-    "description": "Triplicate delivery challan books for warehouse dispatch, logistics, and proof of customer delivery. 1+1 or 1+2 NCR carbonless format.",
-    "basePrice": 180,
+    "shortDescription": "A4 (200 x 287 mm) & A5 (140 x 205 mm) 1+1 (White + Pink 75GSM) delivery challan books · 100 sets · wrapper binding.",
+    "description": "Customized goods dispatch delivery challan books printed on 75GSM White + 75GSM Pink paper in 1+1 duplicate format with durable wrapper binding (100 sets per book) across A4 (200 x 287 mm) and A5 (140 x 205 mm) trimmed sizes.",
+    "basePrice": 589,
     "turnaround": "2–3 days",
     "image": "/images/products/delivery-challan-book.jpg",
     "gallery": [
@@ -1374,20 +1364,22 @@ export const products: Product[] = [
     ],
     "category": "stationery",
     "highlights": [
-      "A5 & A4 Formats",
-      "Triplicate 1+2 for accounts, driver & gate pass",
-      "Hardbound back cover"
+      "A4 (200 x 287 mm) & A5 (140 x 205 mm) Trimmed Sizes",
+      "White Paper 75GSM + Pink Paper 75GSM (1+1 · 100 Sets)",
+      "Wrapper Binding · Serial Numbering & LR Fields Ready"
     ],
     "options": {
       "sizes": [
-        "A5 Size",
-        "A4 Size"
+        "A4 Size (200 x 287 mm · 100 Sets)",
+        "A5 Size (140 x 205 mm · 100 Sets)"
       ],
       "finishes": [
-        "1+1 Duplicate (50 sets)",
-        "1+2 Triplicate (50 sets)"
+        "1+1 White + Pink (75GSM) · Wrapper Binding"
       ],
       "quantities": [
+        1,
+        2,
+        3,
         5,
         10,
         20,
@@ -1595,74 +1587,6 @@ export const products: Product[] = [
         "White · Pocket Clip + Belt Hook (Custom Vinyl Logo)"
       ],
       "quantities": [
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
-    "id": "os-05",
-    "slug": "rubber-stamps",
-    "name": "Pre-Ink Rubber Stamps",
-    "shortDescription": "Printo-grade pre-inked flash stamps (Rectangle S/M/L & Circle · mm sizes) in 5 ink colours.",
-    "description": "Effortless precision in every imprint. Pre-inked flash rubber stamps deliver thousands of ultra-sharp, smear-free impressions without a separate stamp pad. Available in Rectangle (Small, Medium, Large) and Circle shapes in exact millimeter measurements across 5 ink colours.",
-    "basePrice": 394,
-    "turnaround": "Same-day",
-    "image": "/images/products/rubber-stamp.jpg",
-    "gallery": [
-      "/images/products/rubber-stamp.jpg",
-      "/images/products/stamp-seals.jpg"
-    ],
-    "category": "business-essentials",
-    "highlights": [
-      "Rectangle Small (18×43 to 18×67 mm), Medium (20×50 to 22×78 mm) & Large (33×63 to 43×80 mm)",
-      "Circle / Round Stamps: 30 × 30 mm & 42 × 42 mm",
-      "5 Ink Colours: Royal Blue, Black, Green, Red & Navy Blue",
-      "Same-day 4–6 hr express dispatch in Bengaluru"
-    ],
-    "options": {
-      "sizes": [
-        "Rectangle Small — 18 x 43 mm",
-        "Rectangle Small — 18 x 55 mm",
-        "Rectangle Small — 18 x 67 mm",
-        "Rectangle Medium — 20 x 50 mm",
-        "Rectangle Medium — 22 x 55 mm",
-        "Rectangle Medium — 22 x 67 mm",
-        "Rectangle Medium — 22 x 78 mm",
-        "Rectangle Large — 33 x 63 mm",
-        "Rectangle Large — 43 x 67 mm",
-        "Rectangle Large — 43 x 80 mm",
-        "Circle — 30 x 30 mm",
-        "Circle — 42 x 42 mm"
-      ],
-      "finishes": [
-        "Royal Blue Ink",
-        "Black Ink",
-        "Green Ink",
-        "Red Ink",
-        "Navy Blue Ink"
-      ],
-      "quantities": [
-        1,
-        2,
-        5,
         10,
         20,
         30,
@@ -2025,9 +1949,9 @@ export const products: Product[] = [
   {
     "id": "bs-08",
     "slug": "easel-stands",
-    "name": "Wooden Easel Stands & 5mm Sunboard",
-    "shortDescription": "Wooden tripod easel stand (₹1,100 + GST) or bundled with 2×3 ft 5mm Sunboard vinyl mount.",
-    "description": "Classic 5ft adjustable natural pinewood tripod easel stand for events, welcome boards, and storefront displays. Order the wooden easel stand on its own (₹1,100 + GST), the 2×3 ft 5mm mounted sunboard with vinyl sticker (₹1,062 incl. GST), or the complete Easel + 2×3 ft Mounted Sunboard Combo (₹2,360 incl. GST).",
+    "name": "Wooden Easel Stands (5ft Tripod)",
+    "shortDescription": "5ft wooden tripod easel stand for 2×3 ft or 4×3 ft displays (stand only or complete with 5mm Sunboard).",
+    "description": "Classic 5ft adjustable natural pinewood tripod easel stand for events, welcome boards, and storefront displays. Choose the 5ft wooden tripod for 2×3 ft or 4×3 ft size — order the wooden easel stand alone (₹1,100 + GST) or complete with a printed 5mm Sunboard (2×3 ft at ₹2,000 + GST or 4×3 ft at ₹2,900 + GST).",
     "basePrice": 1298,
     "turnaround": "Same-day",
     "image": "/images/products/easel-stand.jpg",
@@ -2036,18 +1960,18 @@ export const products: Product[] = [
     ],
     "category": "large-format",
     "highlights": [
-      "5ft Natural Seasoned Pinewood Tripod Easel (No Metal)",
-      "Optional 5mm Sunboard (2×3 ft) Mounted with Vinyl Sticker",
-      "Complete Combo: Wooden Easel + 2×3 ft Mounted Board"
+      "5ft Natural Seasoned Pinewood Tripod Stand (No Metal)",
+      "Available for 2×3 ft & 4×3 ft Display Sizes",
+      "Stand Only (₹1,100 + GST) or With 5mm Sunboard (2×3 ft ₹2,000+GST · 4×3 ft ₹2,900+GST)"
     ],
     "options": {
       "sizes": [
-        "5 Feet Tripod / 2 x 3 ft Mounted Board"
+        "5 Feet Tripod Stand (2 x 3 ft)",
+        "5 Feet Tripod Stand (4 x 3 ft)"
       ],
       "finishes": [
         "Natural Wooden Easel Stand Only",
-        "5mm Sunboard (2 x 3 ft) with Vinyl Sticker Only",
-        "Easel + Mounted 5mm Sunboard (2 x 3 ft Vinyl Combo)"
+        "5ft Wooden Tripod + 5mm Sunboard (Vinyl Print)"
       ],
       "quantities": [
         1,
@@ -2529,9 +2453,9 @@ export const products: Product[] = [
     ],
     "category": "stationery",
     "highlights": [
+      "Minimum Quantity 50 · Fixed Step-Tier Rate Until Next Slab (100 / 500 / 1,000)",
       "12\" × 18\" & 12\" × 28\" (300GSM S/S Digital Print with Lamination)",
-      "12\" × 18\" Multi-Page (180GSM D/S Print · 6 & 12 Pages)",
-      "Volume Tiers at 50, 100, 500 & 1,000+ Quantities"
+      "12\" × 18\" Multi-Page (180GSM D/S Print · 6 & 12 Pages)"
     ],
     "options": {
       "sizes": [
