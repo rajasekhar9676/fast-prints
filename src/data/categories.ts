@@ -61,7 +61,7 @@ export const categories: ProductCategory[] = [
     "id": "personalised-gifts",
     "name": "Personalised Gifts",
     "tagline": "Photo frames, mugs, t-shirts, caps, pillows & keychains",
-    "image": "/images/products/custom-mug-birthday.jpg",
+    "image": "/images/products/gift-mugs-luxury.jpg",
     "iconColor": "bg-rose-600"
   },
   {

@@ -117,9 +117,9 @@ export function ShopByNeedRail({ needs }: { needs: ShopNeedItem[] }) {
                 )}
               </div>
 
-              {/* 3. Bottom Gradient with Signature Orange Pill Button: Explore -> */}
-              <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3.5 flex justify-center pointer-events-none bg-gradient-to-t from-black/60 via-black/20 to-transparent">
-                <span className="inline-flex items-center gap-1 px-3 py-1 sm:px-4 sm:py-1.5 rounded-lg bg-[#ff6600] group-hover:bg-[#e65c00] text-white text-[11px] sm:text-xs font-bold shadow-md transition-all group-hover:scale-105 pointer-events-auto">
+              {/* 3. Bottom Gradient with Luxury Studio Pill Button */}
+              <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3.5 flex justify-center pointer-events-none bg-gradient-to-t from-black/75 via-black/20 to-transparent">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 rounded-full bg-white/95 group-hover:bg-amber-400 text-ink-950 text-[11px] sm:text-xs font-extrabold shadow-lg backdrop-blur-xs transition-all group-hover:scale-105 pointer-events-auto">
                   <span>Explore</span>
                   <span className="transition-transform group-hover:translate-x-0.5">&rarr;</span>
                 </span>

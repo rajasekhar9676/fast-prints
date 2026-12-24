@@ -120,7 +120,7 @@ export const defaultHomepageContent: HomepageContent = {
       title: "Startup Branding",
       subtitle: "Cards · stamps · signage",
       href: "/visiting-cards",
-      image: "/images/needs/need-startup.jpg",
+      image: "/images/needs/need-startup-pro.jpg",
       badge: "POPULAR",
     },
     {
@@ -128,7 +128,7 @@ export const defaultHomepageContent: HomepageContent = {
       title: "Events & Promotions",
       subtitle: "Standees · flyers · merch",
       href: "/banners-signages",
-      image: "/images/needs/need-events.jpg",
+      image: "/images/needs/need-events-pro.jpg",
       badge: "POPULAR",
     },
     {
@@ -136,7 +136,7 @@ export const defaultHomepageContent: HomepageContent = {
       title: "Cafe & Restaurant",
       subtitle: "Menus · labels · tents",
       href: "/brochures",
-      image: "/images/needs/need-cafe.jpg",
+      image: "/images/needs/need-cafe-pro.jpg",
       badge: "POPULAR",
     },
     {
@@ -144,7 +144,7 @@ export const defaultHomepageContent: HomepageContent = {
       title: "Schools & Campus",
       subtitle: "IDs · certificates · books",
       href: "/office-stationery",
-      image: "/images/needs/need-schools.jpg",
+      image: "/images/needs/need-schools-pro.jpg",
       badge: "POPULAR",
     },
     {
@@ -152,7 +152,7 @@ export const defaultHomepageContent: HomepageContent = {
       title: "Corporate & Business",
       subtitle: "Gifting · IDs · stationery",
       href: "/personalised-gifts",
-      image: "/images/needs/need-corporate.jpg",
+      image: "/images/needs/need-corporate-pro.jpg",
       badge: "POPULAR",
     },
     {
@@ -160,7 +160,7 @@ export const defaultHomepageContent: HomepageContent = {
       title: "E-commerce & Packaging",
       subtitle: "Boxes · labels · mailers",
       href: "/gold-stickers",
-      image: "/images/needs/need-ecommerce.jpg",
+      image: "/images/needs/need-ecommerce-pro.jpg",
       badge: "POPULAR",
     },
   ],

@@ -31,32 +31,32 @@ export const metadata: Metadata = {
 
 const GIFT_TILES = [
   {
-    name: "Custom T-Shirts",
-    tag: "Cotton & Polo · Events",
-    price: "From ₹250",
-    href: "/tshirt-printing",
-    image: "/images/products/printed-t-shirt.jpg",
-  },
-  {
     name: "Printed Caps",
-    tag: "Corporate & Promotions",
+    tag: "Embroidered & Printed",
     price: "From ₹180",
     href: "/cap-printing",
-    image: "/images/products/printed-cap.jpg",
+    image: "/images/products/gift-caps-luxury.jpg",
   },
   {
-    name: "Photo Cushions",
-    tag: "Full-Color Pillow Print",
-    price: "From ₹350",
-    href: "/pillow-print",
-    image: "/images/products/printed-pillow.jpg",
+    name: "Metal Keychains",
+    tag: "Laser Engraved Steel",
+    price: "From ₹316",
+    href: "/metal-keychains",
+    image: "/images/products/metal-keychains-pro.jpg",
   },
   {
-    name: "Mouse Pads & Gifts",
-    tag: "Desk & Keychain Merch",
-    price: "From ₹150",
-    href: "/mouse-pad-print",
-    image: "/images/products/printed-mouse-pad.jpg",
+    name: "Archival Photo Frames",
+    tag: "4×4 to 12×18 Gallery",
+    price: "From ₹408",
+    href: "/photo-frames",
+    image: "/images/products/photo-frame-6x8-single.jpg",
+  },
+  {
+    name: "Corporate Gift Sets",
+    tag: "Diaries, Pens & Passes",
+    price: "From ₹207",
+    href: "/diaries-planners",
+    image: "/images/needs/need-corporate-pro.jpg",
   },
 ];
 
@@ -66,28 +66,28 @@ const DEPARTMENT_RUNWAY = [
     subtitle: "Standard 350GSM · Smooth Rounded · Needle, Linen & Gold/Silver Metallic",
     href: "/category/visiting-cards",
     badge: "Bestseller",
-    image: "/images/products/premium-visiting-cards-studio.jpg",
+    image: "/images/products/runway-visiting-cards-luxury.jpg",
   },
   {
     name: "Stationery, Bills & Stamps",
-    subtitle: "Letterheads, 9×4 & A4 Envelopes, 1/4 & 1/8 Bill Books, IDs & Seals",
+    subtitle: "Letterheads, A4 & DL Envelopes, Wrapper Bill Books, IDs & Seals",
     href: "/office-stationery",
     badge: "Same-Day",
-    image: "/images/products/letterhead-stationery-desk-pro.jpg",
+    image: "/images/products/runway-stationery-luxury.jpg",
   },
   {
     name: "Stickers, Labels & Brochures",
-    subtitle: "Waterproof White PVC, Transparent, Gold/Silver Labels (1×1 to 6×6) & Booklets",
+    subtitle: "Waterproof White PVC, Transparent, Gold/Silver Labels & Booklets",
     href: "/stickers-labels",
     badge: "Precision Cut",
-    image: "/images/products/non-tearable-pvc-stickers.jpg",
+    image: "/images/products/runway-stickers-luxury.jpg",
   },
   {
     name: "Banners, Standees & Boards",
     subtitle: "Flex Banners, 6×3ft Roll-Up Standees, Sunboards & 2D/3D Illuminated Signs",
     href: "/banners-signages",
     badge: "Large Format",
-    image: "/images/products/rollup-standees-twin-pro.jpg",
+    image: "/images/products/acrylic-led-signage-studio.jpg",
   },
 ];
 
@@ -106,13 +106,13 @@ const FEATURED_HIGHLIGHT_ROWS = [
   },
   {
     title: "2027 Desk & Wall Calendars",
-    meta: "A5 6/12-Page Table Calendars & 12×18 / 18×24 Wall Calendars · Sale of the Month",
+    meta: "A5 6/12-Page Table Calendars & 12×18 / 12×28 Wall Calendars · Sale of the Month",
     href: "/calendars-diaries",
-    image: "/images/products/table-calender.jpg",
+    image: "/images/products/table-calendar-corporate-2027.jpg",
   },
   {
     title: "Photo Frames & Corporate Merch",
-    meta: "Custom Framing, Satin Keychains, Diaries & Branded Pens",
+    meta: "Custom Framing, Satin & Metal Keychains, Diaries & Branded Pens",
     href: "/photo-frames",
     image: "/images/products/photo-frame-4x6-single.jpg",
   },
@@ -201,29 +201,29 @@ export default async function Home() {
             {/* Hero Spotlight Tile */}
             <Link
               href="/ceramic-mug-print"
-              className="group relative lg:col-span-6 min-h-[280px] sm:min-h-[380px] overflow-hidden rounded-3xl bg-[#141210]"
+              className="group relative lg:col-span-6 min-h-[290px] sm:min-h-[390px] overflow-hidden rounded-3xl bg-[#141210] ring-1 ring-black/5 shadow-sm hover:shadow-xl transition-all duration-300"
             >
               <Image
-                src="/images/products/custom-mug-birthday.jpg"
+                src="/images/products/gift-mugs-luxury.jpg"
                 alt="Custom Ceramic and Magic Mugs"
                 fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <span className="absolute top-4 left-4 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-ink-950">
+              <span className="absolute top-4 left-4 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-ink-950 shadow-sm">
                 Most Gifted · Same-Day Ready
               </span>
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
                 <div>
-                  <h3 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-extrabold text-white">
+                  <h3 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-extrabold text-white drop-shadow-sm">
                     Ceramic Mugs &amp; Photo Gifts
                   </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-neutral-200">
-                    Sublimation crisp photo wrap mugs, magic color-reveal mugs &amp; custom wall frames starting at ₹180.
+                  <p className="mt-1 text-xs sm:text-sm text-neutral-200 max-w-md">
+                    Glossy 11oz, Two-Tone, Heat-Sensitive Magic Mugs &amp; Glass Beer Mugs starting at ₹315.
                   </p>
                 </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-ink-950 transition-transform group-hover:translate-x-1">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-ink-950 shadow-md transition-transform group-hover:translate-x-1 group-hover:bg-amber-400">
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </div>
@@ -235,16 +235,16 @@ export default async function Home() {
                 <Link
                   key={gift.href}
                   href={gift.href}
-                  className="group relative min-h-[165px] sm:min-h-[180px] overflow-hidden rounded-2xl bg-[#181614]"
+                  className="group relative min-h-[175px] sm:min-h-[185px] overflow-hidden rounded-2xl bg-[#181614] ring-1 ring-black/5 shadow-sm hover:shadow-lg transition-all duration-300"
                 >
                   <Image
                     src={gift.image}
                     alt={gift.name}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     sizes="(max-width: 1024px) 50vw, 25vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                   <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2">
                     <div className="min-w-0">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300 truncate">
@@ -298,17 +298,17 @@ export default async function Home() {
               <Link
                 key={dept.href}
                 href={dept.href}
-                className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#141210]"
+                className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#141210] ring-1 ring-black/10 shadow-md hover:-translate-y-1 hover:shadow-2xl transition-all duration-300"
               >
                 <Image
                   src={dept.image}
                   alt={dept.name}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10" />
-                <span className="absolute top-3.5 left-3.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-ink-950 backdrop-blur-xs">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+                <span className="absolute top-3.5 left-3.5 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-ink-950 shadow-xs backdrop-blur-xs">
                   {dept.badge}
                 </span>
                 <div className="absolute bottom-4 left-4 right-4 space-y-1.5">

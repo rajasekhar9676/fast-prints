@@ -2587,8 +2587,9 @@ export const products: Product[] = [
     "description": "Custom-printed ceramic and glass mugs with crisp wraparound sublimation printing. Choose from 11oz (325 ml) Standard Glossy White mugs, Inside-Colour Two-Tone mugs, heat-reactive Black Magic mugs, compact 6oz Mini Coffee mugs, or 16oz Frosted / Clear Glass Beer mugs.",
     "basePrice": 315,
     "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/custom-mug-birthday.jpg",
+    "image": "/images/products/gift-mugs-luxury.jpg",
     "gallery": [
+      "/images/products/gift-mugs-luxury.jpg",
       "/images/products/custom-mug-birthday.jpg",
       "/images/products/custom-mug-couple.jpg"
     ],
@@ -2710,9 +2711,9 @@ export const products: Product[] = [
     "description": "Structured 5-panel and 6-panel cotton baseball caps. Features adjustable brass buckle strap and high-density 3D embroidery or vinyl transfer logo on front.",
     "basePrice": 308,
     "turnaround": "Same-day",
-    "image": "/images/products/printed-cap.jpg",
+    "image": "/images/products/gift-caps-luxury.jpg",
     "gallery": [
-      "/images/products/printed-cap.jpg"
+      "/images/products/gift-caps-luxury.jpg"
     ],
     "category": "apparel",
     "highlights": [

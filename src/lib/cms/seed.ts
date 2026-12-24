@@ -70,7 +70,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleBillBooks, staleChallan, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleBanner, stalePromoTable, staleFrosted, stale3DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, staleHolders, staleYoyo, staleBillBooks, staleChallan, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleBanner, stalePromoTable, staleFrosted, stale3DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -102,7 +102,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "photo-frames" }, select: { image: true, name: true } }),
       prisma.product.findUnique({ where: { slug: "photo-frame-4x6" }, select: { id: true } }),
       prisma.product.findUnique({ where: { slug: "metal-keychains" }, select: { id: true } }),
-      prisma.product.findUnique({ where: { slug: "ceramic-mug-print" }, select: { options: true } }),
+      prisma.product.findUnique({ where: { slug: "ceramic-mug-print" }, select: { image: true, options: true } }),
+      prisma.cmsDocument.findUnique({ where: { id: "homepage" }, select: { content: true } }),
       prisma.product.findFirst({
         where: {
           slug: {
@@ -177,7 +178,9 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       !hasFrame4x6 ||
       !hasMetalKeychain ||
       !((staleMugs?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("Beer Mug")) ||
+      staleMugs?.image !== "/images/products/gift-mugs-luxury.jpg" ||
       hasRounded.turnaround !== "Same-day" ||
+      JSON.stringify((staleHomepageDoc?.content as { shopNeeds?: unknown } | null)?.shopNeeds ?? []).includes("need-startup.jpg") ||
       Boolean(deprecatedItem);
 
     if (!needsSync) return;
@@ -224,6 +227,16 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
             where: { slug: prod.slug },
             create: data,
             update: updateFields,
+          });
+        }
+        if (
+          JSON.stringify((staleHomepageDoc?.content as { shopNeeds?: unknown } | null)?.shopNeeds ?? []).includes("need-startup.jpg")
+        ) {
+          const currentHome = (staleHomepageDoc?.content as Record<string, unknown> | null) ?? defaultHomepageContent;
+          await tx.cmsDocument.upsert({
+            where: { id: "homepage" },
+            create: { id: "homepage", content: defaultHomepageContent },
+            update: { content: { ...currentHome, shopNeeds: defaultHomepageContent.shopNeeds } },
           });
         }
       },
