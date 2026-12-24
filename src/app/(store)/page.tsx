@@ -31,6 +31,20 @@ export const metadata: Metadata = {
 
 const GIFT_TILES = [
   {
+    name: "Mixed Photo Frames",
+    tag: "4×4, 6×8 & 12×18 Collage",
+    price: "From ₹408",
+    href: "/photo-frames",
+    image: "/images/products/gift-mixed-frames.jpg",
+  },
+  {
+    name: "Photo Pillows & Cushions",
+    tag: "Full-Color Satin Cushion",
+    price: "From ₹350",
+    href: "/pillow-print",
+    image: "/images/products/printed-pillow.jpg",
+  },
+  {
     name: "Printed Caps",
     tag: "Embroidered & Printed",
     price: "From ₹180",
@@ -44,20 +58,6 @@ const GIFT_TILES = [
     href: "/metal-keychains",
     image: "/images/products/metal-keychains-pro.jpg",
   },
-  {
-    name: "Archival Photo Frames",
-    tag: "4×4 to 12×18 Gallery",
-    price: "From ₹408",
-    href: "/photo-frames",
-    image: "/images/products/photo-frame-6x8-single.jpg",
-  },
-  {
-    name: "Corporate Gift Sets",
-    tag: "Diaries, Pens & Passes",
-    price: "From ₹207",
-    href: "/diaries-planners",
-    image: "/images/needs/need-corporate-pro.jpg",
-  },
 ];
 
 const DEPARTMENT_RUNWAY = [
@@ -66,7 +66,7 @@ const DEPARTMENT_RUNWAY = [
     subtitle: "Standard 350GSM · Smooth Rounded · Needle, Linen & Gold/Silver Metallic",
     href: "/category/visiting-cards",
     badge: "Bestseller",
-    image: "/images/products/runway-visiting-cards-luxury.jpg",
+    image: "/images/products/visiting-cards-texture.jpg",
   },
   {
     name: "Stationery, Bills & Stamps",
@@ -77,10 +77,10 @@ const DEPARTMENT_RUNWAY = [
   },
   {
     name: "Stickers, Labels & Brochures",
-    subtitle: "Waterproof White PVC, Transparent, Gold/Silver Labels & Booklets",
+    subtitle: "Roll Stickers, Bottle & Jar Labels, Die-Cut Shapes, MRP Barcodes & Booklets",
     href: "/stickers-labels",
     badge: "Precision Cut",
-    image: "/images/products/runway-stickers-luxury.jpg",
+    image: "/images/products/stickers-packaging-counter.jpg",
   },
   {
     name: "Banners, Standees & Boards",

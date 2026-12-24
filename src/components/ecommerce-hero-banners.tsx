@@ -45,7 +45,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "visiting-cards",
     name: "Visiting Cards",
     href: "/visiting-cards",
-    image: "/images/products/runway-visiting-cards-luxury.jpg",
+    image: "/images/products/visiting-cards-texture.jpg",
   },
   {
     id: "office-stationery",
@@ -63,7 +63,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "stickers",
     name: "Stickers & Labels",
     href: "/stickers-labels",
-    image: "/images/products/runway-stickers-luxury.jpg",
+    image: "/images/products/stickers-counter-4x3.jpg",
   },
   {
     id: "banners-standees",
@@ -111,7 +111,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "photo-frames",
     name: "Photo Frames",
     href: "/photo-frames",
-    image: "/images/products/photo-frame-6x8-single.jpg",
+    image: "/images/products/gift-mixed-frames.jpg",
   },
   {
     id: "metal-keychains",

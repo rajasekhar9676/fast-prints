@@ -33,6 +33,12 @@ const FALLBACK_IMAGE_MAP: Record<string, string> = {
   "/images/photo-print.png": "/images/products/photo-frame-gallery-studio.jpg",
   "/images/banners-standees.jpg": "/images/products/rollup-standee-banner-studio.jpg",
   "/images/signage-wall-mural.png": "/images/products/rollup-standee-banner-studio.jpg",
+  "/images/needs/need-startup.jpg": "/images/needs/need-startup-pro.jpg",
+  "/images/needs/need-events.jpg": "/images/needs/need-events-pro.jpg",
+  "/images/needs/need-cafe.jpg": "/images/needs/need-cafe-pro.jpg",
+  "/images/needs/need-schools.jpg": "/images/needs/need-schools-pro.jpg",
+  "/images/needs/need-corporate.jpg": "/images/needs/need-corporate-pro.jpg",
+  "/images/needs/need-ecommerce.jpg": "/images/needs/need-ecommerce-pro.jpg",
 };
 
 export function normalizeImagePath(img: string | null | undefined): string {
@@ -274,7 +280,24 @@ export function settingsToDb(settings: SiteSettings) {
 }
 
 export function toHomepageContent(content: unknown): HomepageContent {
-  return content as HomepageContent;
+  const parsed = content as HomepageContent;
+  if (!parsed || !Array.isArray(parsed.shopNeeds)) return parsed;
+  const legacyHrefMap: Record<string, string> = {
+    "/products/visiting-cards": "/visiting-cards",
+    "/category/banners-signages": "/banners-signages",
+    "/products/brochures": "/brochures",
+    "/products?category=stationery": "/office-stationery",
+    "/category/photo-gifts": "/personalised-gifts",
+    "/products/gold-stickers": "/gold-stickers",
+  };
+  return {
+    ...parsed,
+    shopNeeds: parsed.shopNeeds.map((item) => ({
+      ...item,
+      image: normalizeImagePath(item.image),
+      href: legacyHrefMap[item.href] ?? item.href,
+    })),
+  };
 }
 
 export function toTestimonialsContent(content: unknown): TestimonialsContent {
