@@ -112,6 +112,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const maxOrderLabel = productMaxOnlineQty.toLocaleString("en-IN");
 
   const effectiveMinQty = effectiveQuantities[0] || 1;
+  const allowCustomNumericQty = effectiveMinQty === 1 && product.slug !== "test-payment-item";
   const [selectedUnits, setSelectedUnits] = useState(effectiveMinQty);
   const [qtyInput, setQtyInput] = useState(String(effectiveMinQty));
   const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">(
@@ -131,11 +132,14 @@ export function ProductConfigurator({ product }: { product: Product }) {
   }, [availableFinishes, selectedFinish]);
 
   useEffect(() => {
-    if (selectedUnits !== BULK_QUOTE_SENTINEL && selectedUnits < effectiveMinQty) {
+    if (
+      selectedUnits !== BULK_QUOTE_SENTINEL &&
+      (selectedUnits < effectiveMinQty || (!allowCustomNumericQty && !effectiveQuantities.includes(selectedUnits)))
+    ) {
       setSelectedUnits(effectiveMinQty);
       setQtyInput(String(effectiveMinQty));
     }
-  }, [effectiveMinQty, selectedUnits]);
+  }, [allowCustomNumericQty, effectiveMinQty, effectiveQuantities, selectedUnits]);
 
   // Design Upload State
   const [designFile, setDesignFile] = useState<File | null>(null);
@@ -578,15 +582,19 @@ export function ProductConfigurator({ product }: { product: Product }) {
           {/* 5. Quantity Entry + Quick Price Slabs Dropdown */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold uppercase tracking-wider text-ink-700">
-              <label htmlFor="config-qty-input">Quantity &amp; Price</label>
+              <label htmlFor={allowCustomNumericQty ? "config-qty-input" : "config-qty-select"}>
+                Quantity &amp; Price
+              </label>
               <span className="text-emerald-700 font-semibold normal-case text-[11px] sm:text-xs">
                 {isLaminatedVisitingCard
                   ? "MOQ 500 (Lamination) · 1,000+ via Quote"
-                  : `Order ${effectiveMinQty.toLocaleString("en-IN")} – ${maxOrderLabel} online`}
+                  : allowCustomNumericQty
+                    ? `Order 1 – ${maxOrderLabel} online`
+                    : `Fixed packs (${effectiveMinQty.toLocaleString("en-IN")} – ${maxOrderLabel}) · ${maxOrderLabel}+ via Quote`}
               </span>
             </div>
 
-            {product.slug !== "test-payment-item" && (
+            {allowCustomNumericQty && (
               <div className="flex items-center gap-2">
                 <div className="flex items-center rounded-xl border border-ink-200 bg-white shadow-2xs overflow-hidden">
                   <button
@@ -678,7 +686,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 }}
                 className={selectClass}
               >
-                {selectedUnits !== BULK_QUOTE_SENTINEL &&
+                {allowCustomNumericQty &&
+                  selectedUnits !== BULK_QUOTE_SENTINEL &&
                   !effectiveQuantities.includes(selectedUnits) && (
                     <option value={selectedUnits}>
                       {selectedUnits > productMaxOnlineQty
@@ -702,7 +711,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
             </div>
 
-            {qtyInput !== "" &&
+            {allowCustomNumericQty &&
+              qtyInput !== "" &&
               selectedUnits !== BULK_QUOTE_SENTINEL &&
               Number.isFinite(Number.parseInt(qtyInput, 10)) &&
               Number.parseInt(qtyInput, 10) < effectiveMinQty && (
@@ -717,7 +727,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 {isBulkQuoteMode
                   ? `Orders above ${maxOrderLabel} units are handled via custom Email or WhatsApp quotation.`
                   : priceDetails.gstAmount > 0
-                    ? "Enter any exact quantity or pick a preset tier (+ 18% GST in summary below)."
+                    ? allowCustomNumericQty
+                      ? "Enter any exact quantity or pick a preset tier (+ 18% GST in summary below)."
+                      : "Base rate shown above (+ 18% GST added in order summary below)."
                     : "Prepress check included."}
               </span>
             </p>

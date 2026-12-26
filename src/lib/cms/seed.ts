@@ -156,6 +156,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       ((staleEnvelopes?.options as { sizes?: string[]; quantities?: number[] } | null)?.sizes ?? []).some((s) => /Half-A4/i.test(s)) ||
       !((staleEnvelopes?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(200) ||
       /800 Micron|Teslin/i.test(staleIdCards?.name ?? "") ||
+      !((staleIdCards?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(3) ||
       ((staleIdCards?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /800 Micron|Teslin/i.test(f)) ||
       !((staleCalendars?.gallery as string[] | null) ?? []).includes("/images/products/table-calendar-corporate-2027.jpg") ||
       ((staleCalendars?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => /3"\s*x\s*6"/i.test(s)) ||
