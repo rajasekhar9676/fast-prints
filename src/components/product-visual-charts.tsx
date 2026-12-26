@@ -1,54 +1,23 @@
+import { getDesignGuidelines } from "@/lib/design-guidelines";
 import type { Product } from "@/types/product";
 import {
   AlertTriangle,
   Building2,
   CheckCircle2,
+  FileCheck,
   FileSpreadsheet,
   GraduationCap,
   Landmark,
-  Palette,
   Ruler,
   ShieldAlert,
-  Sparkles,
 } from "lucide-react";
 
-const SUBMISSION_GUIDELINES = [
-  {
-    title: "Font Size",
-    detail: "Use 7 pt+ legible fonts for small addresses & fine print.",
-    tone: "bg-amber-50 border-amber-200 text-amber-900",
-    dot: "bg-amber-500",
-  },
-  {
-    title: "Design Size",
-    detail: "Set canvas dimensions to match your selected product size.",
-    tone: "bg-sky-50 border-sky-200 text-sky-900",
-    dot: "bg-sky-500",
-  },
-  {
-    title: "Safe Placement",
-    detail: "Keep logos & text inside margins away from folds and trims.",
-    tone: "bg-emerald-50 border-emerald-200 text-emerald-900",
-    dot: "bg-emerald-500",
-  },
-  {
-    title: "300 DPI Quality",
-    detail: "Upload crisp 300 DPI artwork (avoid low-res screenshots).",
-    tone: "bg-violet-50 border-violet-200 text-violet-900",
-    dot: "bg-violet-500",
-  },
-  {
-    title: "CMYK Colour",
-    detail: "Export in CMYK mode for accurate press colour reproduction.",
-    tone: "bg-rose-50 border-rose-200 text-rose-900",
-    dot: "bg-rose-500",
-  },
-  {
-    title: "1 Design / Job",
-    detail: "Upload one artwork per item; add separate cart items for variants.",
-    tone: "bg-teal-50 border-teal-200 text-teal-900",
-    dot: "bg-teal-500",
-  },
+const GUIDELINE_CARD_STYLES = [
+  { tone: "bg-amber-50/80 border-amber-200 text-amber-950", dot: "bg-amber-500" },
+  { tone: "bg-sky-50/80 border-sky-200 text-sky-950", dot: "bg-sky-500" },
+  { tone: "bg-emerald-50/80 border-emerald-200 text-emerald-950", dot: "bg-emerald-500" },
+  { tone: "bg-violet-50/80 border-violet-200 text-violet-950", dot: "bg-violet-500" },
+  { tone: "bg-rose-50/80 border-rose-200 text-rose-950", dot: "bg-rose-500" },
 ];
 
 function EnvelopeSizeChartSvg() {
@@ -614,6 +583,7 @@ export function ProductVisualCharts({ product }: { product: Product }) {
     slug === "lanyard-tags" ||
     slug === "id-card-holders" ||
     slug === "yoyo-badge-clips";
+  const guidelines = getDesignGuidelines(product);
 
   return (
     <div className="space-y-4">
@@ -622,31 +592,42 @@ export function ProductVisualCharts({ product }: { product: Product }) {
       {isLetterhead && <LetterheadBleedChartSvg />}
       {isIdSuite && <IdCardVisualGuide />}
 
-      {/* Colorful Branded Submission Guidelines Strip */}
-      <div className="rounded-2xl border border-ink-200/80 bg-[#fffdf8] p-4 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-ink-900">
-            <Palette className="h-3.5 w-3.5 text-amber-600" aria-hidden />
-            <span>Design Submission Guidelines</span>
+      {/* Single Unified Design Guidelines & Artwork Specs Card */}
+      <div className="rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3">
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-base sm:text-lg font-extrabold text-ink-950">
+              Design Guidelines &amp; Artwork Specs
+            </h2>
+            <p className="text-[11px] sm:text-xs text-ink-500 mt-0.5">
+              One design per job · 7 pt+ min text · Print-ready CMYK setup
+            </p>
           </div>
-          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700">
-            <Sparkles className="h-3 w-3" aria-hidden /> Fast Prints Prepress
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+            <FileCheck className="h-3 w-3" aria-hidden /> Free Prepress Check
           </span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {SUBMISSION_GUIDELINES.map((item) => (
-            <div key={item.title} className={`rounded-xl border p-2.5 ${item.tone}`}>
-              <div className="flex items-center gap-1.5">
-                <span className={`h-2 w-2 rounded-full ${item.dot}`} />
-                <p className="text-[11px] font-extrabold">{item.title}</p>
+
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {guidelines.map((g, idx) => {
+            const style = GUIDELINE_CARD_STYLES[idx % GUIDELINE_CARD_STYLES.length];
+            return (
+              <div key={g.label} className={`rounded-2xl border p-3.5 space-y-1 ${style.tone}`}>
+                <div className="flex items-center gap-1.5">
+                  <span className={`h-2 w-2 rounded-full ${style.dot}`} />
+                  <p className="text-xs font-extrabold">
+                    {idx + 1}. {g.label}
+                  </p>
+                </div>
+                <p className="text-[11px] sm:text-xs opacity-85 leading-relaxed">{g.value}</p>
               </div>
-              <p className="mt-0.5 text-[10.5px] leading-snug opacity-85">{item.detail}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
-        <p className="flex items-center gap-1.5 text-[10.5px] font-medium text-ink-500 pt-0.5">
+
+        <p className="flex items-center gap-1.5 text-[11px] font-medium text-ink-500 pt-0.5">
           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" aria-hidden />
-          <span>Every uploaded file is verified for resolution, bleed &amp; cut alignment before press start.</span>
+          <span>Our BTM prepress team verifies resolution, bleed margins &amp; cut alignment before press start.</span>
         </p>
       </div>
     </div>

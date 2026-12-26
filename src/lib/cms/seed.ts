@@ -150,6 +150,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       staleLetterheads?.basePrice !== 236 ||
       staleEnvelopes?.basePrice !== 561 ||
       staleCalendars?.basePrice !== 325 ||
+      !((staleCalendars?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(3) ||
       !hasA3WallCal ||
       staleLanyards?.basePrice !== 407 ||
       ((staleEnvelopes?.options as { sizes?: string[]; quantities?: number[] } | null)?.sizes ?? []).some((s) => /Half-A4/i.test(s)) ||

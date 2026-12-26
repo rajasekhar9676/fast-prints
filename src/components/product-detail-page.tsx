@@ -2,7 +2,6 @@ import { ProductConfigurator } from "@/components/product-configurator";
 import { ProductImageGallery } from "@/components/product-image-gallery";
 import { ProductInfoTabs } from "@/components/product-info-tabs";
 import { ProductVisualCharts } from "@/components/product-visual-charts";
-import { getDesignGuidelines } from "@/lib/design-guidelines";
 import { getProductBySlug } from "@/lib/cms/queries";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 import type { Product } from "@/types/product";
@@ -10,7 +9,6 @@ import type { Metadata } from "next";
 import {
   ChevronRight,
   Clock,
-  FileCheck,
   MapPin,
   Printer,
   ShieldCheck,
@@ -121,7 +119,6 @@ export function ProductDetailView({ product }: { product: Product }) {
   const { title: categoryTitle, path: categoryPath } = getCategoryDisplay(product);
   const turnaroundLower = (product.turnaround || "").toLowerCase();
   const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
-  const guidelines = getDesignGuidelines(product);
 
   const productJsonLd = buildProductJsonLd(product);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -195,38 +192,8 @@ export function ProductDetailView({ product }: { product: Product }) {
             </div>
           </div>
 
-          {/* Branded Size Blueprints, Verification Notes & Colorful Guidelines */}
+          {/* Single Unified Size Blueprints, Verification Notes & Design Guidelines */}
           <ProductVisualCharts product={product} />
-
-          {/* Design Guidelines Card directly under gallery to fill left column cleanly */}
-          <div className="rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3">
-              <div>
-                <h2 className="font-[family-name:var(--font-display)] text-base sm:text-lg font-extrabold text-ink-950">
-                  Design Guidelines &amp; Artwork Specs
-                </h2>
-                <p className="text-[11px] sm:text-xs text-ink-500 mt-0.5">
-                  Print-ready setup for sharp edges and accurate color
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-                <FileCheck className="h-3 w-3" /> Free Prepress Check
-              </span>
-            </div>
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              {guidelines.map((g, idx) => (
-                <div
-                  key={g.label}
-                  className="rounded-2xl border border-ink-100 bg-ink-50/50 p-3.5 space-y-1"
-                >
-                  <p className="text-xs font-extrabold text-ink-950">
-                    {idx + 1}. {g.label}
-                  </p>
-                  <p className="text-[11px] sm:text-xs text-ink-600 leading-relaxed">{g.value}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* RIGHT COLUMN: Clean Printo-Style Header + Compact Highlights + Interactive Configurator */}
