@@ -90,8 +90,20 @@ export function ProductConfigurator({ product }: { product: Product }) {
       const filtered = base.filter((q) => q >= 500);
       return filtered.length > 0 ? filtered : [500, 1000, 1500, 2000];
     }
+    if (product.slug === "diaries-planners" && selectedSize.toLowerCase().includes("hardbound")) {
+      const filtered = base.filter((q) => q >= 50);
+      return filtered.length > 0 ? filtered : base;
+    }
+    if (product.slug === "lanyard-tags" && !selectedFinish.toLowerCase().includes("multicolour")) {
+      const filtered = base.filter((q) => q >= 25);
+      return filtered.length > 0 ? filtered : base;
+    }
+    if (product.slug === "pamphlets" && !selectedSize.toLowerCase().includes("dl")) {
+      const filtered = base.filter((q) => q >= 50);
+      return filtered.length > 0 ? filtered : base;
+    }
     return base;
-  }, [isLaminatedVisitingCard, product.options.quantities]);
+  }, [isLaminatedVisitingCard, product.options.quantities, product.slug, selectedFinish, selectedSize]);
 
   const productMaxOnlineQty =
     product.slug === "magazines" || product.slug === "product-catalogue"

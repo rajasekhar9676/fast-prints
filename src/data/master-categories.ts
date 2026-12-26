@@ -90,9 +90,15 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
       {
         id: "wall-calendars",
-        name: "Wall Calendars",
-        description: "6-Sheet & 12-Sheet Custom Hanging Wall Calendars",
+        name: "Wall Calendars (Bulk 50+)",
+        description: "12\"×18\" & 12\"×28\" 300GSM S/S and Multi-Page Bulk Calendars",
         href: "/wall-calendars",
+      },
+      {
+        id: "a3-wall-calendar",
+        name: "Personalised A3 Wall Calendar (MOQ 1)",
+        description: "A3 Black Wiro 1 Cover + 6 D/S Sheets (Starts at 1 pc)",
+        href: "/a3-wall-calendar",
       },
       {
         id: "diaries-planners",
@@ -112,7 +118,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         id: "calendars-group",
         title: "2027 Calendars (Sale of the Month)",
         href: "/table-calendars",
-        productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars"],
+        productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars", "a3-wall-calendar"],
       },
       {
         id: "diaries-group",
@@ -122,7 +128,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
     ],
     matchingCategories: ["calendars-diaries"],
-    productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars", "diaries-planners", "pen-printing"],
+    productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars", "a3-wall-calendar", "diaries-planners", "pen-printing"],
   },
   {
     id: "visiting-cards",

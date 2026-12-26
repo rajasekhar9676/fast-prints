@@ -1,6 +1,7 @@
 import { ProductConfigurator } from "@/components/product-configurator";
 import { ProductImageGallery } from "@/components/product-image-gallery";
 import { ProductInfoTabs } from "@/components/product-info-tabs";
+import { ProductVisualCharts } from "@/components/product-visual-charts";
 import { getDesignGuidelines } from "@/lib/design-guidelines";
 import { getProductBySlug } from "@/lib/cms/queries";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
@@ -193,6 +194,9 @@ export function ProductDetailView({ product }: { product: Product }) {
               <p className="text-[10px] text-ink-500">Pickup or Courier</p>
             </div>
           </div>
+
+          {/* Branded Size Blueprints, Verification Notes & Colorful Guidelines */}
+          <ProductVisualCharts product={product} />
 
           {/* Design Guidelines Card directly under gallery to fill left column cleanly */}
           <div className="rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-4">
