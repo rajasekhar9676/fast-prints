@@ -1,3 +1,4 @@
+import { getAdminCustomers } from "@/lib/cms/customers";
 import { getCategories, getOrders, getProducts } from "@/lib/cms/queries";
 import { formatINR } from "@/lib/currency";
 import Link from "next/link";
@@ -6,7 +7,12 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default async function AdminDashboardPage() {
-  const [products, categories, orders] = await Promise.all([getProducts(), getCategories(), getOrders()]);
+  const [products, categories, orders, customers] = await Promise.all([
+    getProducts(),
+    getCategories(),
+    getOrders(),
+    getAdminCustomers(),
+  ]);
   const pendingOrders = orders.filter((o) => o.status === "pending").length;
   const revenue = orders.reduce((sum, o) => sum + o.subtotal, 0);
 
@@ -17,10 +23,11 @@ export default async function AdminDashboardPage() {
         <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-extrabold text-ink-950">Dashboard</h1>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {[
           { label: "Products & Prices", value: String(products.length), href: "/admin/products" },
           { label: "Categories", value: String(categories.length), href: "/admin/categories" },
+          { label: "Customers", value: String(customers.length), href: "/admin/customers" },
           { label: "Pending orders", value: String(pendingOrders), href: "/admin/orders" },
           { label: "Order value", value: formatINR(revenue), href: "/admin/orders" },
         ].map((card) => (
@@ -34,9 +41,10 @@ export default async function AdminDashboardPage() {
       <section className="panel-light p-6">
         <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-ink-950">Quick Store Controls</h2>
         <p className="mt-1 text-sm text-ink-500">Update product pricing, delivery charge, homepage sections, and store info without touching code.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {[
             { href: "/admin/products", label: "Edit Product Prices" },
+            { href: "/admin/customers", label: "Customers & CSV" },
             { href: "/admin/settings", label: "Delivery & Settings" },
             { href: "/admin/homepage", label: "Homepage Content" },
             { href: "/admin/orders", label: "Manage Orders" },
