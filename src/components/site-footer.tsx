@@ -5,7 +5,12 @@ import Link from "next/link";
 import { useStoreData } from "@/context/store-data-context";
 import { telHref } from "@/lib/contact";
 
-export function SiteFooter() {
+type FooterSeoLink = {
+  slug: string;
+  label: string;
+};
+
+export function SiteFooter({ seoLinks = [] }: { seoLinks?: FooterSeoLink[] }) {
   const { settings } = useStoreData();
 
   return (
@@ -131,6 +136,28 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
+
+      {/* Custom SEO / Local Search Internal Links */}
+      {seoLinks.length > 0 ? (
+        <div className="border-t border-ink-100 bg-ink-50/40 py-5">
+          <div className="mx-auto max-w-7xl px-6 space-y-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
+              Popular Bengaluru Print Guides
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-600">
+              {seoLinks.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/${item.slug}`}
+                  className="hover:text-ink-950 hover:underline transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {/* Bottom Sub-Footer */}
       <div className="border-t border-ink-200/80 py-6">

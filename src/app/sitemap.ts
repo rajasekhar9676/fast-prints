@@ -58,8 +58,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: product.popular ? 0.9 : 0.8,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes].filter((entry) => {
-    const pathname = entry.url.replace(/^https?:\/\/[^/]+/, "") || "/";
-    return isIndexed(pathname);
-  });
+  const customSeoRoutes: MetadataRoute.Sitemap = (seo.customPages || []).map((cp) => ({
+    url: absoluteUrl(`/${cp.slug}`),
+    lastModified: cp.updatedAt ? new Date(cp.updatedAt) : now,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...categoryRoutes, ...productRoutes, ...customSeoRoutes].filter(
+    (entry) => {
+      const pathname = entry.url.replace(/^https?:\/\/[^/]+/, "") || "/";
+      return isIndexed(pathname);
+    },
+  );
 }

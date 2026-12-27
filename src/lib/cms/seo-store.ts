@@ -3,7 +3,7 @@ import { getCategories, getProducts } from "@/lib/cms/queries";
 import { readCmsJson, writeCmsJson } from "@/lib/cms/store";
 import { prisma } from "@/lib/db";
 import { DEFAULT_OG_IMAGE, resolveCategoryHref } from "@/lib/seo";
-import type { SeoInventoryItem, SeoPageOverride, SeoSettings } from "@/types/seo";
+import type { CustomSeoPage, SeoInventoryItem, SeoPageOverride, SeoSettings } from "@/types/seo";
 import { Prisma } from "@prisma/client";
 import { cache } from "react";
 
@@ -24,7 +24,18 @@ export const defaultSeoSettings: SeoSettings = {
   defaultOgImage: DEFAULT_OG_IMAGE,
   localAreaKeywords: DEFAULT_LOCAL_KEYWORDS,
   pages: {},
+  customPages: [],
 };
+
+export function sanitizeSeoSlug(raw: string): string {
+  return (raw || "")
+    .toLowerCase()
+    .trim()
+    .replace(/^\/+/, "")
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export type CoreSeoDefinition = {
   path: string;
@@ -211,8 +222,43 @@ export function normalizeSeoPath(rawPath: string): string {
   return withLeading.replace(/\/+$/, "") || "/";
 }
 
+function normalizeCustomPage(raw: unknown): CustomSeoPage | null {
+  if (!raw || typeof raw !== "object") return null;
+  const obj = raw as Partial<CustomSeoPage>;
+  const slug = sanitizeSeoSlug(obj.slug || "");
+  if (!slug) return null;
+
+  return {
+    id: typeof obj.id === "string" && obj.id.trim() ? obj.id.trim() : crypto.randomUUID(),
+    slug,
+    h1Title: typeof obj.h1Title === "string" ? obj.h1Title.trim() : slug.replace(/-/g, " "),
+    intro: typeof obj.intro === "string" ? obj.intro.trim() : "",
+    bodyContent: typeof obj.bodyContent === "string" ? obj.bodyContent.trim() : "",
+    targetArea: typeof obj.targetArea === "string" ? obj.targetArea.trim() : "Bengaluru",
+    highlights: Array.isArray(obj.highlights)
+      ? obj.highlights.map((h) => String(h).trim()).filter(Boolean)
+      : [],
+    linkedProductSlugs: Array.isArray(obj.linkedProductSlugs)
+      ? obj.linkedProductSlugs.map((s) => String(s).trim()).filter(Boolean)
+      : [],
+    linkedCategorySlugs: Array.isArray(obj.linkedCategorySlugs)
+      ? obj.linkedCategorySlugs.map((s) => String(s).trim()).filter(Boolean)
+      : [],
+    metaTitle: typeof obj.metaTitle === "string" ? obj.metaTitle.trim() : "",
+    metaDescription: typeof obj.metaDescription === "string" ? obj.metaDescription.trim() : "",
+    focusKeyword: typeof obj.focusKeyword === "string" ? obj.focusKeyword.trim() : "",
+    keywords: Array.isArray(obj.keywords)
+      ? obj.keywords.map((k) => String(k).trim()).filter(Boolean)
+      : [],
+    ogImage: typeof obj.ogImage === "string" ? obj.ogImage.trim() : "",
+    showInFooter: Boolean(obj.showInFooter),
+    noIndex: Boolean(obj.noIndex),
+    updatedAt: typeof obj.updatedAt === "string" ? obj.updatedAt : undefined,
+  };
+}
+
 function normalizeSeoSettings(raw: unknown): SeoSettings {
-  if (!raw || typeof raw !== "object") return { ...defaultSeoSettings, pages: {} };
+  if (!raw || typeof raw !== "object") return { ...defaultSeoSettings, pages: {}, customPages: [] };
   const obj = raw as Partial<SeoSettings>;
   const normalizedPages: Record<string, SeoPageOverride> = {};
 
@@ -236,6 +282,18 @@ function normalizeSeoSettings(raw: unknown): SeoSettings {
     }
   }
 
+  const seenCustom = new Set<string>();
+  const normalizedCustomPages: CustomSeoPage[] = [];
+  if (Array.isArray(obj.customPages)) {
+    for (const item of obj.customPages) {
+      const clean = normalizeCustomPage(item);
+      if (clean && !seenCustom.has(clean.slug)) {
+        seenCustom.add(clean.slug);
+        normalizedCustomPages.push(clean);
+      }
+    }
+  }
+
   return {
     googleVerification: typeof obj.googleVerification === "string" ? obj.googleVerification : "",
     bingVerification: typeof obj.bingVerification === "string" ? obj.bingVerification : "",
@@ -247,13 +305,29 @@ function normalizeSeoSettings(raw: unknown): SeoSettings {
       ? obj.localAreaKeywords.map((k) => String(k).trim()).filter(Boolean)
       : DEFAULT_LOCAL_KEYWORDS,
     pages: normalizedPages,
+    customPages: normalizedCustomPages,
   };
 }
 
 function hasDatabaseUrl(): boolean {
-  return Boolean(
-    process.env.DATABASE_URL || process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL,
-  );
+  const url =
+    process.env.DATABASE_URL || process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL;
+  if (!url) return false;
+  const g = globalThis as unknown as {
+    __fastprintsCmsDbState?: { healthy: boolean; lastCheck: number };
+  };
+  const state = g.__fastprintsCmsDbState;
+  if (state && !state.healthy && Date.now() - state.lastCheck < 120_000) {
+    return false;
+  }
+  return true;
+}
+
+export async function getCustomSeoPageBySlug(slug: string): Promise<CustomSeoPage | undefined> {
+  const clean = sanitizeSeoSlug(slug);
+  if (!clean) return undefined;
+  const seo = await getSeoSettings();
+  return seo.customPages.find((p) => p.slug === clean);
 }
 
 export const getSeoSettings = cache(async (): Promise<SeoSettings> => {
@@ -543,6 +617,50 @@ export async function buildSeoInventory(): Promise<{
       score,
       issues,
       updatedAt: override?.updatedAt,
+    });
+  }
+
+  // 4. Custom SEO Landing Pages (e.g. /best-printer-shop-in-bangalore)
+  for (const cp of settings.customPages) {
+    const path = normalizeSeoPath(`/${cp.slug}`);
+    const override = settings.pages[path];
+    const metaTitle = override?.metaTitle || cp.metaTitle || cp.h1Title;
+    const metaDescription = override?.metaDescription || cp.metaDescription || cp.intro;
+    const keywords = override?.keywords?.length ? override.keywords : cp.keywords;
+    const focusKeyword = override?.focusKeyword || cp.focusKeyword;
+    const ogImage = override?.ogImage || cp.ogImage || settings.defaultOgImage || DEFAULT_OG_IMAGE;
+    const canonicalPath = override?.canonicalPath || path;
+    const noIndex = Boolean(override?.noIndex ?? cp.noIndex);
+    const { score, issues } = evaluateSeoScore({
+      title: metaTitle,
+      description: metaDescription,
+      keywords,
+      focusKeyword,
+      ogImage,
+      noIndex,
+    });
+
+    inventory.unshift({
+      path,
+      pageType: "custom",
+      label: cp.h1Title || cp.slug,
+      customSlug: cp.slug,
+      hasCustomOverride: true,
+      metaTitle,
+      metaDescription,
+      keywords,
+      focusKeyword,
+      ogImage,
+      canonicalPath,
+      noIndex,
+      showInFooter: cp.showInFooter,
+      defaultTitle: cp.metaTitle || cp.h1Title,
+      defaultDescription: cp.metaDescription || cp.intro,
+      defaultKeywords: cp.keywords,
+      defaultImage: cp.ogImage || DEFAULT_OG_IMAGE,
+      score,
+      issues,
+      updatedAt: cp.updatedAt || override?.updatedAt,
     });
   }
 
