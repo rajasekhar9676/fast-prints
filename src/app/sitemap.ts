@@ -1,15 +1,19 @@
 import type { MetadataRoute } from "next";
 import { getCategories, getProducts } from "@/lib/cms/queries";
+import { getSeoSettings, normalizeSeoPath } from "@/lib/cms/seo-store";
 import { MASTER_CATEGORIES, STANDALONE_CATEGORY_VIEWS } from "@/data/master-categories";
 import { absoluteUrl, resolveCategoryHref } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, categories] = await Promise.all([
+  const [products, categories, seo] = await Promise.all([
     getProducts(),
     getCategories(),
+    getSeoSettings(),
   ]);
+
+  const isIndexed = (rawPath: string) => !seo.pages[normalizeSeoPath(rawPath)]?.noIndex;
 
   const now = new Date();
 
@@ -54,5 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: product.popular ? 0.9 : 0.8,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...productRoutes];
+  return [...staticRoutes, ...categoryRoutes, ...productRoutes].filter((entry) => {
+    const pathname = entry.url.replace(/^https?:\/\/[^/]+/, "") || "/";
+    return isIndexed(pathname);
+  });
 }

@@ -1411,21 +1411,45 @@ export function buildDefaultPricingConfigForProduct(product: Product): ProductPr
   const sides: Array<"all" | "ss" | "ds"> = hasBothSides ? ["ss", "ds"] : ["all"];
   const rules: ProductPricingRule[] = [];
 
+  // Probe whether this slug has built-in catalog pricing vs generic basePrice fallback
+  const probeAt1 = computeBaseConfiguratorPrice({
+    productSlug: product.slug,
+    selectedSize: sizes[0] || "Standard",
+    selectedFinish: finishes[0] || "Standard",
+    selectedUnits: 1,
+    quantity: 1,
+    basePrice: 12345,
+  });
+  const probeAt100 = computeBaseConfiguratorPrice({
+    productSlug: product.slug,
+    selectedSize: sizes[0] || "Standard",
+    selectedFinish: finishes[0] || "Standard",
+    selectedUnits: 100,
+    quantity: 1,
+    basePrice: 12345,
+  });
+  const usesGenericFallback =
+    probeAt1.unitPrice === 12345 && probeAt100.unitPrice === Math.round(12345 * 0.82 * 100) / 100;
+
   for (const size of sizes) {
     for (const finish of finishes) {
       for (const side of sides) {
         const tierRates: Record<string, number> = {};
         for (const q of quantities) {
-          const res = computeBaseConfiguratorPrice({
-            productSlug: product.slug,
-            selectedSize: size,
-            selectedFinish: finish,
-            selectedUnits: q,
-            quantity: 1,
-            printSide: side === "ds" ? "Double-Sided (D/S)" : "Single-Sided (S/S)",
-            basePrice: product.basePrice,
-          });
-          tierRates[String(q)] = res.unitPrice;
+          if (usesGenericFallback) {
+            tierRates[String(q)] = Number.isFinite(product.basePrice) && product.basePrice >= 0 ? product.basePrice : 0;
+          } else {
+            const res = computeBaseConfiguratorPrice({
+              productSlug: product.slug,
+              selectedSize: size,
+              selectedFinish: finish,
+              selectedUnits: q,
+              quantity: 1,
+              printSide: side === "ds" ? "Double-Sided (D/S)" : "Single-Sided (S/S)",
+              basePrice: product.basePrice,
+            });
+            tierRates[String(q)] = res.unitPrice;
+          }
         }
         rules.push({
           id: `${size}::${finish}::${side}`,

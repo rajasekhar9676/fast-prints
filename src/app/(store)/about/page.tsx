@@ -1,16 +1,17 @@
 import { getSettings } from "@/lib/cms/queries";
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Award, CheckCircle2, MapPin, Printer, ShieldCheck, Truck } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "About Fast Prints — Digital & Offset Print Shop in BTM Layout, Bangalore",
-  description:
-    "Fast Prints Bengaluru (BTM 2nd Stage, opp. Metro Pillar 154) is a trusted commercial digital & offset print shop serving BTM Layout, Koramangala, HSR Layout, JP Nagar, Jayanagar & Bangalore since 2018.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata({
+    path: "/about",
+    defaultTitle: "About Fast Prints — Digital & Offset Print Shop in BTM Layout, Bangalore",
+    defaultDescription:
+      "Fast Prints Bengaluru (BTM 2nd Stage, opp. Metro Pillar 154) is a trusted commercial digital & offset print shop serving BTM Layout, Koramangala, HSR Layout, JP Nagar, Jayanagar & Bangalore since 2018.",
+  });
+}
 
 export default async function AboutPage() {
   const settings = await getSettings();

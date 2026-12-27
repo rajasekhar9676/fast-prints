@@ -11,11 +11,29 @@ const emptyProduct = (categories: Awaited<ReturnType<typeof getCategories>>): Pr
   name: "",
   shortDescription: "",
   description: "",
-  basePrice: 499,
-  turnaround: "2–3 days",
-  image: "/images/visiting-cards.png",
-  category: categories[0]?.id ?? "business-essentials",
-  options: { sizes: ["Standard"], finishes: ["Matte"], quantities: [100, 250, 500] },
+  basePrice: 0,
+  turnaround: "Same-day or 2–3 days",
+  image: "/images/services-overview.png",
+  category: categories[0]?.id ?? "calendars-diaries",
+  options: {
+    sizes: ["Standard"],
+    finishes: ["Standard"],
+    quantities: [1],
+    pricing: {
+      mode: "per_unit",
+      gstPercent: 18,
+      rules: [
+        {
+          id: "Standard::Standard::all",
+          label: "Standard",
+          size: "Standard",
+          finish: "Standard",
+          side: "all",
+          tierRates: { "1": 0 },
+        },
+      ],
+    },
+  },
 });
 
 export default async function AdminProductEditPage({ params }: PageProps) {

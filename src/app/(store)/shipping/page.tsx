@@ -1,15 +1,16 @@
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, MapPin, Truck, Zap } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Bangalore Delivery & Store Pickup Policy",
-  description:
-    "Fast Prints Bengaluru delivery timings, BTM 2nd Stage store pickup hours (10 AM – 7 PM), same-day dispatch rules, and Bangalore local delivery charges.",
-  alternates: {
-    canonical: "/shipping",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata({
+    path: "/shipping",
+    defaultTitle: "Bangalore Delivery & Store Pickup Policy",
+    defaultDescription:
+      "Fast Prints Bengaluru delivery timings, BTM 2nd Stage store pickup hours (10 AM – 7 PM), same-day dispatch rules, and Bangalore local delivery charges.",
+  });
+}
 
 export default function ShippingPage() {
   return (

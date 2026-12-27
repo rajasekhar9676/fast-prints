@@ -10,6 +10,7 @@ import {
   getProducts,
 } from "@/lib/cms/queries";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Sparkles } from "lucide-react";
@@ -90,25 +91,19 @@ export async function generateCategoryMetadata(rawSlug: string): Promise<Metadat
   const canonicalPath = resolveCategoryHref(resolvedSlug);
   const ogImage = standalone?.heroImage || master?.heroImage || category?.image;
 
-  return {
-    title: `${titleName} Printing Bengaluru`,
-    description: `${tagline || titleName} — Order ${titleName?.toLowerCase()} in Bengaluru with high quality print finish and fast turnaround from BTM 2nd Stage.`,
-    keywords: [
+  return resolvePageMetadata({
+    path: canonicalPath,
+    defaultTitle: `${titleName} Printing Bengaluru`,
+    defaultDescription: `${tagline || titleName} — Order ${titleName?.toLowerCase()} in Bengaluru with high quality print finish and fast turnaround from BTM 2nd Stage.`,
+    defaultKeywords: [
       `${titleName} printing Bengaluru`,
       `${titleName} printing Bangalore`,
       `BTM ${titleName}`,
       `Fast Prints ${titleName}`,
     ],
-    alternates: {
-      canonical: canonicalPath,
-    },
-    openGraph: {
-      title: `${titleName} Printing Bengaluru · Fast Prints`,
-      description: `${tagline || titleName} — Fast Prints BTM 2nd Stage, Bengaluru.`,
-      url: canonicalPath,
-      images: ogImage ? [{ url: ogImage, alt: titleName || "Fast Prints" }] : undefined,
-    },
-  };
+    defaultImage: ogImage,
+    canonicalPath,
+  });
 }
 
 export async function CategoryDetailView({ rawSlug }: { rawSlug: string }) {

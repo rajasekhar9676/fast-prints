@@ -41,10 +41,11 @@ export default async function AdminDashboardPage() {
       <section className="panel-light p-6">
         <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold text-ink-950">Quick Store Controls</h2>
         <p className="mt-1 text-sm text-ink-500">Update product pricing, delivery charge, homepage sections, and store info without touching code.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           {[
             { href: "/admin/products", label: "Edit Product Prices" },
             { href: "/admin/customers", label: "Customers & CSV" },
+            { href: "/admin/seo", label: "SEO & URLs" },
             { href: "/admin/settings", label: "Delivery & Settings" },
             { href: "/admin/homepage", label: "Homepage Content" },
             { href: "/admin/orders", label: "Manage Orders" },

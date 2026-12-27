@@ -4,6 +4,7 @@ import { Press3dShowcase } from "@/components/press-3d-showcase";
 import { ShopByNeedRail } from "@/components/shop-by-need-rail";
 import { getHomepageContent } from "@/lib/cms/queries";
 import { buildFaqJsonLd } from "@/lib/seo";
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,15 +22,15 @@ import {
   Truck,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title:
-    "Best Print Shop in BTM Layout, Bangalore | Visiting Cards, Lanyards, Stickers & Banners",
-  description:
-    "Fast Prints is a top-rated digital & offset print shop in BTM 2nd Stage, Bengaluru (opp. Metro Pillar 154). Order 350GSM visiting cards, rounded cards, stickers, roll-up standees, PVC ID cards, 20mm lanyards, invitations, calendars, diaries, personalised gifts & flex banners with same-day pickup or Bangalore delivery.",
-  alternates: {
-    canonical: "/",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata({
+    path: "/",
+    defaultTitle:
+      "Best Print Shop in BTM Layout, Bangalore | Visiting Cards, Lanyards, Stickers & Banners",
+    defaultDescription:
+      "Fast Prints is a top-rated digital & offset print shop in BTM 2nd Stage, Bengaluru (opp. Metro Pillar 154). Order 350GSM visiting cards, rounded cards, stickers, roll-up standees, PVC ID cards, 20mm lanyards, invitations, calendars, diaries, personalised gifts & flex banners with same-day pickup or Bangalore delivery.",
+  });
+}
 
 const GIFT_TILES = [
   {
@@ -68,7 +69,7 @@ const DEPARTMENT_RUNWAY = [
     subtitle: "Standard 350GSM · Smooth Rounded · Needle, Linen & Gold/Silver Metallic",
     href: "/category/visiting-cards",
     badge: "Bestseller",
-    image: "/images/products/visiting-cards-texture.jpg",
+    image: "/images/products/runway-visiting-cards-luxury.jpg",
   },
   {
     name: "Stationery, Bills & Stamps",

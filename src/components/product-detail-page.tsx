@@ -4,6 +4,7 @@ import { ProductInfoTabs } from "@/components/product-info-tabs";
 import { ProductVisualCharts } from "@/components/product-visual-charts";
 import { getProductBySlug } from "@/lib/cms/queries";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Product } from "@/types/product";
 import type { Metadata } from "next";
 import {
@@ -62,40 +63,20 @@ export async function generateProductMetadata(slug: string): Promise<Metadata> {
   const title = `${product.name} Printing in Bengaluru | From ₹${product.basePrice}`;
   const description = `${product.shortDescription} Order ${product.name} online from Fast Prints BTM 2nd Stage, Bengaluru. Turnaround: ${product.turnaround}.`;
 
-  return {
-    title,
-    description,
-    keywords: [
+  return resolvePageMetadata({
+    path: `/${product.slug}`,
+    defaultTitle: title,
+    defaultDescription: description,
+    defaultKeywords: [
       `${product.name} Bengaluru`,
       `${product.name} Bangalore`,
       `${product.name} BTM Layout`,
       "Fast Prints Bengaluru",
       "custom printing Bangalore",
     ],
-    alternates: {
-      canonical: `/${product.slug}`,
-    },
-    openGraph: {
-      type: "website",
-      title,
-      description,
-      url: `/${product.slug}`,
-      images: product.image
-        ? [
-            {
-              url: product.image,
-              alt: product.name,
-            },
-          ]
-        : undefined,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: product.image ? [product.image] : undefined,
-    },
-  };
+    defaultImage: product.image,
+    canonicalPath: `/${product.slug}`,
+  });
 }
 
 function getCategoryDisplay(product: Product): { title: string; path: string } {

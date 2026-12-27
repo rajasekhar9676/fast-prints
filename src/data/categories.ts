@@ -12,7 +12,7 @@ export const categories: ProductCategory[] = [
     "id": "visiting-cards",
     "name": "Visiting Cards",
     "tagline": "Standard, rounded corner & premium velvet/textured cards",
-    "image": "/images/products/visiting-cards-texture.jpg",
+    "image": "/images/products/visiting-cards-stack.jpg",
     "iconColor": "bg-brand-500"
   },
   {

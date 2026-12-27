@@ -2,18 +2,19 @@ import { TestimonialCard } from "@/components/testimonials";
 import { SectionHeader } from "@/components/section-header";
 import { getSettings, getTestimonialsContent } from "@/lib/cms/queries";
 import { telHref, whatsappHref } from "@/lib/contact";
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MessageCircle, Star } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Customer Reviews & Testimonials",
-  description:
-    "Read what Bengaluru customers say about Fast Prints — visiting cards, signage, ID kits, pamphlets, and same-day print at BTM Layout.",
-  alternates: {
-    canonical: "/testimonials",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata({
+    path: "/testimonials",
+    defaultTitle: "Customer Reviews & Testimonials",
+    defaultDescription:
+      "Read what Bengaluru customers say about Fast Prints — visiting cards, signage, ID kits, pamphlets, and same-day print at BTM Layout.",
+  });
+}
 
 export default async function TestimonialsPage() {
   const [content, settings] = await Promise.all([getTestimonialsContent(), getSettings()]);

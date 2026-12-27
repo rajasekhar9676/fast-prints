@@ -45,7 +45,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "visiting-cards",
     name: "Visiting Cards",
     href: "/visiting-cards",
-    image: "/images/products/visiting-cards-texture.jpg",
+    image: "/images/products/visiting-cards-stack.jpg",
   },
   {
     id: "office-stationery",

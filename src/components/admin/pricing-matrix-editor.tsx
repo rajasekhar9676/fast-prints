@@ -1,11 +1,12 @@
 "use client";
 
+import { formatINR } from "@/lib/currency";
 import {
   buildDefaultPricingConfigForProduct,
   calculateConfiguratorPrice,
 } from "@/lib/pricing-calculator";
 import type { Product, ProductPricingConfig, ProductPricingRule } from "@/types/product";
-import { RotateCcw, Calculator } from "lucide-react";
+import { Calculator, CopyCheck, RotateCcw } from "lucide-react";
 
 type PricingMatrixEditorProps = {
   product: Product;
@@ -100,6 +101,37 @@ export function PricingMatrixEditor({
     onChange(buildDefaultPricingConfigForProduct(product));
   }
 
+  function handleFillWithBasePrice() {
+    const base = Number.isFinite(product.basePrice) && product.basePrice >= 0 ? product.basePrice : 0;
+    onChange({
+      ...pricing,
+      rules: pricing.rules.map((rule) => {
+        const nextRates: Record<string, number> = {};
+        for (const key of Object.keys(rule.tierRates)) {
+          nextRates[key] = base;
+        }
+        return { ...rule, tierRates: nextRates };
+      }),
+    });
+  }
+
+  const starterPreview = (() => {
+    const starterSize = product.options.sizes[0] || "Standard";
+    const starterFinish = product.options.finishes[0] || "Standard";
+    const starterQty = product.options.quantities[0] || 1;
+    const calc = calculateConfiguratorPrice({
+      productSlug: product.slug,
+      selectedSize: starterSize,
+      selectedFinish: starterFinish,
+      selectedUnits: starterQty,
+      quantity: 1,
+      basePrice: product.basePrice,
+      deliveryMode: "pickup",
+      pricing,
+    });
+    return { starterQty, ...calc };
+  })();
+
   function handleSyncBasePrice() {
     if (!onUpdateBasePrice) return;
     const starterSize = product.options.sizes[0] || "Standard";
@@ -161,12 +193,22 @@ export function PricingMatrixEditor({
               type="button"
               onClick={handleSyncBasePrice}
               className="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 bg-white px-3 py-1.5 text-xs font-bold text-ink-800 hover:border-brand-400 hover:bg-brand-50 cursor-pointer"
-              title="Update Product Card Starting Price from current rates"
+              title="Set Card Starting Price from lowest rate below"
             >
               <Calculator className="h-3.5 w-3.5 text-brand-700" />
-              Sync Starting ₹
+              Use Rate as Card ₹
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={handleFillWithBasePrice}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-900 hover:bg-amber-100 cursor-pointer"
+            title="Set all cells in this table to your Starting Price"
+          >
+            <CopyCheck className="h-3.5 w-3.5 text-amber-700" />
+            Apply ₹{product.basePrice || 0} to All
+          </button>
 
           <button
             type="button"
@@ -174,7 +216,7 @@ export function PricingMatrixEditor({
             className="inline-flex items-center gap-1 rounded-xl border border-ink-200 bg-white px-3 py-1.5 text-xs font-bold text-ink-600 hover:bg-ink-50 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Reset Defaults
+            Reset
           </button>
         </div>
       </div>
@@ -230,10 +272,16 @@ export function PricingMatrixEditor({
         </div>
       )}
 
-      <p className="text-[11px] text-ink-500">
-        Enter base {pricing.mode === "per_sqft" ? "per sq.ft." : "per piece"} rates (before GST).
-        Customer totals automatically add {pricing.gstPercent ?? 18}% GST and checkout delivery fee.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ink-100 bg-ink-50/60 px-3.5 py-2.5 text-[11px] text-ink-600">
+        <span>
+          Enter {pricing.mode === "per_sqft" ? "per sq.ft." : "per unit"} rate (excl. GST). Storefront adds {pricing.gstPercent ?? 18}% GST at checkout.
+        </span>
+        <span className="font-bold text-ink-900">
+          Customer Preview ({starterPreview.starterQty} {starterPreview.starterQty === 1 ? "unit" : "units"}):{" "}
+          {formatINR(starterPreview.subtotal)} + GST ={" "}
+          <span className="text-emerald-700">{formatINR(starterPreview.totalWithGst)}</span>
+        </span>
+      </div>
     </div>
   );
 }
