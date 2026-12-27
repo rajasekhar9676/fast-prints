@@ -1,17 +1,18 @@
 import { HomeFaq } from "@/components/home-faq";
 import { getHomepageContent } from "@/lib/cms/queries";
 import { buildFaqJsonLd } from "@/lib/seo";
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Printing FAQ — BTM Layout & Bangalore Delivery, Timings & Pricing",
-  description:
-    "Answers to common printing questions at Fast Prints Bengaluru: store location in BTM 2nd Stage, Bangalore delivery charges, minimum quantities for lanyards & holders, lamination options, and GST invoices.",
-  alternates: {
-    canonical: "/faq",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata({
+    path: "/faq",
+    defaultTitle: "Printing FAQ — BTM Layout & Bangalore Delivery, Timings & Pricing",
+    defaultDescription:
+      "Answers to common printing questions at Fast Prints Bengaluru: store location in BTM 2nd Stage, Bangalore delivery charges, minimum quantities for lanyards & holders, lamination options, and GST invoices.",
+  });
+}
 
 export default async function FaqPage() {
   const homepage = await getHomepageContent();

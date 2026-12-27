@@ -1,17 +1,24 @@
 import { ProductCard } from "@/components/product-card";
 import { getCategories, getProducts } from "@/lib/cms/queries";
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Clock, Zap } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Same Day Printing Bengaluru | Express Pickup & Delivery",
-  description: "Need urgent printing in Bengaluru? Order visiting cards, brochures, banners & stickers with same day delivery or BTM Stage 2 store pickup.",
-  keywords: ["same day printing Bengaluru", "express printing BTM", "urgent print shop Bangalore", "Fast Prints express"],
-  alternates: {
-    canonical: "/same-day-delivery",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata({
+    path: "/same-day-delivery",
+    defaultTitle: "Same Day Printing Bengaluru | Express Pickup & Delivery",
+    defaultDescription:
+      "Need urgent printing in Bengaluru? Order visiting cards, brochures, banners & stickers with same day delivery or BTM Stage 2 store pickup.",
+    defaultKeywords: [
+      "same day printing Bengaluru",
+      "express printing BTM",
+      "urgent print shop Bangalore",
+      "Fast Prints express",
+    ],
+  });
+}
 
 export default async function SameDayDeliveryPage() {
   const [products, categories] = await Promise.all([getProducts(), getCategories()]);

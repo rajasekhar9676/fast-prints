@@ -5,21 +5,21 @@ export const categories: ProductCategory[] = [
     "id": "calendars-diaries",
     "name": "Calendars & Diaries",
     "tagline": "Sale of the Month · Desk calendars, wall calendars & diaries",
-    "image": "/images/products/table-calender.jpg",
+    "image": "/images/products/table-calendar-corporate-2027.jpg",
     "iconColor": "bg-amber-600"
   },
   {
     "id": "visiting-cards",
     "name": "Visiting Cards",
     "tagline": "Standard, rounded corner & premium velvet/textured cards",
-    "image": "/images/products/visiting-cards-studio-pro.jpg",
+    "image": "/images/products/visiting-cards-stack.jpg",
     "iconColor": "bg-brand-500"
   },
   {
     "id": "office-stationery",
     "name": "Office Stationery",
     "tagline": "Letterheads, envelopes, ID cards, lanyards & certificates",
-    "image": "/images/products/letterhead-stationery-desk-pro.jpg",
+    "image": "/images/products/runway-stationery-luxury.jpg",
     "iconColor": "bg-blue-600"
   },
   {
@@ -33,21 +33,21 @@ export const categories: ProductCategory[] = [
     "id": "stickers-labels",
     "name": "Stickers & Labels",
     "tagline": "Die-cut, PVC, foil, barcode & MRP stickers",
-    "image": "/images/products/stickers-good-vibes-diecut.jpg",
+    "image": "/images/products/stickers-counter-4x3.jpg",
     "iconColor": "bg-emerald-600"
   },
   {
     "id": "banners-standees",
     "name": "Banners & Standees",
     "tagline": "Flex banners, roll-up standees, canopies & promo tables",
-    "image": "/images/products/rollup-standees-twin-pro.jpg",
+    "image": "/images/needs/need-events-pro.jpg",
     "iconColor": "bg-orange-600"
   },
   {
     "id": "boards-signs",
     "name": "Boards & Signs",
     "tagline": "Sunboards, sunpack, LED signs & glass films",
-    "image": "/images/products/3d-boards.jpg",
+    "image": "/images/products/acrylic-led-signage-studio.jpg",
     "iconColor": "bg-violet-600"
   },
   {
@@ -61,7 +61,7 @@ export const categories: ProductCategory[] = [
     "id": "personalised-gifts",
     "name": "Personalised Gifts",
     "tagline": "Photo frames, mugs, t-shirts, caps, pillows & keychains",
-    "image": "/images/products/custom-mug-birthday.jpg",
+    "image": "/images/products/gift-mugs-luxury.jpg",
     "iconColor": "bg-rose-600"
   },
   {

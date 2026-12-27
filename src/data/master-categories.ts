@@ -90,9 +90,15 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
       {
         id: "wall-calendars",
-        name: "Wall Calendars",
-        description: "6-Sheet & 12-Sheet Custom Hanging Wall Calendars",
+        name: "Wall Calendars (Bulk 50+)",
+        description: "12\"×18\" & 12\"×28\" 300GSM S/S and Multi-Page Bulk Calendars",
         href: "/wall-calendars",
+      },
+      {
+        id: "a3-wall-calendar",
+        name: "Personalised A3 Wall Calendar (MOQ 1)",
+        description: "A3 Black Wiro 1 Cover + 6 D/S Sheets (Starts at 1 pc)",
+        href: "/a3-wall-calendar",
       },
       {
         id: "diaries-planners",
@@ -112,7 +118,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         id: "calendars-group",
         title: "2027 Calendars (Sale of the Month)",
         href: "/table-calendars",
-        productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars"],
+        productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars", "a3-wall-calendar"],
       },
       {
         id: "diaries-group",
@@ -122,7 +128,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
     ],
     matchingCategories: ["calendars-diaries"],
-    productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars", "diaries-planners", "pen-printing"],
+    productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars", "a3-wall-calendar", "diaries-planners", "pen-printing"],
   },
   {
     id: "visiting-cards",
@@ -481,7 +487,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "Customised photo & corporate gifts printed in Bengaluru: Framed photo prints, 11oz white ceramic & heat magic mugs, custom T-shirts & embroidered caps, sublimation cushions, satin keychains, mousepads, pens & pin badges.",
     badge: "Customised · Photo & Apparel",
     iconName: "Gift",
-    heroImage: "/images/products/custom-mug-birthday.jpg",
+    heroImage: "/images/products/gift-mugs-luxury.jpg",
     accentBadgeColor: "bg-rose-500/15 text-rose-800 ring-rose-500/30",
     gradient: "from-rose-600 via-pink-600 to-zinc-900",
     subcategories: [

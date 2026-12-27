@@ -7,20 +7,24 @@ import {
   Box,
   Building2,
   ClipboardList,
+  Globe,
   Home,
   LayoutDashboard,
   LogOut,
   MessageSquareQuote,
   Package,
   Settings,
+  Users,
   Wrench,
 } from "lucide-react";
 
 const primaryNav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/orders", label: "Orders", icon: ClipboardList },
+  { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/products", label: "Products & Prices", icon: Package },
   { href: "/admin/categories", label: "Categories", icon: Box },
+  { href: "/admin/seo", label: "SEO & URLs", icon: Globe },
   { href: "/admin/settings", label: "Delivery & Settings", icon: Settings },
 ];
 

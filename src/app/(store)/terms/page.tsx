@@ -1,12 +1,14 @@
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Terms of service, artwork approval, production timelines, and order policies for Fast Prints Bengaluru.",
-  alternates: {
-    canonical: "/terms",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata({
+    path: "/terms",
+    defaultTitle: "Terms of Service",
+    defaultDescription:
+      "Terms of service, artwork approval, production timelines, and order policies for Fast Prints Bengaluru.",
+  });
+}
 
 export default function TermsPage() {
   return (

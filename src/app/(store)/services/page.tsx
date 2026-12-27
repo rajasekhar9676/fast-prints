@@ -1,17 +1,18 @@
 import { ServiceIcon } from "@/components/service-icon";
 import { serviceCategoryOrder } from "@/data/services";
 import { getServices } from "@/lib/cms/queries";
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Commercial Printing & Design Services Bengaluru",
-  description:
-    "Explore digital printing, offset printing, large-format flex & vinyl banners, laser engraving, custom lanyards, PVC ID cards, and graphic design services at Fast Prints BTM 2nd Stage.",
-  alternates: {
-    canonical: "/services",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata({
+    path: "/services",
+    defaultTitle: "Commercial Printing & Design Services Bengaluru",
+    defaultDescription:
+      "Explore digital printing, offset printing, large-format flex & vinyl banners, laser engraving, custom lanyards, PVC ID cards, and graphic design services at Fast Prints BTM 2nd Stage.",
+  });
+}
 
 function groupServices(services: Awaited<ReturnType<typeof getServices>>) {
   const map = new Map<string, typeof services>();

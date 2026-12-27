@@ -39,19 +39,19 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "calendars",
     name: "Calendars & Diaries",
     href: "/calendars-diaries",
-    image: "/images/products/table-calender.jpg",
+    image: "/images/products/table-calendar-corporate-2027.jpg",
   },
   {
     id: "visiting-cards",
     name: "Visiting Cards",
     href: "/visiting-cards",
-    image: "/images/products/business-cards.png",
+    image: "/images/products/visiting-cards-stack.jpg",
   },
   {
     id: "office-stationery",
     name: "Office Stationery",
     href: "/office-stationery",
-    image: "/images/products/letterhead-stationery-desk-pro.jpg",
+    image: "/images/products/runway-stationery-luxury.jpg",
   },
   {
     id: "flyers-brochures",
@@ -63,19 +63,19 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "stickers",
     name: "Stickers & Labels",
     href: "/stickers-labels",
-    image: "/images/products/stickers-good-vibes-diecut.jpg",
+    image: "/images/products/stickers-counter-4x3.jpg",
   },
   {
     id: "banners-standees",
     name: "Banners & Standees",
     href: "/banners-standees",
-    image: "/images/products/rollup-standees-twin-pro.jpg",
+    image: "/images/needs/need-events-pro.jpg",
   },
   {
     id: "boards-signs",
     name: "Boards & Signs",
     href: "/boards-signs",
-    image: "/images/products/sunboard-display-pro.jpg",
+    image: "/images/products/acrylic-led-signage-studio.jpg",
   },
   {
     id: "bill-books",
@@ -87,7 +87,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "personalised-gifts",
     name: "Personalised Gifts",
     href: "/personalised-gifts",
-    image: "/images/products/custom-mug-birthday.jpg",
+    image: "/images/products/gift-mugs-luxury.jpg",
   },
   {
     id: "stamps",
@@ -99,7 +99,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "id-cards-pvc",
     name: "ID Cards (PVC)",
     href: "/id-cards-pvc",
-    image: "/images/products/id-cards-pvc-lanyard-pro.jpg",
+    image: "/images/needs/need-schools-pro.jpg",
   },
   {
     id: "lanyard-tags",
@@ -111,13 +111,13 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "photo-frames",
     name: "Photo Frames",
     href: "/photo-frames",
-    image: "/images/products/photo-frame-4x6-single.jpg",
+    image: "/images/products/gift-mixed-frames.jpg",
   },
   {
-    id: "tshirts",
-    name: "Custom T-Shirts",
-    href: "/tshirt-printing",
-    image: "/images/products/printed-t-shirt.jpg",
+    id: "metal-keychains",
+    name: "Keychains & Merch",
+    href: "/metal-keychains",
+    image: "/images/products/metal-keychains-pro.jpg",
   },
   {
     id: "invitations",
@@ -317,13 +317,13 @@ export function EcommerceHeroBanners() {
                   href={cat.href}
                   className="group flex-shrink-0 w-[145px] sm:w-[185px] md:w-[210px] snap-start flex flex-col rounded-2xl border border-neutral-200/90 bg-white overflow-hidden shadow-2xs hover:border-neutral-300 hover:shadow-md transition-all duration-200"
                 >
-                  {/* Upper Image Box (Beige Background) */}
-                  <div className="relative aspect-[4/3.8] w-full bg-[#f4efe8] flex items-center justify-center p-2.5 sm:p-4 overflow-hidden rounded-t-2xl group-hover:brightness-[0.98] transition-all">
+                  {/* Upper Image Box (Edge-to-Edge Studio Frame) */}
+                  <div className="relative aspect-[4/3.8] w-full bg-[#f4efe8] overflow-hidden rounded-t-2xl">
                     <Image
                       src={cat.image}
                       alt={cat.name}
                       fill
-                      className="object-contain p-2 sm:p-3 group-hover:scale-105 transition-transform duration-300"
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                       sizes="(max-width: 640px) 145px, (max-width: 768px) 185px, 210px"
                     />
                   </div>

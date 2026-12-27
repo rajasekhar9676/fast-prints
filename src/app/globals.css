@@ -269,33 +269,37 @@ body {
 @keyframes fp-sheet-feed {
   0% {
     opacity: 0;
-    transform: translate3d(0, -56px, -24px) rotateX(68deg) scale(0.86);
+    transform: translate3d(0, -8px, -10px) rotateX(82deg) scale(0.88);
   }
-  18% {
+  14% {
     opacity: 1;
-    transform: translate3d(0, -10px, 8px) rotateX(56deg) scale(0.96);
+    transform: translate3d(0, 6px, 34px) rotateX(80deg) scale(0.96);
   }
-  65% {
+  42% {
     opacity: 1;
-    transform: translate3d(0, 74px, 26px) rotateX(46deg) scale(1);
+    transform: translate3d(0, 32px, 112px) rotateX(74deg) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, 56px, 152px) rotateX(68deg) scale(1);
   }
   88% {
-    opacity: 0.92;
-    transform: translate3d(0, 108px, 12px) rotateX(42deg) scale(0.98);
+    opacity: 0.9;
+    transform: translate3d(0, 62px, 160px) rotateX(68deg) scale(0.98);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, 118px, 0px) rotateX(42deg) scale(0.96);
+    transform: translate3d(0, 66px, 166px) rotateX(68deg) scale(0.95);
   }
 }
 
 @keyframes fp-carriage-scan {
   0%,
   100% {
-    transform: translateX(-46%);
+    transform: translateX(-82px);
   }
   50% {
-    transform: translateX(46%);
+    transform: translateX(82px);
   }
 }
 
@@ -308,27 +312,60 @@ body {
   }
 }
 
+@keyframes fp-laser-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .fp-sheet-1 {
-  animation: fp-sheet-feed 3.6s cubic-bezier(0.22, 0.75, 0.36, 1) infinite;
+  animation: fp-sheet-feed 4s cubic-bezier(0.22, 0.75, 0.36, 1) infinite;
 }
 .fp-sheet-2 {
-  animation: fp-sheet-feed 3.6s cubic-bezier(0.22, 0.75, 0.36, 1) infinite -1.2s;
+  animation: fp-sheet-feed 4s cubic-bezier(0.22, 0.75, 0.36, 1) infinite -1.33s;
 }
 .fp-sheet-3 {
-  animation: fp-sheet-feed 3.6s cubic-bezier(0.22, 0.75, 0.36, 1) infinite -2.4s;
+  animation: fp-sheet-feed 4s cubic-bezier(0.22, 0.75, 0.36, 1) infinite -2.66s;
 }
 .fp-carriage {
-  animation: fp-carriage-scan 2.4s ease-in-out infinite;
+  animation: fp-carriage-scan 2.2s ease-in-out infinite;
 }
 .fp-roller {
-  animation: fp-roller-spin 1.8s linear infinite;
+  animation: fp-roller-spin 1.6s linear infinite;
+}
+.fp-laser {
+  animation: fp-laser-pulse 1.4s ease-in-out infinite;
+}
+
+.fp-press-fast .fp-sheet-1 {
+  animation-duration: 2.4s;
+  animation-delay: 0s;
+}
+.fp-press-fast .fp-sheet-2 {
+  animation-duration: 2.4s;
+  animation-delay: -0.8s;
+}
+.fp-press-fast .fp-sheet-3 {
+  animation-duration: 2.4s;
+  animation-delay: -1.6s;
+}
+.fp-press-fast .fp-carriage {
+  animation-duration: 1.3s;
+}
+.fp-press-fast .fp-roller {
+  animation-duration: 0.8s;
 }
 
 .fp-press-paused .fp-sheet-1,
 .fp-press-paused .fp-sheet-2,
 .fp-press-paused .fp-sheet-3,
 .fp-press-paused .fp-carriage,
-.fp-press-paused .fp-roller {
+.fp-press-paused .fp-roller,
+.fp-press-paused .fp-laser {
   animation-play-state: paused;
 }
 
@@ -337,7 +374,8 @@ body {
   .fp-sheet-2,
   .fp-sheet-3,
   .fp-carriage,
-  .fp-roller {
+  .fp-roller,
+  .fp-laser {
     animation: none !important;
   }
 }

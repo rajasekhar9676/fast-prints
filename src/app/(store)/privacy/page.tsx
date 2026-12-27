@@ -1,12 +1,14 @@
+import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How Fast Prints Bengaluru collects, uses, and protects your order details and uploaded print artwork.",
-  alternates: {
-    canonical: "/privacy",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return resolvePageMetadata({
+    path: "/privacy",
+    defaultTitle: "Privacy Policy",
+    defaultDescription:
+      "How Fast Prints Bengaluru collects, uses, and protects your order details and uploaded print artwork.",
+  });
+}
 
 export default function PrivacyPage() {
   return (

@@ -2,9 +2,9 @@
   {
     "id": "dp-01",
     "slug": "visiting-cards",
-    "name": "Standard Visiting Cards",
-    "shortDescription": "350GSM heavy coated board · 3.5 × 2 in standard cut · Plain, Matte or Glossy lamination.",
-    "description": "Share your contact details and showcase your brand with professionally printed 350GSM standard visiting cards. Choose single-sided (S/S) or double-sided (D/S) with plain uncoated finish or Matte / Glossy lamination in classic 3.5 × 2 in (89 × 51 mm) format.",
+    "name": "Standard Business Visiting Cards",
+    "shortDescription": "350GSM coated art board · 3.5 × 2 in standard cut · Plain (from ₹236/100) or Matte/Glossy lamination.",
+    "description": "Upgrade your professional image with Standard Business Visiting Cards (3.5 × 2 inches). Crisp digital printing on sturdy 350GSM coated board — available single-sided (S/S) or double-sided (D/S) in Plain, Matte, or Glossy laminated finishes starting from 100 cards.",
     "basePrice": 236,
     "turnaround": "Same-day",
     "image": "/images/products/business-cards.png",
@@ -19,10 +19,10 @@
     "rating": 4.9,
     "reviewCount": 1895,
     "highlights": [
-      "Size: 3.5 × 2 in (89 × 51 mm) Standard Cut",
-      "Paper: 350GSM Heavy Coated Board",
-      "Finish Options: Plain (100+ cards) or Matte / Glossy Lamination (500+ cards)",
-      "Print Options: Single or Double-Sided Full Color"
+      "Size: 3.5 × 2 in (89 × 51 mm) · MOQ 100 Cards",
+      "Standard Plain: ₹236 (100 S/S) | ₹307 (100 D/S) incl. GST",
+      "Round Corner & Matte/Glossy Lamination Options",
+      "Same-Day Dispatch in Bengaluru"
     ],
     "options": {
       "sizes": [
@@ -41,6 +41,7 @@
         500,
         600,
         700,
+        750,
         800,
         900,
         1000
@@ -51,9 +52,9 @@
     "id": "dp-01b",
     "slug": "rounded-visiting-cards",
     "name": "Rounded Visiting Cards",
-    "shortDescription": "350 GSM Ninbo Star Art Paper · smooth 0.6 cm die-cut rounded corners · single or double-sided.",
-    "description": "Designed for conferences, exhibitions, and networking — these cards are sleek, sturdy, and unforgettable. Printed on 350 GSM Ninbo Star Art Paper with smooth 0.6 cm rounded corners in standard 3.5 × 2 inches, available in single or double-sided with optional Matte, Glossy, or Velvet lamination.",
-    "basePrice": 437,
+    "shortDescription": "350 GSM Ninbo Star Art Paper · smooth 0.6 cm die-cut rounded corners · starts at ₹378 (100 S/S).",
+    "description": "Designed for conferences, exhibitions, and networking — these cards are sleek, sturdy, and unforgettable. Printed on 350 GSM Ninbo Star Art Paper with smooth 0.6 cm rounded corners in standard 3.5 × 2 inches, available in single or double-sided with optional Matte or Glossy lamination.",
+    "basePrice": 378,
     "turnaround": "Same-day",
     "image": "/images/products/rounded-visiting-cards-studio.jpg",
     "gallery": [
@@ -66,10 +67,10 @@
     "rating": 4.9,
     "reviewCount": 640,
     "highlights": [
-      "Material: 350 GSM Ninbo Star Art Paper",
-      "Finish: Smooth 0.6 cm rounded corners for a premium feel",
+      "Material: 350 GSM Ninbo Star Art Paper · Smooth 0.6 cm Corners",
+      "Rounded Plain: ₹378 (100 S/S) | ₹413 (100 D/S) incl. GST",
       "Size: 3.5 × 2 inches (Standard) · Single or Double-Sided",
-      "Ideal for: Professionals, Sales Teams & Business Owners"
+      "MOQ 100 Cards (Plain) · MOQ 500 Cards (Laminated)"
     ],
     "options": {
       "sizes": [
@@ -88,6 +89,7 @@
         500,
         600,
         700,
+        750,
         800,
         900,
         1000
@@ -97,9 +99,9 @@
   {
     "id": "dp-01c",
     "slug": "premium-visiting-cards",
-    "name": "Premium Visiting Cards",
-    "shortDescription": "Needle, Linen White/Cream, Linenweave/Canvas textures & Gold/Silver Metallic cardstocks.",
-    "description": "Impress with tactile textured and shimmering metallic cards that elevate every first impression. Choose from imported Needle, Linen White, Linen Cream, and Linenweave/Canvas stocks, or signature Gold and Silver Metallic cards in single or double-sided high-definition digital print.",
+    "name": "Textured & Special Metallic Visiting Cards",
+    "shortDescription": "Needle, Linen White/Cream, Canvas textures (from ₹543) & Light Gold Fine Toile / Ice White 300GSM Metallic (from ₹743).",
+    "description": "Elevate every hand-off with tactile textured boards and shimmering Light Gold Fine Toile / Ice White 300GSM metallic cards. Available in Standard Square or Smooth Rounded Corner cuts with Single or Double-Sided high-definition digital print starting from 100 cards.",
     "basePrice": 543,
     "turnaround": "Same-day",
     "image": "/images/products/premium-visiting-cards-studio.jpg",
@@ -114,10 +116,10 @@
     "rating": 4.9,
     "reviewCount": 510,
     "highlights": [
-      "Texture Boards: Needle, Linen White, Linen Cream & Linenweave/Canvas",
-      "Metallic Stocks: Shimmering 300–350GSM Gold & Silver Cards",
-      "Print Options: Single or Double-Sided High-Definition Digital Print",
-      "Sizes: Standard (3.5 × 2 in) & Rounded Corner Die-Cut"
+      "Textured Stocks: Needle, Linen White, Linen Cream & Canvas (from ₹543 / 100)",
+      "Special Metallic Stocks: Light Gold Fine Toile 300GSM & Ice White 300GSM (from ₹743 / 100)",
+      "Print Options: Single or Double-Sided · Standard or Rounded Corner Cut",
+      "MOQ: 100 Cards · Bulk Tier Savings up to 1,000+"
     ],
     "options": {
       "sizes": [
@@ -129,8 +131,8 @@
         "Linen White Texture Board",
         "Linen Cream Texture Board",
         "Linenweave / Canvas Texture Board",
-        "Gold Metallic Card",
-        "Silver Metallic Card"
+        "Light Gold Fine Toile (300GSM Metallic)",
+        "Ice White Silver (300GSM Metallic)"
       ],
       "quantities": [
         100,
@@ -140,6 +142,7 @@
         500,
         600,
         700,
+        750,
         800,
         900,
         1000
@@ -149,10 +152,10 @@
   {
     "id": "dp-02",
     "slug": "letterheads",
-    "name": "Letter Heads (100GSM Bond)",
-    "shortDescription": "A4 size · 100GSM Executive Bond Paper only · S/S digital print.",
-    "description": "Corporate letterheads printed single-sided (S/S Digital Print) exclusively on 100GSM Executive Bond Paper in standard A4 size (210 x 297 mm). Available in 500 and 1,000 quantity lots with bulk quotation support above 1,000.",
-    "basePrice": 3835,
+    "name": "Custom Letterheads (100GSM Bond)",
+    "shortDescription": "A4 (210 × 297 mm) · 100GSM Executive Bond · Order from 10 sheets (₹236 incl. GST) up to 1,000+.",
+    "description": "Send every business message with confidence — custom A4 letterheads printed on 100GSM Executive Bond paper. Ideal for official correspondence, proposals, and client invoices with laser-safe inks starting from just 10 sheets.",
+    "basePrice": 236,
     "turnaround": "Same-day",
     "image": "/images/products/letterhead-stationery-desk-pro.jpg",
     "gallery": [
@@ -165,9 +168,10 @@
     "rating": 4.8,
     "reviewCount": 420,
     "highlights": [
-      "A4 Size (210 x 297 mm)",
-      "100GSM Executive Bond Paper Only",
-      "Single-Sided (S/S) Digital Print · Laser Printer Safe"
+      "Paper: Premium 100GSM Executive Bond · A4 (210 × 297 mm)",
+      "Order Starting From Just 10 Pieces (₹236 incl. GST · ₹23.60/pc)",
+      "Bulk Value: 100 pcs ₹1,298 · 500 pcs ₹4,720 · 1,000 pcs ₹9,440",
+      "Same-Day Delivery Eligible on Orders Before 2:00 PM"
     ],
     "options": {
       "sizes": [
@@ -177,11 +181,15 @@
         "100GSM Executive Bond Paper (S/S Digital Print)"
       ],
       "quantities": [
+        10,
+        25,
+        50,
+        100,
+        200,
+        300,
+        400,
         500,
-        600,
-        700,
-        800,
-        900,
+        750,
         1000
       ]
     }
@@ -190,9 +198,9 @@
     "id": "dp-03",
     "slug": "envelopes",
     "name": "Custom Printed Envelopes",
-    "shortDescription": "100GSM Sunshine Paper envelopes · 9\"×4.5\", 5\"×7\", 9\"×6\" & A4 · S/S digital print.",
-    "description": "Custom branded business mailing, invite, and document envelopes printed single-sided (S/S Digital Print) on 100GSM Sunshine Paper across 9\"×4.5\", 5\"×7\", 9\"×6\", and A4 document formats.",
-    "basePrice": 738,
+    "shortDescription": "100GSM Sunshine Paper envelopes · 9.5\"×4.5\" (#10), A5, A6 & C4/A4 formats · starts at ₹561.",
+    "description": "Custom branded business mailing, invite, and document envelopes printed single-sided (S/S Digital Print) on crisp 100GSM Sunshine Paper across #10 (9.5\" × 4.5\"), A5 (210 × 148 mm), A6 (148 × 105 mm), and C4/A4 (324 × 229 mm) formats starting from 25 pieces.",
+    "basePrice": 561,
     "turnaround": "Same-day",
     "image": "/images/products/envelopes-window-commercial-pro.jpg",
     "gallery": [
@@ -202,37 +210,30 @@
     "category": "stationery",
     "highlights": [
       "Material: 100GSM Sunshine Paper (S/S Digital Print)",
-      "Sizes: 9\" × 4.5\", 5\" × 7\", 9\" × 6\" & A4 Document",
-      "MOQ 25 pcs · Bulk discounts at 500 & 1,000 units"
+      "Sizes: 9.5\" × 4.5\" (#10), A5 (210×148 mm), A6 (148×105 mm) & A4/C4 (324×229 mm)",
+      "9.5\"×4.5\" & A5 from ₹708 (25 pcs) · A6 from ₹561 (25 pcs)"
     ],
     "options": {
       "sizes": [
-        "9\" x 4.5\" (Standard Commercial)",
-        "5\" x 7\" (Compact / Invite)",
-        "9\" x 6\" (Catalog Envelope)",
-        "A4 (Document Envelope)"
+        "9.5\" x 4.5\" (#10 Commercial)",
+        "A5 Size (210 x 148 mm)",
+        "A6 Size (148 x 105 mm)",
+        "A4 / C4 Size (324 x 229 mm)"
       ],
       "finishes": [
         "100GSM Sunshine Paper (S/S Digital Print)"
       ],
       "quantities": [
         25,
-        30,
-        40,
         50,
-        60,
-        70,
-        80,
-        90,
+        75,
         100,
         200,
+        250,
         300,
         400,
         500,
-        600,
-        700,
-        800,
-        900,
+        750,
         1000
       ]
     }
@@ -314,10 +315,10 @@
   {
     "id": "dp-05",
     "slug": "pamphlets",
-    "name": "Pamphlets & Flyers",
-    "shortDescription": "Flat single-sheet A5 & A4 flyers / pamphlets on 130GSM or 170GSM art paper · S/S or D/S digital print.",
-    "description": "Pamphlets and flyers are high-impact flat single-sheet handouts for store launches, real estate promotions, restaurant menus, and events (for multi-panel Half-Fold / Tri-Fold / Z-Fold layouts, see Folded Brochures). Printed in vivid full color on 100GSM, 130GSM, or 170GSM paper in A5 or A4 sizes, single-sided (S/S) or double-sided (D/S).",
-    "basePrice": 708,
+    "name": "Pamphlets & DL Flyers",
+    "shortDescription": "DL (8.3 × 3.9 in), A5 & A4 single-sheet flyers · 130GSM glossy or 170GSM art paper · MOQ 25 (starts ₹226).",
+    "description": "Capture attention with sleek DL Flyers (8.3 × 3.9 in), A5, and A4 single-sheet pamphlets printed digitally on vivid 130GSM Glossy Paper or 170GSM Coated Art Paper in Single-Sided (Front) or Double-Sided (Front & Back) formats starting from just 25 flyers.",
+    "basePrice": 226,
     "turnaround": "Same-day (Digital) · 3 Days (Offset)",
     "image": "/images/products/brochures-trifold-explore.jpg",
     "gallery": [
@@ -327,36 +328,36 @@
     "category": "marketing-materials",
     "bestseller": true,
     "highlights": [
-      "Pamphlets & Flyers (Flat Single Sheet) in A5 & A4 Formats",
-      "100GSM Maplitho, 130GSM Art Paper & 170GSM Coated Options",
-      "Single-Sided (S/S) or Double-Sided (D/S) · Optional Tri-Fold Crease"
+      "DL Flyers (8.3 × 3.9 in): 25 pcs ₹226 S/S · ₹281 D/S (130GSM Glossy)",
+      "A5 (148 × 210 mm) & A4 (210 × 297 mm) Single-Sheet Pamphlets",
+      "130GSM Glossy Art Paper, 170GSM Coated & 100GSM Maplitho Options"
     ],
     "options": {
       "sizes": [
+        "DL Flyer (8.3 x 3.9 in)",
         "A5 (148 x 210 mm)",
         "A4 (210 x 297 mm)"
       ],
       "finishes": [
-        "130GSM Art Paper (Digital Print)",
+        "130GSM Glossy Art Paper (Digital Print)",
         "170GSM Gloss / Matte Art Paper",
         "100GSM Smooth Maplitho Paper",
         "130GSM Art Paper + Tri-Fold (+₹2/pc)"
       ],
       "quantities": [
+        25,
         50,
         60,
         70,
         80,
         90,
         100,
+        150,
         200,
         300,
         400,
         500,
-        600,
-        700,
-        800,
-        900,
+        750,
         1000
       ]
     }
@@ -461,6 +462,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -878,20 +881,21 @@
   {
     "id": "st-01",
     "slug": "normal-stickers",
-    "name": "Normal Paper Stickers",
-    "shortDescription": "Mirror coat paper stickers & labeling stickers in 1\"×1\" to 6\"×6\" custom cut shapes.",
-    "description": "Cost-effective, high-tack normal paper stickers with glossy or matte finish. Precision kiss-cut or die-cut in standard labeling sizes from 1\"×1\" up to 6\"×6\" for boxes, jars, pouches, and retail packaging.",
+    "name": "Product & Normal Stickers",
+    "shortDescription": "White/Clear Waterproof PVC, Chrome Art, Eco Kraft, Gold & Silver packaging labels · MOQ 30–50 pcs.",
+    "description": "Custom-cut product packaging and utility stickers on Chrome Art Paper, Waterproof White/Clear PVC, Eco-Friendly Kraft, Metallic Gold & Silver Paper across 1\"×1\" to 6\"×6\" sizes (White ink is not printed on clear transparent stock).",
     "basePrice": 531,
     "turnaround": "Same-day",
-    "image": "/images/products/stickers-good-vibes-diecut.jpg",
+    "image": "/images/products/stickers-counter-4x3.jpg",
     "gallery": [
+      "/images/products/stickers-counter-4x3.jpg",
       "/images/products/stickers-good-vibes-diecut.jpg"
     ],
     "category": "packaging",
     "highlights": [
-      "Mirror Coat High Gloss & Matte Paper",
-      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\"",
-      "Strong permanent self-adhesive"
+      "Stocks: Glossy Chrome Art, Matte, Eco-Friendly Kraft, Gold/Silver & Waterproof PVC",
+      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\" & Custom Cut",
+      "Permanent Self-Adhesive Sheets for Jars, Boxes, Cups & Parcels"
     ],
     "options": {
       "sizes": [
@@ -1277,6 +1281,7 @@
         1,
         2,
         3,
+        4,
         5,
         10,
         20,
@@ -1378,6 +1383,7 @@
         1,
         2,
         3,
+        4,
         5,
         10,
         20,
@@ -1405,9 +1411,9 @@
     "id": "os-01",
     "slug": "id-cards-pvc",
     "name": "PVC ID Cards",
-    "shortDescription": "PVC ID cards (CR80 85 × 55 mm) · Double-Sided (D/S) Matte or Glossy print.",
-    "description": "Official company, school, and membership identity cards printed double-sided (D/S) on durable PVC card stock in standard CR80 size (85 × 55 mm · rounded corners). Available in Matte or Glossy finish.",
-    "basePrice": 177,
+    "shortDescription": "PVC ID cards (CR80 85 × 55 mm · 3mm rounded corners) · Double-Sided Matte or Glossy · starts at ₹178.",
+    "description": "Customizable and durable corporate, school, event, and membership ID cards in standard CR80 (85 × 55 mm) with 3 mm smooth rounded corners. Full-colour double-sided semi-gloss/matte print starting from just 1 card (authorization letter required for institutional/corporate orders; Excel + ZIP photos supported for bulk).",
+    "basePrice": 178,
     "turnaround": "Same-day",
     "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
     "gallery": [
@@ -1418,40 +1424,33 @@
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "Standard CR80 (85 x 55 mm · Rounded Corners)",
-      "Material: Durable Rigid PVC Card",
-      "Double-Sided (D/S) Full-Color Print · Matte or Glossy Finish"
+      "CR80 (85 x 55 mm · 3 mm Rounded Corners) · Order from 1 Card",
+      "1 Card ₹178 · 10 Cards ₹1,404 · 20 Cards ₹2,431 · 60 Cards ₹6,868 incl. GST",
+      "Supports Variable Excel + ZIP Photo Batch Upload"
     ],
     "options": {
       "sizes": [
         "CR80 Standard (85 x 55 mm · Rounded Corners)"
       ],
       "finishes": [
-        "PVC ID Card — Glossy Finish (D/S)",
+        "PVC ID Card — Semi-Gloss Finish (D/S)",
         "PVC ID Card — Matte Finish (D/S)"
       ],
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
+        15,
         20,
+        25,
         30,
-        40,
-        50,
         60,
-        70,
-        80,
-        90,
         100,
         200,
-        300,
-        400,
         500,
-        600,
-        700,
-        800,
-        900,
         1000
       ]
     }
@@ -1460,9 +1459,9 @@
     "id": "os-02",
     "slug": "lanyard-tags",
     "name": "Custom Printed Lanyards",
-    "shortDescription": "20mm & 16mm multicolor custom printed satin lanyards with durable metal hooks (MOQ 50).",
-    "description": "Custom multicolor printed corporate lanyards for offices, schools, conferences, and events. Available in 20mm and 16mm widths with metal dog hook, swivel, oval, or safety breakaway clip.",
-    "basePrice": 65,
+    "shortDescription": "Standard & Premium Satin 20mm (38 in) metal hook lanyards + Vibrant Multicolour lanyards (MOQ 5–25).",
+    "description": "Custom multicolor dye-sublimation printed satin & polyester lanyards (20 mm width × 38 in length) with secure metallic side-lever or oval hooks. Choose Multicolour Vibrant (starts at 5 pcs · ₹407), Standard Satin with Metal Hook (MOQ 25 · ₹2,310), or Premium Satin with Metallic Oval Hook (MOQ 25 · ₹2,468).",
+    "basePrice": 407,
     "turnaround": "3 Days Delivery Time",
     "image": "/images/products/lanyard-tags-20mm.jpg",
     "gallery": [
@@ -1472,37 +1471,30 @@
     "category": "stationery",
     "popular": true,
     "highlights": [
-      "Widths: 20mm & 16mm Full-Color Satin Print",
-      "Vibrant Multicolor Dye-Sublimation Printing",
-      "Attachments: Metal Dog Hook, Swivel, Oval & Breakaway Clips",
-      "MOQ 50 pcs · Bulk Pricing up to 1,000+ pcs"
+      "Multicolour Vibrant Lanyard: MOQ 5 pcs (₹407 incl. GST · ₹81.42/pc)",
+      "Standard Satin (Side-Lever Hook): MOQ 25 pcs ₹2,310 · 100 pcs ₹6,195",
+      "Premium Satin (Oval Hook): MOQ 25 pcs ₹2,468 · 100 pcs ₹7,350"
     ],
     "options": {
       "sizes": [
-        "20mm Multicolor Print",
-        "16mm Multicolor Print"
+        "20mm Standard Length (38 inches)",
+        "16mm Slim Width (38 inches)"
       ],
       "finishes": [
-        "Metal Dog Hook",
-        "Swivel Hook",
-        "Oval / Fish Hook",
-        "Side-Lever / Breakaway Clip"
+        "Standard Satin — Metal Side-Lever Hook",
+        "Premium Satin — Metallic Oval Hook",
+        "Multicolour Vibrant Lanyard (MOQ 5)"
       ],
       "quantities": [
+        5,
+        10,
+        20,
+        25,
+        30,
         50,
-        60,
-        70,
-        80,
-        90,
         100,
         200,
-        300,
-        400,
         500,
-        600,
-        700,
-        800,
-        900,
         1000
       ]
     }
@@ -1511,9 +1503,9 @@
     "id": "os-03",
     "slug": "id-card-holders",
     "name": "ID Card Holders",
-    "shortDescription": "Standard ID card holders & premium Gold / Silver Metal holders (CR80 85 × 55 mm).",
-    "description": "Protective corporate badge holders fitting standard 85 × 55 mm CR80 ID cards in portrait or landscape orientation. Choose standard durable holders or premium Gold / Silver brushed metal holders.",
-    "basePrice": 236,
+    "shortDescription": "Acrylic transparent holders & brushed Gold/Silver metal holders (85 × 55 mm · MOQ 5).",
+    "description": "Keep badges protected and crystal-clear with durable Acrylic and Metal ID Card Holders fitting standard 85 × 55 mm cards in portrait or landscape orientations starting as low as 5 units.",
+    "basePrice": 118,
     "turnaround": "Same-day",
     "image": "/images/products/id-card-holders-pro.jpg",
     "gallery": [
@@ -1521,9 +1513,9 @@
     ],
     "category": "stationery",
     "highlights": [
-      "Options: Standard Rigid Holder & Gold / Silver Metal Holder",
+      "Materials: Clear Rigid Acrylic & Brushed Gold / Silver Metal",
       "Fits Standard CR80 ID Cards (85 × 55 mm)",
-      "Portrait (Vertical) & Landscape (Horizontal) Orientations"
+      "Portrait & Landscape Orientations · Order from 5 units"
     ],
     "options": {
       "sizes": [
@@ -1531,28 +1523,19 @@
         "Horizontal / Landscape (85 x 55 mm)"
       ],
       "finishes": [
-        "Standard ID Card Holder",
+        "Clear Acrylic ID Card Holder",
         "Gold / Silver Metal Holder"
       ],
       "quantities": [
+        5,
         10,
         20,
         30,
         40,
         50,
-        60,
-        70,
-        80,
-        90,
         100,
         200,
-        300,
-        400,
         500,
-        600,
-        700,
-        800,
-        900,
         1000
       ]
     }
@@ -1560,10 +1543,10 @@
   {
     "id": "os-04",
     "slug": "yoyo-badge-clips",
-    "name": "Standard Round Yoyo with Belt Hook & Clip",
-    "shortDescription": "Metal & plastic round retractable yoyo reel with pocket clip, belt hook & custom center vinyl sticker.",
-    "description": "Printo-grade standard round retractable yoyo badge reel made of durable metal and plastic with both pocket clip and carabiner belt hook/clip. Features a smooth retractable nylon cord and custom full-color flat vinyl sticker logo in the center (White or Black finish).",
-    "basePrice": 90,
+    "name": "Classic Oval Yoyo with Belt Hook",
+    "shortDescription": "Oval black metal & plastic retractable yoyo badge reel with UV colour print & belt carabiner (MOQ 10 · ₹897).",
+    "description": "Sleek oval retractable yoyo card holder crafted with metal & plastic body and carabiner belt hook/clip. Full-colour UV center branding ideal for access & ID badges, starting at MOQ 10 pcs (₹897 incl. GST · ₹89.68/pc).",
+    "basePrice": 897,
     "turnaround": "Same-day",
     "image": "/images/products/yoyo-badge-reel.jpg",
     "gallery": [
@@ -1571,18 +1554,17 @@
     ],
     "category": "business-essentials",
     "highlights": [
-      "Standard Round Metal & Plastic Body (Black / White)",
-      "Dual Attachment: Pocket Clip & Belt Hook Carabiner",
-      "Custom Printed Center Flat Vinyl Sticker",
-      "MOQ 10 pcs · Bulk Pricing up to 1,000+ pcs"
+      "Shape & Body: Oval · Metal & Plastic Body (Black / White)",
+      "Pricing: 10 pcs ₹897 · 20 pcs ₹1,746 · 30 pcs ₹2,443 · 50 pcs ₹3,953 · 100 pcs ₹7,552",
+      "Print Option: Colour UV Center Sticker · Belt Hook Carabiner"
     ],
     "options": {
       "sizes": [
-        "Standard Round (Metal + Plastic Reel)"
+        "Classic Oval (Metal + Plastic Reel)"
       ],
       "finishes": [
-        "Black · Pocket Clip + Belt Hook (Custom Vinyl Logo)",
-        "White · Pocket Clip + Belt Hook (Custom Vinyl Logo)"
+        "Black · Carabiner Belt Hook (UV Colour Print)",
+        "White · Carabiner Belt Hook (UV Colour Print)"
       ],
       "quantities": [
         10,
@@ -1590,19 +1572,9 @@
         30,
         40,
         50,
-        60,
-        70,
-        80,
-        90,
         100,
         200,
-        300,
-        400,
         500,
-        600,
-        700,
-        800,
-        900,
         1000
       ]
     }
@@ -1648,6 +1620,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -1719,6 +1693,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -1777,6 +1753,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -1850,6 +1828,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -1921,6 +1901,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -1974,6 +1956,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2029,6 +2013,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2080,6 +2066,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2138,6 +2126,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2191,6 +2181,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2257,6 +2249,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2312,6 +2306,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2364,6 +2360,10 @@
       ],
       "quantities": [
         1,
+        2,
+        3,
+        4,
+        5,
         10,
         20,
         30,
@@ -2389,11 +2389,11 @@
   {
     "id": "gm-01",
     "slug": "table-calendars",
-    "name": "Tabletop Desk Calendars (A5)",
-    "shortDescription": "A5 wiro-bound 6-page D/S & 12-page S/S corporate desk calendars on 300GSM board.",
-    "description": "Corporate A5 desktop tent calendars printed on crisp 300GSM Art / Texture Board with twin-loop wiro binding. Choose 6-page Double-Sided (D/S) or 12-page Single-Sided (S/S) layouts customized with your brand logo.",
-    "basePrice": 212,
-    "turnaround": "2 Days minimum",
+    "name": "A5 Desk Calendars (Standard & Gold Premium)",
+    "shortDescription": "A5 landscape desk calendar · 7 sheets (1 cover + 6 D/S pages) · 300GSM Matt (₹325) or Gold Wiro Needle Texture (₹399).",
+    "description": "Make every day more organised with compact A5 landscape desk calendars. Available as A5 Standard Desk Calendar (black wiro binding, 300GSM Matt Coated paper, sturdy stand) or A5 Gold Premium Desk Calendar (gold wiro binding, Needle Point textured paper) with full-colour double-sided printing starting from 1 piece (orders before 1 PM eligible for same-day Bengaluru delivery).",
+    "basePrice": 325,
+    "turnaround": "Same-day",
     "image": "/images/products/table-calender.jpg",
     "gallery": [
       "/images/products/table-calender.jpg",
@@ -2405,34 +2405,81 @@
     "bestseller": true,
     "badge": "New 2027",
     "highlights": [
-      "A5 Size · 6 Pages D/S Print or 12 Pages S/S Print (300GSM)",
-      "Texture Board / Rigid Tent Stand with Wiro Binding",
-      "MOQ 50 pcs · Volume Tiers up to 1,000+ pcs"
+      "A5 Standard (300GSM Matt · Black Wiro): ₹325 (1 pc) · ₹1,495 (5 pcs) · ₹2,750 (10 pcs) · ₹6,225 (25 pcs)",
+      "A5 Gold Premium (Needle Point Texture · Gold Wiro): ₹399 (1 pc) · ₹1,875 (5 pcs) · ₹3,490 (10 pcs)",
+      "7 Sheets (1 Cover + 6 Back-to-Back Pages) · Sturdy Tabletop Stand",
+      "Same-Day Bengaluru Delivery on Orders Before 1:00 PM"
     ],
     "options": {
       "sizes": [
-        "A5 Size · 6 Pages D/S Print (300GSM)",
-        "A5 Size · 12 Pages S/S Print (300GSM)"
+        "A5 Standard Desk Calendar (300GSM Matt Coated)",
+        "A5 Gold Premium Desk Calendar (Needle Point Texture)",
+        "A5 Size · 12 Pages S/S Print (Bulk Edition)"
       ],
       "finishes": [
-        "300GSM Stand / Art Board",
-        "300GSM Texture Board Deluxe"
+        "Black Wiro + Sturdy Tabletop Stand",
+        "Gold Wiro + Needle Point Texture"
       ],
       "quantities": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        15,
+        20,
+        25,
         50,
-        60,
-        70,
-        80,
-        90,
         100,
         200,
-        300,
-        400,
         500,
-        600,
-        700,
-        800,
-        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "gm-22",
+    "slug": "a3-wall-calendar",
+    "name": "Personalised A3 Wall Calendar (Wiro Bound)",
+    "shortDescription": "Spacious A3 black-wiro wall calendar · 300GSM Matt (from ₹499) or Needle Point Texture Board (from ₹549) · MOQ 1.",
+    "description": "A bold A3 wall calendar that doubles as an organizer and wall decor. Features black wiro binding, 1 one-sided cover sheet, 6 back-to-back printed sheets, plus 1 blank back sheet on 300GSM Matt Coated or Needle Point Textured paper starting from 1 unit.",
+    "basePrice": 499,
+    "turnaround": "2 Days minimum",
+    "image": "/images/products/wall-calendars.jpg",
+    "gallery": [
+      "/images/products/wall-calendars.jpg"
+    ],
+    "category": "stationery",
+    "popular": true,
+    "badge": "New 2027",
+    "highlights": [
+      "300GSM Matt Coated: 1 pc ₹499 · 5 pcs ₹2,375 · 10 pcs ₹4,490 · 25 pcs ₹10,625 · 50 pcs ₹19,950",
+      "Needle Point Texture Board: 1 pc ₹549 · 5 pcs ₹2,625 · 10 pcs ₹4,990 · 25 pcs ₹11,875 · 50 pcs ₹22,450",
+      "A3 Format · Black Wiro Binding · MOQ 1 Piece"
+    ],
+    "options": {
+      "sizes": [
+        "A3 Wall Calendar (1 Cover + 6 D/S + Back Sheet)"
+      ],
+      "finishes": [
+        "300GSM Matt Coated Paper",
+        "Needle Point Texture Board"
+      ],
+      "quantities": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        15,
+        20,
+        25,
+        50,
+        100,
+        200,
+        500,
         1000
       ]
     }
@@ -2488,10 +2535,10 @@
   {
     "id": "gm-03",
     "slug": "diaries-planners",
-    "name": "Executive Diaries & Planners",
-    "shortDescription": "A5 Size 100-page ruled executive books with custom corporate branding (MOQ 50).",
-    "description": "Sleek A5 Size 100-page ruled diaries and corporate planners customized with your brand logo for onboarding kits, client gifting, and annual events.",
-    "basePrice": 207,
+    "name": "Corporate Softcover Wiro & Executive Diaries",
+    "shortDescription": "Corporate A5 200-page Softcover Wiro Diary (from ₹476/pc) & Hardbound Ruled Executive Diaries (MOQ 50).",
+    "description": "Personalised 2027 corporate wiro diaries (148 × 216 mm outer, 200 pre-printed pages on 78GSM NS Maplitho, translucent protective covers, colourful section dividers, 22mm gold/black/white wiro) starting at 1 unit, alongside bulk 100-page hardbound ruled diaries (MOQ 50).",
+    "basePrice": 476,
     "turnaround": "2–3 days",
     "image": "/images/products/diary.jpg",
     "gallery": [
@@ -2500,20 +2547,29 @@
     "category": "stationery",
     "popular": true,
     "highlights": [
-      "A5 Size (100 Pages · Ruled Book)",
-      "Custom Corporate Logo Branding",
-      "MOQ 50 pcs (₹175 + GST) · 100 pcs (₹150 + GST)"
+      "Corporate Softcover Wiro Diary (200 Pages · 78GSM Maplitho): ₹476 (1) · ₹2,301 (5) · ₹4,543 (10)",
+      "22mm Wiro Binding (Gold, Black or White) + Translucent Protective Cover",
+      "Bulk Hardbound Ruled Option (100 Pages · MOQ 50)"
     ],
     "options": {
       "sizes": [
-        "A5 Size (100 Pages · Ruled Book)"
+        "Corporate Softcover Wiro (148 x 216 mm · 200 Pages)",
+        "Hardbound Ruled Diary (A5 · 100 Pages · MOQ 50)"
       ],
       "finishes": [
-        "Hardbound Ruled Diary (Logo Branding)",
-        "Matte Black Leatherette",
-        "Midnight Navy Blue"
+        "22mm Gold Wiro + Translucent Cover (300GSM Cover Print)",
+        "22mm Black Wiro + Translucent Cover (300GSM Cover Print)",
+        "22mm White Wiro + Matte Black Leatherette (Bulk)"
       ],
       "quantities": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        15,
+        25,
         50,
         60,
         70,
@@ -2585,8 +2641,9 @@
     "description": "Custom-printed ceramic and glass mugs with crisp wraparound sublimation printing. Choose from 11oz (325 ml) Standard Glossy White mugs, Inside-Colour Two-Tone mugs, heat-reactive Black Magic mugs, compact 6oz Mini Coffee mugs, or 16oz Frosted / Clear Glass Beer mugs.",
     "basePrice": 315,
     "turnaround": "Same-day (Under 2 hrs)",
-    "image": "/images/products/custom-mug-birthday.jpg",
+    "image": "/images/products/gift-mugs-luxury.jpg",
     "gallery": [
+      "/images/products/gift-mugs-luxury.jpg",
       "/images/products/custom-mug-birthday.jpg",
       "/images/products/custom-mug-couple.jpg"
     ],
@@ -2619,6 +2676,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2677,6 +2736,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2708,9 +2769,9 @@
     "description": "Structured 5-panel and 6-panel cotton baseball caps. Features adjustable brass buckle strap and high-density 3D embroidery or vinyl transfer logo on front.",
     "basePrice": 308,
     "turnaround": "Same-day",
-    "image": "/images/products/printed-cap.jpg",
+    "image": "/images/products/gift-caps-luxury.jpg",
     "gallery": [
-      "/images/products/printed-cap.jpg"
+      "/images/products/gift-caps-luxury.jpg"
     ],
     "category": "apparel",
     "highlights": [
@@ -2731,6 +2792,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2786,6 +2849,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2841,6 +2906,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2896,6 +2963,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -2951,6 +3020,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -3006,6 +3077,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -3061,6 +3134,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -3166,6 +3241,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -3226,6 +3303,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -3281,6 +3360,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -3440,6 +3521,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,
@@ -3493,6 +3576,8 @@
       "quantities": [
         1,
         2,
+        3,
+        4,
         5,
         10,
         20,

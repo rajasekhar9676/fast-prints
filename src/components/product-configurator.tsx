@@ -90,8 +90,20 @@ export function ProductConfigurator({ product }: { product: Product }) {
       const filtered = base.filter((q) => q >= 500);
       return filtered.length > 0 ? filtered : [500, 1000, 1500, 2000];
     }
+    if (product.slug === "diaries-planners" && selectedSize.toLowerCase().includes("hardbound")) {
+      const filtered = base.filter((q) => q >= 50);
+      return filtered.length > 0 ? filtered : base;
+    }
+    if (product.slug === "lanyard-tags" && !selectedFinish.toLowerCase().includes("multicolour")) {
+      const filtered = base.filter((q) => q >= 25);
+      return filtered.length > 0 ? filtered : base;
+    }
+    if (product.slug === "pamphlets" && !selectedSize.toLowerCase().includes("dl")) {
+      const filtered = base.filter((q) => q >= 50);
+      return filtered.length > 0 ? filtered : base;
+    }
     return base;
-  }, [isLaminatedVisitingCard, product.options.quantities]);
+  }, [isLaminatedVisitingCard, product.options.quantities, product.slug, selectedFinish, selectedSize]);
 
   const productMaxOnlineQty =
     product.slug === "magazines" || product.slug === "product-catalogue"
@@ -100,7 +112,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const maxOrderLabel = productMaxOnlineQty.toLocaleString("en-IN");
 
   const effectiveMinQty = effectiveQuantities[0] || 1;
+  const allowCustomNumericQty = effectiveMinQty === 1 && product.slug !== "test-payment-item";
   const [selectedUnits, setSelectedUnits] = useState(effectiveMinQty);
+  const [qtyInput, setQtyInput] = useState(String(effectiveMinQty));
   const [printSide, setPrintSide] = useState<"Single-Sided (S/S)" | "Double-Sided (D/S)">(
     product.slug === "brochures" || product.slug === "danglers" ? "Double-Sided (D/S)" : "Single-Sided (S/S)",
   );
@@ -118,10 +132,14 @@ export function ProductConfigurator({ product }: { product: Product }) {
   }, [availableFinishes, selectedFinish]);
 
   useEffect(() => {
-    if (selectedUnits !== BULK_QUOTE_SENTINEL && !effectiveQuantities.includes(selectedUnits)) {
+    if (
+      selectedUnits !== BULK_QUOTE_SENTINEL &&
+      (selectedUnits < effectiveMinQty || (!allowCustomNumericQty && !effectiveQuantities.includes(selectedUnits)))
+    ) {
       setSelectedUnits(effectiveMinQty);
+      setQtyInput(String(effectiveMinQty));
     }
-  }, [effectiveMinQty, effectiveQuantities, selectedUnits]);
+  }, [allowCustomNumericQty, effectiveMinQty, effectiveQuantities, selectedUnits]);
 
   // Design Upload State
   const [designFile, setDesignFile] = useState<File | null>(null);
@@ -561,25 +579,122 @@ export function ProductConfigurator({ product }: { product: Product }) {
             </div>
           )}
 
-          {/* 5. Quantity & Price Dropdown */}
-          <div className="space-y-1.5">
+          {/* 5. Quantity Entry + Quick Price Slabs Dropdown */}
+          <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-1 text-xs font-bold uppercase tracking-wider text-ink-700">
-              <label htmlFor="config-qty-select">Quantity &amp; Price</label>
+              <label htmlFor={allowCustomNumericQty ? "config-qty-input" : "config-qty-select"}>
+                Quantity &amp; Price
+              </label>
               <span className="text-emerald-700 font-semibold normal-case text-[11px] sm:text-xs">
                 {isLaminatedVisitingCard
                   ? "MOQ 500 (Lamination) · 1,000+ via Quote"
-                  : effectiveMinQty > 1
-                    ? `MOQ ${effectiveMinQty} · ${maxOrderLabel}+ via Quote`
-                    : `${maxOrderLabel}+ units via Email / WhatsApp Quote`}
+                  : allowCustomNumericQty
+                    ? `Order 1 – ${maxOrderLabel} online`
+                    : `Fixed packs (${effectiveMinQty.toLocaleString("en-IN")} – ${maxOrderLabel}) · ${maxOrderLabel}+ via Quote`}
               </span>
             </div>
+
+            {allowCustomNumericQty && (
+              <div className="flex items-center gap-2">
+                <div className="flex items-center rounded-xl border border-ink-200 bg-white shadow-2xs overflow-hidden">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    onClick={() => {
+                      const baseVal =
+                        selectedUnits === BULK_QUOTE_SENTINEL ? productMaxOnlineQty : selectedUnits;
+                      const next = Math.max(effectiveMinQty, baseVal - 1);
+                      setSelectedUnits(next);
+                      setQtyInput(String(next));
+                    }}
+                    disabled={selectedUnits <= effectiveMinQty}
+                    className="h-11 w-10 flex items-center justify-center text-base font-bold text-ink-700 hover:bg-ink-100 disabled:opacity-35 transition cursor-pointer"
+                  >
+                    −
+                  </button>
+                  <input
+                    id="config-qty-input"
+                    type="number"
+                    inputMode="numeric"
+                    min={effectiveMinQty}
+                    value={selectedUnits === BULK_QUOTE_SENTINEL ? "" : qtyInput}
+                    placeholder={`${effectiveMinQty}–${productMaxOnlineQty}`}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setQtyInput(raw);
+                      const parsed = Number.parseInt(raw, 10);
+                      if (Number.isFinite(parsed) && parsed >= effectiveMinQty) {
+                        setSelectedUnits(parsed);
+                      }
+                    }}
+                    onBlur={() => {
+                      if (selectedUnits === BULK_QUOTE_SENTINEL) return;
+                      const parsed = Number.parseInt(qtyInput, 10);
+                      const clamped =
+                        !Number.isFinite(parsed) || parsed < effectiveMinQty
+                          ? effectiveMinQty
+                          : parsed;
+                      setSelectedUnits(clamped);
+                      setQtyInput(String(clamped));
+                    }}
+                    className="h-11 w-20 sm:w-24 text-center text-sm font-extrabold text-ink-950 focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  />
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    onClick={() => {
+                      const baseVal =
+                        selectedUnits === BULK_QUOTE_SENTINEL ? productMaxOnlineQty : selectedUnits;
+                      const next = baseVal + 1;
+                      setSelectedUnits(next);
+                      setQtyInput(String(next));
+                    }}
+                    className="h-11 w-10 flex items-center justify-center text-base font-bold text-ink-700 hover:bg-ink-100 transition cursor-pointer"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <div className="flex-1 rounded-xl border border-ink-200/80 bg-ink-50/70 px-3 py-2 text-xs">
+                  {isBulkQuoteMode ? (
+                    <span className="font-bold text-amber-800">Bulk Quote Mode ({qtyDisplayText})</span>
+                  ) : (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-ink-600 font-medium">
+                        {selectedUnits.toLocaleString("en-IN")} × ₹{formatUnitRate(priceDetails.unitPrice)}
+                      </span>
+                      <span className="font-extrabold text-ink-950">
+                        {formatINR(priceDetails.subtotal)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             <div className="relative">
               <select
                 id="config-qty-select"
+                aria-label="Quick quantity tiers"
                 value={selectedUnits}
-                onChange={(e) => setSelectedUnits(Number(e.target.value))}
+                onChange={(e) => {
+                  const val = Number(e.target.value);
+                  setSelectedUnits(val);
+                  if (val !== BULK_QUOTE_SENTINEL) {
+                    setQtyInput(String(val));
+                  }
+                }}
                 className={selectClass}
               >
+                {allowCustomNumericQty &&
+                  selectedUnits !== BULK_QUOTE_SENTINEL &&
+                  !effectiveQuantities.includes(selectedUnits) && (
+                    <option value={selectedUnits}>
+                      {selectedUnits > productMaxOnlineQty
+                        ? `${selectedUnits.toLocaleString("en-IN")} units — Bulk Quotation (Email / WhatsApp)`
+                        : `${selectedUnits.toLocaleString("en-IN")} units (Custom) — ${formatINR(priceDetails.subtotal)} (₹${formatUnitRate(priceDetails.unitPrice)}/pc)`}
+                    </option>
+                  )}
                 {tierPreviews.map((tier) => (
                   <option key={tier.units} value={tier.units}>
                     {tier.units > productMaxOnlineQty
@@ -595,13 +710,26 @@ export function ProductConfigurator({ product }: { product: Product }) {
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
             </div>
+
+            {allowCustomNumericQty &&
+              qtyInput !== "" &&
+              selectedUnits !== BULK_QUOTE_SENTINEL &&
+              Number.isFinite(Number.parseInt(qtyInput, 10)) &&
+              Number.parseInt(qtyInput, 10) < effectiveMinQty && (
+                <p className="text-[11px] font-bold text-amber-700">
+                  Minimum order quantity is {effectiveMinQty.toLocaleString("en-IN")} units.
+                </p>
+              )}
+
             <p className="text-[11px] font-medium text-ink-500 flex items-center gap-1.5">
               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
               <span>
                 {isBulkQuoteMode
                   ? `Orders above ${maxOrderLabel} units are handled via custom Email or WhatsApp quotation.`
                   : priceDetails.gstAmount > 0
-                    ? "Base rate shown above (+ 18% GST added in order summary below)."
+                    ? allowCustomNumericQty
+                      ? "Enter any exact quantity or pick a preset tier (+ 18% GST in summary below)."
+                      : "Base rate shown above (+ 18% GST added in order summary below)."
                     : "Prepress check included."}
               </span>
             </p>
