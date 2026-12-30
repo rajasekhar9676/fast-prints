@@ -53,21 +53,6 @@ export function getGalleryChartSlides(product: Product): GalleryChartSlideDef[] 
       shortLabel: "Size Chart",
       title: "Envelope Size Chart (mm)",
     });
-  } else if (slug === "presentation-envelopes") {
-    slides.push(
-      {
-        id: "envelope-size",
-        kind: "envelope-size",
-        shortLabel: "Size Chart",
-        title: "Envelope Size Chart (mm)",
-      },
-      {
-        id: "presentation-cards-size",
-        kind: "presentation-cards-size",
-        shortLabel: "Card Sizes",
-        title: "Presentation & Invite Card Sizes (mm)",
-      },
-    );
   } else if (slug === "bill-books" || slug === "delivery-challan-books") {
     slides.push({
       id: "billbook-size",
