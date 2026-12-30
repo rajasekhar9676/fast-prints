@@ -189,7 +189,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     slug: "office-stationery",
     tagline: "Office Stationery, Bill Books & Registers, ID Cards, Lanyards, Envelopes & Custom Stamps.",
     description:
-      "All daily business stationery under one roof: 100GSM letterheads, commercial envelopes, PVC ID cards, 20mm lanyards, carbonless 1+1 and 1+2 bill books, voucher & challan books, hardbound registers, and self-inking rubber stamps.",
+      "All daily business stationery under one roof: 100GSM letterheads, commercial envelopes, PVC ID cards, 20mm lanyards, carbonless 1+1 and 1+2 bill books, voucher & challan books, and automatic self-inking seals.",
     badge: "Stationery · Bills · Stamps",
     iconName: "Printer",
     heroImage: "/images/products/letterhead-stationery-desk-pro.jpg",
@@ -210,8 +210,8 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
       {
         id: "stamps-seals",
-        name: "Stamps & Seals",
-        description: "Self-Inking Round Seals & Wooden Rubber Address Stamps",
+        name: "Self-Ink Seals",
+        description: "Round 28×28mm, Address 20×60mm & For 20×60mm Self-Ink Seals",
         href: "/stamps",
       },
     ],
@@ -243,7 +243,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
       {
         id: "stamps-group",
-        title: "Stamps & Seals",
+        title: "Self-Ink Seals",
         href: "/stamps",
         productSlugs: ["self-inking-seals"],
       },
@@ -624,9 +624,9 @@ export const STANDALONE_CATEGORY_VIEWS: Record<string, StandaloneSubCategorySect
   },
   "stamps": {
     id: "stamps",
-    name: "Stamps & Seals",
-    tagline: "Automatic Self-Inking Round & Rectangle Office Seals with 10,000+ Crisp Impressions.",
-    badge: "10 · Custom Stamps",
+    name: "Self-Ink Seals",
+    tagline: "Round (28×28mm), Address (20×60mm) & For (20×60mm) Self-Inking Seals in Royal Blue, Black & Red Ink.",
+    badge: "10 · Self-Ink Seals",
     heroImage: "/images/products/self-ink-stamp-box.jpg",
     parentMasterId: "office-stationery",
     productSlugs: ["self-inking-seals"],

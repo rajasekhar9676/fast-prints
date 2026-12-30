@@ -46,7 +46,7 @@ export function ProductInfoTabs({
   ];
 
   return (
-    <section className="mt-10 sm:mt-14 rounded-3xl border border-ink-200/80 bg-white shadow-xs overflow-hidden">
+    <section className="mt-8 sm:mt-10 rounded-3xl border border-ink-200/80 bg-white shadow-xs overflow-hidden">
       {/* Tab Navigation Strip */}
       <div
         role="tablist"

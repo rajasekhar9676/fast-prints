@@ -142,10 +142,10 @@ export function ProductDetailView({ product }: { product: Product }) {
         </span>
       </nav>
 
-      {/* 2. Printo-Style 2-Column Product Hero */}
-      <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] xl:grid-cols-[1.08fr_0.92fr] items-start">
-        {/* LEFT COLUMN */}
-        <div className="min-w-0 space-y-4">
+      {/* 2. Luxury 2-Column Sticky Product Showcase + Configurator */}
+      <div className="grid gap-8 lg:grid-cols-[1.02fr_0.98fr] xl:grid-cols-[1.05fr_0.95fr] items-start">
+        {/* LEFT COLUMN (Sticky so zero empty gap beside taller configurator) */}
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
           <ProductImageGallery
             primaryImage={product.image}
             gallery={product.gallery}
@@ -156,34 +156,48 @@ export function ProductDetailView({ product }: { product: Product }) {
 
           {/* Compact 3-Pillar Print Studio Trust Strip */}
           <div className="grid grid-cols-3 gap-2.5 text-center">
-            <div className="rounded-2xl border border-ink-200/80 bg-white p-3 shadow-2xs">
-              <Printer className="h-4 w-4 mx-auto text-ink-700 mb-1" aria-hidden />
+            <div className="rounded-2xl border border-ink-200/80 bg-[#faf8f4] p-3">
+              <Printer className="h-4 w-4 mx-auto text-ink-900 mb-1" aria-hidden />
               <p className="text-[11px] font-extrabold text-ink-950">2400 DPI Print</p>
               <p className="text-[10px] text-ink-500">Digital &amp; Offset</p>
             </div>
-            <div className="rounded-2xl border border-ink-200/80 bg-white p-3 shadow-2xs">
-              <ShieldCheck className="h-4 w-4 mx-auto text-emerald-600 mb-1" aria-hidden />
-              <p className="text-[11px] font-extrabold text-ink-950">Prepress Check</p>
-              <p className="text-[10px] text-ink-500">Verified Before Print</p>
+            <div className="rounded-2xl border border-ink-200/80 bg-[#faf8f4] p-3">
+              <ShieldCheck className="h-4 w-4 mx-auto text-emerald-700 mb-1" aria-hidden />
+              <p className="text-[11px] font-extrabold text-ink-950">Prepress Audit</p>
+              <p className="text-[10px] text-ink-500">Free File Check</p>
             </div>
-            <div className="rounded-2xl border border-ink-200/80 bg-white p-3 shadow-2xs">
-              <MapPin className="h-4 w-4 mx-auto text-ink-700 mb-1" aria-hidden />
-              <p className="text-[11px] font-extrabold text-ink-950">BTM Layout</p>
+            <div className="rounded-2xl border border-ink-200/80 bg-[#faf8f4] p-3">
+              <MapPin className="h-4 w-4 mx-auto text-ink-900 mb-1" aria-hidden />
+              <p className="text-[11px] font-extrabold text-ink-950">BTM 2nd Stage</p>
               <p className="text-[10px] text-ink-500">Pickup or Courier</p>
             </div>
           </div>
 
-          {/* Single Unified Size Blueprints, Verification Notes & Design Guidelines */}
-          <ProductVisualCharts product={product} />
+          {/* Key Highlights / Production Spec Summary (Keeps Left Column Balanced) */}
+          {product.highlights && product.highlights.length > 0 && (
+            <div className="rounded-2xl border border-ink-200/80 bg-white p-4 sm:p-5 space-y-2.5 shadow-2xs">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-500">
+                Studio Specifications &amp; Highlights
+              </p>
+              <ul className="space-y-2 text-xs text-ink-700">
+                {product.highlights.slice(0, 4).map((highlight, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
-        {/* RIGHT COLUMN: Clean Printo-Style Header + Compact Highlights + Interactive Configurator */}
+        {/* RIGHT COLUMN: Editorial Header + Configurator */}
         <div className="min-w-0 space-y-4">
           <div className="space-y-3.5 rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Link
                 href={categoryPath}
-                className="rounded-full bg-white border border-ink-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink-700 hover:border-ink-400 hover:text-ink-950 transition"
+                className="rounded-full bg-[#faf8f4] border border-ink-200/90 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink-700 hover:border-ink-400 hover:text-ink-950 transition"
               >
                 {categoryTitle}
               </Link>
@@ -212,21 +226,9 @@ export function ProductDetailView({ product }: { product: Product }) {
               )}
             </div>
 
-            {/* Compact Key Spec Bullets (Full description, guidelines & FAQs live cleanly in tabs below) */}
-            {product.highlights && product.highlights.length > 0 && (
-              <ul className="space-y-1.5 border-t border-ink-100 pt-3 text-xs sm:text-[13px] text-ink-700">
-                {product.highlights.slice(0, 4).map((highlight, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-brand-600 font-black leading-tight">•</span>
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-
             {/* Turnaround / Same-Day Delivery Pill */}
             {supportsSameDay ? (
-              <div className="rounded-2xl border border-ink-200 bg-white px-4 py-3 text-xs flex items-start gap-2.5">
+              <div className="rounded-2xl border border-ink-200/80 bg-[#faf8f4] px-4 py-3 text-xs flex items-start gap-2.5">
                 <Zap className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
                 <p className="text-ink-800 leading-relaxed">
                   <strong className="text-ink-950">Same-Day Delivery in Bengaluru:</strong> Order before{" "}
@@ -234,7 +236,7 @@ export function ProductDetailView({ product }: { product: Product }) {
                 </p>
               </div>
             ) : (
-              <div className="rounded-2xl border border-ink-200 bg-white px-4 py-3 text-xs flex items-start gap-2.5">
+              <div className="rounded-2xl border border-ink-200/80 bg-[#faf8f4] px-4 py-3 text-xs flex items-start gap-2.5">
                 <Clock className="h-4 w-4 shrink-0 text-ink-700 mt-0.5" />
                 <p className="text-ink-800 leading-relaxed">
                   <strong className="text-ink-950">Production Time:</strong> {product.turnaround || "2–3 working days"} · Store hours 10:00 AM – 7:00 PM (Mon–Sat).
@@ -247,7 +249,12 @@ export function ProductDetailView({ product }: { product: Product }) {
         </div>
       </div>
 
-      {/* 3. Tabbed Overview / Materials & Specs / FAQs */}
+      {/* 3. Full-Width Size Blueprints & Luxury Design Guidelines Strip (No Gaps, Clean Horizontal Alignment) */}
+      <div className="mt-10 sm:mt-12">
+        <ProductVisualCharts product={product} />
+      </div>
+
+      {/* 4. Tabbed Overview / Materials & Specs / FAQs */}
       <ProductInfoTabs product={product} />
     </div>
   );
