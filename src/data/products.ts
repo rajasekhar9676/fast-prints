@@ -1014,6 +1014,8 @@ export const products: Product[] = [
       ],
       "finishes": [
         "Normal Paper Sticker",
+        "Chrome Art Paper",
+        "Eco-Friendly Kraft Paper",
         "Removable Adhesive Paper",
         "Waterproof White PVC Stickers"
       ],

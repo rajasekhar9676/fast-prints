@@ -140,6 +140,27 @@ export async function getDbDiagnostics(): Promise<DbDiagnostics> {
 
 const orderInclude = { items: true } as const;
 
+const DEPRECATED_PRODUCT_SLUGS = new Set([
+  "13x19-digital-print",
+  "sheet-prints-13x19",
+  "13x19-sheet-prints",
+  "13x19-sticker-sheets",
+  "lamination-13x19",
+  "texture-sheet-prints-13x19",
+  "acrylic-office-name-boards",
+  "register-books",
+  "sunpack-prints",
+  "one-way-vision-stickers",
+  "engraving-services",
+  "rubber-stamps",
+]);
+
+function isDeprecatedCatalogProduct(product: Pick<Product, "slug" | "name">): boolean {
+  if (DEPRECATED_PRODUCT_SLUGS.has((product.slug || "").toLowerCase())) return true;
+  if (/13\s*[x×*]\s*19.*sheet\s*print/i.test(product.name || "")) return true;
+  return false;
+}
+
 function normalizeCatalogProduct(product: Product): Product {
   return product;
 }
@@ -149,14 +170,20 @@ export async function getProducts(): Promise<Product[]> {
     try {
       await ensureDbSeeded();
       const rows = await prisma.product.findMany({ orderBy: { name: "asc" } });
-      if (rows.length > 0) return rows.map((row) => normalizeCatalogProduct(toProduct(row)));
+      if (rows.length > 0) {
+        return rows
+          .map((row) => normalizeCatalogProduct(toProduct(row)))
+          .filter((p) => !isDeprecatedCatalogProduct(p));
+      }
     } catch (err) {
       markDbFailed(err);
       // fallback to JSON
     }
   }
   const json = await readCmsJson<Product[]>(cmsFiles.products);
-  return (json ?? staticProducts).map(normalizeCatalogProduct);
+  return (json ?? staticProducts)
+    .map(normalizeCatalogProduct)
+    .filter((p) => !isDeprecatedCatalogProduct(p));
 }
 
 const PRODUCT_SLUG_ALIASES: Record<string, string> = {
@@ -199,9 +226,11 @@ const PRODUCT_SLUG_ALIASES: Record<string, string> = {
 export async function getProductBySlug(slug: string): Promise<Product | undefined> {
   const all = await getProducts();
   const targetSlug = PRODUCT_SLUG_ALIASES[slug.toLowerCase()] || slug;
+  if (DEPRECATED_PRODUCT_SLUGS.has(targetSlug.toLowerCase())) return undefined;
   const found = all.find((p) => p.slug === targetSlug || p.slug === slug || p.id === slug);
   if (found) return found;
-  return staticProducts.find((p) => p.slug === targetSlug || p.slug === slug || p.id === slug);
+  const fallback = staticProducts.find((p) => p.slug === targetSlug || p.slug === slug || p.id === slug);
+  return fallback && !isDeprecatedCatalogProduct(fallback) ? fallback : undefined;
 }
 
 export async function getCategories(): Promise<ProductCategory[]> {
