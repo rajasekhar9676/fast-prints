@@ -12,24 +12,16 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-const GUIDELINE_CARD_STYLES = [
-  { tone: "bg-amber-50/80 border-amber-200 text-amber-950", dot: "bg-amber-500" },
-  { tone: "bg-sky-50/80 border-sky-200 text-sky-950", dot: "bg-sky-500" },
-  { tone: "bg-emerald-50/80 border-emerald-200 text-emerald-950", dot: "bg-emerald-500" },
-  { tone: "bg-violet-50/80 border-violet-200 text-violet-950", dot: "bg-violet-500" },
-  { tone: "bg-rose-50/80 border-rose-200 text-rose-950", dot: "bg-rose-500" },
-];
-
 function EnvelopeSizeChartSvg() {
   return (
-    <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-[#fffdf7] via-white to-amber-50/40 p-4 space-y-3">
+    <div className="rounded-3xl border border-ink-200/80 bg-[#faf8f4] p-5 sm:p-6 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400 text-ink-950">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink-950 text-amber-300">
             <Ruler className="h-4 w-4" aria-hidden />
           </span>
           <div>
-            <h3 className="text-sm font-extrabold text-ink-950">
+            <h3 className="text-sm sm:text-base font-extrabold text-ink-950">
               Fast Prints Envelope Size Guide
             </h3>
             <p className="text-[11px] text-ink-500">
@@ -37,7 +29,7 @@ function EnvelopeSizeChartSvg() {
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-900">
+        <span className="rounded-full border border-ink-200 bg-white px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-ink-700">
           CMYK Safe Zones
         </span>
       </div>
@@ -223,14 +215,14 @@ function EnvelopeSizeChartSvg() {
 
 function TentCardSizeChartSvg() {
   return (
-    <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/40 via-white to-amber-50/30 p-4 space-y-3">
+    <div className="rounded-3xl border border-ink-200/80 bg-[#faf8f4] p-5 sm:p-6 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink-950 text-amber-300">
             <Ruler className="h-4 w-4" aria-hidden />
           </span>
           <div>
-            <h3 className="text-sm font-extrabold text-ink-950">
+            <h3 className="text-sm sm:text-base font-extrabold text-ink-950">
               Tent Card Size Comparison (Folded Area)
             </h3>
             <p className="text-[11px] text-ink-500">
@@ -382,13 +374,13 @@ function TentCardSizeChartSvg() {
 
 function LetterheadBleedChartSvg() {
   return (
-    <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/40 via-white to-amber-50/40 p-4 space-y-3">
-      <div className="flex items-center gap-2">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white">
+    <div className="rounded-3xl border border-ink-200/80 bg-[#faf8f4] p-5 sm:p-6 space-y-3">
+      <div className="flex items-center gap-2.5">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink-950 text-amber-300">
           <Ruler className="h-4 w-4" aria-hidden />
         </span>
         <div>
-          <h3 className="text-sm font-extrabold text-ink-950">
+          <h3 className="text-sm sm:text-base font-extrabold text-ink-950">
             A4 Letterhead Bleed &amp; Trim Blueprint
           </h3>
           <p className="text-[11px] text-ink-500">
@@ -445,12 +437,12 @@ function LetterheadBleedChartSvg() {
 
 function IdCardVisualGuide() {
   return (
-    <div className="space-y-3">
+    <div className="grid gap-4 lg:grid-cols-2">
       {/* 1. CR80 85 x 55 mm Size Blueprint */}
-      <div className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-sky-50/50 via-white to-amber-50/30 p-4 space-y-3">
+      <div className="rounded-3xl border border-ink-200/80 bg-[#faf8f4] p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-600 text-white">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink-950 text-amber-300">
               <Ruler className="h-4 w-4" aria-hidden />
             </span>
             <div>
@@ -523,51 +515,52 @@ function IdCardVisualGuide() {
         </svg>
       </div>
 
-      {/* 2. Multiple Employee Designs Batch Notice */}
-      <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 flex items-start gap-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-ink-950">
-          <FileSpreadsheet className="h-4 w-4" aria-hidden />
-        </span>
-        <div className="text-xs space-y-1">
-          <p className="font-extrabold text-ink-950">
-            Multiple Employee Cards? Send Excel Data + Photos ZIP
-          </p>
-          <p className="text-ink-700 leading-relaxed">
-            For batches with individual names and portraits, email your Excel sheet plus a ZIP folder of photos (named by employee ID) to{" "}
-            <span className="font-bold text-ink-950">fastprintsdigital@gmail.com</span> or share on WhatsApp after ordering.
-          </p>
+      {/* 2 & 3. Batch Data + Official Authorization Policy */}
+      <div className="space-y-4">
+        <div className="rounded-3xl border border-ink-200/80 bg-[#faf8f4] p-5 flex items-start gap-3">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink-950 text-amber-300">
+            <FileSpreadsheet className="h-4 w-4" aria-hidden />
+          </span>
+          <div className="text-xs space-y-1">
+            <p className="font-extrabold text-ink-950">
+              Multiple Employee Cards? Send Excel Data + Photos ZIP
+            </p>
+            <p className="text-ink-600 leading-relaxed">
+              For batches with individual names and portraits, email your Excel sheet plus a ZIP folder of photos (named by employee ID) to{" "}
+              <span className="font-bold text-ink-950">fastprintsdigital@gmail.com</span> or share on WhatsApp after ordering.
+            </p>
+          </div>
         </div>
-      </div>
 
-      {/* 3. Fast Prints Official Authorization Policy */}
-      <div className="rounded-2xl border border-rose-200 bg-rose-50/55 p-4 space-y-2.5">
-        <div className="flex items-center gap-2 text-rose-900">
-          <ShieldAlert className="h-4 w-4 text-rose-600 shrink-0" aria-hidden />
-          <p className="text-xs font-extrabold uppercase tracking-wider">
-            Important ID Verification Note · Fast Prints
+        <div className="rounded-3xl border border-ink-200/80 bg-[#faf8f4] p-5 space-y-3">
+          <div className="flex items-center gap-2 text-ink-950">
+            <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0" aria-hidden />
+            <p className="text-xs font-extrabold uppercase tracking-wider">
+              Important ID Verification Note · Fast Prints
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-bold text-ink-800">
+            <div className="rounded-xl bg-white border border-ink-200/80 p-2.5 space-y-1">
+              <Landmark className="h-4 w-4 mx-auto text-ink-800" aria-hidden />
+              <span>Govt. Org</span>
+            </div>
+            <div className="rounded-xl bg-white border border-ink-200/80 p-2.5 space-y-1">
+              <Building2 className="h-4 w-4 mx-auto text-ink-800" aria-hidden />
+              <span>Corporate Firm</span>
+            </div>
+            <div className="rounded-xl bg-white border border-ink-200/80 p-2.5 space-y-1">
+              <GraduationCap className="h-4 w-4 mx-auto text-ink-800" aria-hidden />
+              <span>School / College</span>
+            </div>
+            <div className="rounded-xl bg-white border border-ink-200/80 p-2.5 space-y-1">
+              <AlertTriangle className="h-4 w-4 mx-auto text-ink-800" aria-hidden />
+              <span>Bank / Finance</span>
+            </div>
+          </div>
+          <p className="text-[11px] text-ink-600 leading-relaxed">
+            Fast Prints requires an official letter of authorization on company or institutional letterhead before printing organizational ID cards. Orders without authorization cannot be processed.
           </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-bold text-ink-800">
-          <div className="rounded-xl bg-white border border-rose-200/80 p-2 space-y-1">
-            <Landmark className="h-4 w-4 mx-auto text-amber-600" aria-hidden />
-            <span>Govt. Org</span>
-          </div>
-          <div className="rounded-xl bg-white border border-rose-200/80 p-2 space-y-1">
-            <Building2 className="h-4 w-4 mx-auto text-sky-600" aria-hidden />
-            <span>Corporate Firm</span>
-          </div>
-          <div className="rounded-xl bg-white border border-rose-200/80 p-2 space-y-1">
-            <GraduationCap className="h-4 w-4 mx-auto text-emerald-600" aria-hidden />
-            <span>School / College</span>
-          </div>
-          <div className="rounded-xl bg-white border border-rose-200/80 p-2 space-y-1">
-            <AlertTriangle className="h-4 w-4 mx-auto text-rose-600" aria-hidden />
-            <span>Bank / Finance</span>
-          </div>
-        </div>
-        <p className="text-[11px] text-rose-950/90 leading-relaxed">
-          Fast Prints requires an official letter of authorization on company or institutional letterhead before printing organizational ID cards. Orders without authorization cannot be processed.
-        </p>
       </div>
     </div>
   );
@@ -586,50 +579,56 @@ export function ProductVisualCharts({ product }: { product: Product }) {
   const guidelines = getDesignGuidelines(product);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {isEnvelope && <EnvelopeSizeChartSvg />}
       {isTentCard && <TentCardSizeChartSvg />}
       {isLetterhead && <LetterheadBleedChartSvg />}
       {isIdSuite && <IdCardVisualGuide />}
 
-      {/* Single Unified Design Guidelines & Artwork Specs Card */}
-      <div className="rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-100 pb-3">
+      {/* High-Luxury Full-Width Architectural Design Guidelines & Artwork Specs */}
+      <section className="rounded-3xl border border-ink-200/80 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 pb-4">
           <div>
-            <h2 className="font-[family-name:var(--font-display)] text-base sm:text-lg font-extrabold text-ink-950">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-600">
+              Prepress Standards
+            </p>
+            <h2 className="mt-0.5 font-[family-name:var(--font-display)] text-lg sm:text-xl font-extrabold text-ink-950">
               Design Guidelines &amp; Artwork Specs
             </h2>
-            <p className="text-[11px] sm:text-xs text-ink-500 mt-0.5">
-              One design per job · 7 pt+ min text · Print-ready CMYK setup
+            <p className="text-xs text-ink-500 mt-0.5">
+              One design per job · 7 pt+ minimum legible typography · Calibrated 300 DPI CMYK workflow
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-            <FileCheck className="h-3 w-3" aria-hidden /> Free Prepress Check
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-[#faf8f4] px-3.5 py-1 text-xs font-bold text-ink-800">
+            <FileCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden />
+            Complimentary Prepress Audit
           </span>
         </div>
 
-        <div className="grid gap-2.5 sm:grid-cols-2">
-          {guidelines.map((g, idx) => {
-            const style = GUIDELINE_CARD_STYLES[idx % GUIDELINE_CARD_STYLES.length];
-            return (
-              <div key={g.label} className={`rounded-2xl border p-3.5 space-y-1 ${style.tone}`}>
-                <div className="flex items-center gap-1.5">
-                  <span className={`h-2 w-2 rounded-full ${style.dot}`} />
-                  <p className="text-xs font-extrabold">
-                    {idx + 1}. {g.label}
-                  </p>
-                </div>
-                <p className="text-[11px] sm:text-xs opacity-85 leading-relaxed">{g.value}</p>
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {guidelines.map((g, idx) => (
+            <div
+              key={g.label}
+              className="rounded-2xl border border-ink-200/80 bg-[#faf8f4]/75 hover:bg-white hover:border-ink-300 transition-all p-4 sm:p-5 space-y-2.5"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#131110] px-1.5 text-[11px] font-black text-amber-300">
+                  0{idx + 1}
+                </span>
+                <p className="text-xs sm:text-sm font-extrabold text-ink-950">{g.label}</p>
               </div>
-            );
-          })}
+              <p className="text-xs text-ink-600 leading-relaxed">{g.value}</p>
+            </div>
+          ))}
         </div>
 
-        <p className="flex items-center gap-1.5 text-[11px] font-medium text-ink-500 pt-0.5">
-          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" aria-hidden />
-          <span>Our BTM prepress team verifies resolution, bleed margins &amp; cut alignment before press start.</span>
+        <p className="flex items-center gap-2 border-t border-ink-100 pt-3.5 text-xs font-medium text-ink-500">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden />
+          <span>
+            Our BTM 2nd Stage prepress team verifies resolution, bleed margins &amp; trim alignment before starting every press run.
+          </span>
         </p>
-      </div>
+      </section>
     </div>
   );
 }

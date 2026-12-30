@@ -91,7 +91,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
   },
   {
     id: "stamps",
-    name: "Stamps & Seals",
+    name: "Self-Ink Seals",
     href: "/stamps",
     image: "/images/products/self-ink-stamp-box.jpg",
   },

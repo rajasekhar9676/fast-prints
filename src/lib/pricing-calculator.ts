@@ -822,17 +822,19 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     const norm = s.replace(/\s+/g, "");
 
     if (productSlug === "self-inking-seals") {
-      // Self-Ink Rubber Stamps (exact Printo sizes & prices)
-      if (norm.includes("60x40")) starter = 1100; // ₹1,298 incl. GST (Large Dater)
-      else if (norm.includes("30x50") || s.includes("dater")) starter = 969; // ₹1,143.42 incl. GST (Printo Date Stamp)
-      else if (norm.includes("40mm") || norm.includes("40x40")) starter = 750; // ₹885 incl. GST (Circle 40mm)
-      else if (norm.includes("30mm") || norm.includes("30x30") || s.includes("circle")) starter = 622; // ₹733.96 incl. GST (Printo Circle 30mm)
-      else if (norm.includes("23x59")) starter = 622; // ₹733.96 incl. GST (Printo Medium Self-ink)
-      else if (norm.includes("18x47")) starter = 500; // ₹590 incl. GST (Rectangle 18x47mm)
-      else if (norm.includes("14x38")) starter = 352; // ₹415.36 incl. GST (Printo Small Self-ink)
-      else if (s.includes("medium")) starter = 622;
-      else if (s.includes("large")) starter = 750;
-      else starter = 352;
+      // Automatic Self-Inking Seals (Round 28mm×28mm, Address 20mm×60mm, For Seal 20mm×60mm)
+      if (norm.includes("28mm") || s.includes("round") || norm.includes("30mm") || norm.includes("30x30")) {
+        starter = 622; // ₹734 incl. GST (Round Seal 28mm × 28mm)
+      } else if (
+        norm.includes("20mm×60mm") ||
+        norm.includes("20mmx60mm") ||
+        s.includes("address") ||
+        s.includes("for seal")
+      ) {
+        starter = 500; // ₹590 incl. GST (Address / For Seal 20mm × 60mm)
+      } else {
+        starter = 500;
+      }
     } else {
       // Pre-Ink Rubber Stamps (exact Printo sizes & prices)
       if (norm.includes("43x80")) starter = 600; // ₹708 incl. GST (Large 43x80mm)

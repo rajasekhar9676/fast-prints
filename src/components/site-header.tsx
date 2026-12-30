@@ -153,7 +153,7 @@ export function SiteHeader() {
               { href: "/boards-signs", label: "Boards & Signs" },
               { href: "/bill-books-registers", label: "Bill Books & Registers" },
               { href: "/personalised-gifts", label: "Personalised Gifts" },
-              { href: "/stamps", label: "Stamps & Seals" },
+              { href: "/stamps", label: "Self-Ink Seals" },
               { href: "/corporate", label: "Corporate & Bulk" },
               ...(user ? [{ href: "/account", label: "My Account" }] : [{ href: "/login", label: "Sign In" }]),
             ].map((link) => (

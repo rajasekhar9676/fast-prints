@@ -1584,10 +1584,10 @@
   {
     "id": "os-06",
     "slug": "self-inking-seals",
-    "name": "Self-Ink Rubber Stamps & Seals",
-    "shortDescription": "Automatic self-inking stamps (Rectangle, Circle & Dater · exact mm sizes) · 10,000+ impressions.",
-    "description": "Modern automatic self-inking stamps with built-in self-replenishing ink pads for clean, repetitive stamping without a separate ink pad. Exact millimeter sizes across Rectangle, Circle & Date Stamp shapes with 5 vibrant ink colours.",
-    "basePrice": 415,
+    "name": "Self-Ink Seals",
+    "shortDescription": "Automatic self-inking seals: Round Seal (28mm × 28mm), Address Seal (20mm × 60mm) & For Seal (20mm × 60mm).",
+    "description": "Automatic self-inking seals with built-in ink pads for sharp, effortless impressions across offices, clinics, billing counters, and authorized signatories. Choose Round Seal (28mm × 28mm), Address Seal (20mm × 60mm), or For Seal (20mm × 60mm) in Royal Blue, Black, or Red ink.",
+    "basePrice": 590,
     "turnaround": "Same-day",
     "image": "/images/products/self-ink-seal.jpg",
     "gallery": [
@@ -1597,27 +1597,21 @@
     "category": "business-essentials",
     "popular": true,
     "highlights": [
-      "Rectangle (14×38, 18×47, 23×59 mm), Circle (30 / 40 mm) & Dater (30×50, 60×40 mm)",
-      "Automatic Re-Inking Mechanism · 10,000+ Crisp Impressions",
-      "5 Ink Colours: Royal Blue, Black, Green, Red & Navy Blue",
+      "3 Standard Seal Formats: Round (28mm × 28mm), Address (20mm × 60mm) & For Seal (20mm × 60mm)",
+      "Self-Ink Mechanism · Built-In Ink Pad · 10,000+ Crisp Impressions",
+      "3 Ink Colours: Royal Blue, Black & Red",
       "Authorization letter requested for Govt / PSU / Large entity official seals"
     ],
     "options": {
       "sizes": [
-        "Rectangle Small — 14 x 38 mm",
-        "Rectangle Medium — 18 x 47 mm",
-        "Rectangle Medium — 23 x 59 mm",
-        "Circle — 30 mm",
-        "Circle — 40 mm",
-        "Dater — 30 x 50 mm",
-        "Dater — 60 x 40 mm"
+        "Round Seal — 28mm × 28mm",
+        "Address Seal — 20mm × 60mm",
+        "For Seal — 20mm × 60mm"
       ],
       "finishes": [
         "Royal Blue Ink",
         "Black Ink",
-        "Green Ink",
-        "Red Ink",
-        "Navy Blue Ink"
+        "Red Ink"
       ],
       "quantities": [
         1,

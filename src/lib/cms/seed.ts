@@ -179,7 +179,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       !((staleYoyo?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(500) ||
       !((staleBillBooks?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("200 x 287")) ||
       !((staleChallan?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Wrapper Binding/i.test(f)) ||
-      !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("14 x 38")) ||
+      !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("28mm")) ||
+      !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("20mm")) ||
       staleBrochure?.name !== "Folded Brochures" ||
       ((staleBrochure?.options as { bindings?: string[] } | null)?.bindings ?? []).some((b) => /Roll Fold/i.test(b)) ||
       staleCatalogue?.basePrice !== 104 ||
