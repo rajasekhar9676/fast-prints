@@ -70,7 +70,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleVoucherBooks, staleChallan, staleSelfInk, stalePamphlets, staleBrochure, stalePosters, staleWallPosters, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleSilverStickers, staleMrpLabels, staleCatVisiting, stalePresEnv, staleBanner, staleVinylLarge, staleRollup, stalePromoTable, staleFrosted, stale3DBoard, stale2DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleVoucherBooks, staleChallan, staleSelfInk, stalePamphlets, staleBrochure, stalePosters, staleWallPosters, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleSilverStickers, staleMrpLabels, staleCatVisiting, stalePresEnv, staleBanner, staleVinylLarge, staleRollup, stalePromoTable, staleFrosted, stale3DBoard, stale2DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleAcrylicKeychains, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -115,6 +115,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "photo-frames" }, select: { image: true, name: true } }),
       prisma.product.findUnique({ where: { slug: "photo-frame-4x6" }, select: { id: true } }),
       prisma.product.findUnique({ where: { slug: "metal-keychains" }, select: { id: true } }),
+      prisma.product.findUnique({ where: { slug: "acrylic-keychains" }, select: { gallery: true } }),
       prisma.product.findUnique({ where: { slug: "ceramic-mug-print" }, select: { image: true, options: true } }),
       prisma.cmsDocument.findUnique({ where: { id: "homepage" }, select: { content: true } }),
       prisma.product.findFirst({
@@ -238,6 +239,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       stalePhotoFrames?.image !== "/images/products/photo-frame-4x4-single.jpg" ||
       !hasFrame4x6 ||
       !hasMetalKeychain ||
+      ((staleAcrylicKeychains?.gallery as string[] | null) ?? []).includes("/images/products/acrylic-keychain-size-chart.png") ||
       !((staleMugs?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("Beer Mug")) ||
       staleMugs?.image !== "/images/products/gift-mugs-luxury.jpg" ||
       hasRounded.turnaround !== "Same-day" ||

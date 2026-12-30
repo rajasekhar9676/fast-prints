@@ -81,13 +81,6 @@ export function getGalleryChartSlides(product: Product): GalleryChartSlideDef[] 
       shortLabel: "ID Size",
       title: "ID Card Size Chart (85 × 55 mm)",
     });
-  } else if (slug === "acrylic-keychains") {
-    slides.push({
-      id: "keychain-size",
-      kind: "keychain-size",
-      shortLabel: "Size Chart",
-      title: "Acrylic Keychain Size Chart (mm)",
-    });
   } else if (
     slug === "visiting-cards" ||
     slug === "rounded-visiting-cards" ||
