@@ -12,6 +12,7 @@ export const products: Product[] = [
     "image": "/images/products/business-cards.png",
     "gallery": [
       "/images/products/business-cards.png",
+      "/images/products/visiting-card-blue-matte-duo.jpg",
       "/images/products/board-350-gsm.jpg"
     ],
     "category": "business-essentials",
@@ -61,6 +62,7 @@ export const products: Product[] = [
     "image": "/images/products/rounded-visiting-cards-studio.jpg",
     "gallery": [
       "/images/products/rounded-visiting-cards-studio.jpg",
+      "/images/products/visiting-card-black-gold-round.jpg",
       "/images/products/rounded-visiting-cards-trio.jpg"
     ],
     "category": "business-essentials",
@@ -207,6 +209,7 @@ export const products: Product[] = [
     "image": "/images/products/envelopes-window-commercial-pro.jpg",
     "gallery": [
       "/images/products/envelopes-window-commercial-pro.jpg",
+      "/images/products/envelope-size-chart-mm.png",
       "/images/products/presentation-envelopes-corporate-pro.jpg"
     ],
     "category": "stationery",
@@ -251,6 +254,8 @@ export const products: Product[] = [
     "image": "/images/products/invitation-cards-watercolor-pro.jpg",
     "gallery": [
       "/images/products/invitation-cards-watercolor-pro.jpg",
+      "/images/products/presentation-envelope-wax-seal.png",
+      "/images/products/voucher-burgundy-ribbon.png",
       "/images/products/invitation-cards.png"
     ],
     "category": "events",
@@ -499,7 +504,9 @@ export const products: Product[] = [
     "turnaround": "Same-day",
     "image": "/images/products/certificate.png",
     "gallery": [
-      "/images/products/certificate.png"
+      "/images/products/certificate.png",
+      "/images/products/certificate-navy-gold.png",
+      "/images/products/certificate-crimson-gold.png"
     ],
     "category": "business-essentials",
     "highlights": [
@@ -851,7 +858,9 @@ export const products: Product[] = [
     "image": "/images/products/presentation-envelopes-corporate-pro.jpg",
     "gallery": [
       "/images/products/presentation-envelopes-corporate-pro.jpg",
-      "/images/products/envelopes-window-commercial-pro.jpg"
+      "/images/products/presentation-envelope-wax-seal.png",
+      "/images/products/voucher-burgundy-ribbon.png",
+      "/images/products/envelope-size-chart-mm.png"
     ],
     "category": "packaging",
     "highlights": [
@@ -1262,8 +1271,11 @@ export const products: Product[] = [
     "description": "Customized business invoice, cash memo, and receipt books. Printed on 75GSM White + 75GSM Pink paper in 1+1 duplicate format with durable wrapper binding (100 sets per book) across A4 (200 x 287 mm) and A5 (140 x 205 mm) trimmed sizes.",
     "basePrice": 589,
     "turnaround": "2–3 days",
-    "image": "/images/products/bill-book-1-6-size.jpg",
+    "image": "/images/products/bill-book-yellow-duplicate-pro.png",
     "gallery": [
+      "/images/products/bill-book-yellow-duplicate-pro.png",
+      "/images/products/bill-book-black-gold-pro.png",
+      "/images/products/bill-book-duplicate-colours.png",
       "/images/products/bill-book-1-6-size.jpg"
     ],
     "category": "stationery",
@@ -1319,7 +1331,10 @@ export const products: Product[] = [
     "turnaround": "2–3 days",
     "image": "/images/products/voucher-book-a5-size.jpg",
     "gallery": [
-      "/images/products/voucher-book-a5-size.jpg"
+      "/images/products/voucher-book-a5-size.jpg",
+      "/images/products/voucher-dark-gold-pro.png",
+      "/images/products/voucher-burgundy-ribbon.png",
+      "/images/products/bill-book-duplicate-colours.png"
     ],
     "category": "stationery",
     "highlights": [
@@ -1367,7 +1382,10 @@ export const products: Product[] = [
     "turnaround": "2–3 days",
     "image": "/images/products/delivery-challan-book.jpg",
     "gallery": [
-      "/images/products/delivery-challan-book.jpg"
+      "/images/products/delivery-challan-book.jpg",
+      "/images/products/bill-book-yellow-duplicate-pro.png",
+      "/images/products/bill-book-black-gold-pro.png",
+      "/images/products/bill-book-duplicate-colours.png"
     ],
     "category": "stationery",
     "highlights": [
@@ -1422,6 +1440,7 @@ export const products: Product[] = [
     "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
     "gallery": [
       "/images/products/id-cards-pvc-lanyard-pro.jpg",
+      "/images/products/id-card-corporate-mockup.jpg",
       "/images/products/id-card-holders-pro.jpg"
     ],
     "category": "stationery",
@@ -1470,6 +1489,7 @@ export const products: Product[] = [
     "image": "/images/products/lanyard-satin-trio-pro.jpg",
     "gallery": [
       "/images/products/lanyard-satin-trio-pro.jpg",
+      "/images/products/lanyard-widths-chart.png",
       "/images/products/id-cards-lanyards-studio.jpg"
     ],
     "category": "stationery",
@@ -1513,7 +1533,9 @@ export const products: Product[] = [
     "turnaround": "Same-day",
     "image": "/images/products/id-card-holders-pro.jpg",
     "gallery": [
-      "/images/products/id-card-holders-pro.jpg"
+      "/images/products/id-card-holders-pro.jpg",
+      "/images/products/id-holder-clear-mockup.png",
+      "/images/products/id-holder-size-60x92mm.webp"
     ],
     "category": "stationery",
     "highlights": [
@@ -1594,6 +1616,7 @@ export const products: Product[] = [
     "image": "/images/products/self-ink-seal.jpg",
     "gallery": [
       "/images/products/self-ink-seal.jpg",
+      "/images/products/self-ink-seal-approved.jpg",
       "/images/products/stamp-seals.jpg"
     ],
     "category": "business-essentials",
@@ -3274,7 +3297,8 @@ export const products: Product[] = [
     "turnaround": "Same-day",
     "image": "/images/products/acrylic-keychains-pro.jpg",
     "gallery": [
-      "/images/products/acrylic-keychains-pro.jpg"
+      "/images/products/acrylic-keychains-pro.jpg",
+      "/images/products/acrylic-keychain-size-chart.png"
     ],
     "category": "photo-gifts",
     "popular": true,
