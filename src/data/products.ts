@@ -694,7 +694,7 @@ export const products: Product[] = [
         "Rectangle Shape — A5 (5.8 x 8.3 in)",
         "Square Shape (8.25 x 8.25 in)",
         "Circle Shape (8 inch Diameter)",
-        "Custom Die-Cut Shape (Star / Bottle / Arrow)"
+        "Custom Die-Cut (Up to 8 x 8 in)"
       ],
       "finishes": [
         "300GSM Matte Board (No Lamination)",
@@ -859,8 +859,7 @@ export const products: Product[] = [
     "gallery": [
       "/images/products/presentation-envelopes-corporate-pro.jpg",
       "/images/products/presentation-envelope-wax-seal.png",
-      "/images/products/voucher-burgundy-ribbon.png",
-      "/images/products/envelope-size-chart-mm.png"
+      "/images/products/voucher-burgundy-ribbon.png"
     ],
     "category": "packaging",
     "highlights": [
@@ -1690,8 +1689,7 @@ export const products: Product[] = [
         "5 x 3 ft (15 sq.ft)",
         "6 x 4 ft (24 sq.ft)",
         "8 x 5 ft (40 sq.ft)",
-        "10 x 4 ft (40 sq.ft)",
-        "Custom Sq. Ft."
+        "10 x 4 ft (40 sq.ft)"
       ],
       "finishes": [
         "Black Back Banner (per sq.ft)",
@@ -1736,9 +1734,9 @@ export const products: Product[] = [
     "id": "bs-02",
     "slug": "vinyl-stickers-large",
     "name": "Large Format Vinyl Stickers",
-    "shortDescription": "Wide-format 3M Greyback eco-solvent vinyl prints by sq. ft. with Matte or Gloss lamination.",
+    "shortDescription": "Wide-format 3M Greyback eco-solvent vinyl prints (2×3 ft to 6×4 ft) with Matte or Gloss lamination.",
     "description": "Transform storefronts, glass partitions, walls, and counter panels with wide-format 1440DPI eco-solvent self-adhesive 3M Greyback Vinyl prints. Waterproof and anti-scratch laminated for long-lasting indoor or outdoor branding (for small 1\"×1\"–6\"×6\" packaging stickers, see Waterproof White PVC Stickers).",
-    "basePrice": 153,
+    "basePrice": 920,
     "turnaround": "Same-day",
     "image": "/images/products/vinyl-sticker.jpg",
     "gallery": [
@@ -1747,12 +1745,11 @@ export const products: Product[] = [
     "category": "large-format",
     "highlights": [
       "3M IJ1220 Greyback Bubble-Free Adhesive Vinyl (Eco-Solvent)",
-      "Custom Per Sq. Ft. or Ready Wall Sizes (2×3 ft to 6×4 ft)",
+      "Standard Wall Sizes from 2×3 ft (₹920 incl. GST) to 6×4 ft",
       "Protective Matte / Gloss Lamination for Zero Scratches"
     ],
     "options": {
       "sizes": [
-        "Custom Dimensions (per sq. ft.)",
         "2 x 3 ft (6 sq.ft)",
         "3 x 4 ft (12 sq.ft)",
         "4 x 4 ft (16 sq.ft)",
@@ -1797,7 +1794,7 @@ export const products: Product[] = [
     "slug": "frosted-stickers",
     "name": "Frosted Vinyl Decals & Glass Stickers",
     "shortDescription": "3M sandblast frosted glass vinyl, clear vinyl & plotter logo cutouts matched to Printo.",
-    "description": "Upgrade office cabins, conference rooms, and storefront glass with Printo-grade 3M Frosted Vinyl Decals. Order by exact decal dimensions (6×4 in to 48×36 in) or custom per sq. ft. across Rectangle, Square, Circle & Custom shapes in Plain Sandblast, Plotter-Cut Logo/Stripes, Printed Frosted, or Clear Vinyl.",
+    "description": "Upgrade office cabins, conference rooms, and storefront glass with Printo-grade 3M Frosted Vinyl Decals. Order by exact decal dimensions (6×4 in to 48×36 in) across Rectangle, Square, and Circle shapes in Plain Sandblast, Plotter-Cut Logo/Stripes, Printed Frosted, or Clear Vinyl.",
     "basePrice": 152,
     "turnaround": "Same-day",
     "image": "/images/products/frosted-sticker.jpg",
@@ -1807,8 +1804,8 @@ export const products: Product[] = [
     "category": "large-format",
     "highlights": [
       "Starts at ₹152 incl. GST (6×4 in Frosted Vinyl Decal)",
-      "Sizes: 6×4 in up to 48×36 in & Custom Per Sq. Ft.",
-      "Shapes: Rectangle, Square, Circle & Custom Plotter-Cut",
+      "Sizes: Fixed Decal Dimensions from 6×4 in up to 48×36 in",
+      "Shapes: Rectangle, Square & Circle Cut",
       "3M Frosted Vinyl, Plotter Stripes, Printed Frosted & Clear Vinyl"
     ],
     "options": {
@@ -1822,8 +1819,7 @@ export const products: Product[] = [
         "18 x 12 in",
         "24 x 18 in",
         "36 x 24 in (3 x 2 ft)",
-        "48 x 36 in (4 x 3 ft)",
-        "Custom Glass Area (per sq. ft.)"
+        "48 x 36 in (4 x 3 ft)"
       ],
       "finishes": [
         "3M Frosted Glass Vinyl (Plain / Sandblast)",
@@ -1836,8 +1832,7 @@ export const products: Product[] = [
       "bindings": [
         "Rectangle",
         "Square",
-        "Circle",
-        "Custom Shape Cut"
+        "Circle"
       ],
       "quantities": [
         1,
@@ -1898,8 +1893,7 @@ export const products: Product[] = [
         "18 x 24 in (1.5 x 2 ft)",
         "24 x 36 in (2 x 3 ft)",
         "4 x 2 ft (8 sq.ft)",
-        "4 x 6 ft (24 sq.ft)",
-        "Custom Sq. Ft."
+        "4 x 6 ft (24 sq.ft)"
       ],
       "finishes": [
         "5mm Premium Sunboard + White Vinyl (Matte Lamination)",
@@ -2224,9 +2218,9 @@ export const products: Product[] = [
     "id": "bs-14",
     "slug": "3d-led-boards",
     "name": "3D LED Sign Boards",
-    "shortDescription": "Illuminated 3D Acrylic, Backlit SS Halo & Neon Flex storefront/reception boards · custom sizes.",
+    "shortDescription": "Illuminated 3D Acrylic, Backlit SS Halo & Neon Flex storefront/reception boards (2×1 ft to 8×3 ft).",
     "description": "Architectural 3D illuminated sign boards for shop facades, office receptions, clinics, and commercial buildings. Built on weatherproof 3mm/4mm ACP backing with laser-cut Acrylic frontlit 3D letters, brushed Stainless Steel (SS) backlit halo letters, or custom LED Neon Flex powered by IP67 Samsung/LG LED modules.",
-    "basePrice": 1770,
+    "basePrice": 3540,
     "turnaround": "3–5 days (Site measurement available)",
     "image": "/images/products/3d-boards.jpg",
     "gallery": [
@@ -2234,15 +2228,14 @@ export const products: Product[] = [
     ],
     "category": "large-format",
     "popular": true,
-    "badge": "Custom Size",
+    "badge": "Signage",
     "highlights": [
-      "Board Sizes: 2×1 ft, 3×1.5 ft, 4×2 ft, 6×2 ft, 8×3 ft or Custom per Sq. Ft.",
+      "Board Sizes: 2×1 ft, 3×1.5 ft, 4×2 ft, 6×2 ft & 8×3 ft",
       "Materials: ACP Base + 3D Acrylic Frontlit, Brushed SS Backlit Halo & LED Neon Flex",
       "Waterproof IP67 Samsung/LG LED Modules + 12V Power Driver Included"
     ],
     "options": {
       "sizes": [
-        "Custom Size (per Sq. Ft.)",
         "2 x 1 ft (24 x 12 in · Header Sign)",
         "3 x 1.5 ft (36 x 18 in · Clinic / Office)",
         "4 x 2 ft (48 x 24 in · Shopfront Sign)",
@@ -2294,7 +2287,7 @@ export const products: Product[] = [
     "name": "2D Boards",
     "shortDescription": "Flat backlit glow sign boards & non-lit ACP sheet storefront boards.",
     "description": "Cost-effective 2D flat illuminated storefront signs. Welded MS tubular frame with translucent Star Flex banner or acrylic sheet face and high-efficiency LED tubes.",
-    "basePrice": 450,
+    "basePrice": 8985,
     "turnaround": "2–4 days",
     "image": "/images/products/2d-boards.jpg",
     "gallery": [
@@ -2304,11 +2297,10 @@ export const products: Product[] = [
     "highlights": [
       "Weatherproof Powder-Coated Metal Casing",
       "Even Light Diffusion with No Hotspots",
-      "Per Sq. Ft. Commercial Pricing"
+      "Standard Shopfront Sizes: 6×3 ft, 8×3 ft & 10×4 ft"
     ],
     "options": {
       "sizes": [
-        "Custom Sq. Ft.",
         "6 x 3 ft",
         "8 x 3 ft",
         "10 x 4 ft"
