@@ -564,32 +564,39 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Sunboard 5mm Display Signs (Matched to Printo sunboard-signs: 4x6 in ₹186 -> ₹219.48 | 2x3 ft ₹900 -> ₹1,062 incl. GST)
+  // Sunboard 5mm Display Signs (Matched to Printo 5mm sunboard-signs live pricing: 4x6 in ₹213 -> ₹251.34 | 12x18 in ₹441 -> ₹520.38 | 2x3 ft ₹900 -> ₹1,062 incl. GST)
   if (productSlug === "sunboard-prints") {
     const sLower = selectedSize.toLowerCase();
     const bindLower = (input.selectedBinding || "").toLowerCase();
-    let baseBoard = 0;
-    if (sLower.includes("4 x 6 in")) baseBoard = 186;
-    else if (sLower.includes("6 x 8 in")) baseBoard = 220;
-    else if (sLower.includes("8 x 8 in")) baseBoard = 250;
-    else if (sLower.includes("12 x 12")) baseBoard = 300;
-    else if (sLower.includes("12 x 18")) baseBoard = 350;
-    else if (sLower.includes("18 x 24")) baseBoard = 675;
-    else if (sLower.includes("24 x 36") || sLower.includes("2 x 3 ft")) baseBoard = 900;
 
-    const mountAddon = bindLower.includes("stud") ? 150 : bindLower.includes("chain") ? 120 : 0;
+    const sunboard5mmTiers: Array<[string, Array<[number, number]>, number, number]> = [
+      ["4 x 6 in", [[1, 213], [4, 213], [5, 184], [49, 184], [50, 158], [99, 158], [100, 141], [500, 128], [1000, 118]], 92, 192],
+      ["6 x 8 in", [[1, 232], [4, 232], [5, 202], [49, 202], [50, 179], [99, 179], [100, 160], [500, 145], [1000, 134]], 92, 220],
+      ["4 x 12 in", [[1, 251], [4, 251], [5, 216], [49, 216], [50, 190], [99, 190], [100, 173], [500, 156], [1000, 144]], 92, 220],
+      ["6 x 12 in", [[1, 270], [4, 270], [5, 228], [49, 228], [50, 202], [99, 202], [100, 185], [500, 168], [1000, 154]], 92, 260],
+      ["8 x 8 in", [[1, 294], [4, 294], [5, 259], [49, 259], [50, 233], [99, 233], [100, 216], [500, 195], [1000, 180]], 91, 350],
+      ["6 x 18 in", [[1, 398], [4, 398], [5, 363], [49, 363], [50, 338], [99, 338], [100, 319], [500, 288], [1000, 265]], 91, 380],
+      ["12 x 12", [[1, 385], [4, 385], [5, 350], [49, 350], [50, 326], [99, 326], [100, 307], [500, 278], [1000, 255]], 91, 390],
+      ["12 x 18", [[1, 441], [4, 441], [5, 405], [49, 405], [50, 381], [99, 381], [100, 363], [500, 330], [1000, 302]], 91, 399],
+      ["15 x 20", [[1, 496], [4, 496], [5, 461], [49, 461], [50, 436], [99, 436], [100, 417], [500, 380], [1000, 348]], 91, 407],
+      ["18 x 24", [[1, 526], [4, 526], [5, 491], [49, 491], [50, 467], [99, 467], [100, 448], [500, 405], [1000, 372]], 91, 440],
+      ["20 x 30", [[1, 557], [4, 557], [5, 522], [49, 522], [50, 498], [99, 498], [100, 479], [500, 435], [1000, 398]], 91, 472],
+      ["24 x 36", [[1, 900], [4, 900], [5, 840], [49, 800], [50, 760], [100, 700], [500, 620], [1000, 560]], 110, 480],
+    ];
+
+    const matched = sunboard5mmTiers.find(([key]) => sLower.includes(key));
+    const isChain = bindLower.includes("chain");
+    const isStuds = bindLower.includes("stud");
 
     let unitPrice: number;
-    if (baseBoard > 0) {
-      unitPrice =
-        interpolateTierRate(
-          [[1, 1.0], [10, 0.92], [50, 0.85], [100, 0.75], [500, 0.68], [1000, 0.62]],
-          selectedUnits,
-          baseBoard,
-        ) + mountAddon;
+    if (matched) {
+      const [, tiers, chainFee, studsFee] = matched;
+      const mountAddon = isStuds ? studsFee : isChain ? chainFee : 0;
+      unitPrice = Math.round((interpolateTierRate(tiers, selectedUnits) + mountAddon) * 100) / 100;
     } else {
       const areaSqFt = parseSqFtFromSize(selectedSize);
       const totalSqFt = areaSqFt * selectedUnits * quantity;
+      const mountAddon = isStuds ? 480 : isChain ? 120 : 0;
       const anchors: Array<[number, number]> =
         areaSqFt >= 6
           ? [[6, 150], [50, 128], [100, 112], [500, 98], [1000, 88]]
