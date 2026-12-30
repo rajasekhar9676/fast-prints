@@ -1264,9 +1264,9 @@
   {
     "id": "bb-01",
     "slug": "bill-books",
-    "name": "Bill Books & Receipt Books",
+    "name": "Bill Books",
     "shortDescription": "A4 (200 x 287 mm) & A5 (140 x 205 mm) 1+1 (White + Pink 75GSM) bill books · 100 sets · wrapper binding.",
-    "description": "Customized business invoice, cash memo, and receipt books. Printed on 75GSM White + 75GSM Pink paper in 1+1 duplicate format with durable wrapper binding (100 sets per book) across A4 (200 x 287 mm) and A5 (140 x 205 mm) trimmed sizes.",
+    "description": "Customized business invoice, cash memo, and carbonless bill books. Printed on 75GSM White + 75GSM Pink paper in 1+1 duplicate format with durable wrapper binding (100 sets per book) across A4 (200 x 287 mm) and A5 (140 x 205 mm) trimmed sizes.",
     "basePrice": 589,
     "turnaround": "2–3 days",
     "image": "/images/products/bill-book-yellow-duplicate-pro.png",
@@ -1322,17 +1322,14 @@
   {
     "id": "bb-02",
     "slug": "voucher-books",
-    "name": "Voucher & Receipt Books (A5)",
+    "name": "Voucher Books",
     "shortDescription": "A5 single-copy 75GSM white bond voucher books (100 leaves) · MOQ 10 books.",
-    "description": "Accountant and administrative payment voucher and receipt books in A5 size. Printed on 75GSM White Bond paper in single-copy format (100 leaves per book) with perforated tearing and binding.",
+    "description": "Accountant and administrative payment voucher books in A5 size. Printed on 75GSM White Bond paper in single-copy format (100 leaves per book) with perforated tearing and binding.",
     "basePrice": 1770,
     "turnaround": "2–3 days",
     "image": "/images/products/voucher-book-a5-size.jpg",
     "gallery": [
-      "/images/products/voucher-book-a5-size.jpg",
-      "/images/products/voucher-dark-gold-pro.png",
-      "/images/products/voucher-burgundy-ribbon.png",
-      "/images/products/bill-book-duplicate-colours.png"
+      "/images/products/voucher-book-a5-size.jpg"
     ],
     "category": "stationery",
     "highlights": [
@@ -1438,8 +1435,7 @@
     "image": "/images/products/id-cards-pvc-lanyard-pro.jpg",
     "gallery": [
       "/images/products/id-cards-pvc-lanyard-pro.jpg",
-      "/images/products/id-card-corporate-mockup.jpg",
-      "/images/products/id-card-holders-pro.jpg"
+      "/images/products/id-card-corporate-mockup.jpg"
     ],
     "category": "stationery",
     "popular": true,
@@ -1487,7 +1483,6 @@
     "image": "/images/products/lanyard-satin-trio-pro.jpg",
     "gallery": [
       "/images/products/lanyard-satin-trio-pro.jpg",
-      "/images/products/lanyard-widths-chart.png",
       "/images/products/id-cards-lanyards-studio.jpg"
     ],
     "category": "stationery",
