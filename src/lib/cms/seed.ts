@@ -159,7 +159,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       staleEasel?.basePrice !== 1298 ||
       !((staleEasel?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("4 x 3")) ||
       staleSunboard?.image !== "/images/products/sunboard-display-pro.jpg" ||
-      staleSunboard?.basePrice !== 219 ||
+      staleSunboard?.basePrice !== 251 ||
+      !((staleSunboard?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("20 x 30")) ||
       ((staleSunboard?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => /custom/i.test(s)) ||
       ((stalePresEnv?.gallery as string[] | null) ?? []).includes("/images/products/envelope-size-chart-mm.png") ||
       staleBanner?.image !== "/images/products/banners-eyelets-pro.jpg" ||

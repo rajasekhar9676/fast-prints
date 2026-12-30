@@ -1866,9 +1866,9 @@ export const products: Product[] = [
     "id": "bs-04",
     "slug": "sunboard-prints",
     "name": "Sunboard Display Signs (5mm)",
-    "shortDescription": "Rigid 5mm PVC foam board mounted with wide-format laminated vinyl sticker · Tape, Studs or Hanging Chain.",
-    "description": "Versatile indoor and point-of-sale display signs built on rigid 5mm Premium PVC Sunboard with crisp wide-format white vinyl mounting matched to Printo sizes (4×6 in to 4×6 ft). Choose Double-Side Tape, Stainless Steel Studs, or Hanging Chain mounting.",
-    "basePrice": 219,
+    "shortDescription": "Rigid 5mm Premium PVC foam board mounted with wide-format white vinyl · Tape, SS Chain or Studs.",
+    "description": "Versatile indoor and point-of-sale display signs built on rigid 5mm Premium PVC Sunboard with crisp wide-format white vinyl mounting matched to Printo 5mm rates (4×6 in to 20×30 in & large panels). Choose Double-Side Tape, SS Hanging Chain, or Stainless Steel Studs mounting.",
+    "basePrice": 251,
     "turnaround": "Same-day",
     "image": "/images/products/sunboard-display-pro.jpg",
     "gallery": [
@@ -1878,19 +1878,24 @@ export const products: Product[] = [
     "category": "large-format",
     "popular": true,
     "highlights": [
-      "Starts at ₹219 incl. GST (4×6 in 5mm Sunboard Sign)",
+      "Starts at ₹251 incl. GST (4×6 in · 5mm Premium Sunboard)",
       "5mm Rigid PVC Foam Board + Laminated White Vinyl Print",
-      "Mounting: Double-Side Tape, SS Studs or Hanging Chain",
-      "Sizes from 4×6 in desktop/wall signs to 4×6 ft display panels"
+      "Mounting: Double-Side Tape (Included), SS Hanging Chain (+₹92 + GST) or SS Studs",
+      "Full Printo 5mm Size Range from 4×6 in to 20×30 in & 2×3 / 4×6 ft Panels"
     ],
     "options": {
       "sizes": [
         "4 x 6 in",
         "6 x 8 in",
+        "4 x 12 in",
+        "6 x 12 in",
         "8 x 8 in",
+        "6 x 18 in",
         "12 x 12 in (1 x 1 ft)",
         "12 x 18 in (1 x 1.5 ft)",
+        "15 x 20 in",
         "18 x 24 in (1.5 x 2 ft)",
+        "20 x 30 in",
         "24 x 36 in (2 x 3 ft)",
         "4 x 2 ft (8 sq.ft)",
         "4 x 6 ft (24 sq.ft)"
@@ -1902,8 +1907,8 @@ export const products: Product[] = [
       "bindingsLabel": "Mounting & Accessories",
       "bindings": [
         "Double Side Tape (Included · No Holes)",
-        "Stainless Steel Studs Wall Mount (+₹150)",
-        "SS Hanging Chain + 2 Corner Holes (+₹120)",
+        "SS Hanging Chain + 2 Corner Holes (+₹92 + GST)",
+        "Stainless Steel Studs Wall Mount (+₹192–₹472 + GST)",
         "4 Corner Mounting Holes (No Hardware)"
       ],
       "quantities": [
