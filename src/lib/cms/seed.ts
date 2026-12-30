@@ -84,10 +84,10 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "table-calendars" }, select: { basePrice: true, gallery: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "table-top-calendar-3x6" }, select: { id: true } }),
       prisma.product.findUnique({ where: { slug: "a3-wall-calendar" }, select: { id: true } }),
-      prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, basePrice: true } }),
+      prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, gallery: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "yoyo-badge-clips" }, select: { basePrice: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "lanyard-tags" }, select: { basePrice: true, image: true } }),
-      prisma.product.findUnique({ where: { slug: "bill-books" }, select: { options: true } }),
+      prisma.product.findUnique({ where: { slug: "lanyard-tags" }, select: { basePrice: true, image: true, gallery: true } }),
+      prisma.product.findUnique({ where: { slug: "bill-books" }, select: { image: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "delivery-challan-books" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "self-inking-seals" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "brochures" }, select: { name: true, options: true } }),
@@ -164,6 +164,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       !hasA3WallCal ||
       staleLanyards?.basePrice !== 407 ||
       staleLanyards?.image !== "/images/products/lanyard-satin-trio-pro.jpg" ||
+      !((staleLanyards?.gallery as string[] | null) ?? []).includes("/images/products/lanyard-widths-chart.png") ||
       ((staleEnvelopes?.options as { sizes?: string[]; quantities?: number[] } | null)?.sizes ?? []).some((s) => /Half-A4/i.test(s)) ||
       !((staleEnvelopes?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(200) ||
       /800 Micron|Teslin/i.test(staleIdCards?.name ?? "") ||
@@ -173,11 +174,13 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       ((staleCalendars?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => /3"\s*x\s*6"/i.test(s)) ||
       !hasTableTop3x6 ||
       staleHolders?.image !== "/images/products/id-card-holders-pro.jpg" ||
+      !((staleHolders?.gallery as string[] | null) ?? []).includes("/images/products/id-holder-clear-mockup.png") ||
       staleHolders?.basePrice !== 118 ||
       !((staleMrpLabels?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Kraft/i.test(f)) ||
       staleCatVisiting?.image !== "/images/products/visiting-cards-stack.jpg" ||
       staleYoyo?.basePrice !== 897 ||
       !((staleYoyo?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(500) ||
+      staleBillBooks?.image !== "/images/products/bill-book-yellow-duplicate-pro.png" ||
       !((staleBillBooks?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("200 x 287")) ||
       !((staleChallan?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Wrapper Binding/i.test(f)) ||
       !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("28mm")) ||
