@@ -75,13 +75,6 @@ export function getGalleryChartSlides(product: Product): GalleryChartSlideDef[] 
       shortLabel: "Size Chart",
       title: "Bill & Challan Book Size Chart (mm)",
     });
-  } else if (slug === "voucher-books") {
-    slides.push({
-      id: "billbook-size",
-      kind: "billbook-size",
-      shortLabel: "Book Sizes",
-      title: "Voucher Book Size Chart (mm)",
-    });
   } else if (slug === "invitations") {
     slides.push({
       id: "presentation-cards-size",
@@ -417,7 +410,7 @@ function BillBookSizeChartSlide() {
           <rect x="210" y="74" width="98" height="108" rx="2" fill="#faf8f4" stroke="#94a3b8" strokeDasharray="4 3" strokeWidth="1.2" />
           <text x="259" y="120" textAnchor="middle" fontSize="13.5" fontWeight="800" fill="#131110">A5 Book</text>
           <text x="259" y="138" textAnchor="middle" fontSize="11" fontWeight="700" fill="#334155">148 × 210 mm</text>
-          <text x="259" y="210" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#475569">Compact Receipt / DC</text>
+          <text x="259" y="210" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#475569">Compact A5 Book</text>
         </svg>
 
         <div className="space-y-2 text-xs">

@@ -87,10 +87,10 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, gallery: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "yoyo-badge-clips" }, select: { basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "lanyard-tags" }, select: { basePrice: true, image: true, gallery: true } }),
-      prisma.product.findUnique({ where: { slug: "bill-books" }, select: { name: true, image: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "voucher-books" }, select: { name: true, gallery: true } }),
+      prisma.product.findUnique({ where: { slug: "bill-books" }, select: { name: true, image: true, gallery: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "voucher-books" }, select: { name: true, gallery: true, highlights: true } }),
       prisma.product.findUnique({ where: { slug: "delivery-challan-books" }, select: { options: true } }),
-      prisma.product.findUnique({ where: { slug: "self-inking-seals" }, select: { options: true } }),
+      prisma.product.findUnique({ where: { slug: "self-inking-seals" }, select: { gallery: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "brochures" }, select: { name: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "product-catalogue" }, select: { basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "tent-cards" }, select: { image: true, options: true } }),
@@ -184,8 +184,11 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       !((staleYoyo?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(500) ||
       staleBillBooks?.name !== "Bill Books" ||
       staleBillBooks?.image !== "/images/products/bill-book-yellow-duplicate-pro.png" ||
+      ((staleBillBooks?.gallery as string[] | null) ?? []).includes("/images/products/bill-book-1-6-size.jpg") ||
       staleVoucherBooks?.name !== "Voucher Books" ||
       ((staleVoucherBooks?.gallery as string[] | null) ?? []).length > 1 ||
+      ((staleVoucherBooks?.highlights as string[] | null) ?? []).some((h) => /Receipt/i.test(h)) ||
+      ((staleSelfInk?.gallery as string[] | null) ?? []).includes("/images/products/stamp-seals.jpg") ||
       !((staleBillBooks?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("200 x 287")) ||
       !((staleChallan?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Wrapper Binding/i.test(f)) ||
       !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("28mm")) ||

@@ -1275,8 +1275,7 @@ export const products: Product[] = [
     "gallery": [
       "/images/products/bill-book-yellow-duplicate-pro.png",
       "/images/products/bill-book-black-gold-pro.png",
-      "/images/products/bill-book-duplicate-colours.png",
-      "/images/products/bill-book-1-6-size.jpg"
+      "/images/products/bill-book-duplicate-colours.png"
     ],
     "category": "stationery",
     "bestseller": true,
@@ -1337,7 +1336,7 @@ export const products: Product[] = [
     "highlights": [
       "A5 Size (148.5 x 210 mm)",
       "75GSM White Bond Paper · Single Copy (100 Leaves)",
-      "Pre-Printed Signature & Receipt Fields"
+      "Pre-Printed Signature & Voucher Serial Fields"
     ],
     "options": {
       "sizes": [
@@ -1611,8 +1610,7 @@ export const products: Product[] = [
     "image": "/images/products/self-ink-seal.jpg",
     "gallery": [
       "/images/products/self-ink-seal.jpg",
-      "/images/products/self-ink-seal-approved.jpg",
-      "/images/products/stamp-seals.jpg"
+      "/images/products/self-ink-seal-approved.jpg"
     ],
     "category": "business-essentials",
     "popular": true,
