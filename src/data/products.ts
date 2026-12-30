@@ -3281,8 +3281,7 @@ export const products: Product[] = [
     "turnaround": "Same-day",
     "image": "/images/products/acrylic-keychains-pro.jpg",
     "gallery": [
-      "/images/products/acrylic-keychains-pro.jpg",
-      "/images/products/acrylic-keychain-size-chart.png"
+      "/images/products/acrylic-keychains-pro.jpg"
     ],
     "category": "photo-gifts",
     "popular": true,
