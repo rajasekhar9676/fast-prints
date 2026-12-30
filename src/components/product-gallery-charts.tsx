@@ -60,13 +60,6 @@ export function getGalleryChartSlides(product: Product): GalleryChartSlideDef[] 
       shortLabel: "Size Chart",
       title: "Bill & Challan Book Size Chart (mm)",
     });
-  } else if (slug === "invitations") {
-    slides.push({
-      id: "presentation-cards-size",
-      kind: "presentation-cards-size",
-      shortLabel: "Size Chart",
-      title: "Invitation Card Size Chart (mm)",
-    });
   } else if (slug === "tent-cards") {
     slides.push({
       id: "tent-size",

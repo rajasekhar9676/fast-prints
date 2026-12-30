@@ -26,7 +26,7 @@ export const categories: ProductCategory[] = [
     "id": "flyers-brochures",
     "name": "Flyers & Brochures",
     "tagline": "Pamphlets, brochures, catalogues, posters & invites",
-    "image": "/images/products/brochures-trifold-explore.jpg",
+    "image": "/images/products/tri-fold-brouchers.jpg",
     "iconColor": "bg-purple-600"
   },
   {
