@@ -76,26 +76,18 @@ export function getGalleryChartSlides(product: Product): GalleryChartSlideDef[] 
       title: "Bill & Challan Book Size Chart (mm)",
     });
   } else if (slug === "voucher-books") {
-    slides.push(
-      {
-        id: "billbook-size",
-        kind: "billbook-size",
-        shortLabel: "Book Sizes",
-        title: "Voucher Book Size Chart (mm)",
-      },
-      {
-        id: "presentation-cards-size",
-        kind: "presentation-cards-size",
-        shortLabel: "Card Sizes",
-        title: "Voucher & Slip Size Chart (mm)",
-      },
-    );
-  } else if (slug === "invitations" || slug === "certificates") {
+    slides.push({
+      id: "billbook-size",
+      kind: "billbook-size",
+      shortLabel: "Book Sizes",
+      title: "Voucher Book Size Chart (mm)",
+    });
+  } else if (slug === "invitations") {
     slides.push({
       id: "presentation-cards-size",
       kind: "presentation-cards-size",
       shortLabel: "Size Chart",
-      title: "Card & Print Size Chart (mm)",
+      title: "Invitation Card Size Chart (mm)",
     });
   } else if (slug === "tent-cards") {
     slides.push({
@@ -112,24 +104,11 @@ export function getGalleryChartSlides(product: Product): GalleryChartSlideDef[] 
       title: "Letterhead Size & Bleed Guide (mm)",
     });
   } else if (slug === "id-cards-pvc") {
-    slides.push(
-      { id: "id-size", kind: "id-size", shortLabel: "ID Size", title: "ID Card Size Chart (85 × 55 mm)" },
-      { id: "id-batch", kind: "id-batch", shortLabel: "Batch Guide", title: "Multiple Designs Guide" },
-      { id: "id-policy", kind: "id-policy", shortLabel: "ID Policy", title: "Authorization Policy" },
-    );
-  } else if (slug === "id-card-holders") {
     slides.push({
-      id: "holder-size",
-      kind: "holder-size",
-      shortLabel: "Size Chart",
-      title: "Acrylic ID Holder Size Chart (60 × 92 mm)",
-    });
-  } else if (slug === "lanyard-tags") {
-    slides.push({
-      id: "lanyard-sizes",
-      kind: "lanyard-sizes",
-      shortLabel: "Widths (mm)",
-      title: "Lanyard Widths & Hardware Options (mm)",
+      id: "id-size",
+      kind: "id-size",
+      shortLabel: "ID Size",
+      title: "ID Card Size Chart (85 × 55 mm)",
     });
   } else if (slug === "acrylic-keychains") {
     slides.push({
