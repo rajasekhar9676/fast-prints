@@ -280,7 +280,7 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "High-speed promotional printing in BTM 2nd Stage: 90–170GSM pamphlets & flyers, tri-fold brochures, stitched product catalogues, magazines, wall posters, table tent cards, retail danglers & event invitations.",
     badge: "Same-Day Marketing Print",
     iconName: "FileText",
-    heroImage: "/images/products/brochures-trifold-explore.jpg",
+    heroImage: "/images/products/tri-fold-brouchers.jpg",
     accentBadgeColor: "bg-purple-500/15 text-purple-800 ring-purple-500/30",
     gradient: "from-purple-600 via-violet-700 to-slate-900",
     subcategories: [

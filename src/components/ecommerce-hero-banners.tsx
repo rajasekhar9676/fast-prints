@@ -57,7 +57,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "flyers-brochures",
     name: "Flyers & Brochures",
     href: "/flyers-brochures",
-    image: "/images/products/brochures-trifold-explore.jpg",
+    image: "/images/products/tri-fold-brouchers.jpg",
   },
   {
     id: "stickers",
@@ -123,7 +123,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "invitations",
     name: "Invitations",
     href: "/invitations",
-    image: "/images/products/invitation-cards-watercolor-pro.jpg",
+    image: "/images/products/invitation-cards.png",
   },
 ];
 

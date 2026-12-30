@@ -70,7 +70,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleVoucherBooks, staleChallan, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleMrpLabels, staleCatVisiting, stalePresEnv, staleBanner, staleVinylLarge, stalePromoTable, staleFrosted, stale3DBoard, stale2DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleVoucherBooks, staleChallan, staleSelfInk, stalePamphlets, staleBrochure, stalePosters, staleWallPosters, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleSilverStickers, staleMrpLabels, staleCatVisiting, stalePresEnv, staleBanner, staleVinylLarge, staleRollup, stalePromoTable, staleFrosted, stale3DBoard, stale2DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -91,18 +91,23 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "voucher-books" }, select: { name: true, gallery: true, highlights: true } }),
       prisma.product.findUnique({ where: { slug: "delivery-challan-books" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "self-inking-seals" }, select: { gallery: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "brochures" }, select: { name: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "product-catalogue" }, select: { basePrice: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "pamphlets" }, select: { image: true } }),
+      prisma.product.findUnique({ where: { slug: "brochures" }, select: { name: true, image: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "posters" }, select: { image: true } }),
+      prisma.product.findUnique({ where: { slug: "wall-posters" }, select: { image: true } }),
+      prisma.product.findUnique({ where: { slug: "product-catalogue" }, select: { basePrice: true, image: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "tent-cards" }, select: { image: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "danglers" }, select: { image: true, basePrice: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "invitations" }, select: { options: true } }),
-      prisma.product.findUnique({ where: { slug: "magazines" }, select: { basePrice: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "invitations" }, select: { image: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "magazines" }, select: { basePrice: true, gallery: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "non-tearable-stickers-pvc" }, select: { name: true, basePrice: true } }),
+      prisma.product.findUnique({ where: { slug: "silver-stickers" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "mrp-labels" }, select: { options: true } }),
       prisma.category.findUnique({ where: { id: "visiting-cards" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "presentation-envelopes" }, select: { gallery: true } }),
       prisma.product.findUnique({ where: { slug: "flex-banners" }, select: { image: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "vinyl-stickers-large" }, select: { basePrice: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "rollup-standees" }, select: { image: true, gallery: true } }),
       prisma.product.findUnique({ where: { slug: "promo-table-stands" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "frosted-stickers" }, select: { basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "3d-led-boards" }, select: { basePrice: true, options: true } }),
@@ -205,19 +210,29 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       !((staleChallan?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Wrapper Binding/i.test(f)) ||
       !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("28mm")) ||
       !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("20mm")) ||
+      stalePamphlets?.image !== "/images/products/pamphlets-showcase-studio.jpg" ||
       staleBrochure?.name !== "Folded Brochures" ||
+      staleBrochure?.image !== "/images/products/tri-fold-brouchers.jpg" ||
+      stalePosters?.image !== "/images/products/posters-promotional-studio.jpg" ||
+      staleWallPosters?.image !== "/images/products/wall-posters-interior-studio.jpg" ||
       ((staleBrochure?.options as { bindings?: string[] } | null)?.bindings ?? []).some((b) => /Roll Fold/i.test(b)) ||
       staleCatalogue?.basePrice !== 104 ||
+      staleCatalogue?.image !== "/images/products/product-catalogue-studio.jpg" ||
       !((staleCatalogue?.options as { pages?: string[] } | null)?.pages ?? []).includes("4 Pages") ||
       ((staleCatalogue?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(1000) ||
       staleTent?.image !== "/images/products/tent-cards-tabletop-pro.jpg" ||
       staleDangler?.image !== "/images/products/danglers-collection-pro.jpg" ||
       staleDangler?.basePrice !== 26 ||
       ((staleDangler?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /rope/i.test(f)) ||
+      staleInvite?.image !== "/images/products/invitation-cards.png" ||
       !((staleInvite?.options as { bindings?: string[] } | null)?.bindings?.length) ||
       staleMagazines?.basePrice !== 135 ||
+      !((staleMagazines?.gallery as string[] | null) ?? []).includes("/images/products/magazines-booklets-open.jpg") ||
       ((staleMagazines?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(1000) ||
       !((staleMagazines?.options as { bindings?: string[] } | null)?.bindings?.length) ||
+      staleSilverStickers?.image !== "/images/products/silver-metallic-stickers-pro.jpg" ||
+      staleRollup?.image !== "/images/products/rollup-standees-pro.jpg" ||
+      ((staleRollup?.gallery as string[] | null) ?? []).includes("/images/products/roll-up-standy.jpg") ||
       /N\.T\./i.test(staleNtStickers?.name ?? "") ||
       staleNtStickers?.basePrice !== 531 ||
       stalePhotoFrames?.image !== "/images/products/photo-frame-4x4-single.jpg" ||

@@ -251,12 +251,12 @@ export const products: Product[] = [
     "description": "Bespoke invitations for weddings, engagements, birthdays, baby showers, business galas, and thank-you cards. Choose from A5, A6, DL & Square sizes across Flat, Folded, Rounded Corner, Bracket, or Scallop die-cut shapes in Smooth Matte, Semi Gloss, Linen Textured, Shimmer Metallic, or Raised Foil stocks.",
     "basePrice": 366,
     "turnaround": "Same-day",
-    "image": "/images/products/invitation-cards-watercolor-pro.jpg",
+    "image": "/images/products/invitation-cards.png",
     "gallery": [
-      "/images/products/invitation-cards-watercolor-pro.jpg",
+      "/images/products/invitation-cards.png",
       "/images/products/presentation-envelope-wax-seal.png",
       "/images/products/voucher-burgundy-ribbon.png",
-      "/images/products/invitation-cards.png"
+      "/images/products/invitations-wedding-pro.jpg"
     ],
     "category": "events",
     "popular": true,
@@ -327,10 +327,9 @@ export const products: Product[] = [
     "description": "Capture attention with sleek DL Flyers (8.3 × 3.9 in), A5, and A4 single-sheet pamphlets printed digitally on vivid 130GSM Glossy Paper or 170GSM Coated Art Paper in Single-Sided (Front) or Double-Sided (Front & Back) formats starting from just 25 flyers.",
     "basePrice": 226,
     "turnaround": "Same-day (Digital) · 3 Days (Offset)",
-    "image": "/images/products/brochures-trifold-explore.jpg",
+    "image": "/images/products/pamphlets-showcase-studio.jpg",
     "gallery": [
-      "/images/products/brochures-trifold-explore.jpg",
-      "/images/products/tri-fold-brouchers.jpg"
+      "/images/products/pamphlets-showcase-studio.jpg"
     ],
     "category": "marketing-materials",
     "bestseller": true,
@@ -377,10 +376,10 @@ export const products: Product[] = [
     "description": "Unfold your brand story with precision-creased Folded Brochures (Half-Fold / Bi-Fold, Tri-Fold & Z-Fold) in A4, A5, and DL folded sizes on 170GSM, 220GSM, or 300GSM Art Paper with optional Matte or Glossy lamination. (For multi-page stitched booklets, see Product Catalogue or Magazines & Booklets.)",
     "basePrice": 384,
     "turnaround": "Same-day / 24–48 hrs",
-    "image": "/images/products/brochures-trifold-explore.jpg",
+    "image": "/images/products/tri-fold-brouchers.jpg",
     "gallery": [
-      "/images/products/brochures-trifold-explore.jpg",
-      "/images/products/tri-fold-brouchers.jpg"
+      "/images/products/tri-fold-brouchers.jpg",
+      "/images/products/brochures-trifold-pro.jpg"
     ],
     "category": "marketing-materials",
     "popular": true,
@@ -440,10 +439,10 @@ export const products: Product[] = [
     "description": "High-impact display posters matched to Printo specifications across A4, A3, 12×18 and 18×24 inch formats. Available in 170GSM Glossy Coated, 300GSM Matte/Gloss Laminated Card, Premium Photo Inkjet, Non-Tearable Film, and 5mm Sunboard Mounted options starting from 1 piece.",
     "basePrice": 52,
     "turnaround": "Same-day",
-    "image": "/images/products/posters.png",
+    "image": "/images/products/posters-promotional-studio.jpg",
     "gallery": [
-      "/images/products/posters.png",
-      "/images/products/wall-posters-dreambig-mountains.jpg"
+      "/images/products/posters-promotional-studio.jpg",
+      "/images/products/posters.png"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -613,7 +612,8 @@ export const products: Product[] = [
     "turnaround": "Same-day / 2–3 days",
     "image": "/images/products/magazines.png",
     "gallery": [
-      "/images/products/magazines.png"
+      "/images/products/magazines.png",
+      "/images/products/magazines-booklets-open.jpg"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -733,9 +733,9 @@ export const products: Product[] = [
     "description": "Showcase your entire inventory with Printo-grade Product Catalogues in A4, A5, DL, 6×6 in & 8×8 in sizes. Choose 4, 8, 12, 16, 24, 32, or 64 pages (including cover), 170GSM or 300GSM coated paper stocks with cover lamination, and Staple Pin, Wiro Spiral, or Perfect Spine Binding starting from 5 units.",
     "basePrice": 104,
     "turnaround": "3–5 days",
-    "image": "/images/products/magazines.png",
+    "image": "/images/products/product-catalogue-studio.jpg",
     "gallery": [
-      "/images/products/magazines.png"
+      "/images/products/product-catalogue-studio.jpg"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -801,10 +801,10 @@ export const products: Product[] = [
     "description": "High-definition wall posters for office interior decor, motivational brand values, retail showrooms, and home decor. Printed up to 13x19 inches on heavy non-glare satin photo card.",
     "basePrice": 120,
     "turnaround": "Same-day",
-    "image": "/images/products/wall-posters-dreambig-mountains.jpg",
+    "image": "/images/products/wall-posters-interior-studio.jpg",
     "gallery": [
-      "/images/products/wall-posters-dreambig-mountains.jpg",
-      "/images/products/posters.png"
+      "/images/products/wall-posters-interior-studio.jpg",
+      "/images/products/wall-posters-dreambig-pro.jpg"
     ],
     "category": "marketing-materials",
     "highlights": [
@@ -1164,9 +1164,9 @@ export const products: Product[] = [
     "description": "Stunning waterproof tear-proof silver metallic stickers with ultra-smooth reflection. Widely used on electronics, appliances, artisan jars, and luxury packaging across 1\"×1\" to 6\"×6\" sizes.",
     "basePrice": 555,
     "turnaround": "Same-day",
-    "image": "/images/products/silver-stickers.jpg",
+    "image": "/images/products/silver-metallic-stickers-pro.jpg",
     "gallery": [
-      "/images/products/silver-stickers.jpg"
+      "/images/products/silver-metallic-stickers-pro.jpg"
     ],
     "category": "packaging",
     "highlights": [
@@ -2107,11 +2107,10 @@ export const products: Product[] = [
     "description": "The quintessential exhibition display. Pulls up smoothly from a weighted aluminum cassette base and locks into place with an aluminum tension pole, printed on glare-free Photomatt PP Film with Matte Finish. Includes padded zip carry bag.",
     "basePrice": 1980,
     "turnaround": "Same-day (Under 4 hrs)",
-    "image": "/images/products/rollup-standees-twin-pro.jpg",
+    "image": "/images/products/rollup-standees-pro.jpg",
     "gallery": [
-      "/images/products/rollup-standees-twin-pro.jpg",
-      "/images/products/roll-up-standy.jpg",
-      "/images/products/roll-up-stand-5ft.jpg"
+      "/images/products/rollup-standees-pro.jpg",
+      "/images/products/rollup-standee-banner-studio.jpg"
     ],
     "category": "large-format",
     "popular": true,
