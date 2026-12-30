@@ -70,7 +70,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleChallan, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleBanner, stalePromoTable, staleFrosted, stale3DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleChallan, staleSelfInk, staleBrochure, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleMrpLabels, staleCatVisiting, staleBanner, stalePromoTable, staleFrosted, stale3DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -97,6 +97,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "invitations" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "magazines" }, select: { basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "non-tearable-stickers-pvc" }, select: { name: true, basePrice: true } }),
+      prisma.product.findUnique({ where: { slug: "mrp-labels" }, select: { options: true } }),
+      prisma.category.findUnique({ where: { id: "visiting-cards" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "flex-banners" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "promo-table-stands" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "frosted-stickers" }, select: { basePrice: true, options: true } }),
@@ -108,19 +110,27 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.cmsDocument.findUnique({ where: { id: "homepage" }, select: { content: true } }),
       prisma.product.findFirst({
         where: {
-          slug: {
-            in: [
-              "13x19-digital-print",
-              "lamination-13x19",
-              "texture-sheet-prints-13x19",
-              "acrylic-office-name-boards",
-              "register-books",
-              "sunpack-prints",
-              "one-way-vision-stickers",
-              "engraving-services",
-              "rubber-stamps",
-            ],
-          },
+          OR: [
+            {
+              slug: {
+                in: [
+                  "13x19-digital-print",
+                  "sheet-prints-13x19",
+                  "13x19-sheet-prints",
+                  "13x19-sticker-sheets",
+                  "lamination-13x19",
+                  "texture-sheet-prints-13x19",
+                  "acrylic-office-name-boards",
+                  "register-books",
+                  "sunpack-prints",
+                  "one-way-vision-stickers",
+                  "engraving-services",
+                  "rubber-stamps",
+                ],
+              },
+            },
+            { name: { contains: "13 x 19 Size Sheet" } },
+          ],
         },
         select: { id: true },
       }),
@@ -162,7 +172,9 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       ((staleCalendars?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => /3"\s*x\s*6"/i.test(s)) ||
       !hasTableTop3x6 ||
       staleHolders?.image !== "/images/products/id-card-holders-pro.jpg" ||
-      staleHolders?.basePrice !== 236 ||
+      staleHolders?.basePrice !== 118 ||
+      !((staleMrpLabels?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Kraft/i.test(f)) ||
+      staleCatVisiting?.image !== "/images/products/visiting-cards-stack.jpg" ||
       staleYoyo?.basePrice !== 897 ||
       !((staleYoyo?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(500) ||
       !((staleBillBooks?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("200 x 287")) ||
@@ -206,19 +218,27 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
         }
         await tx.product.deleteMany({
           where: {
-            slug: {
-              in: [
-                "13x19-digital-print",
-                "lamination-13x19",
-                "texture-sheet-prints-13x19",
-                "acrylic-office-name-boards",
-                "register-books",
-                "sunpack-prints",
-                "one-way-vision-stickers",
-                "engraving-services",
-                "rubber-stamps",
-              ],
-            },
+            OR: [
+              {
+                slug: {
+                  in: [
+                    "13x19-digital-print",
+                    "sheet-prints-13x19",
+                    "13x19-sheet-prints",
+                    "13x19-sticker-sheets",
+                    "lamination-13x19",
+                    "texture-sheet-prints-13x19",
+                    "acrylic-office-name-boards",
+                    "register-books",
+                    "sunpack-prints",
+                    "one-way-vision-stickers",
+                    "engraving-services",
+                    "rubber-stamps",
+                  ],
+                },
+              },
+              { name: { contains: "13 x 19 Size Sheet" } },
+            ],
           },
         });
         for (const prod of products) {
