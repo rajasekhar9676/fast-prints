@@ -1,13 +1,14 @@
 import { ProductConfigurator } from "@/components/product-configurator";
 import { ProductImageGallery } from "@/components/product-image-gallery";
 import { ProductInfoTabs } from "@/components/product-info-tabs";
-import { ProductVisualCharts } from "@/components/product-visual-charts";
 import { getProductBySlug } from "@/lib/cms/queries";
+import { formatINR } from "@/lib/currency";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Product } from "@/types/product";
 import type { Metadata } from "next";
 import {
+  CheckCircle2,
   ChevronRight,
   Clock,
   MapPin,
@@ -79,27 +80,17 @@ export async function generateProductMetadata(slug: string): Promise<Metadata> {
   });
 }
 
-function getCategoryDisplay(product: Product): { title: string; path: string } {
-  const s = product.slug.toLowerCase();
-  if (s === "visiting-cards" || s === "rounded-visiting-cards" || s === "premium-visiting-cards") {
-    return { title: "Visiting Cards", path: "/category/visiting-cards" };
-  }
-  if (s.includes("calendar") || s.includes("diar")) {
-    return { title: "Calendars & Diaries", path: "/calendars-diaries" };
-  }
-  if (product.category === "business-essentials") {
-    return { title: "Office Stationery", path: "/office-stationery" };
-  }
-  return {
-    title: categoryTitles[product.category] || "Printing Services",
-    path: categoryPathMap[product.category] || `/category/${product.category}`,
-  };
+function getCategoryDisplay(product: Product) {
+  const title = categoryTitles[product.category] ?? "All Products";
+  const path = categoryPathMap[product.category] ?? "/products";
+  return { title, path };
 }
 
 export function ProductDetailView({ product }: { product: Product }) {
   const { title: categoryTitle, path: categoryPath } = getCategoryDisplay(product);
   const turnaroundLower = (product.turnaround || "").toLowerCase();
-  const supportsSameDay = turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
+  const supportsSameDay =
+    turnaroundLower.includes("same-day") || turnaroundLower.includes("instant");
 
   const productJsonLd = buildProductJsonLd(product);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -108,6 +99,8 @@ export function ProductDetailView({ product }: { product: Product }) {
     { name: categoryTitle, path: categoryPath },
     { name: product.name, path: `/${product.slug}` },
   ]);
+
+  const moq = product.options.quantities?.[0] ?? 1;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
@@ -142,19 +135,13 @@ export function ProductDetailView({ product }: { product: Product }) {
         </span>
       </nav>
 
-      {/* 2. Luxury 2-Column Sticky Product Showcase + Configurator */}
-      <div className="grid gap-8 lg:grid-cols-[1.02fr_0.98fr] xl:grid-cols-[1.05fr_0.95fr] items-start">
-        {/* LEFT COLUMN (Sticky so zero empty gap beside taller configurator) */}
-        <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
-          <ProductImageGallery
-            primaryImage={product.image}
-            gallery={product.gallery}
-            productName={product.name}
-            badge={product.badge}
-            turnaround={product.turnaround}
-          />
+      {/* 2. Balanced 2-Column Editorial Product View (Charts live right inside Gallery thumbnails!) */}
+      <div className="grid gap-8 lg:grid-cols-[1.03fr_0.97fr] xl:grid-cols-[1.05fr_0.95fr] items-start">
+        {/* LEFT COLUMN: Image + Chart Switcher Gallery -> Clean Overview, Features & Specifications */}
+        <div className="min-w-0 space-y-6">
+          <ProductImageGallery product={product} />
 
-          {/* Compact 3-Pillar Print Studio Trust Strip */}
+          {/* Studio Quality Strip */}
           <div className="grid grid-cols-3 gap-2.5 text-center">
             <div className="rounded-2xl border border-ink-200/80 bg-[#faf8f4] p-3">
               <Printer className="h-4 w-4 mx-auto text-ink-900 mb-1" aria-hidden />
@@ -173,26 +160,77 @@ export function ProductDetailView({ product }: { product: Product }) {
             </div>
           </div>
 
-          {/* Key Highlights / Production Spec Summary (Keeps Left Column Balanced) */}
-          {product.highlights && product.highlights.length > 0 && (
-            <div className="rounded-2xl border border-ink-200/80 bg-white p-4 sm:p-5 space-y-2.5 shadow-2xs">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-500">
-                Studio Specifications &amp; Highlights
+          {/* Printo-Style Clear Product Description & Specifications (Zero vertical gap!) */}
+          <section className="rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-7 space-y-5 shadow-2xs">
+            <div className="border-b border-ink-100 pb-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-amber-700">
+                Product Overview &amp; Specifications
               </p>
-              <ul className="space-y-2 text-xs text-ink-700">
-                {product.highlights.slice(0, 4).map((highlight, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden />
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
+              <h2 className="mt-1 font-[family-name:var(--font-display)] text-lg sm:text-xl font-extrabold text-ink-950">
+                Personalised {product.name}
+              </h2>
             </div>
-          )}
+
+            <p className="text-sm text-ink-700 leading-relaxed">
+              {product.description || product.shortDescription}
+            </p>
+
+            {/* Key Highlights */}
+            {product.highlights && product.highlights.length > 0 && (
+              <div className="space-y-2.5 pt-1">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-500">
+                  Features &amp; Benefits
+                </h3>
+                <ul className="space-y-2 text-xs sm:text-sm text-ink-800">
+                  {product.highlights.map((highlight, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" aria-hidden />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Quick Structured Spec Grid */}
+            <div className="grid grid-cols-2 gap-3 rounded-2xl border border-ink-200/80 bg-[#faf8f4] p-4 text-xs">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
+                  Starting Price
+                </p>
+                <p className="mt-0.5 font-extrabold text-ink-950">
+                  {formatINR(product.basePrice)} (incl. GST)
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
+                  Minimum Order Qty
+                </p>
+                <p className="mt-0.5 font-extrabold text-ink-950">
+                  {moq.toLocaleString("en-IN")} {moq === 1 ? "unit" : "units"}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
+                  Available Sizes
+                </p>
+                <p className="mt-0.5 font-semibold text-ink-800">
+                  {product.options.sizes?.length || 1} option
+                  {(product.options.sizes?.length || 1) > 1 ? "s" : ""}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
+                  GST Tax Invoice
+                </p>
+                <p className="mt-0.5 font-semibold text-emerald-700">18% B2B GST Ready</p>
+              </div>
+            </div>
+          </section>
         </div>
 
-        {/* RIGHT COLUMN: Editorial Header + Configurator */}
-        <div className="min-w-0 space-y-4">
+        {/* RIGHT COLUMN: Sticky Printo-Style Header + Dropdown Configurator + Artwork Upload + Price Summary */}
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
           <div className="space-y-3.5 rounded-3xl border border-ink-200/80 bg-white p-5 sm:p-6 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <Link
@@ -226,7 +264,7 @@ export function ProductDetailView({ product }: { product: Product }) {
               )}
             </div>
 
-            {/* Turnaround / Same-Day Delivery Pill */}
+            {/* Turnaround / Store Hours Pill */}
             {supportsSameDay ? (
               <div className="rounded-2xl border border-ink-200/80 bg-[#faf8f4] px-4 py-3 text-xs flex items-start gap-2.5">
                 <Zap className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
@@ -249,12 +287,7 @@ export function ProductDetailView({ product }: { product: Product }) {
         </div>
       </div>
 
-      {/* 3. Full-Width Size Blueprints & Luxury Design Guidelines Strip (No Gaps, Clean Horizontal Alignment) */}
-      <div className="mt-10 sm:mt-12">
-        <ProductVisualCharts product={product} />
-      </div>
-
-      {/* 4. Tabbed Overview / Materials & Specs / FAQs */}
+      {/* 3. Full-Width Materials Matrix & Product FAQs */}
       <ProductInfoTabs product={product} />
     </div>
   );

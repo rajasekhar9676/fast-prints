@@ -105,7 +105,7 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     id: "lanyard-tags",
     name: "Lanyards (20mm Tags)",
     href: "/lanyard-tags",
-    image: "/images/products/lanyard-tags-20mm.jpg",
+    image: "/images/products/lanyard-satin-trio-pro.jpg",
   },
   {
     id: "photo-frames",

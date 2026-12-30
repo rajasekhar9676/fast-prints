@@ -86,7 +86,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "a3-wall-calendar" }, select: { id: true } }),
       prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "yoyo-badge-clips" }, select: { basePrice: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "lanyard-tags" }, select: { basePrice: true } }),
+      prisma.product.findUnique({ where: { slug: "lanyard-tags" }, select: { basePrice: true, image: true } }),
       prisma.product.findUnique({ where: { slug: "bill-books" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "delivery-challan-books" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "self-inking-seals" }, select: { options: true } }),
@@ -163,6 +163,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       !((staleCalendars?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(3) ||
       !hasA3WallCal ||
       staleLanyards?.basePrice !== 407 ||
+      staleLanyards?.image !== "/images/products/lanyard-satin-trio-pro.jpg" ||
       ((staleEnvelopes?.options as { sizes?: string[]; quantities?: number[] } | null)?.sizes ?? []).some((s) => /Half-A4/i.test(s)) ||
       !((staleEnvelopes?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(200) ||
       /800 Micron|Teslin/i.test(staleIdCards?.name ?? "") ||
