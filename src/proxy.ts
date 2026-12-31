@@ -19,7 +19,7 @@ const BYPASS_EXACT = new Set([
 
 export function proxy(request: NextRequest) {
   /**
-   * Storefront unblocked on `app` demo branch by default.
+   * Storefront live by default.
    * Only shows maintenance page when `MAINTENANCE_MODE=true` is explicitly set.
    */
   if (process.env.MAINTENANCE_MODE !== "true") {
