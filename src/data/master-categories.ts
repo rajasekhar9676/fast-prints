@@ -335,10 +335,10 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     name: "Stickers & Labels",
     shortName: "Stickers & Labels",
     slug: "stickers-labels",
-    tagline: "Die-Cut Stickers, Waterproof PVC, Transparent, Gold/Silver Foil, Barcode & MRP Labels.",
+    tagline: "13\"×19\" Sheet Stickers, Waterproof PVC, Transparent, Gold & Silver Metallic Packaging Labels.",
     description:
-      "Custom shape die-cut stickers and retail packaging labels in Bengaluru. Paper stickers, waterproof non-tearable PVC, clear transparent stickers, metallic gold & silver labels, barcode SKU stickers, and MRP price labels.",
-    badge: "Die-Cut · Parcel & SKU Labels",
+      "Custom shape die-cut stickers and product packaging labels on 13\" × 19\" sheets in Bengaluru. Chrome art paper stickers, waterproof white PVC, clear transparent stickers, and metallic gold & silver labels.",
+    badge: "Die-Cut · Packaging Labels",
     iconName: "Tag",
     heroImage: "/images/products/stickers-good-vibes-diecut.jpg",
     accentBadgeColor: "bg-emerald-500/15 text-emerald-800 ring-emerald-500/30",
@@ -346,8 +346,8 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
     subcategories: [
       {
         id: "custom-stickers",
-        name: "Custom & Die-Cut Stickers",
-        description: "Paper Stickers, Transparent & Waterproof PVC Stickers",
+        name: "Custom & Packaging Stickers",
+        description: "Chrome Art Paper, Transparent & Waterproof White PVC Stickers",
         href: "/normal-stickers",
       },
       {
@@ -356,17 +356,11 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         description: "Premium Brand Seals for Packaging & Gift Boxes",
         href: "/gold-stickers",
       },
-      {
-        id: "barcode-mrp",
-        name: "Barcode & MRP Labels",
-        description: "E-Commerce Parcel Barcodes, SKU & Price Labels",
-        href: "/barcode-stickers",
-      },
     ],
     menuGroups: [
       {
         id: "diecut-pvc-stickers",
-        title: "Custom & Foil Stickers",
+        title: "Packaging & Foil Stickers",
         href: "/normal-stickers",
         productSlugs: [
           "normal-stickers",
@@ -376,12 +370,6 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
           "silver-stickers",
         ],
       },
-      {
-        id: "retail-parcel-labels",
-        title: "Barcode, MRP & Vinyl Labels",
-        href: "/barcode-stickers",
-        productSlugs: ["barcode-stickers", "mrp-labels", "vinyl-stickers-large"],
-      },
     ],
     matchingCategories: ["stickers-labels", "parcel-packaging", "packaging", "labels-packaging", "stickers"],
     productSlugs: [
@@ -390,9 +378,6 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       "transparent-stickers",
       "gold-stickers",
       "silver-stickers",
-      "barcode-stickers",
-      "mrp-labels",
-      "vinyl-stickers-large",
     ],
   },
   {

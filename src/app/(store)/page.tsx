@@ -80,7 +80,7 @@ const DEPARTMENT_RUNWAY = [
   },
   {
     name: "Stickers, Labels & Brochures",
-    subtitle: "Roll Stickers, Bottle & Jar Labels, Die-Cut Shapes, MRP Barcodes & Booklets",
+    subtitle: "13×19\" Sticker Sheets, Bottle & Jar Labels, Clear PVC, Gold/Silver Foil & Booklets",
     href: "/stickers-labels",
     badge: "Precision Cut",
     image: "/images/products/stickers-packaging-counter.jpg",

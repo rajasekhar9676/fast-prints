@@ -5,8 +5,10 @@ import { useRequireCustomerLogin } from "@/context/customer-auth-context";
 import { useOptionalStoreData } from "@/context/store-data-context";
 import { formatINR } from "@/lib/currency";
 import {
+  HEAVY_DISPLAY_DELIVERY_SLUGS,
   calculateConfiguratorPrice,
   getStandardDeliveryCharge,
+  isPriorityDeliveryPincode,
 } from "@/lib/pricing-calculator";
 import type { Product } from "@/types/product";
 import {
@@ -116,7 +118,6 @@ export function ProductConfigurator({ product }: { product: Product }) {
         ? 10
         : product.slug === "round-pin-badges" ||
             product.slug === "normal-stickers" ||
-            product.slug === "mrp-labels" ||
             product.slug === "non-tearable-stickers-pvc" ||
             product.slug === "gold-stickers" ||
             product.slug === "silver-stickers" ||
@@ -129,7 +130,6 @@ export function ProductConfigurator({ product }: { product: Product }) {
 
   const isSheetStickerProduct =
     product.slug === "normal-stickers" ||
-    product.slug === "mrp-labels" ||
     product.slug === "non-tearable-stickers-pvc" ||
     product.slug === "gold-stickers" ||
     product.slug === "silver-stickers" ||
@@ -148,6 +148,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const [deliveryMode, setDeliveryMode] = useState<"bangalore" | "pickup">(
     product.slug === "test-payment-item" ? "pickup" : "bangalore",
   );
+  const [deliveryPincode, setDeliveryPincode] = useState("560076");
+  const [aiQualityAccepted, setAiQualityAccepted] = useState(false);
 
   useEffect(() => {
     if (availableFinishes.length > 0 && !availableFinishes.includes(selectedFinish)) {
@@ -176,10 +178,13 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const [showCartModal, setShowCartModal] = useState(false);
 
   const isBulkQuoteMode = selectedUnits > productMaxOnlineQty;
+  const cleanPincode = deliveryPincode.replace(/\D/g, "").slice(0, 6);
+  const isHeavyDisplayDelivery = HEAVY_DISPLAY_DELIVERY_SLUGS.has(product.slug);
   const deliveryChargePreview = getStandardDeliveryCharge(
     product.slug,
     selectedUnits,
     deliveryChargeOverride,
+    cleanPincode,
   );
 
   const priceDetails = useMemo(() => {
@@ -196,6 +201,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
       deliveryMode,
       pricing: product.options.pricing,
       deliveryChargeOverride,
+      pincode: cleanPincode,
     });
   }, [
     product.slug,
@@ -209,6 +215,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
     printSide,
     deliveryMode,
     deliveryChargeOverride,
+    cleanPincode,
   ]);
 
   const tierPreviews = useMemo(() => {
@@ -251,6 +258,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
       const file = e.target.files[0];
       setDesignFile(file);
       setDesignFileUrl(null);
+      setAiQualityAccepted(false);
       setUploadingDesign(true);
       setUploadError(null);
 
@@ -286,10 +294,18 @@ export function ProductConfigurator({ product }: { product: Product }) {
 
   const handleAddToCart = () => {
     if (isBulkQuoteMode || uploadingDesign) return;
+    if (uploadMethod === "upload" && designFile && !aiQualityAccepted) {
+      setUploadError(
+        "Please read the artwork quality & margin note and tick the acceptance box above before adding to cart.",
+      );
+      return;
+    }
     gate(`/${product.slug}`, () => {
       const deliveryTag =
         deliveryMode === "bangalore"
-          ? ` · Standard Delivery (₹${priceDetails.deliveryCharge})`
+          ? cleanPincode.length === 6
+            ? ` · Standard Delivery (PIN ${cleanPincode} · ₹${priceDetails.deliveryCharge})`
+            : ` · Standard Delivery (₹${priceDetails.deliveryCharge})`
           : " · BTM Store Pickup (Free)";
       const extraSpecs = [
         selectedBinding ? `${selectedBinding}` : "",
@@ -795,6 +811,47 @@ export function ProductConfigurator({ product }: { product: Product }) {
               </select>
               <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" />
             </div>
+
+            {deliveryMode === "bangalore" && (
+              <div className="rounded-xl border border-ink-200/80 bg-ink-50/70 p-3 space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label
+                    htmlFor="config-pincode-input"
+                    className="text-[11px] font-bold uppercase tracking-wider text-ink-700"
+                  >
+                    Delivery PIN Code
+                  </label>
+                  <span
+                    className={`text-[11px] font-semibold ${
+                      cleanPincode.length === 6 && !isPriorityDeliveryPincode(cleanPincode)
+                        ? "text-amber-700"
+                        : "text-emerald-700"
+                    }`}
+                  >
+                    {cleanPincode.length === 6
+                      ? isPriorityDeliveryPincode(cleanPincode)
+                        ? `Local PIN (${cleanPincode}) · ${formatINR(deliveryChargePreview)}`
+                        : `Extended PIN (${cleanPincode}) · ${formatINR(deliveryChargePreview)}`
+                      : "Enter 6-digit PIN"}
+                  </span>
+                </div>
+                <input
+                  id="config-pincode-input"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={deliveryPincode}
+                  onChange={(e) => setDeliveryPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                  placeholder="Enter 6-digit PIN code (e.g. 560076)"
+                  className="w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-xs font-bold text-ink-950 focus:border-ink-900 focus:outline-none"
+                />
+                <p className="text-[10.5px] leading-snug text-ink-500">
+                  {isHeavyDisplayDelivery
+                    ? "560068, 560076, 560034, 560029, 560102, 560100 & 560078: ₹200 · Other PINs: ₹250"
+                    : "560068, 560076, 560034, 560029, 560102, 560100 & 560078: ₹150 · Other PINs: ₹200"}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -887,6 +944,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                         setDesignFile(null);
                         setDesignFileUrl(null);
                         setLocalPreviewUrl(null);
+                        setAiQualityAccepted(false);
                         setUploadError(null);
                       }}
                       className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-ink-400 hover:bg-emerald-100 hover:text-ink-700 cursor-pointer"
@@ -902,6 +960,29 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 )}
               </div>
             )}
+
+            <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/75 p-3.5 space-y-2.5 text-xs">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">
+                Note on AI-Generated &amp; Uploaded Artwork
+              </p>
+              <p className="text-[11px] leading-relaxed text-amber-950/90">
+                AI-generated images often do not include required print margins (bleed/safe print area) or print-ready resolution, and may still require design edits. We cannot assure identical final print quality or edge safety on unformatted AI-generated images.
+              </p>
+              <label className="flex items-start gap-2.5 cursor-pointer select-none pt-1 border-t border-amber-200/80">
+                <input
+                  type="checkbox"
+                  checked={aiQualityAccepted}
+                  onChange={(e) => {
+                    setAiQualityAccepted(e.target.checked);
+                    if (e.target.checked) setUploadError(null);
+                  }}
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-amber-400 text-ink-950 focus:ring-amber-500 cursor-pointer"
+                />
+                <span className="text-[11px] font-bold text-ink-900 leading-snug">
+                  I accept that AI-generated or unformatted files without proper print margins may affect print quality / cropping, and Fast Prints does not assure output quality for unedited AI images.
+                </span>
+              </label>
+            </div>
           </div>
         ) : (
           <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5 text-xs text-emerald-900 space-y-2">
@@ -1003,6 +1084,12 @@ export function ProductConfigurator({ product }: { product: Product }) {
                 </p>
               </div>
             </div>
+
+            {uploadMethod === "upload" && designFile && !aiQualityAccepted && (
+              <p className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                Please tick the AI-generated / uploaded artwork acceptance box above before adding to cart.
+              </p>
+            )}
 
             <div className="grid gap-2.5 sm:grid-cols-[1fr_auto]">
               <button

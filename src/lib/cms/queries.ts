@@ -159,6 +159,8 @@ const DEPRECATED_PRODUCT_SLUGS = new Set([
   "metal-keychains",
   "acrylic-keychains",
   "alphabet-keychains",
+  "barcode-stickers",
+  "mrp-labels",
 ]);
 
 function isDeprecatedCatalogProduct(product: Pick<Product, "slug" | "name">): boolean {
@@ -200,6 +202,8 @@ const PRODUCT_SLUG_ALIASES: Record<string, string> = {
   "metal-keychains": "satin-keychains",
   "acrylic-keychains": "satin-keychains",
   "alphabet-keychains": "satin-keychains",
+  "barcode-stickers": "normal-stickers",
+  "mrp-labels": "normal-stickers",
   "id-card-lanyard-combo": "id-cards-pvc",
   "lanyards": "lanyard-tags",
   "tags": "lanyard-tags",

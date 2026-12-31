@@ -2,28 +2,43 @@ import { rateCardData, RateItem } from "@/data/rate-card";
 import type { Product, ProductPricingConfig, ProductPricingRule } from "@/types/product";
 
 export const STANDARD_BANGALORE_DELIVERY = 150;
-export const BANNERS_SIGNAGE_DELIVERY = 250;
-export const BANNERS_SIGNAGE_SLUGS = new Set([
-  "flex-banners",
-  "banners-vinyl-stickers",
-  "vinyl-stickers-large",
-  "frosted-stickers",
-  "sunboard-prints",
-  "sunboard-office-boards",
-  "easel-stands",
+export const EXTENDED_DELIVERY_CHARGE = 200;
+export const PRIORITY_DELIVERY_PINCODES = new Set([
+  "560068",
+  "560076",
+  "560034",
+  "560029",
+  "560102",
+  "560100",
+  "560078",
+]);
+export const HEAVY_DISPLAY_DELIVERY_SLUGS = new Set([
   "canopy-tents",
   "promo-table-stands",
   "rollup-standees",
   "luxury-rollup-standees",
 ]);
 
+export function isPriorityDeliveryPincode(pincode?: string | null): boolean {
+  const clean = (pincode ?? "").replace(/\D/g, "").slice(0, 6);
+  if (clean.length < 6) return true;
+  return PRIORITY_DELIVERY_PINCODES.has(clean);
+}
+
 export function getStandardDeliveryCharge(
   productSlug?: string,
   _selectedUnits?: number,
   deliveryChargeOverride?: number,
+  pincode?: string | null,
 ): number {
-  if (productSlug && BANNERS_SIGNAGE_SLUGS.has(productSlug)) {
-    return BANNERS_SIGNAGE_DELIVERY;
+  const isListed = isPriorityDeliveryPincode(pincode);
+  const isHeavyDisplay = productSlug ? HEAVY_DISPLAY_DELIVERY_SLUGS.has(productSlug) : false;
+
+  if (isHeavyDisplay) {
+    return isListed ? 200 : 250;
+  }
+  if (!isListed) {
+    return EXTENDED_DELIVERY_CHARGE;
   }
   if (typeof deliveryChargeOverride === "number" && Number.isFinite(deliveryChargeOverride) && deliveryChargeOverride >= 0) {
     return deliveryChargeOverride;
@@ -112,6 +127,7 @@ export type ConfiguratorInput = {
   deliveryMode?: "bangalore" | "pickup";
   pricing?: ProductPricingConfig;
   deliveryChargeOverride?: number;
+  pincode?: string | null;
 };
 
 export function calculateConfiguratorPrice(input: ConfiguratorInput): {
@@ -129,17 +145,10 @@ export function calculateConfiguratorPrice(input: ConfiguratorInput): {
     input.productSlug,
     input.selectedUnits,
     input.deliveryChargeOverride,
+    input.pincode,
   );
   const deliveryCharge =
-    input.deliveryMode === "pickup"
-      ? 0
-      : raw.deliveryCharge !== undefined
-        ? input.deliveryChargeOverride !== undefined
-          ? effectiveStdDelivery * Math.max(1, input.quantity)
-          : raw.deliveryCharge
-        : input.deliveryMode === "bangalore"
-          ? effectiveStdDelivery * Math.max(1, input.quantity)
-          : 0;
+    input.deliveryMode === "pickup" ? 0 : effectiveStdDelivery * Math.max(1, input.quantity);
   return {
     ...raw,
     deliveryCharge,
@@ -344,35 +353,14 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Stickers & Labels (Sheet Stickers 13"x19", 1-50 sheets step pricing + Barcode Labels)
+  // Stickers & Labels (Sheet Stickers 13"x19", 1-50 sheets step pricing)
   if (
     productSlug === "normal-stickers" ||
-    productSlug === "barcode-stickers" ||
-    productSlug === "mrp-labels" ||
     productSlug === "non-tearable-stickers-pvc" ||
     productSlug === "gold-stickers" ||
     productSlug === "silver-stickers" ||
     productSlug === "transparent-stickers"
   ) {
-    // Barcode / QR Code Labels (Printo water-proof-labels: MOQ 50 @ ₹5.05 incl. GST -> ₹4.28 ex-GST)
-    if (productSlug === "barcode-stickers") {
-      let mult = 1;
-      if (selectedSize.includes('2" x 3"')) mult *= 1.6;
-      else if (selectedSize.includes('2" x 2"')) mult *= 1.3;
-      const fin = selectedFinish.toLowerCase();
-      if (fin.includes("waterproof") || fin.includes("poly") || fin.includes("n.t.")) {
-        mult *= 1.25;
-      }
-      const rate = interpolateTierRate(
-        [[50, 4.28], [100, 3.5], [200, 2.75], [500, 2.0], [1000, 1.5]],
-        selectedUnits,
-        mult,
-      );
-      const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
-      const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-      return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
-    }
-
     // 13" x 19" Packaging & Sticker Sheets (1-10: ₹300, 11-20: ₹280, 21-30: ₹260, 31-40: ₹240, 41-50: ₹220 + GST per sheet)
     // Add-ons for all shapes: White PVC / Transparent Clear +₹50/sheet | Gold / Silver Metallic +₹100/sheet
     const fin = selectedFinish.toLowerCase();

@@ -70,7 +70,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, hasSunboardOffice, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, staleDiaries, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleVoucherBooks, staleChallan, staleSelfInk, stalePamphlets, staleBrochure, stalePosters, staleWallPosters, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleGoldStickers, staleSilverStickers, staleTransparentStickers, staleMrpLabels, staleCatVisiting, stalePresEnv, staleBanner, staleVinylLarge, staleRollup, staleLuxuryRollup, staleCanopy, stalePromoTable, staleFrosted, stalePhotoFrames, hasFrame4x6, staleSatinKeychains, staleRoundBadges, staleMousePad, staleTshirt, staleNameBadges, staleCap, stalePillow, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, hasSunboardOffice, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, staleDiaries, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleVoucherBooks, staleChallan, staleSelfInk, stalePamphlets, staleBrochure, stalePosters, staleWallPosters, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleGoldStickers, staleSilverStickers, staleTransparentStickers, staleCatVisiting, stalePresEnv, staleBanner, staleVinylLarge, staleRollup, staleLuxuryRollup, staleCanopy, stalePromoTable, staleFrosted, stalePhotoFrames, hasFrame4x6, staleSatinKeychains, staleRoundBadges, staleMousePad, staleTshirt, staleNameBadges, staleCap, stalePillow, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -106,7 +106,6 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "gold-stickers" }, select: { basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "silver-stickers" }, select: { image: true, basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "transparent-stickers" }, select: { basePrice: true } }),
-      prisma.product.findUnique({ where: { slug: "mrp-labels" }, select: { basePrice: true, options: true } }),
       prisma.category.findUnique({ where: { id: "visiting-cards" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "presentation-envelopes" }, select: { gallery: true } }),
       prisma.product.findUnique({ where: { slug: "flex-banners" }, select: { image: true, options: true } }),
@@ -151,6 +150,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
                   "metal-keychains",
                   "acrylic-keychains",
                   "alphabet-keychains",
+                  "barcode-stickers",
+                  "mrp-labels",
                 ],
               },
             },
@@ -220,8 +221,6 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       staleHolders?.image !== "/images/products/id-card-holders-pro.jpg" ||
       !((staleHolders?.gallery as string[] | null) ?? []).includes("/images/products/id-holder-clear-mockup.png") ||
       staleHolders?.basePrice !== 118 ||
-      ((staleMrpLabels?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Kraft/i.test(f)) ||
-      staleMrpLabels?.basePrice !== 354 ||
       staleCatVisiting?.image !== "/images/products/visiting-cards-stack.jpg" ||
       staleYoyo?.basePrice !== 897 ||
       !((staleYoyo?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(500) ||
@@ -329,6 +328,8 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
                     "metal-keychains",
                     "acrylic-keychains",
                     "alphabet-keychains",
+                    "barcode-stickers",
+                    "mrp-labels",
                   ],
                 },
               },

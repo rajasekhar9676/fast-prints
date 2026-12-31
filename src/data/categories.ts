@@ -32,7 +32,7 @@ export const categories: ProductCategory[] = [
   {
     "id": "stickers-labels",
     "name": "Stickers & Labels",
-    "tagline": "Die-cut, PVC, foil, barcode & MRP stickers",
+    "tagline": "Die-cut, waterproof PVC, transparent & metallic foil stickers",
     "image": "/images/products/stickers-counter-4x3.jpg",
     "iconColor": "bg-emerald-600"
   },
