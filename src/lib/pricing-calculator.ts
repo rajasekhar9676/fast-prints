@@ -374,10 +374,26 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     }
 
     // 13" x 19" Packaging & Sticker Sheets (1-10: ₹300, 11-20: ₹280, 21-30: ₹260, 31-40: ₹240, 41-50: ₹220 + GST per sheet)
-    const rate = stepTierRate(
-      [[1, 300], [11, 280], [21, 260], [31, 240], [41, 220]],
-      selectedUnits,
-    );
+    // Add-ons for all shapes: White PVC / Transparent Clear +₹50/sheet | Gold / Silver Metallic +₹100/sheet
+    const fin = selectedFinish.toLowerCase();
+    const isMetallic =
+      productSlug === "gold-stickers" ||
+      productSlug === "silver-stickers" ||
+      fin.includes("gold") ||
+      fin.includes("silver") ||
+      fin.includes("metallic");
+    const isPvcOrTransparent =
+      productSlug === "non-tearable-stickers-pvc" ||
+      productSlug === "transparent-stickers" ||
+      fin.includes("pvc") ||
+      fin.includes("pet") ||
+      fin.includes("waterproof white") ||
+      fin.includes("clear") ||
+      fin.includes("transparent");
+    const materialExtraPerSheet = isMetallic ? 100 : isPvcOrTransparent ? 50 : 0;
+    const rate =
+      stepTierRate([[1, 300], [11, 280], [21, 260], [31, 240], [41, 220]], selectedUnits) +
+      materialExtraPerSheet;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
@@ -1038,11 +1054,11 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
 
     if (env.includes("printed")) starter += 12;
 
-    const rate = stepTierRate(
-      [[10, 1.0], [25, 28 / 31], [50, 25 / 31], [100, 24 / 31], [500, 18 / 31]],
-      selectedUnits,
-      starter,
-    );
+    // 12 qty starter is ₹35/pc (+4 over default ₹31 with envelope); 20+ keeps existing tiers
+    const rate =
+      selectedUnits < 20
+        ? starter + 4
+        : stepTierRate([[20, 1.0], [25, 28 / 31], [50, 25 / 31], [100, 24 / 31], [500, 18 / 31]], selectedUnits, starter);
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };

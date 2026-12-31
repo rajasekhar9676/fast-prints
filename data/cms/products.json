@@ -246,7 +246,7 @@
     "name": "Invitations",
     "shortDescription": "Wedding, engagement, birthday, baby shower & corporate invites · Flat, Folded, Rounded, Bracket & Scallop shapes.",
     "description": "Bespoke invitations for weddings, engagements, birthdays, baby showers, business galas, and thank-you cards. Choose from A5, A6, DL & Square sizes across Flat, Folded, Rounded Corner, Bracket, or Scallop die-cut shapes in Smooth Matte, Semi Gloss, Linen Textured, Shimmer Metallic, or Raised Foil stocks.",
-    "basePrice": 366,
+    "basePrice": 496,
     "turnaround": "Same-day",
     "image": "/images/products/invitation-cards.png",
     "gallery": [
@@ -294,7 +294,7 @@
         "Custom Printed Envelope (+₹12/pc)"
       ],
       "quantities": [
-        10,
+        12,
         20,
         30,
         40,
@@ -1070,7 +1070,7 @@
     "name": "Waterproof White PVC Stickers",
     "shortDescription": "100% waterproof, oil-proof & tear-proof white PVC stickers on 13\" × 19\" half-cut sheets.",
     "description": "Industrial grade waterproof White PVC vinyl stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Delivered on 13\" × 19\" sheets (12\" × 18\" print area, half-cut hand pluck). For customisable shapes & sizes, talk to us for the best price.",
-    "basePrice": 354,
+    "basePrice": 413,
     "turnaround": "Same-day",
     "image": "/images/products/non-tearable-pvc-stickers.jpg",
     "gallery": [
@@ -1133,7 +1133,7 @@
     "name": "Gold Metallic Stickers",
     "shortDescription": "Waterproof & tear-proof reflective metallic gold vinyl stickers on 13\" × 19\" half-cut sheets.",
     "description": "Waterproof tear-proof gold metallic foil stickers that give products an instant luxury appearance. Precision half-cut on 13\" × 19\" sheets (12\" × 18\" print area, hand pluck) across standard square and round packaging sizes. For customisable shapes & sizes, talk to us for the best price.",
-    "basePrice": 354,
+    "basePrice": 472,
     "turnaround": "Same-day",
     "image": "/fastprintsweb_photos/golsstickersingle.png",
     "gallery": [
@@ -1196,7 +1196,7 @@
     "name": "Silver Metallic Stickers",
     "shortDescription": "Waterproof & tear-proof chrome silver metallic stickers on 13\" × 19\" half-cut sheets.",
     "description": "Stunning waterproof tear-proof silver metallic stickers with ultra-smooth reflection. Precision half-cut on 13\" × 19\" sheets (12\" × 18\" print area, hand pluck) for electronics, jars, and luxury packaging. For customisable shapes & sizes, talk to us for the best price.",
-    "basePrice": 354,
+    "basePrice": 472,
     "turnaround": "Same-day",
     "image": "/images/products/silver-metallic-stickers-pro.jpg",
     "gallery": [
@@ -1257,7 +1257,7 @@
     "name": "Transparent Clear Stickers",
     "shortDescription": "Waterproof crystal clear transparent vinyl stickers on 13\" × 19\" half-cut sheets.",
     "description": "Invisible-edge waterproof transparent clear vinyl stickers delivered on 13\" × 19\" sheets (12\" × 18\" print area, half-cut hand pluck) for glass jars, cosmetic bottles, and containers. For customisable shapes & sizes, talk to us for the best price.",
-    "basePrice": 354,
+    "basePrice": 413,
     "turnaround": "Same-day",
     "image": "/images/products/transparent-logo.jpg",
     "gallery": [
