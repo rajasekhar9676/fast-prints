@@ -13,7 +13,7 @@ export const revalidate = 0;
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
 
-  if (process.env.MAINTENANCE_MODE !== "false") {
+  if (process.env.MAINTENANCE_MODE === "true") {
     return <MaintenanceView settings={settings} />;
   }
 
