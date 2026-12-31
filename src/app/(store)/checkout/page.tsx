@@ -5,7 +5,8 @@ import { useCart } from "@/context/cart-context";
 import { useCustomerAuth } from "@/context/customer-auth-context";
 import { formatINR } from "@/lib/currency";
 import { isValidGstNumber, normalizeGstNumber } from "@/lib/orders/helpers";
-import { FormEvent, useState } from "react";
+import { getStandardDeliveryCharge, isPriorityDeliveryPincode } from "@/lib/pricing-calculator";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -61,10 +62,7 @@ function loadRazorpayScript() {
 export default function CheckoutPage() {
   const { cartItems, subtotal, clearCart } = useCart();
   const { user } = useCustomerAuth();
-  const totalDelivery = cartItems.reduce(
-    (sum, item) => sum + (item.deliveryCharge ?? 0) * item.quantity,
-    0,
-  );
+  const [postcode, setPostcode] = useState("");
   const [placed, setPlaced] = useState(false);
   const [orderNumber, setOrderNumber] = useState("");
   const [whatsappUrl, setWhatsappUrl] = useState("");
@@ -73,6 +71,76 @@ export default function CheckoutPage() {
   const [wantsGstBill, setWantsGstBill] = useState(false);
   const [companyName, setCompanyName] = useState("");
   const [gstNumber, setGstNumber] = useState("");
+
+  useEffect(() => {
+    if (postcode) return;
+    for (const item of cartItems) {
+      const m = item.selectedFinish.match(/PIN\s+(\d{6})/);
+      if (m) {
+        setPostcode(m[1]);
+        return;
+      }
+    }
+    const addrMatch = user?.address?.match(/\b(\d{6})\b/);
+    if (addrMatch) setPostcode(addrMatch[1]);
+  }, [cartItems, postcode, user?.address]);
+
+  const cleanPin = postcode.replace(/\D/g, "").slice(0, 6);
+
+  const deliveryBreakdown = useMemo(() => {
+    let printSubtotal = 0;
+    let deliveryTotal = 0;
+    let hasDeliveryItem = false;
+
+    const resolvedItems = cartItems.map((item) => {
+      const storedDelivery = item.deliveryCharge ?? 0;
+      const isPickup =
+        storedDelivery === 0 ||
+        item.selectedFinish.toLowerCase().includes("btm store pickup");
+      const baseUnit = Math.max(0, item.unitPrice - storedDelivery);
+      let resolvedDelivery = 0;
+
+      if (!isPickup) {
+        hasDeliveryItem = true;
+        resolvedDelivery =
+          cleanPin.length === 6
+            ? getStandardDeliveryCharge(item.product.slug, item.selectedUnits, undefined, cleanPin)
+            : storedDelivery;
+      }
+
+      const resolvedUnitPrice = Math.round((baseUnit + resolvedDelivery) * 100) / 100;
+      const updatedFinish =
+        !isPickup && cleanPin.length === 6
+          ? item.selectedFinish.includes("Standard Delivery")
+            ? item.selectedFinish.replace(
+                /Standard Delivery \([^)]*\)/,
+                `Standard Delivery (PIN ${cleanPin} · ₹${resolvedDelivery})`,
+              )
+            : `${item.selectedFinish} · Standard Delivery (PIN ${cleanPin} · ₹${resolvedDelivery})`
+          : item.selectedFinish;
+
+      printSubtotal += baseUnit * item.quantity;
+      deliveryTotal += resolvedDelivery * item.quantity;
+
+      return {
+        ...item,
+        resolvedDelivery,
+        resolvedUnitPrice,
+        updatedFinish,
+      };
+    });
+
+    const payableTotal = Math.round((printSubtotal + deliveryTotal) * 100) / 100;
+    return {
+      resolvedItems,
+      printSubtotal: Math.round(printSubtotal * 100) / 100,
+      deliveryTotal: Math.round(deliveryTotal * 100) / 100,
+      payableTotal: payableTotal > 0 ? payableTotal : subtotal,
+      hasDeliveryItem,
+    };
+  }, [cartItems, cleanPin, subtotal]);
+
+  const totalDelivery = deliveryBreakdown.deliveryTotal;
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -84,16 +152,21 @@ export default function CheckoutPage() {
       return;
     }
 
+    if (deliveryBreakdown.hasDeliveryItem && cleanPin.length !== 6) {
+      setError("Please enter a valid 6-digit Delivery PIN Code so delivery charges can be calculated.");
+      return;
+    }
+
     setSubmitting(true);
 
     const form = new FormData(event.currentTarget);
-    const postcode = String(form.get("postcode") ?? "").trim();
+    const submittedPostcode = cleanPin || String(form.get("postcode") ?? "").trim();
     const customer = {
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
       phone: String(form.get("phone") ?? ""),
       address: String(form.get("address") ?? ""),
-      postcode: postcode || undefined,
+      postcode: submittedPostcode || undefined,
       companyName: companyName.trim() || undefined,
       wantsGstBill,
       ...(wantsGstBill
@@ -110,8 +183,8 @@ export default function CheckoutPage() {
       body: JSON.stringify({
         customer,
         notes: notes || undefined,
-        subtotal,
-        items: cartItems.map((item) => ({
+        subtotal: deliveryBreakdown.payableTotal,
+        items: deliveryBreakdown.resolvedItems.map((item) => ({
           product: {
             id: item.product.id,
             name: item.product.name,
@@ -119,9 +192,9 @@ export default function CheckoutPage() {
           },
           quantity: item.quantity,
           selectedSize: item.selectedSize,
-          selectedFinish: item.selectedFinish,
+          selectedFinish: item.updatedFinish,
           selectedUnits: item.selectedUnits,
-          unitPrice: item.unitPrice,
+          unitPrice: item.resolvedUnitPrice,
           designFileName: item.designFileName,
           designFileUrl: item.designFileUrl,
         })),
@@ -414,12 +487,25 @@ export default function CheckoutPage() {
                     id="checkout-postcode"
                     required
                     name="postcode"
-                    maxLength={10}
+                    inputMode="numeric"
+                    maxLength={6}
+                    value={postcode}
+                    onChange={(e) => setPostcode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                     placeholder="e.g. 560076"
                     className={inputClass}
                   />
-                  <p className="mt-1.5 text-[11px] text-ink-500">
-                    Bengaluru / Delivery PIN code
+                  <p
+                    className={`mt-1.5 text-[11px] font-semibold ${
+                      cleanPin.length === 6 && !isPriorityDeliveryPincode(cleanPin)
+                        ? "text-amber-700"
+                        : "text-ink-500"
+                    }`}
+                  >
+                    {cleanPin.length === 6
+                      ? isPriorityDeliveryPincode(cleanPin)
+                        ? `Local PIN (${cleanPin}): ₹150 standard · ₹200 canopy/promo/standees`
+                        : `Extended PIN (${cleanPin}): ₹200 standard · ₹250 canopy/promo/standees`
+                      : "560068/76/34/29/102/100/78: ₹150 (₹200 heavy) · Others: ₹200 (₹250 heavy)"}
                   </p>
                 </div>
               </div>
@@ -546,7 +632,7 @@ export default function CheckoutPage() {
           </div>
 
           <div className="space-y-3">
-            {cartItems.map((item) => (
+            {deliveryBreakdown.resolvedItems.map((item) => (
               <div
                 key={item.id}
                 className="flex items-start justify-between gap-3 rounded-2xl border border-ink-100 bg-white/90 p-3 text-sm shadow-2xs"
@@ -576,7 +662,7 @@ export default function CheckoutPage() {
                   </div>
                 </div>
                 <p className="shrink-0 font-extrabold text-ink-950 text-xs sm:text-sm">
-                  {formatINR(item.unitPrice * item.quantity)}
+                  {formatINR(item.resolvedUnitPrice * item.quantity)}
                 </p>
               </div>
             ))}
@@ -591,7 +677,7 @@ export default function CheckoutPage() {
             <div className="flex items-center justify-between text-ink-600">
               <span>Print Subtotal (incl. 18% GST)</span>
               <span className="font-semibold text-ink-900">
-                {formatINR(Math.max(0, subtotal - totalDelivery))}
+                {formatINR(deliveryBreakdown.printSubtotal)}
               </span>
             </div>
             <div className="flex items-center justify-between text-ink-600">
@@ -602,7 +688,7 @@ export default function CheckoutPage() {
             </div>
             <div className="flex items-center justify-between border-t border-amber-200/70 pt-3 font-[family-name:var(--font-display)] text-xl font-black text-ink-950">
               <span>Total Payable</span>
-              <span>{formatINR(subtotal)}</span>
+              <span>{formatINR(deliveryBreakdown.payableTotal)}</span>
             </div>
             <p className="text-[11px] text-ink-500 flex items-center gap-1.5 pt-1">
               <Sparkles className="h-3.5 w-3.5 text-amber-600 shrink-0" aria-hidden />
