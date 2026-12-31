@@ -45,9 +45,8 @@ export function ProductConfigurator({ product }: { product: Product }) {
     product.slug === "premium-visiting-cards";
   const hasOptionalLamination =
     product.slug === "visiting-cards" || product.slug === "rounded-visiting-cards";
-  // Rounded visiting cards are already round — only show corner selector on Standard & Premium cards
-  const showCornerCutSelector =
-    product.slug === "visiting-cards" || product.slug === "premium-visiting-cards";
+  // Standard visiting cards have crisp 90° edges (Round Corner has its own dedicated page); show corner selector only on Premium cards
+  const showCornerCutSelector = product.slug === "premium-visiting-cards";
 
   const availableFinishes = useMemo(() => {
     if (product.options.pricing?.rules?.length) {
