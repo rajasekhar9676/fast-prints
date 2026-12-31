@@ -24,7 +24,7 @@ export const products: Product[] = [
     "highlights": [
       "Size: 3.5 × 2 in (89 × 51 mm) · MOQ 100 Cards",
       "Standard Plain: ₹236 (100 S/S) | ₹307 (100 D/S) incl. GST",
-      "Round Corner & Matte/Glossy Lamination Options",
+      "Crisp 90° Standard Edges · Plain, Matte or Glossy Lamination",
       "Same-Day Dispatch in Bengaluru"
     ],
     "options": {
@@ -202,8 +202,8 @@ export const products: Product[] = [
     "id": "dp-03",
     "slug": "envelopes",
     "name": "Custom Printed Envelopes",
-    "shortDescription": "100GSM Sunshine Paper envelopes · 9.5\"×4.5\" (#10), A5, A6 & C4/A4 formats · starts at ₹561.",
-    "description": "Custom branded business mailing, invite, and document envelopes printed single-sided (S/S Digital Print) on crisp 100GSM Sunshine Paper across #10 (9.5\" × 4.5\"), A5 (210 × 148 mm), A6 (148 × 105 mm), and C4/A4 (324 × 229 mm) formats starting from 25 pieces.",
+    "shortDescription": "100GSM Sunshine Paper envelopes in 3 sizes · 9.5\"×4.5\" (#10), A5 & A6 · starts at ₹561.",
+    "description": "Custom branded business mailing, invite, and document envelopes printed single-sided (S/S Digital Print) on crisp 100GSM Sunshine Paper across 3 formats: #10 (9.5\" × 4.5\"), A5 (210 × 148 mm), and A6 (148 × 105 mm) starting from 25 pieces.",
     "basePrice": 561,
     "turnaround": "Same-day",
     "image": "/images/products/envelopes-window-commercial-pro.jpg",
@@ -215,15 +215,14 @@ export const products: Product[] = [
     "category": "stationery",
     "highlights": [
       "Material: 100GSM Sunshine Paper (S/S Digital Print)",
-      "Sizes: 9.5\" × 4.5\" (#10), A5 (210×148 mm), A6 (148×105 mm) & A4/C4 (324×229 mm)",
+      "3 Standard Sizes: 9.5\" × 4.5\" (#10), A5 (210 × 148 mm) & A6 (148 × 105 mm)",
       "9.5\"×4.5\" & A5 from ₹708 (25 pcs) · A6 from ₹561 (25 pcs)"
     ],
     "options": {
       "sizes": [
         "9.5\" x 4.5\" (#10 Commercial)",
         "A5 Size (210 x 148 mm)",
-        "A6 Size (148 x 105 mm)",
-        "A4 / C4 Size (324 x 229 mm)"
+        "A6 Size (148 x 105 mm)"
       ],
       "finishes": [
         "100GSM Sunshine Paper (S/S Digital Print)"
@@ -374,7 +373,7 @@ export const products: Product[] = [
     "name": "Folded Brochures",
     "shortDescription": "A4, A5 & DL Half-Fold, Tri-Fold & Z-Fold brochures on 170GSM, 220GSM & 300GSM coated paper.",
     "description": "Unfold your brand story with precision-creased Folded Brochures (Half-Fold / Bi-Fold, Tri-Fold & Z-Fold) in A4, A5, and DL folded sizes on 170GSM, 220GSM, or 300GSM Art Paper with optional Matte or Glossy lamination. (For multi-page stitched booklets, see Product Catalogue or Magazines & Booklets.)",
-    "basePrice": 384,
+    "basePrice": 310,
     "turnaround": "Same-day / 24–48 hrs",
     "image": "/images/products/tri-fold-brouchers.jpg",
     "gallery": [
@@ -891,10 +890,10 @@ export const products: Product[] = [
   {
     "id": "st-01",
     "slug": "normal-stickers",
-    "name": "Product & Normal Stickers",
-    "shortDescription": "White/Clear Waterproof PVC, Chrome Art, Eco Kraft, Gold & Silver packaging labels · MOQ 30–50 pcs.",
-    "description": "Custom-cut product packaging and utility stickers on Chrome Art Paper, Waterproof White/Clear PVC, Eco-Friendly Kraft, Metallic Gold & Silver Paper across 1\"×1\" to 6\"×6\" sizes (White ink is not printed on clear transparent stock).",
-    "basePrice": 531,
+    "name": "Product Packaging Labels",
+    "shortDescription": "White/Clear Waterproof PVC, Chrome Art, Eco Kraft, Gold & Silver packaging labels · MOQ 50 (starts ₹316).",
+    "description": "Product packaging labels delivered in easy-peel sheets across Chrome Art Paper (75GSM), Waterproof White/Clear PVC, Eco-Friendly Kraft, Gold Paper, and Silver Paper. For Clear Labels, white areas remain transparent (White Ink is not printed). Order as few as 50 labels.",
+    "basePrice": 316,
     "turnaround": "Same-day",
     "image": "/images/products/stickers-counter-4x3.jpg",
     "gallery": [
@@ -903,9 +902,9 @@ export const products: Product[] = [
     ],
     "category": "packaging",
     "highlights": [
-      "Stocks: Glossy Chrome Art, Matte, Eco-Friendly Kraft, Gold/Silver & Waterproof PVC",
-      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\" & Custom Cut",
-      "Permanent Self-Adhesive Sheets for Jars, Boxes, Cups & Parcels"
+      "Starts at ₹316 incl. GST for 50 Labels (100 Labels ₹505 · 500 Labels ₹1,894)",
+      "Materials: Chrome Art Paper, Waterproof White/Clear Labels, Kraft, Gold & Silver",
+      "Delivered in Sheets · Clear Labels Leave White Transparent (No White Ink)"
     ],
     "options": {
       "sizes": [
@@ -918,26 +917,21 @@ export const products: Product[] = [
         "6\" x 6\""
       ],
       "finishes": [
-        "Glossy Mirror Coat Paper",
-        "Matte Paper"
+        "Chrome Art Paper (75GSM Gloss / Matte)",
+        "Waterproof White Labels (PVC / PET)",
+        "Clear Transparent Labels (No White Ink)",
+        "Eco-Friendly Kraft Paper (90GSM)",
+        "Gold Metallic Paper (80GSM)",
+        "Silver Metallic Paper (80GSM)"
       ],
       "quantities": [
-        30,
-        40,
         50,
-        60,
-        70,
-        80,
-        90,
         100,
         200,
         300,
         400,
         500,
-        600,
-        700,
-        800,
-        900,
+        750,
         1000
       ]
     }
@@ -2422,13 +2416,11 @@ export const products: Product[] = [
     ],
     "options": {
       "sizes": [
-        "A5 Standard Desk Calendar (300GSM Matt Coated)",
-        "A5 Gold Premium Desk Calendar (Needle Point Texture)",
-        "A5 Size · 12 Pages S/S Print (Bulk Edition)"
+        "A5 Landscape (8.3 x 5.8 in)"
       ],
       "finishes": [
-        "Black Wiro + Sturdy Tabletop Stand",
-        "Gold Wiro + Needle Point Texture"
+        "A5 Standard — Black Wiro (300GSM Matt Coated)",
+        "A5 Gold Premium — Gold Wiro (Needle Point Texture)"
       ],
       "quantities": [
         1,
@@ -2495,59 +2487,11 @@ export const products: Product[] = [
     }
   },
   {
-    "id": "gm-02",
-    "slug": "wall-calendars",
-    "name": "Wall Calendars",
-    "shortDescription": "12\"×18\" & 12\"×28\" 300GSM S/S laminated wall calendars plus 180GSM 6 & 12-page editions.",
-    "description": "Custom hanging wall calendars in 12\"×18\" and 12\"×28\" single-sheet 300GSM S/S digital print with protective lamination, plus 12\"×18\" multi-page 180GSM D/S calendars in 6-page and 12-page corporate formats.",
-    "basePrice": 47,
-    "turnaround": "2 Days minimum",
-    "image": "/images/products/wall-calendars.jpg",
-    "gallery": [
-      "/images/products/wall-calendars.jpg"
-    ],
-    "category": "stationery",
-    "highlights": [
-      "Minimum Quantity 50 · Fixed Step-Tier Rate Until Next Slab (100 / 500 / 1,000)",
-      "12\" × 18\" & 12\" × 28\" (300GSM S/S Digital Print with Lamination)",
-      "12\" × 18\" Multi-Page (180GSM D/S Print · 6 & 12 Pages)"
-    ],
-    "options": {
-      "sizes": [
-        "12\" x 18\" (300GSM S/S · With Lamination)",
-        "12\" x 28\" (300GSM S/S · With Lamination)",
-        "12\" x 18\" · 6 Pages (180GSM D/S Print)",
-        "12\" x 18\" · 12 Pages (180GSM D/S Print)"
-      ],
-      "finishes": [
-        "S/S Digital Print + Lamination (Metal Rim)",
-        "Multi-Leaf D/S Print (Spiral Hanger)"
-      ],
-      "quantities": [
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
     "id": "gm-03",
     "slug": "diaries-planners",
-    "name": "Corporate Softcover Wiro & Executive Diaries",
-    "shortDescription": "Corporate A5 200-page Softcover Wiro Diary (from ₹476/pc) & Hardbound Ruled Executive Diaries (MOQ 50).",
-    "description": "Personalised 2027 corporate wiro diaries (148 × 216 mm outer, 200 pre-printed pages on 78GSM NS Maplitho, translucent protective covers, colourful section dividers, 22mm gold/black/white wiro) starting at 1 unit, alongside bulk 100-page hardbound ruled diaries (MOQ 50).",
+    "name": "Corporate Softcover Wiro Diary",
+    "shortDescription": "Corporate A5 200-page Softcover Wiro Diary (78GSM Maplitho · 22mm Wiro) · ₹476 (1 pc) to ₹454/pc.",
+    "description": "Personalised 2027 corporate wiro diary (148 × 216 mm outer, 210 × 140 mm inner, 200 pre-printed pages / 100 sheets on 78GSM NS Maplitho, translucent protective covers front & back, colourful section dividers, 22mm gold, black or white wiro, 300GSM matte paper cover print) starting from 1 unit.",
     "basePrice": 476,
     "turnaround": "2–3 days",
     "image": "/images/products/diary.jpg",
@@ -2557,19 +2501,18 @@ export const products: Product[] = [
     "category": "stationery",
     "popular": true,
     "highlights": [
-      "Corporate Softcover Wiro Diary (200 Pages · 78GSM Maplitho): ₹476 (1) · ₹2,301 (5) · ₹4,543 (10)",
-      "22mm Wiro Binding (Gold, Black or White) + Translucent Protective Cover",
-      "Bulk Hardbound Ruled Option (100 Pages · MOQ 50)"
+      "Corporate Softcover Wiro Diary: ₹476 (1 pc) · ₹2,301 (5 pcs) · ₹4,543 (10 pcs) · ₹6,815 (15 pcs)",
+      "200 Pre-Printed Pages (78GSM NS Maplitho) + 2-Year Calendar & Dividers",
+      "22mm Wiro Binding (Gold, Black or White) + Translucent Protective Cover (300GSM Print)"
     ],
     "options": {
       "sizes": [
-        "Corporate Softcover Wiro (148 x 216 mm · 200 Pages)",
-        "Hardbound Ruled Diary (A5 · 100 Pages · MOQ 50)"
+        "Corporate Softcover Wiro (148 x 216 mm · 200 Pages)"
       ],
       "finishes": [
         "22mm Gold Wiro + Translucent Cover (300GSM Cover Print)",
         "22mm Black Wiro + Translucent Cover (300GSM Cover Print)",
-        "22mm White Wiro + Matte Black Leatherette (Bulk)"
+        "22mm White Wiro + Translucent Cover (300GSM Cover Print)"
       ],
       "quantities": [
         1,
@@ -2581,19 +2524,9 @@ export const products: Product[] = [
         15,
         25,
         50,
-        60,
-        70,
-        80,
-        90,
         100,
         200,
-        300,
-        400,
         500,
-        600,
-        700,
-        800,
-        900,
         1000
       ]
     }

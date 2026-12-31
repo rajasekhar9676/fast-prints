@@ -89,12 +89,6 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         href: "/table-calendars",
       },
       {
-        id: "wall-calendars",
-        name: "Wall Calendars (Bulk 50+)",
-        description: "12\"×18\" & 12\"×28\" 300GSM S/S and Multi-Page Bulk Calendars",
-        href: "/wall-calendars",
-      },
-      {
         id: "a3-wall-calendar",
         name: "Personalised A3 Wall Calendar (MOQ 1)",
         description: "A3 Black Wiro 1 Cover + 6 D/S Sheets (Starts at 1 pc)",
@@ -102,8 +96,8 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
       },
       {
         id: "diaries-planners",
-        name: "Executive Diaries & Planners",
-        description: "Embossed PU Leatherette Hardbound Corporate Diaries",
+        name: "Corporate Softcover Wiro Diaries",
+        description: "A5 200-Page Translucent Softcover Wiro Diaries",
         href: "/diaries-planners",
       },
       {
@@ -118,17 +112,17 @@ export const MASTER_CATEGORIES: MasterCategory[] = [
         id: "calendars-group",
         title: "2027 Calendars (Sale of the Month)",
         href: "/table-calendars",
-        productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars", "a3-wall-calendar"],
+        productSlugs: ["table-top-calendar-3x6", "table-calendars", "a3-wall-calendar"],
       },
       {
         id: "diaries-group",
-        title: "Executive Diaries & Combo Pens",
+        title: "Corporate Wiro Diaries & Pens",
         href: "/diaries-planners",
         productSlugs: ["diaries-planners", "pen-printing"],
       },
     ],
     matchingCategories: ["calendars-diaries"],
-    productSlugs: ["table-top-calendar-3x6", "table-calendars", "wall-calendars", "a3-wall-calendar", "diaries-planners", "pen-printing"],
+    productSlugs: ["table-top-calendar-3x6", "table-calendars", "a3-wall-calendar", "diaries-planners", "pen-printing"],
   },
   {
     id: "visiting-cards",

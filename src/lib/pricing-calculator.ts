@@ -356,18 +356,25 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
     }
 
-    // MRP / Price Labels (Printo product-packaging-labels: MOQ 50 @ ₹6.31 incl. GST -> ₹5.35 ex-GST)
-    if (productSlug === "mrp-labels") {
+    // Packaging & MRP Labels (Matched to Printo product-packaging-labels cat=56: MOQ 50 @ ₹6.31/pc -> ₹316 | 100->₹505 | 500->₹1,894 | 1000->₹3,540)
+    if (productSlug === "mrp-labels" || productSlug === "normal-stickers") {
       let mult = 1;
-      if (selectedSize.includes('4"')) mult *= 2.0;
+      if (selectedSize.includes('6"')) mult *= 3.0;
+      else if (selectedSize.includes('5"')) mult *= 2.5;
+      else if (selectedSize.includes('4"')) mult *= 2.0;
       else if (selectedSize.includes('2" x 3"')) mult *= 1.5;
       else if (selectedSize.includes('2" x 2"')) mult *= 1.25;
+      else if (selectedSize.includes('1.5"')) mult *= 1.1;
       const fin = selectedFinish.toLowerCase();
-      if (fin.includes("waterproof") || fin.includes("pvc") || fin.includes("n.t.")) {
-        mult *= 1.3;
+      if (fin.includes("gold") || fin.includes("silver")) {
+        mult *= 1.35;
+      } else if (fin.includes("waterproof") || fin.includes("clear") || fin.includes("pvc") || fin.includes("pet")) {
+        mult *= 1.2;
+      } else if (fin.includes("kraft")) {
+        mult *= 1.1;
       }
-      const rate = interpolateTierRate(
-        [[50, 5.35], [100, 4.0], [200, 3.1], [500, 2.2], [1000, 1.6]],
+      const rate = stepTierRate(
+        [[50, 5.35], [100, 4.28], [500, 3.21], [1000, 3.0]],
         selectedUnits,
         mult,
       );
@@ -923,10 +930,10 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
 
     let rate = 7.65;
     if (isDL) {
-      rate = interpolateTierRate(
+      rate = stepTierRate(
         isDoubleSided
-          ? [[25, 9.53], [50, 8.54], [100, 8.36], [150, 8.36], [200, 8.36], [500, 7.47], [750, 7.47], [1000, 7.30]]
-          : [[25, 7.65], [50, 6.68], [100, 5.69], [150, 5.69], [200, 5.69], [300, 5.52], [500, 5.34], [750, 5.34], [1000, 5.16]],
+          ? [[25, 9.5254], [50, 8.5424], [100, 8.3644], [500, 7.4746], [1000, 7.2966]]
+          : [[25, 7.6525], [50, 6.678], [100, 5.6949], [300, 5.5169], [500, 5.339], [1000, 5.161]],
         selectedUnits,
       );
       if (is170) rate += 1.5;
@@ -971,75 +978,53 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     let rate = 18;
 
     if (productSlug === "brochures") {
-      // Folded brochures (Half Fold, Tri-Fold, Z-Fold — NOT stitched booklets)
-      const isA5 = sizeLower.includes("a5");
-      const isDL = sizeLower.includes("dl");
-      const baseAnchors: Array<[number, number]> = isDL
-        ? [[5, 38], [10, 35], [25, 25], [50, 20], [100, 16], [500, 12.5], [1000, 11]]
-        : isA5
-          ? [[5, 42], [10, 39.15], [25, 28], [50, 22], [100, 18], [500, 14], [1000, 12.5]]
-          : [[5, 65], [10, 60], [25, 40], [50, 30], [100, 25], [200, 23], [300, 21], [400, 20], [500, 18], [1000, 16.5]];
+      // Folded brochures (Printo custom-brochures cat=14: A5/DL 170g Half ₹46.20 | A4 170g Half ₹61.95 | TriFold +₹25.20)
+      const isA5orDL = sizeLower.includes("a5") || sizeLower.includes("dl");
+      const baseRate = stepTierRate(
+        isA5orDL
+          ? [[5, 39.15], [25, 36.48], [50, 31.14], [100, 29.36], [500, 21.36]]
+          : [[5, 52.5], [25, 46.27], [50, 43.6], [100, 40.93], [500, 36.48]],
+        selectedUnits,
+      );
       const sideMult = input.printSide === "Single-Sided (S/S)" ? 0.85 : 1.0;
-      let foldAddon = 0;
-      if (bindingLower.includes("tri") || bindingLower.includes("z-fold")) foldAddon = 3;
+      const foldAddon = bindingLower.includes("tri") || bindingLower.includes("z-fold") ? 21.36 : 0;
       let matAddon = 0;
-      if (finishLower.includes("300gsm")) matAddon += 8;
-      else if (finishLower.includes("220gsm")) matAddon += 4;
-      if (finishLower.includes("matte lamination") || finishLower.includes("glossy lamination")) matAddon += 6;
-      rate = interpolateTierRate(baseAnchors, selectedUnits, sideMult) + foldAddon + matAddon;
-    } else if (productSlug === "product-catalogue") {
-      // Printo product-catalog: 4 pages = ₹104 incl. GST (₹88.14 ex-GST) | 8 pages = ₹135 incl. GST (₹114.40 ex-GST)
-      const sizeMult = sizeLower.includes("a4") ? 1.2 : sizeLower.includes("8 x 8") ? 1.15 : 1.0;
-      let pageMult = 1.0;
-      if (pagesLower.includes("64")) pageMult = 5.2;
-      else if (pagesLower.includes("32")) pageMult = 2.95;
-      else if (pagesLower.includes("24")) pageMult = 2.35;
-      else if (pagesLower.includes("16")) pageMult = 1.7;
-      else if (pagesLower.includes("12")) pageMult = 1.35;
-      else if (pagesLower.includes("8")) pageMult = 1.0;
-      else if (pagesLower.includes("4")) pageMult = 88.14 / 114.4;
-
-      let matMult = 1.0;
-      if (finishLower.includes("300gsm coated paper")) matMult = 1.3;
-      else if (finishLower.includes("300gsm coated cover") || finishLower.includes("thick cover")) matMult = 1.15;
-
-      const lamAddon =
-        finishLower.includes("matte lamination") || finishLower.includes("glossy lamination") ? 10 : 0;
-      const bindSource = `${bindingLower} ${finishLower}`;
-      const bindAddon = bindSource.includes("perfect") ? 50 : bindSource.includes("wiro") ? 35 : 0;
-
-      rate =
-        interpolateTierRate(
-          [[5, 114.4], [10, 88], [25, 68], [50, 62], [100, 56], [500, 50], [1000, 45]],
-          selectedUnits,
-          sizeMult * pageMult * matMult,
-        ) +
-        lamAddon +
-        bindAddon;
+      if (finishLower.includes("300gsm")) matAddon += 7.12;
+      else if (finishLower.includes("220gsm")) matAddon += 1.78;
+      if (finishLower.includes("matte lamination") || finishLower.includes("glossy lamination")) matAddon += 17.8;
+      rate = Math.round((baseRate * sideMult + foldAddon + matAddon) * 100) / 100;
     } else {
-      // Magazines & Booklets matched to Printo Booklets (8 pages 170GSM Staple Pin = ₹135 incl. GST -> ₹114.40 ex-GST @ 5 books)
-      const sizeMult = sizeLower.includes("a4") ? 1.2 : sizeLower.includes("8 x 8") ? 1.15 : 1.0;
-      let pageMult = 1.0;
-      if (pagesLower.includes("48") || finishLower.includes("48")) pageMult = 3.9;
-      else if (pagesLower.includes("32") || finishLower.includes("32")) pageMult = 2.6;
-      else if (pagesLower.includes("24") || finishLower.includes("24")) pageMult = 2.15;
-      else if (pagesLower.includes("16") || finishLower.includes("16")) pageMult = 1.65;
-      else if (pagesLower.includes("12") || finishLower.includes("12")) pageMult = 1.32;
+      // Magazines & Product Catalogues (Matched to Printo cat=63 live rates across 4–64 pages & 5–500+ books)
+      const isSmallSize = sizeLower.includes("a5") || sizeLower.includes("dl") || sizeLower.includes("6 x 6");
+      const sizeOffset = isSmallSize ? -4.24 : 0;
 
-      const matMult = finishLower.includes("300gsm") ? 1.15 : 1.0;
-      const lamAddon =
-        finishLower.includes("matte lamination") || finishLower.includes("glossy lamination") ? 10 : 0;
+      let bookletTiers: Array<[number, number]>;
+      if (pagesLower.includes("64")) {
+        bookletTiers = [[5, 605.93], [10, 597.46], [50, 583.05], [100, 583.05], [500, 572.88]];
+      } else if (pagesLower.includes("48") || finishLower.includes("48")) {
+        bookletTiers = [[5, 470.34], [10, 461.86], [50, 447.46], [100, 447.46], [500, 437.29]];
+      } else if (pagesLower.includes("32") || finishLower.includes("32")) {
+        bookletTiers = [[5, 330.51], [10, 322.03], [50, 307.63], [100, 307.63], [500, 297.46]];
+      } else if (pagesLower.includes("24") || finishLower.includes("24")) {
+        bookletTiers = [[5, 266.95], [10, 258.47], [50, 244.07], [100, 244.07], [500, 233.9]];
+      } else if (pagesLower.includes("16") || finishLower.includes("16")) {
+        bookletTiers = [[5, 190.68], [10, 182.2], [50, 167.8], [100, 167.8], [500, 157.63]];
+      } else if (pagesLower.includes("12") || finishLower.includes("12")) {
+        bookletTiers = [[5, 156.78], [10, 148.31], [50, 133.9], [100, 133.9], [500, 123.73]];
+      } else if (pagesLower.includes("4")) {
+        bookletTiers = [[5, 88.14], [10, 82.0], [50, 71.0], [100, 71.0], [500, 62.0]];
+      } else {
+        bookletTiers = [[5, 118.64], [10, 110.17], [50, 95.76], [100, 95.76], [500, 85.59]];
+      }
+
+      let matAddon = 0;
+      if (finishLower.includes("300gsm coated paper")) matAddon = 42.37;
+      else if (finishLower.includes("300gsm") || finishLower.includes("thick cover")) matAddon = 33.9;
+
       const bindSource = `${bindingLower} ${finishLower}`;
-      const bindAddon = bindSource.includes("wiro") ? 45 : bindSource.includes("perfect") ? 35 : 0;
+      const bindAddon = bindSource.includes("wiro") ? 38.14 : bindSource.includes("perfect") ? 29.66 : 0;
 
-      rate =
-        interpolateTierRate(
-          [[5, 114.4], [10, 88], [25, 68], [50, 56], [100, 48], [500, 38], [1000, 32]],
-          selectedUnits,
-          sizeMult * pageMult * matMult,
-        ) +
-        lamAddon +
-        bindAddon;
+      rate = Math.round((stepTierRate(bookletTiers, selectedUnits) + sizeOffset + matAddon + bindAddon) * 100) / 100;
     }
 
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
@@ -1078,15 +1063,18 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
         basePoster + finishAddon,
       );
     } else if (productSlug === "tent-cards") {
-      // Printo Table Top Tent Cards: A5 ₹31 ex-GST (₹36.58 incl. GST) | A6 ₹24 | A4 ₹48 | Lamination +₹6
-      const baseTent = s.includes("a4") ? 48 : s.includes("a6") ? 24 : 31;
+      // Printo Table Top Tent Cards (cat=48 exact live slabs):
+      // A5 Portrait: ₹36.58 (10-50) | ₹34.22 (100) | ₹28.32 (500+)
+      // A5 Landscape: ₹38.94 -> ₹36.58 -> ₹33.04 | A4 Landscape: ₹69.62 -> ₹64.90 -> ₹60.18 | A6: ₹29.50 -> ₹27.14 -> ₹25.96
+      const tiers: Array<[number, number]> = s.includes("a4")
+        ? [[10, 59], [100, 55], [500, 51]]
+        : s.includes("a6")
+          ? [[10, 25], [100, 23], [500, 22]]
+          : s.includes("landscape")
+            ? [[10, 33], [100, 31], [500, 28]]
+            : [[10, 31], [100, 29], [500, 24]];
       const hasLam = f.includes("lamination") && !f.includes("no lamination");
-      const starter = baseTent + (hasLam ? 6 : 0);
-      rate = interpolateTierRate(
-        [[10, 1.0], [20, 0.90], [50, 0.77], [100, 0.68], [200, 0.58], [500, 0.48], [1000, 0.42]],
-        selectedUnits,
-        starter,
-      );
+      rate = stepTierRate(tiers, selectedUnits) + (hasLam ? 14 : 0);
     } else {
       // Danglers (Printo: Rectangle A5 ₹22 S/S -> ₹25.96 | Square 8.25" ₹32 | Circle 8" ₹38 | Double-Sided +₹6/pc | Bulk 500 = ₹19 S/S -> ₹22.42)
       const baseDangler = s.includes("custom")
@@ -1155,8 +1143,8 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
 
     if (env.includes("printed")) starter += 12;
 
-    const rate = interpolateTierRate(
-      [[10, 1.0], [20, 1.0], [25, 0.85], [50, 0.55], [100, 0.36], [200, 0.27], [500, 0.21], [1000, 0.18]],
+    const rate = stepTierRate(
+      [[10, 1.0], [25, 28 / 31], [50, 25 / 31], [100, 24 / 31], [500, 18 / 31]],
       selectedUnits,
       starter,
     );
@@ -1181,13 +1169,10 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     const sizeLower = selectedSize.toLowerCase();
     const finishLower = selectedFinish.toLowerCase();
     const isGoldPremium = sizeLower.includes("gold") || finishLower.includes("gold") || finishLower.includes("needle");
-    const isBulk12 = sizeLower.includes("12 page");
     const rate = stepTierRate(
-      isBulk12
-        ? [[1, 338.14], [5, 295.76], [10, 250], [50, 165], [100, 155], [500, 135], [1000, 125]]
-        : isGoldPremium
-          ? [[1, 338.14], [5, 317.80], [10, 295.76], [25, 275.42], [100, 250], [500, 220], [1000, 200]]
-          : [[1, 275.42], [5, 253.39], [10, 233.05], [25, 211.02], [100, 195], [500, 175], [1000, 155]],
+      isGoldPremium
+        ? [[1, 338.14], [5, 317.80], [10, 295.76], [25, 275.42], [100, 250], [500, 220], [1000, 200]]
+        : [[1, 275.42], [5, 253.39], [10, 233.05], [25, 211.02], [100, 195], [500, 175], [1000, 155]],
       selectedUnits,
     );
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
@@ -1209,31 +1194,9 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Wall Calendars (MOQ 50; step-tier slab rate stays constant until next circle: 50->99, 100->499, 500->999, 1000+):
-  if (productSlug === "wall-calendars") {
-    const sizeLower = selectedSize.toLowerCase();
-    let anchors: Array<[number, number]>;
-    if (sizeLower.includes("12 page") || sizeLower.includes("12-page")) {
-      anchors = [[50, 145], [100, 128], [500, 100], [1000, 90]];
-    } else if (sizeLower.includes("6 page") || sizeLower.includes("6-page")) {
-      anchors = [[50, 88], [100, 76], [500, 60], [1000, 50]];
-    } else if (sizeLower.includes("28")) {
-      anchors = [[50, 49], [100, 45], [500, 40], [1000, 35]];
-    } else {
-      anchors = [[50, 40], [100, 35], [500, 30], [1000, 23]];
-    }
-    const rate = stepTierRate(anchors, selectedUnits);
-    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
-    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
-  }
-
-  // Diaries (Corporate Softcover Wiro: 1->₹476, 5->₹2,301, 10/15->₹454.30/pc | Bulk Hardbound 100p: 50->₹175, 100->₹150 + GST)
+  // Diaries (Corporate Softcover Wiro: 1->₹476, 5->₹2,301, 10/15->₹454.30/pc)
   if (productSlug === "diaries-planners") {
-    const isHardbound = selectedSize.toLowerCase().includes("hardbound");
-    const rate = isHardbound
-      ? interpolateTierRate([[50, 175], [100, 150], [500, 138], [1000, 128]], selectedUnits)
-      : stepTierRate([[1, 403], [5, 390], [10, 385], [50, 365], [100, 345], [500, 320], [1000, 300]], selectedUnits);
+    const rate = stepTierRate([[1, 403], [5, 390], [10, 385], [50, 365], [100, 345], [500, 320], [1000, 300]], selectedUnits);
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };

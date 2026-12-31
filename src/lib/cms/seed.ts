@@ -70,7 +70,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
 
   // Always keep canonical catalog products & categories synced (e.g. rounded/premium cards, Printo rates, removed 13x19 items)
   if (productCount > 0) {
-    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleVoucherBooks, staleChallan, staleSelfInk, stalePamphlets, staleBrochure, stalePosters, staleWallPosters, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleSilverStickers, staleMrpLabels, staleCatVisiting, stalePresEnv, staleBanner, staleVinylLarge, staleRollup, stalePromoTable, staleFrosted, stale3DBoard, stale2DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleAcrylicKeychains, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
+    const [hasStdCard, hasRounded, hasPremium, hasTestItem, staleNormal, staleEasel, staleSunboard, staleLetterheads, staleEnvelopes, staleIdCards, staleCalendars, staleDiaries, hasTableTop3x6, hasA3WallCal, staleHolders, staleYoyo, staleLanyards, staleBillBooks, staleVoucherBooks, staleChallan, staleSelfInk, stalePamphlets, staleBrochure, stalePosters, staleWallPosters, staleCatalogue, staleTent, staleDangler, staleInvite, staleMagazines, staleNtStickers, staleSilverStickers, staleMrpLabels, staleCatVisiting, stalePresEnv, staleBanner, staleVinylLarge, staleRollup, stalePromoTable, staleFrosted, stale3DBoard, stale2DBoard, stalePhotoFrames, hasFrame4x6, hasMetalKeychain, staleAcrylicKeychains, staleMugs, staleHomepageDoc, deprecatedItem] = await Promise.all([
       prisma.product.findUnique({ where: { slug: "visiting-cards" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "rounded-visiting-cards" }, select: { id: true, image: true, basePrice: true, turnaround: true } }),
       prisma.product.findUnique({ where: { slug: "premium-visiting-cards" }, select: { id: true, image: true, basePrice: true } }),
@@ -82,6 +82,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "envelopes" }, select: { basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "id-cards-pvc" }, select: { name: true, gallery: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "table-calendars" }, select: { basePrice: true, gallery: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "diaries-planners" }, select: { name: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "table-top-calendar-3x6" }, select: { id: true } }),
       prisma.product.findUnique({ where: { slug: "a3-wall-calendar" }, select: { id: true } }),
       prisma.product.findUnique({ where: { slug: "id-card-holders" }, select: { image: true, gallery: true, basePrice: true } }),
@@ -92,7 +93,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "delivery-challan-books" }, select: { options: true } }),
       prisma.product.findUnique({ where: { slug: "self-inking-seals" }, select: { gallery: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "pamphlets" }, select: { image: true } }),
-      prisma.product.findUnique({ where: { slug: "brochures" }, select: { name: true, image: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "brochures" }, select: { name: true, basePrice: true, image: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "posters" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "wall-posters" }, select: { image: true } }),
       prisma.product.findUnique({ where: { slug: "product-catalogue" }, select: { basePrice: true, image: true, options: true } }),
@@ -136,6 +137,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
                   "one-way-vision-stickers",
                   "engraving-services",
                   "rubber-stamps",
+                  "wall-calendars",
                 ],
               },
             },
@@ -155,7 +157,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       hasTestItem.basePrice !== 1 ||
       hasRounded.image !== "/images/products/rounded-visiting-cards-studio.jpg" ||
       hasPremium.image !== "/images/products/premium-visiting-cards-studio.jpg" ||
-      staleNormal?.basePrice !== 531 ||
+      staleNormal?.basePrice !== 316 ||
       staleEasel?.basePrice !== 1298 ||
       !((staleEasel?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("4 x 3")) ||
       staleSunboard?.image !== "/images/products/sunboard-display-pro.jpg" ||
@@ -180,6 +182,9 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       staleLetterheads?.basePrice !== 236 ||
       staleEnvelopes?.basePrice !== 561 ||
       staleCalendars?.basePrice !== 325 ||
+      ((staleCalendars?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => /12 Page/i.test(s)) ||
+      ((staleDiaries?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => /Hardbound/i.test(s)) ||
+      ((staleEnvelopes?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => /A4|C4/i.test(s)) ||
       !((staleCalendars?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(3) ||
       !hasA3WallCal ||
       staleLanyards?.basePrice !== 407 ||
@@ -214,6 +219,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       !((staleSelfInk?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("20mm")) ||
       stalePamphlets?.image !== "/images/products/pamphlets-showcase-studio.jpg" ||
       staleBrochure?.name !== "Folded Brochures" ||
+      staleBrochure?.basePrice !== 310 ||
       staleBrochure?.image !== "/images/products/tri-fold-brouchers.jpg" ||
       stalePosters?.image !== "/images/products/posters-promotional-studio.jpg" ||
       staleWallPosters?.image !== "/images/products/wall-posters-interior-studio.jpg" ||
@@ -277,6 +283,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
                     "one-way-vision-stickers",
                     "engraving-services",
                     "rubber-stamps",
+                    "wall-calendars",
                   ],
                 },
               },
