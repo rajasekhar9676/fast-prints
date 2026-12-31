@@ -1,3 +1,4 @@
+import { isScheduledMaintenanceActive } from "@/lib/maintenance-schedule";
 import { NextResponse, type NextRequest } from "next/server";
 
 const BYPASS_PREFIXES = [
@@ -19,10 +20,17 @@ const BYPASS_EXACT = new Set([
 
 export function proxy(request: NextRequest) {
   /**
-   * Storefront live by default.
-   * Only shows maintenance page when `MAINTENANCE_MODE=true` is explicitly set.
+   * Storefront stays in Coming Soon mode until 12:00:00 AM IST (2027-01-01T00:00:00+05:30),
+   * then unlocks automatically unless `MAINTENANCE_MODE=true` is explicitly set.
    */
-  if (process.env.MAINTENANCE_MODE !== "true") {
+  if (!isScheduledMaintenanceActive()) {
+    if (request.nextUrl.pathname === "/maintenance") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/";
+      const res = NextResponse.redirect(url);
+      res.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+      return res;
+    }
     return NextResponse.next();
   }
 

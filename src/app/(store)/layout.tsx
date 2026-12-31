@@ -5,6 +5,7 @@ import { CustomerAuthProvider } from "@/context/customer-auth-context";
 import { StoreDataProvider } from "@/context/store-data-context";
 import { getCategories, getSettings } from "@/lib/cms/queries";
 import { getSeoSettings } from "@/lib/cms/seo-store";
+import { isScheduledMaintenanceActive } from "@/lib/maintenance-schedule";
 import { buildLocalBusinessJsonLd, buildWebSiteJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +14,7 @@ export const revalidate = 0;
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
 
-  if (process.env.MAINTENANCE_MODE === "true") {
+  if (isScheduledMaintenanceActive()) {
     return <MaintenanceView settings={settings} />;
   }
 

@@ -1,6 +1,8 @@
 import { MaintenanceView } from "@/components/maintenance-view";
 import { getSettings } from "@/lib/cms/queries";
+import { isScheduledMaintenanceActive } from "@/lib/maintenance-schedule";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +17,9 @@ export const metadata: Metadata = {
 };
 
 export default async function MaintenancePage() {
+  if (!isScheduledMaintenanceActive()) {
+    redirect("/");
+  }
   const settings = await getSettings();
   return <MaintenanceView settings={settings} />;
 }
