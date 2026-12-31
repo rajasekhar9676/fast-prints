@@ -994,18 +994,13 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Roll-Up Standees (5x2 & 6x3: Star Flex ₹1,530+GST - ₹5/qty | Photomatt PP Film 180gsm Economical & Standard Chrome)
+  // Event Standees / Roll-Up Standees (5x2 & 6x3: Star Flex ₹1,530+GST - ₹5/qty | Photomatt PP Film 180gsm)
   if (productSlug === "rollup-standees") {
     const fin = selectedFinish.toLowerCase();
-    let rate: number;
-    if (fin.includes("photomatt") || fin.includes("pp")) {
-      const anchors: Array<[number, number]> = fin.includes("chrome") || fin.includes("standard")
-        ? [[1, 3210], [5, 2675], [10, 2461]]
-        : [[1, 1678], [5, 1360], [10, 1269]];
-      rate = stepTierRate(anchors, selectedUnits);
-    } else {
-      rate = Math.max(1200, 1530 - (selectedUnits - 1) * 5);
-    }
+    const rate =
+      fin.includes("photomatt") || fin.includes("pp")
+        ? stepTierRate([[1, 1678], [5, 1360], [10, 1269]], selectedUnits)
+        : Math.max(1200, 1530 - (selectedUnits - 1) * 5);
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };

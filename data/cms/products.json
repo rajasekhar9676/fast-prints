@@ -2112,9 +2112,9 @@
   {
     "id": "bs-11",
     "slug": "rollup-standees",
-    "name": "Roll-Up Standees (6×3 ft, 5×2 ft)",
-    "shortDescription": "Pull-up banner standees in Star Flex (Black Back) or Photomatt PP Film · 1–10 online, 10+ via quote.",
-    "description": "Exhibition pull-up banner standees in 6×3 ft and 5×2 ft sizes on durable Star Flex Banner (Black Back) or smooth glare-free Photomatt PP Film (180gsm). Includes weighted aluminum cassette base and padded carry bag. Order 1–10 units online or request a quote for bulk quantities.",
+    "name": "Event Standees (Roll-Up 6×3 ft, 5×2 ft)",
+    "shortDescription": "Event roll-up banner standees in Star Flex (Black Back) or 180gsm Photomatt PP Film · 1–10 online.",
+    "description": "Exhibition and event pull-up banner standees in 6×3 ft and 5×2 ft sizes on durable Star Flex Banner (Black Back) or smooth glare-free Photomatt PP Film (180gsm). Includes weighted aluminum cassette base and padded carry bag. Order 1–10 units online or request a quote for bulk quantities.",
     "basePrice": 1805,
     "turnaround": "Same-day (Under 4 hrs)",
     "image": "/images/products/rollup-standees-pro.jpg",
@@ -2125,9 +2125,9 @@
     "category": "large-format",
     "popular": true,
     "bestseller": true,
-    "badge": "Express 4hr",
+    "badge": "Event Standee",
     "highlights": [
-      "6 × 3 ft & 5 × 2 ft Standard Sizes · Padded Travel Bag Included",
+      "Event Standee (6 × 3 ft & 5 × 2 ft) · Padded Travel Bag Included",
       "Materials: Star Flex Banner (Black Back) & Photomatt PP Film (180gsm)",
       "Online Orders 1–10 Units · Above 10 via Instant Quotation"
     ],
@@ -2138,8 +2138,7 @@
       ],
       "finishes": [
         "Star Flex Banner (Black Back)",
-        "Photomatt PP Film — Economical (180gsm)",
-        "Photomatt PP Film — Standard Chrome (180gsm)"
+        "Photomatt PP Film (180gsm)"
       ],
       "quantities": [
         1,
