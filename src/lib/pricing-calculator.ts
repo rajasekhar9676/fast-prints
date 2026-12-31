@@ -2,12 +2,29 @@ import { rateCardData, RateItem } from "@/data/rate-card";
 import type { Product, ProductPricingConfig, ProductPricingRule } from "@/types/product";
 
 export const STANDARD_BANGALORE_DELIVERY = 150;
+export const BANNERS_SIGNAGE_DELIVERY = 250;
+export const BANNERS_SIGNAGE_SLUGS = new Set([
+  "flex-banners",
+  "banners-vinyl-stickers",
+  "vinyl-stickers-large",
+  "frosted-stickers",
+  "sunboard-prints",
+  "sunboard-office-boards",
+  "easel-stands",
+  "canopy-tents",
+  "promo-table-stands",
+  "rollup-standees",
+  "luxury-rollup-standees",
+]);
 
 export function getStandardDeliveryCharge(
-  _productSlug?: string,
+  productSlug?: string,
   _selectedUnits?: number,
   deliveryChargeOverride?: number,
 ): number {
+  if (productSlug && BANNERS_SIGNAGE_SLUGS.has(productSlug)) {
+    return BANNERS_SIGNAGE_DELIVERY;
+  }
   if (typeof deliveryChargeOverride === "number" && Number.isFinite(deliveryChargeOverride) && deliveryChargeOverride >= 0) {
     return deliveryChargeOverride;
   }
@@ -977,25 +994,26 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Roll-Up Standees (5x2 & 6x3 same price: ₹1,530 + GST at 1 pc, -₹5 per qty)
+  // Roll-Up Standees (5x2 & 6x3: Star Flex ₹1,530+GST - ₹5/qty | Photomatt PP Film 180gsm Economical & Standard Chrome)
   if (productSlug === "rollup-standees") {
-    const rate = Math.max(1200, 1530 - (selectedUnits - 1) * 5);
+    const fin = selectedFinish.toLowerCase();
+    let rate: number;
+    if (fin.includes("photomatt") || fin.includes("pp")) {
+      const anchors: Array<[number, number]> = fin.includes("chrome") || fin.includes("standard")
+        ? [[1, 3210], [5, 2675], [10, 2461]]
+        : [[1, 1678], [5, 1360], [10, 1269]];
+      rate = stepTierRate(anchors, selectedUnits);
+    } else {
+      rate = Math.max(1200, 1530 - (selectedUnits - 1) * 5);
+    }
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Premium Photo PP Film Standees (Printo rates: Economical ₹1,980 | Standard Chrome ₹3,788 | Premium Outdoor 270 mic ₹8,207)
+  // Premium Standees (Printo standard-outdoor-standees: 3x6 ft, 270 mic Photogloss PP Film with Matte lamination, ₹8,206.90 incl. GST)
   if (productSlug === "luxury-rollup-standees") {
-    const fin = selectedFinish.toLowerCase();
-    const isPremium = fin.includes("premium") || fin.includes("270");
-    const isChrome = fin.includes("chrome") || fin.includes("standard");
-    const anchors: Array<[number, number]> = isPremium
-      ? [[1, 6955], [5, 6420], [10, 6153], [50, 5850], [100, 5600]]
-      : isChrome
-        ? [[1, 3210], [5, 2675], [10, 2461], [50, 2250], [100, 2100]]
-        : [[1, 1678], [5, 1360], [10, 1269], [50, 1180], [100, 1120]];
-    const rate = stepTierRate(anchors, selectedUnits);
+    const rate = stepTierRate([[1, 6955], [5, 6420], [10, 6153]], selectedUnits);
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };

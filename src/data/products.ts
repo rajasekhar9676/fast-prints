@@ -1784,8 +1784,8 @@ export const products: Product[] = [
     "id": "bs-02",
     "slug": "vinyl-stickers-large",
     "name": "Large Format Vinyl Stickers",
-    "shortDescription": "Wide-format weatherproof vinyl wall & glass prints in 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft & 8×4 ft.",
-    "description": "Transform storefronts, glass partitions, walls, and counter panels with wide-format weatherproof self-adhesive vinyl prints across 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft, and 8×4 ft sizes with protective Matte or Gloss lamination.",
+    "shortDescription": "Wide-format weatherproof vinyl wall & glass prints (2×3 ft to 8×4 ft) · 1–10 online, 10+ via quote.",
+    "description": "Transform storefronts, glass partitions, walls, and counter panels with wide-format weatherproof self-adhesive vinyl prints across 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft, and 8×4 ft sizes with protective Matte or Gloss lamination. Order 1–10 units online or contact us for 10+ bulk quantities.",
     "basePrice": 1062,
     "turnaround": "Same-day",
     "image": "/images/products/vinyl-sticker.jpg",
@@ -1795,8 +1795,8 @@ export const products: Product[] = [
     "category": "large-format",
     "highlights": [
       "Standard Wall & Glass Sizes: 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft & 8×4 ft",
-      "Self-Adhesive Wide-Format Vinyl Print",
-      "Protective Matte / Gloss Lamination for Zero Scratches"
+      "Self-Adhesive Wide-Format Vinyl Print with Matte / Gloss Lamination",
+      "Online Orders 1–10 Units · Above 10 via Contact / Quotation"
     ],
     "options": {
       "sizes": [
@@ -1816,25 +1816,11 @@ export const products: Product[] = [
         3,
         4,
         5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        6,
+        7,
+        8,
+        9,
+        10
       ]
     }
   },
@@ -1842,8 +1828,8 @@ export const products: Product[] = [
     "id": "bs-03",
     "slug": "frosted-stickers",
     "name": "Frosted Glass Stickers",
-    "shortDescription": "Privacy sandblast frosted glass window films in 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft & 8×4 ft panels.",
-    "description": "Upgrade office cabins, conference rooms, and storefront glass panels with sandblast frosted glass stickers in 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft, and 8×4 ft sheets. Choose plain sandblast frost, plotter logo cutout, or colour graphic print.",
+    "shortDescription": "Privacy sandblast frosted glass films (2×3 ft to 8×4 ft) · 1–10 online, 10+ via quote.",
+    "description": "Upgrade office cabins, conference rooms, and storefront glass panels with sandblast frosted glass stickers in 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft, and 8×4 ft sheets. Choose plain sandblast frost, plotter logo cutout, or colour graphic print. Order 1–10 units online or contact us for bulk orders.",
     "basePrice": 1062,
     "turnaround": "Same-day",
     "image": "/images/products/frosted-sticker.jpg",
@@ -1853,8 +1839,8 @@ export const products: Product[] = [
     "category": "large-format",
     "highlights": [
       "Glass Partition Panel Sizes: 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft & 8×4 ft",
-      "Same Large-Format Rates & Sizes Across All Panels",
-      "Sandblast Frosted, Plotter Cutout & Printed Frosted Options"
+      "Sandblast Frosted, Plotter Cutout & Printed Frosted Options",
+      "Online Orders 1–10 Units · Above 10 via Contact / Quotation"
     ],
     "options": {
       "sizes": [
@@ -1880,25 +1866,11 @@ export const products: Product[] = [
         3,
         4,
         5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        6,
+        7,
+        8,
+        9,
+        10
       ]
     }
   },
@@ -2143,8 +2115,8 @@ export const products: Product[] = [
     "id": "bs-11",
     "slug": "rollup-standees",
     "name": "Roll-Up Standees (6×3 ft, 5×2 ft)",
-    "shortDescription": "Aluminum pull-up banner standees with Star Flex (Black Back) banner & carry bag.",
-    "description": "Essential exhibition pull-up banner standee printed on weatherproof light-blocking Star Flex Banner (Black Back) in 6×3 ft and 5×2 ft formats. Pulls up smoothly from a weighted aluminum cassette base and includes a padded zip carry bag.",
+    "shortDescription": "Pull-up banner standees in Star Flex (Black Back) or Photomatt PP Film · 1–10 online, 10+ via quote.",
+    "description": "Exhibition pull-up banner standees in 6×3 ft and 5×2 ft sizes on durable Star Flex Banner (Black Back) or smooth glare-free Photomatt PP Film (180gsm). Includes weighted aluminum cassette base and padded carry bag. Order 1–10 units online or request a quote for bulk quantities.",
     "basePrice": 1805,
     "turnaround": "Same-day (Under 4 hrs)",
     "image": "/images/products/rollup-standees-pro.jpg",
@@ -2157,9 +2129,9 @@ export const products: Product[] = [
     "bestseller": true,
     "badge": "Express 4hr",
     "highlights": [
-      "6 × 3 ft & 5 × 2 ft Standard Sizes",
-      "Printed on Star Flex Banner (Black Back)",
-      "Weighted Aluminum Cassette Base + Padded Travel Bag"
+      "6 × 3 ft & 5 × 2 ft Standard Sizes · Padded Travel Bag Included",
+      "Materials: Star Flex Banner (Black Back) & Photomatt PP Film (180gsm)",
+      "Online Orders 1–10 Units · Above 10 via Instant Quotation"
     ],
     "options": {
       "sizes": [
@@ -2167,7 +2139,9 @@ export const products: Product[] = [
         "5 x 2 ft (Compact)"
       ],
       "finishes": [
-        "Star Flex Banner (Black Back)"
+        "Star Flex Banner (Black Back)",
+        "Photomatt PP Film — Economical (180gsm)",
+        "Photomatt PP Film — Standard Chrome (180gsm)"
       ],
       "quantities": [
         1,
@@ -2175,35 +2149,21 @@ export const products: Product[] = [
         3,
         4,
         5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        6,
+        7,
+        8,
+        9,
+        10
       ]
     }
   },
   {
     "id": "bs-12",
     "slug": "luxury-rollup-standees",
-    "name": "Premium Photo PP Film Standees",
-    "shortDescription": "Economical, Standard Chrome & Premium Outdoor standees with Photo PP Film matte/gloss media.",
-    "description": "Printo-grade Photo PP Film roll-up standees for corporate lobbies, expos, and showrooms. Available across Economical Photomatt PP (180gsm), Standard Chrome Teardrop Photomatt PP (180gsm), and Premium Outdoor Photogloss PP Film (270 mic).",
-    "basePrice": 1980,
+    "name": "Premium Standees (270 mic Photogloss PP)",
+    "shortDescription": "3×6 ft outdoor-grade 270 mic Photogloss PP film with Matte lamination & eco-solvent print · 1–10 online.",
+    "description": "Heavy-duty outdoor-ready Premium Standee in 3 × 6 ft format, eco-solvent printed on tear-resistant 270 micron Photogloss PP film with protective matte lamination on a sturdy aluminum roll-up base. Order 1–10 units online or request a bulk quotation.",
+    "basePrice": 8207,
     "turnaround": "Same-day",
     "image": "/images/products/luxury-rollup-standy.jpg",
     "gallery": [
@@ -2212,19 +2172,16 @@ export const products: Product[] = [
     ],
     "category": "large-format",
     "highlights": [
-      "Economical, Standard Chrome & Premium Outdoor Stand Options",
-      "High-Definition Photo PP Film (180gsm Matte / 270 mic Outdoor Gloss)",
-      "Heavy Aluminum Base with Padded Zippered Carry Case"
+      "3 × 6 ft Outdoor-Ready Eco-Solvent Standee with Aluminum Base",
+      "Material: 270 Micron Photogloss PP Film with Matte Lamination",
+      "Online Orders 1–10 Units · Above 10 via Instant Quotation"
     ],
     "options": {
       "sizes": [
-        "6 x 3 ft (Standard)",
-        "5 x 2 ft (Compact)"
+        "6 x 3 ft (3 × 6 ft Standard)"
       ],
       "finishes": [
-        "Economical Standee — Photomatt PP Film (180gsm)",
-        "Standard Chrome Standee — Photomatt PP Film (180gsm)",
-        "Premium Outdoor Standee — Photogloss PP Film (270 mic)"
+        "Photogloss PP Film 270 mic with Matte Lamination (Eco-Solvent)"
       ],
       "quantities": [
         1,
@@ -2232,25 +2189,11 @@ export const products: Product[] = [
         3,
         4,
         5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        6,
+        7,
+        8,
+        9,
+        10
       ]
     }
   },
@@ -2594,6 +2537,15 @@ export const products: Product[] = [
         "Navy Blue",
         "Royal Blue",
         "Heather Grey"
+      ],
+      "bindingsLabel": "Garment Size",
+      "bindings": [
+        "S (Chest 38 in)",
+        "M (Chest 40 in)",
+        "L (Chest 42 in)",
+        "XL (Chest 44 in)",
+        "XXL (Chest 46 in)",
+        "Assorted Mix (S / M / L / XL / XXL)"
       ],
       "quantities": [
         20,
@@ -3098,8 +3050,7 @@ export const products: Product[] = [
     ],
     "options": {
       "sizes": [
-        "70 x 25 mm (Standard)",
-        "75 x 30 mm (Executive)"
+        "70 x 25 mm (Standard)"
       ],
       "finishes": [
         "Brushed Gold Metal",
@@ -3199,8 +3150,7 @@ export const products: Product[] = [
         "Standard (9.25 x 7.5 in / 235 x 190 mm)"
       ],
       "finishes": [
-        "Standard Precision Edge",
-        "Stitched Anti-Fray Border"
+        "Standard Precision Edge"
       ],
       "quantities": [
         1,

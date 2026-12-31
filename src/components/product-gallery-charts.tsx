@@ -42,10 +42,12 @@ export function getGalleryChartSlides(product: Product): GalleryChartSlideDef[] 
   const slides: GalleryChartSlideDef[] = [];
 
   if (slug === "tshirt-printing") {
-    slides.push(
-      { id: "tshirt-size", kind: "tshirt-size", shortLabel: "Size Chart", title: "T-Shirt Size Chart (mm)" },
-      { id: "tshirt-locations", kind: "tshirt-locations", shortLabel: "Print Areas", title: "Print Locations (mm)" },
-    );
+    slides.push({
+      id: "tshirt-size",
+      kind: "tshirt-size",
+      shortLabel: "Size Chart",
+      title: "T-Shirt Size Chart (mm)",
+    });
   } else if (slug === "envelopes") {
     slides.push({
       id: "envelope-size",
