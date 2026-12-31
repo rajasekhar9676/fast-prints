@@ -327,7 +327,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Stickers & Labels (Printo starter MOQ 30/50 + Fast Prints bulk wholesale discounts)
+  // Stickers & Labels (Sheet Stickers 13"x19", 1-50 sheets step pricing + Barcode Labels)
   if (
     productSlug === "normal-stickers" ||
     productSlug === "barcode-stickers" ||
@@ -356,58 +356,10 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
     }
 
-    // Packaging & MRP Labels (Matched to Printo product-packaging-labels cat=56: MOQ 50 @ ₹6.31/pc -> ₹316 | 100->₹505 | 500->₹1,894 | 1000->₹3,540)
-    if (productSlug === "mrp-labels" || productSlug === "normal-stickers") {
-      let mult = 1;
-      if (selectedSize.includes('6"')) mult *= 3.0;
-      else if (selectedSize.includes('5"')) mult *= 2.5;
-      else if (selectedSize.includes('4"')) mult *= 2.0;
-      else if (selectedSize.includes('2" x 3"')) mult *= 1.5;
-      else if (selectedSize.includes('2" x 2"')) mult *= 1.25;
-      else if (selectedSize.includes('1.5"')) mult *= 1.1;
-      const fin = selectedFinish.toLowerCase();
-      if (fin.includes("gold") || fin.includes("silver")) {
-        mult *= 1.35;
-      } else if (fin.includes("waterproof") || fin.includes("clear") || fin.includes("pvc") || fin.includes("pet")) {
-        mult *= 1.2;
-      } else if (fin.includes("kraft")) {
-        mult *= 1.1;
-      }
-      const rate = stepTierRate(
-        [[50, 5.35], [100, 4.28], [500, 3.21], [1000, 3.0]],
-        selectedUnits,
-        mult,
-      );
-      const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
-      const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-      return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
-    }
-
-    // Normal Paper & Waterproof Opaque White Vinyl (₹17.70/pc -> ₹15 ex-GST)
-    // Clear Transparent Vinyl (₹15.34/pc -> ₹13 ex-GST) | Gold/Silver Foil (₹18.50/pc -> ₹15.68 ex-GST)
-    const finishLower = selectedFinish.toLowerCase();
-    const isMetallic =
-      productSlug === "gold-stickers" ||
-      productSlug === "silver-stickers" ||
-      finishLower.includes("gold") ||
-      finishLower.includes("silver");
-    const isTransparent =
-      productSlug === "transparent-stickers" ||
-      finishLower.includes("clear");
-
-    const starterRate = isMetallic ? 15.68 : isTransparent ? 13.0 : 15.0; // Printo 30-pc starter rates
-    let sizeMultiplier = 1.0;
-    if (selectedSize.includes('6"')) sizeMultiplier = 2.8;
-    else if (selectedSize.includes('5"')) sizeMultiplier = 2.3;
-    else if (selectedSize.includes('4"')) sizeMultiplier = 1.85;
-    else if (selectedSize.includes('2" x 3"')) sizeMultiplier = 1.35;
-    else if (selectedSize.includes('2" x 2"')) sizeMultiplier = 1.15;
-    else if (selectedSize.includes('1.5"')) sizeMultiplier = 1.05;
-
-    const rate = interpolateTierRate(
-      [[30, 1.0], [50, 0.8], [100, 0.62], [200, 0.48], [500, 0.36], [1000, 0.28], [2000, 0.22]],
+    // 13" x 19" Packaging & Sticker Sheets (1-10: ₹300, 11-20: ₹280, 21-30: ₹260, 31-40: ₹240, 41-50: ₹220 + GST per sheet)
+    const rate = stepTierRate(
+      [[1, 300], [11, 280], [21, 260], [31, 240], [41, 220]],
       selectedUnits,
-      starterRate * sizeMultiplier,
     );
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
@@ -464,15 +416,9 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Button Badges (Printo round-button-badges: MOQ 5 @ ₹73.16 incl. GST -> ₹62 ex-GST, smooth bulk taper to 1,000)
+  // Button Badges (Standard Size: 10–30 pcs ₹50/pc incl. GST [₹500 for 10] | 40–50 pcs ₹45/pc incl. GST)
   if (productSlug === "button-badges" || productSlug === "round-pin-badges") {
-    const size = selectedSize || selectedFinish;
-    const anchors: Array<[number, number]> = size.includes("70mm")
-      ? [[5, 72], [10, 44], [25, 28], [50, 20], [100, 18], [500, 15], [1000, 14]]
-      : size.includes("55mm") || size.includes("58mm")
-        ? [[5, 68], [10, 40], [25, 24], [50, 16], [100, 13], [500, 10.5], [1000, 9]]
-        : [[5, 62], [10, 36], [25, 22], [50, 15], [100, 12], [500, 9.5], [1000, 8]];
-    const rate = interpolateTierRate(anchors, selectedUnits);
+    const rate = selectedUnits >= 40 ? 45 / 1.18 : 50 / 1.18;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
@@ -505,73 +451,44 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: subtotal + gstAmount };
   }
 
-  // Banners & Large-Format Vinyl (Printo custom-printed-banners ₹637.35 -> ₹540.12 ex-GST starter, smooth sq.ft scaling)
+  // Banners & Large-Format Vinyl / Frosted Stickers
   if (
     productSlug === "banners-vinyl-stickers" ||
     productSlug === "flex-banners" ||
-    productSlug === "vinyl-stickers-large"
+    productSlug === "vinyl-stickers-large" ||
+    productSlug === "frosted-stickers"
   ) {
     const areaSqFt = parseSqFtFromSize(selectedSize);
-    const totalSqFt = areaSqFt * selectedUnits * quantity;
-    if (productSlug === "vinyl-stickers-large") {
-      const noLam = selectedFinish.toLowerCase().includes("no lamination");
-      const baseAnchors: Array<[number, number]> = noLam
-        ? [[1, 115], [25, 115], [50, 105], [100, 95], [500, 82], [1000, 74]]
-        : [[1, 130], [25, 130], [50, 120], [100, 110], [500, 95], [1000, 85]];
-      const unitPrice = interpolateTierRate(baseAnchors, totalSqFt, areaSqFt);
+    if (productSlug === "vinyl-stickers-large" || productSlug === "frosted-stickers") {
+      // Exact fixed panel rates (₹150/sq.ft + GST): 2x3=900, 3x4=1800, 5x3=2250, 6x4=3600, 8x4=4800
+      const unitPrice = Math.round(150 * areaSqFt * 100) / 100;
       const subtotal = Math.round(unitPrice * selectedUnits * quantity * 100) / 100;
       const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
       return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
     }
     const isStar = selectedFinish.includes("Star Flex");
-    const isFabric = selectedFinish.toLowerCase().includes("fabric");
     const effectiveSqFt = selectedSize.includes("Custom") ? 6 : areaSqFt;
     const effectiveTotalSqFt = effectiveSqFt * selectedUnits * quantity;
     const anchors: Array<[number, number]> = isStar
       ? [[6, 175.33], [50, 140], [100, 115], [500, 98], [1000, 88]]
-      : isFabric
-        ? [[6, 105], [50, 85], [100, 68], [500, 58], [1000, 50]]
-        : [[6, 90.02], [50, 70], [100, 55], [500, 48], [1000, 42]];
-    const eyeletAddon = (input.selectedBinding || "").toLowerCase().includes("every 2") ? 50 : 0;
-    const unitPrice = Math.round((interpolateTierRate(anchors, effectiveTotalSqFt, effectiveSqFt) + eyeletAddon) * 100) / 100;
+      : [[6, 90.02], [50, 70], [100, 55], [500, 48], [1000, 42]];
+    const unitPrice = Math.round(interpolateTierRate(anchors, effectiveTotalSqFt, effectiveSqFt) * 100) / 100;
     const subtotal = Math.round(unitPrice * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Frosted Vinyl Decals (Printo frosted-decals: 6x4 in = ₹129 ex-GST -> ₹152.22 incl. GST, scales to 48x36 in & per sq.ft)
-  if (productSlug === "frosted-stickers") {
-    const sizeLower = selectedSize.toLowerCase();
-    const finishLower = selectedFinish.toLowerCase();
-    let starter = 55;
-    if (sizeLower.includes("6 x 4")) starter = 129;
-    else if (sizeLower.includes("6 x 6")) starter = 145;
-    else if (sizeLower.includes("8 x 6")) starter = 165;
-    else if (sizeLower.includes("8 x 8")) starter = 185;
-    else if (sizeLower.includes("10 x 8")) starter = 195;
-    else if (sizeLower.includes("12 x 12")) starter = 240;
-    else if (sizeLower.includes("18 x 12")) starter = 320;
-    else if (sizeLower.includes("24 x 18")) starter = 450;
-    else if (sizeLower.includes("36 x 24")) starter = 720;
-    else if (sizeLower.includes("48 x 36")) starter = 1140;
-    else starter = 55; // per sq.ft custom
-
-    let finMult = 1.0;
-    if (finishLower.includes("printed")) finMult = 1.75;
-    else if (finishLower.includes("plotter")) finMult = 1.35;
-    else if (finishLower.includes("clear") || finishLower.includes("photomatt") || finishLower.includes("white back")) finMult = 1.05;
-
-    const unitPrice = interpolateTierRate(
-      [[1, 1.0], [10, 0.92], [25, 0.86], [50, 0.78], [100, 0.70], [500, 0.62], [1000, 0.56]],
-      selectedUnits,
-      starter * finMult,
-    );
+  // Sunboard 5mm Office Name Boards & Large Panels (2x3=₹1,200 | 3x4=₹2,400 | 5x3=₹3,000 | 6x4=₹4,800 | 8x4=₹6,400 + GST)
+  if (productSlug === "sunboard-office-boards") {
+    const areaSqFt = parseSqFtFromSize(selectedSize);
+    const ratePerSqFt = stepTierRate([[1, 200], [10, 190], [50, 180], [100, 170]], selectedUnits);
+    const unitPrice = Math.round(ratePerSqFt * areaSqFt * 100) / 100;
     const subtotal = Math.round(unitPrice * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Sunboard 5mm Display Signs (Matched to Printo 5mm sunboard-signs live pricing: 4x6 in ₹213 -> ₹251.34 | 12x18 in ₹441 -> ₹520.38 | 2x3 ft ₹900 -> ₹1,062 incl. GST)
+  // Sunboard 5mm Small Display Signs (Printo sizes, no lamination; 12x18 in = ₹400 + GST / ₹472 incl. GST)
   if (productSlug === "sunboard-prints") {
     const sLower = selectedSize.toLowerCase();
     const bindLower = (input.selectedBinding || "").toLowerCase();
@@ -584,11 +501,10 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       ["8 x 8 in", [[1, 294], [4, 294], [5, 259], [49, 259], [50, 233], [99, 233], [100, 216], [500, 195], [1000, 180]], 91, 350],
       ["6 x 18 in", [[1, 398], [4, 398], [5, 363], [49, 363], [50, 338], [99, 338], [100, 319], [500, 288], [1000, 265]], 91, 380],
       ["12 x 12", [[1, 385], [4, 385], [5, 350], [49, 350], [50, 326], [99, 326], [100, 307], [500, 278], [1000, 255]], 91, 390],
-      ["12 x 18", [[1, 441], [4, 441], [5, 405], [49, 405], [50, 381], [99, 381], [100, 363], [500, 330], [1000, 302]], 91, 399],
+      ["12 x 18", [[1, 400], [4, 400], [5, 375], [49, 375], [50, 355], [99, 355], [100, 335], [500, 305], [1000, 280]], 91, 399],
       ["15 x 20", [[1, 496], [4, 496], [5, 461], [49, 461], [50, 436], [99, 436], [100, 417], [500, 380], [1000, 348]], 91, 407],
       ["18 x 24", [[1, 526], [4, 526], [5, 491], [49, 491], [50, 467], [99, 467], [100, 448], [500, 405], [1000, 372]], 91, 440],
       ["20 x 30", [[1, 557], [4, 557], [5, 522], [49, 522], [50, 498], [99, 498], [100, 479], [500, 435], [1000, 398]], 91, 472],
-      ["24 x 36", [[1, 900], [4, 900], [5, 840], [49, 800], [50, 760], [100, 700], [500, 620], [1000, 560]], 110, 480],
     ];
 
     const matched = sunboard5mmTiers.find(([key]) => sLower.includes(key));
@@ -604,10 +520,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
       const areaSqFt = parseSqFtFromSize(selectedSize);
       const totalSqFt = areaSqFt * selectedUnits * quantity;
       const mountAddon = isStuds ? 480 : isChain ? 120 : 0;
-      const anchors: Array<[number, number]> =
-        areaSqFt >= 6
-          ? [[6, 150], [50, 128], [100, 112], [500, 98], [1000, 88]]
-          : [[1, 225], [6, 150], [50, 128], [100, 112], [500, 98], [1000, 88]];
+      const anchors: Array<[number, number]> = [[1, 225], [6, 150], [50, 128], [100, 112], [500, 98], [1000, 88]];
       unitPrice = Math.round((interpolateTierRate(anchors, totalSqFt, areaSqFt) + mountAddon) * 100) / 100;
     }
 
@@ -632,54 +545,20 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
+  // Canopy Tents (4x4x7 ft ₹6,500 + GST | 6x6x7 ft ₹8,500 + GST · Star Flex Black Back)
   if (productSlug === "canopy-tents") {
-    const isLarge = selectedSize.includes("6 x 6");
-    const f = selectedFinish.toLowerCase();
-    let starter = isLarge ? 4500 : 3500;
-    if (f.includes("4-sided") || f.includes("full")) starter = isLarge ? 8500 : 6500;
-    else if (f.includes("back wall")) starter = isLarge ? 6200 : 4800;
-    const rate = interpolateTierRate(
-      [[1, 1.0], [5, 0.96], [10, 0.92], [50, 0.86], [100, 0.82], [500, 0.76], [1000, 0.72]],
-      selectedUnits,
-      starter,
-    );
+    const rate = selectedSize.includes("6 x 6") ? 8500 : 6500;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  if (productSlug === "2d-boards" || productSlug === "3d-led-boards") {
-    if (productSlug === "3d-led-boards") {
-      const f = selectedFinish.toLowerCase();
-      const areaSqFt = parseSqFtFromSize(selectedSize);
-      const ratePerSqFt =
-        f.includes("stainless") || f.includes("halo")
-          ? 1950
-          : f.includes("neon")
-            ? 1650
-            : 1500;
-      const mountAddon = (input.selectedBinding || "").toLowerCase().includes("stud") ? 350 : 0;
-      const rate =
-        interpolateTierRate(
-          [[1, 1.0], [10, 0.95], [50, 0.90], [100, 0.85], [500, 0.80], [1000, 0.75]],
-          selectedUnits,
-          ratePerSqFt * areaSqFt,
-        ) + mountAddon;
-      const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
-      const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-      return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
-    }
-    const areaSqFt = parseSqFtFromSize(selectedSize);
-    const starterPerSqFt = selectedFinish.toLowerCase().includes("acrylic") ? 650 : 450;
-    const ratePerSqFt = interpolateTierRate(
-      [[1, 1.0], [10, 0.95], [50, 0.90], [100, 0.85], [500, 0.80], [1000, 0.75]],
-      areaSqFt * selectedUnits * quantity,
-      starterPerSqFt,
-    );
-    const unitPrice = Math.round(ratePerSqFt * areaSqFt * 100) / 100;
-    const subtotal = Math.round(unitPrice * selectedUnits * quantity * 100) / 100;
+  // Promo Table Stands (₹3,000 + GST per unit · online qty locked to 1)
+  if (productSlug === "promo-table-stands") {
+    const rate = 3000;
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
-    return { unitPrice, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
   // Classic Oval Yoyo Badge Reel (exact PDF tiers: 10->₹897, 20->₹1,746, 30/40->₹81.42/pc, 50->₹3,953, 100->₹7,552)
@@ -1098,22 +977,25 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Roll-Up Standees (Printo roll-up-standees: ₹1,980.04 incl. GST -> ₹1,678 ex-GST)
-  if (productSlug === "rollup-standees" || productSlug === "luxury-rollup-standees") {
-    let starter = productSlug === "luxury-rollup-standees" ? 2150 : 1678;
-    if (productSlug === "rollup-standees" && selectedSize.includes("5 x 2")) {
-      starter = 1450;
-    } else if (productSlug === "luxury-rollup-standees" && selectedSize.includes("6.5 x 3.2")) {
-      starter = 2550;
-    }
-    if (selectedFinish.toLowerCase().includes("pet")) {
-      starter += 200;
-    }
-    const rate = interpolateTierRate(
-      [[1, 1.0], [10, 0.94], [50, 0.88], [100, 0.84], [500, 0.78], [1000, 0.74]],
-      selectedUnits,
-      starter,
-    );
+  // Roll-Up Standees (5x2 & 6x3 same price: ₹1,530 + GST at 1 pc, -₹5 per qty)
+  if (productSlug === "rollup-standees") {
+    const rate = Math.max(1200, 1530 - (selectedUnits - 1) * 5);
+    const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
+    const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
+    return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
+  }
+
+  // Premium Photo PP Film Standees (Printo rates: Economical ₹1,980 | Standard Chrome ₹3,788 | Premium Outdoor 270 mic ₹8,207)
+  if (productSlug === "luxury-rollup-standees") {
+    const fin = selectedFinish.toLowerCase();
+    const isPremium = fin.includes("premium") || fin.includes("270");
+    const isChrome = fin.includes("chrome") || fin.includes("standard");
+    const anchors: Array<[number, number]> = isPremium
+      ? [[1, 6955], [5, 6420], [10, 6153], [50, 5850], [100, 5600]]
+      : isChrome
+        ? [[1, 3210], [5, 2675], [10, 2461], [50, 2250], [100, 2100]]
+        : [[1, 1678], [5, 1360], [10, 1269], [50, 1180], [100, 1120]];
+    const rate = stepTierRate(anchors, selectedUnits);
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
@@ -1213,24 +1095,21 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // T-Shirts (Printo custom-t-shirts: ₹499 incl. GST -> ₹422.88 ex-GST @ 1 pc, drops cleanly to 1,000)
+  // T-Shirts (MOQ 20: Round Neck Jersey ₹350 | Collar Jersey ₹450 | Round Neck Cotton ₹450 | Collar Cotton ₹650 + GST)
   if (productSlug === "tshirt-printing") {
     const s = selectedSize.toLowerCase();
-    const starter = s.includes("polo") ? 508 : s.includes("dry-fit") ? 450 : 422.88;
-    const rate = interpolateTierRate(
-      [[1, 1.0], [5, 0.9], [10, 0.8], [25, 0.72], [50, 0.65], [200, 0.60], [500, 0.55], [1000, 0.50]],
-      selectedUnits,
-      starter,
-    );
+    const isCotton = s.includes("cotton");
+    const isCollar = s.includes("collar");
+    const rate = isCotton ? (isCollar ? 650 : 450) : isCollar ? 450 : 350;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Caps (Printo premium-cotton-caps: ₹307.65 incl. GST -> ₹260.72 ex-GST @ 1 pc, drops cleanly to 1,000)
+  // Caps (Black Only: ₹300 + GST)
   if (productSlug === "cap-printing") {
     const rate = interpolateTierRate(
-      [[1, 260.72], [5, 235], [10, 215], [25, 195], [50, 175], [100, 155], [500, 140], [1000, 128]],
+      [[1, 300], [10, 285], [50, 265], [100, 245], [500, 225], [1000, 210]],
       selectedUnits,
     );
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
@@ -1238,16 +1117,9 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
   }
 
-  // Mouse Pads (Printo custom-mousepads: ₹266.68 incl. GST -> ₹226 ex-GST @ 1 pc)
+  // Mouse Pads (Standard size only: 1–10 pcs @ ₹250 + GST = ₹295 incl. GST)
   if (productSlug === "mouse-pad-print") {
-    let addon = 0;
-    if (selectedSize.toLowerCase().includes("large")) addon += 60;
-    if (selectedFinish.toLowerCase().includes("stitched")) addon += 25;
-    const rate =
-      interpolateTierRate(
-        [[1, 226], [5, 160], [25, 125], [50, 110], [100, 95], [500, 85], [1000, 75]],
-        selectedUnits,
-      ) + addon;
+    const rate = 250;
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
     const gstAmount = Math.round(subtotal * 0.18 * 100) / 100;
     return { unitPrice: rate, subtotal, gstAmount, totalWithGst: Math.round((subtotal + gstAmount) * 100) / 100 };
@@ -1265,10 +1137,10 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
     };
   }
 
-  // Smooth volume scaling for remaining products (satin-keychains, name-badges, pillow-print, wall-posters, etc.)
+  // Satin Ribbon Keychains (6 inches, MOQ 100, ₹25 + GST)
   if (productSlug === "satin-keychains") {
     const rate = interpolateTierRate(
-      [[10, 45], [20, 40], [50, 36], [100, 32], [200, 28], [500, 25], [1000, 22]],
+      [[100, 25], [500, 23], [1000, 21]],
       selectedUnits,
     );
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
@@ -1278,7 +1150,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
 
   if (productSlug === "name-badges") {
     const rate = interpolateTierRate(
-      [[5, 120], [10, 110], [20, 105], [50, 95], [100, 85], [200, 75], [500, 65], [1000, 55]],
+      [[1, 200], [50, 200], [100, 185], [500, 170], [1000, 155]],
       selectedUnits,
     );
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
@@ -1288,7 +1160,7 @@ function computeBaseConfiguratorPrice(input: ConfiguratorInput): {
 
   if (productSlug === "pillow-print") {
     const rate = interpolateTierRate(
-      [[1, 350], [10, 320], [20, 295], [50, 270], [100, 240], [500, 210], [1000, 195]],
+      [[1, 450], [10, 425], [50, 395], [100, 365], [500, 340], [1000, 320]],
       selectedUnits,
     );
     const subtotal = Math.round(rate * selectedUnits * quantity * 100) / 100;
@@ -1329,7 +1201,7 @@ export const SQFT_PRICED_SLUGS = new Set([
   "vinyl-stickers-large",
   "frosted-stickers",
   "sunboard-prints",
-  "2d-boards",
+  "sunboard-office-boards",
 ]);
 
 export function productSupportsBothSides(slug: string): boolean {
