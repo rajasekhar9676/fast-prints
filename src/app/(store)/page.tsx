@@ -43,23 +43,23 @@ const GIFT_TILES = [
   {
     name: "Photo Pillows & Cushions",
     tag: "Full-Color Satin Cushion",
-    price: "From ₹350",
+    price: "From ₹450 + GST",
     href: "/pillow-print",
     image: "/images/products/printed-pillow.jpg",
   },
   {
     name: "Printed Caps",
-    tag: "Embroidered & Printed",
-    price: "From ₹180",
+    tag: "Embroidered & Printed · Black Only",
+    price: "From ₹300 + GST",
     href: "/cap-printing",
     image: "/images/products/gift-caps-luxury.jpg",
   },
   {
-    name: "Metal Keychains",
-    tag: "Laser Engraved Steel",
-    price: "From ₹316",
-    href: "/metal-keychains",
-    image: "/images/products/metal-keychains-pro.jpg",
+    name: "Satin Keychains",
+    tag: "6-Inch Full-Colour Ribbon",
+    price: "From ₹25 + GST",
+    href: "/satin-keychains",
+    image: "/images/products/satin-keychain.jpg",
   },
 ];
 

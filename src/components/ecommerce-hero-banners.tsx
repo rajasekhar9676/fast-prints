@@ -114,10 +114,10 @@ const EXPLORE_CATEGORIES: CategoryCardItem[] = [
     image: "/images/products/gift-mixed-frames.jpg",
   },
   {
-    id: "metal-keychains",
-    name: "Keychains & Merch",
-    href: "/metal-keychains",
-    image: "/images/products/metal-keychains-pro.jpg",
+    id: "satin-keychains",
+    name: "Satin Keychains",
+    href: "/satin-keychains",
+    image: "/images/products/satin-keychain.jpg",
   },
   {
     id: "invitations",

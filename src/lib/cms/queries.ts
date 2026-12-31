@@ -153,6 +153,12 @@ const DEPRECATED_PRODUCT_SLUGS = new Set([
   "one-way-vision-stickers",
   "engraving-services",
   "rubber-stamps",
+  "wall-calendars",
+  "2d-boards",
+  "3d-led-boards",
+  "metal-keychains",
+  "acrylic-keychains",
+  "alphabet-keychains",
 ]);
 
 function isDeprecatedCatalogProduct(product: Pick<Product, "slug" | "name">): boolean {
@@ -189,8 +195,11 @@ export async function getProducts(): Promise<Product[]> {
 const PRODUCT_SLUG_ALIASES: Record<string, string> = {
   "photo-print": "photo-frames",
   "photo-prints": "photo-frames",
-  "wall-signage-printing": "3d-led-boards",
-  "signage": "3d-led-boards",
+  "wall-signage-printing": "sunboard-office-boards",
+  "signage": "sunboard-office-boards",
+  "metal-keychains": "satin-keychains",
+  "acrylic-keychains": "satin-keychains",
+  "alphabet-keychains": "satin-keychains",
   "id-card-lanyard-combo": "id-cards-pvc",
   "lanyards": "lanyard-tags",
   "tags": "lanyard-tags",

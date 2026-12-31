@@ -60,7 +60,7 @@ export const storeImages = {
   luxuryRollupStandy: "/images/products/luxury-rollup-standy.jpg",
   laserEngravingTree: "/images/products/laser-engraving-pro.jpg",
   boards3DOpen: "/images/products/3d-boards.jpg",
-  boards2DWelcome: "/images/products/2d-boards.jpg",
+  sunboardOffice: "/images/products/sunboard-prints-5mm.jpg",
   uvPrintAcrylic: "/images/products/uv-print-acrylic.jpg",
   acrylicStandA4: "/images/products/a4-acrylic-stand.jpg",
   acrylicStandA5: "/images/products/a5-acrylic-stand.jpg",

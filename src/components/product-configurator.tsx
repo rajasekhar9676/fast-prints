@@ -105,10 +105,30 @@ export function ProductConfigurator({ product }: { product: Product }) {
   }, [isLaminatedVisitingCard, product.options.quantities, product.slug, selectedFinish, selectedSize]);
 
   const productMaxOnlineQty =
-    product.slug === "magazines" || product.slug === "product-catalogue"
-      ? 500
-      : MAX_ONLINE_ORDER_QTY;
+    product.slug === "canopy-tents" || product.slug === "promo-table-stands"
+      ? 1
+      : product.slug === "easel-stands" || product.slug === "mouse-pad-print"
+        ? 10
+        : product.slug === "round-pin-badges" ||
+            product.slug === "normal-stickers" ||
+            product.slug === "mrp-labels" ||
+            product.slug === "non-tearable-stickers-pvc" ||
+            product.slug === "gold-stickers" ||
+            product.slug === "silver-stickers" ||
+            product.slug === "transparent-stickers"
+          ? 50
+          : product.slug === "magazines" || product.slug === "product-catalogue"
+            ? 500
+            : MAX_ONLINE_ORDER_QTY;
   const maxOrderLabel = productMaxOnlineQty.toLocaleString("en-IN");
+
+  const isSheetStickerProduct =
+    product.slug === "normal-stickers" ||
+    product.slug === "mrp-labels" ||
+    product.slug === "non-tearable-stickers-pvc" ||
+    product.slug === "gold-stickers" ||
+    product.slug === "silver-stickers" ||
+    product.slug === "transparent-stickers";
 
   const effectiveMinQty = effectiveQuantities[0] || 1;
   const allowCustomNumericQty = effectiveMinQty === 1 && product.slug !== "test-payment-item";
@@ -587,9 +607,11 @@ export function ProductConfigurator({ product }: { product: Product }) {
               <span className="text-emerald-700 font-semibold normal-case text-[11px] sm:text-xs">
                 {isLaminatedVisitingCard
                   ? "MOQ 500 (Lamination) · 1,000+ via Quote"
-                  : allowCustomNumericQty
-                    ? `Order 1 – ${maxOrderLabel} online`
-                    : `Fixed packs (${effectiveMinQty.toLocaleString("en-IN")} – ${maxOrderLabel}) · ${maxOrderLabel}+ via Quote`}
+                  : isSheetStickerProduct
+                    ? "13\"×19\" Sheets (1 – 50) · 50+ via Quote"
+                    : allowCustomNumericQty
+                      ? `Order 1 – ${maxOrderLabel} online`
+                      : `Fixed packs (${effectiveMinQty.toLocaleString("en-IN")} – ${maxOrderLabel}) · ${maxOrderLabel}+ via Quote`}
               </span>
             </div>
 
@@ -727,8 +749,12 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   ? `Orders above ${maxOrderLabel} units are handled via custom Email or WhatsApp quotation.`
                   : priceDetails.gstAmount > 0
                     ? allowCustomNumericQty
-                      ? "Enter any exact quantity or pick a preset tier (+ 18% GST in summary below)."
-                      : "Base rate shown above (+ 18% GST added in order summary below)."
+                      ? isSheetStickerProduct
+                        ? "Enter sheet count (1–50 sheets, + 18% GST). For customisable shapes & sizes — talk to us for the best price."
+                        : "Enter any exact quantity or pick a preset tier (+ 18% GST in summary below)."
+                      : isSheetStickerProduct
+                        ? "13\"×19\" sheet pricing above (+ 18% GST). For customisable shapes & sizes — talk to us for the best price."
+                        : "Base rate shown above (+ 18% GST added in order summary below)."
                     : "Prepress check included."}
               </span>
             </p>

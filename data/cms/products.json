@@ -889,9 +889,9 @@
     "id": "st-01",
     "slug": "normal-stickers",
     "name": "Product Packaging Labels",
-    "shortDescription": "White/Clear Waterproof PVC, Chrome Art, Eco Kraft, Gold & Silver packaging labels · MOQ 50 pcs.",
-    "description": "Product packaging labels delivered in easy-peel sheets across Chrome Art Paper (75GSM), Waterproof White/Clear PVC, Eco-Friendly Kraft, Gold Paper, and Silver Paper. For Clear Labels, white areas remain transparent (White Ink is not printed). Order as few as 50 labels.",
-    "basePrice": 316,
+    "shortDescription": "13\" × 19\" die-cut half-cut packaging label sheets across Chrome Art, Waterproof PVC, Clear, Gold & Silver.",
+    "description": "Custom product packaging labels printed on 13\" × 19\" sheets (12\" × 18\" print area, half-cut hand-pluck finish) across Chrome Art Paper, Waterproof White PVC, Clear Transparent, Gold Metallic, and Silver Metallic materials. For customisable shapes & sizes, talk to us for the best price.",
+    "basePrice": 354,
     "turnaround": "Same-day",
     "image": "/images/products/stickers-counter-4x3.jpg",
     "gallery": [
@@ -900,37 +900,54 @@
     ],
     "category": "packaging",
     "highlights": [
-      "Minimum Order 50 Labels · Die-Cut Easy-Peel Sheets",
-      "Materials: Chrome Art Paper, Waterproof White/Clear Labels, Kraft, Gold & Silver",
-      "Delivered in Sheets · Clear Labels Leave White Transparent (No White Ink)"
+      "13\" × 19\" Sheet Size (12\" × 18\" Print Area) · Sticker Half-Cut (Hand Pluck)",
+      "Materials: Chrome Art Paper, Waterproof White PVC, Clear, Gold Metallic & Silver Metallic",
+      "For customisable shapes & sizes — Talk to us for the best price",
+      "Online Orders up to 50 Sheets · Above 50 Sheets via Instant Quotation"
     ],
     "options": {
       "sizes": [
-        "1\" x 1\"",
-        "1.5\" x 1.5\"",
-        "2\" x 2\"",
-        "2\" x 3\"",
-        "4\" x 4\"",
-        "5\" x 5\"",
-        "6\" x 6\""
+        "Square 1\" × 1\" (216 Stickers / Sheet)",
+        "Square 1.5\" × 1.5\" (96 Stickers / Sheet)",
+        "Rectangle 2\" × 1\" (102 Stickers / Sheet)",
+        "Square 2\" × 2\" (36 Stickers / Sheet)",
+        "Square 2.5\" × 2.5\" (21 Stickers / Sheet)",
+        "Square 3\" × 3\" (24 Stickers / Sheet)",
+        "Square 3.5\" × 3.5\" (15 Stickers / Sheet)",
+        "Square 4\" × 4\" (12 Stickers / Sheet)",
+        "Round 0.5\" (551 Stickers / Sheet)",
+        "Round 0.75\" (295 Stickers / Sheet)",
+        "Round 1\" × 1\" (176 Stickers / Sheet)",
+        "Round 1.5\" (77 Stickers / Sheet)",
+        "Round 1.75\" (54 Stickers / Sheet)",
+        "Round 2\" × 2\" (40 Stickers / Sheet)",
+        "Round 2.25\" (35 Stickers / Sheet)",
+        "Round 2.5\" (24 Stickers / Sheet)",
+        "Round 3\" × 3\" (15 Stickers / Sheet)"
       ],
       "finishes": [
-        "Chrome Art Paper (75GSM Gloss / Matte)",
+        "Chrome Art Paper (Gloss / Matte)",
         "Waterproof White Labels (PVC / PET)",
         "Clear Transparent Labels (No White Ink)",
-        "Eco-Friendly Kraft Paper (90GSM)",
-        "Gold Metallic Paper (80GSM)",
-        "Silver Metallic Paper (80GSM)"
+        "Gold Metallic Sticker",
+        "Silver Metallic Sticker"
       ],
       "quantities": [
-        50,
-        100,
-        200,
-        300,
-        400,
-        500,
-        750,
-        1000
+        1,
+        2,
+        3,
+        5,
+        10,
+        11,
+        15,
+        20,
+        21,
+        25,
+        30,
+        31,
+        40,
+        41,
+        50
       ]
     }
   },
@@ -938,8 +955,8 @@
     "id": "st-02",
     "slug": "barcode-stickers",
     "name": "Barcode Stickers",
-    "shortDescription": "High-contrast 1D & 2D QR code / Barcode labels in 1\"×1\" to 6\"×6\" & retail sizes.",
-    "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners across standard retail and 1\"×1\"–6\"×6\" label formats.",
+    "shortDescription": "High-contrast 1D & 2D QR code / Barcode labels in retail and packaging sizes.",
+    "description": "Crisp, scannable barcode and QR code stickers printed with ultra-high edge acuity. Compatible with all laser and optical POS barcode scanners across standard retail and label formats.",
     "basePrice": 253,
     "turnaround": "Same-day",
     "image": "/images/products/barcode-stickers.jpg",
@@ -988,9 +1005,9 @@
     "id": "st-03",
     "slug": "mrp-labels",
     "name": "MRP Labels",
-    "shortDescription": "Retail package pricing stickers (Normal Sticker) with MRP, Batch No., Mfg Date & Net Qty.",
-    "description": "Official retail MRP compliance labels on high-tack Normal Sticker paper for packaged goods, food containers, cosmetics, and garments. Pre-cut from compact MRP tags up to 6\"×6\" product labels.",
-    "basePrice": 316,
+    "shortDescription": "Retail package pricing stickers on 13\" × 19\" half-cut sheets with MRP, Batch No. & Mfg Date.",
+    "description": "Official retail MRP compliance labels on high-tack 13\" × 19\" sticker sheets (12\" × 18\" print area, half-cut hand pluck) for packaged goods, food containers, cosmetics, and garments. For customisable shapes & sizes, talk to us for the best price.",
+    "basePrice": 354,
     "turnaround": "Same-day",
     "image": "/images/products/mrp-labels.jpg",
     "gallery": [
@@ -998,43 +1015,52 @@
     ],
     "category": "packaging",
     "highlights": [
-      "Compliant with retail packaging laws",
-      "High-tack Normal Sticker adhesive for glass, plastic & cartons",
-      "Pre-cut for fast assembly line application"
+      "13\" × 19\" Sheet Size (12\" × 18\" Print Area) · Sticker Half-Cut (Hand Pluck)",
+      "High-tack Normal Sticker & Waterproof PVC adhesive for glass, plastic & cartons",
+      "For customisable shapes & sizes — Talk to us for the best price"
     ],
     "options": {
       "sizes": [
-        "40 x 20 mm",
-        "50 x 30 mm",
-        "1\" x 1\"",
-        "1.5\" x 1.5\"",
-        "2\" x 2\"",
-        "2\" x 3\"",
-        "4\" x 4\""
+        "Square 1\" × 1\" (216 Stickers / Sheet)",
+        "Square 1.5\" × 1.5\" (96 Stickers / Sheet)",
+        "Rectangle 2\" × 1\" (102 Stickers / Sheet)",
+        "Square 2\" × 2\" (36 Stickers / Sheet)",
+        "Square 2.5\" × 2.5\" (21 Stickers / Sheet)",
+        "Square 3\" × 3\" (24 Stickers / Sheet)",
+        "Square 3.5\" × 3.5\" (15 Stickers / Sheet)",
+        "Square 4\" × 4\" (12 Stickers / Sheet)",
+        "Round 0.5\" (551 Stickers / Sheet)",
+        "Round 0.75\" (295 Stickers / Sheet)",
+        "Round 1\" × 1\" (176 Stickers / Sheet)",
+        "Round 1.5\" (77 Stickers / Sheet)",
+        "Round 1.75\" (54 Stickers / Sheet)",
+        "Round 2\" × 2\" (40 Stickers / Sheet)",
+        "Round 2.25\" (35 Stickers / Sheet)",
+        "Round 2.5\" (24 Stickers / Sheet)",
+        "Round 3\" × 3\" (15 Stickers / Sheet)"
       ],
       "finishes": [
         "Normal Paper Sticker",
         "Chrome Art Paper",
-        "Eco-Friendly Kraft Paper",
         "Removable Adhesive Paper",
         "Waterproof White PVC Stickers"
       ],
       "quantities": [
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        1,
+        2,
+        3,
+        5,
+        10,
+        11,
+        15,
+        20,
+        21,
+        25,
+        30,
+        31,
+        40,
+        41,
+        50
       ]
     }
   },
@@ -1042,9 +1068,9 @@
     "id": "st-04",
     "slug": "non-tearable-stickers-pvc",
     "name": "Waterproof White PVC Stickers",
-    "shortDescription": "100% waterproof, oil-proof & tear-proof opaque white PVC vinyl stickers (1\"×1\" to 6\"×6\").",
-    "description": "Industrial grade waterproof White PVC vinyl stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Tear-proof and pre-cut across 1\"×1\" to 6\"×6\" labeling sizes.",
-    "basePrice": 531,
+    "shortDescription": "100% waterproof, oil-proof & tear-proof white PVC stickers on 13\" × 19\" half-cut sheets.",
+    "description": "Industrial grade waterproof White PVC vinyl stickers engineered for bottles, frozen foods, cosmetics, outdoor equipment, and product branding. Delivered on 13\" × 19\" sheets (12\" × 18\" print area, half-cut hand pluck). For customisable shapes & sizes, talk to us for the best price.",
+    "basePrice": 354,
     "turnaround": "Same-day",
     "image": "/images/products/non-tearable-pvc-stickers.jpg",
     "gallery": [
@@ -1054,42 +1080,50 @@
     "popular": true,
     "bestseller": true,
     "highlights": [
+      "13\" × 19\" Sheet Size (12\" × 18\" Print Area) · Sticker Half-Cut (Hand Pluck)",
       "100% Waterproof & Tear-Proof White PVC Vinyl",
-      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\"",
-      "Waterproof, Oil-Proof & Freezer-Grade Adhesive"
+      "For customisable shapes & sizes — Talk to us for the best price"
     ],
     "options": {
       "sizes": [
-        "1\" x 1\"",
-        "1.5\" x 1.5\"",
-        "2\" x 2\"",
-        "2\" x 3\"",
-        "4\" x 4\"",
-        "5\" x 5\"",
-        "6\" x 6\""
+        "Square 1\" × 1\" (216 Stickers / Sheet)",
+        "Square 1.5\" × 1.5\" (96 Stickers / Sheet)",
+        "Rectangle 2\" × 1\" (102 Stickers / Sheet)",
+        "Square 2\" × 2\" (36 Stickers / Sheet)",
+        "Square 2.5\" × 2.5\" (21 Stickers / Sheet)",
+        "Square 3\" × 3\" (24 Stickers / Sheet)",
+        "Square 3.5\" × 3.5\" (15 Stickers / Sheet)",
+        "Square 4\" × 4\" (12 Stickers / Sheet)",
+        "Round 0.5\" (551 Stickers / Sheet)",
+        "Round 0.75\" (295 Stickers / Sheet)",
+        "Round 1\" × 1\" (176 Stickers / Sheet)",
+        "Round 1.5\" (77 Stickers / Sheet)",
+        "Round 1.75\" (54 Stickers / Sheet)",
+        "Round 2\" × 2\" (40 Stickers / Sheet)",
+        "Round 2.25\" (35 Stickers / Sheet)",
+        "Round 2.5\" (24 Stickers / Sheet)",
+        "Round 3\" × 3\" (15 Stickers / Sheet)"
       ],
       "finishes": [
         "Waterproof Gloss White PVC",
         "Waterproof Matte White PVC"
       ],
       "quantities": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        11,
+        15,
+        20,
+        21,
+        25,
         30,
+        31,
         40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        41,
+        50
       ]
     }
   },
@@ -1097,9 +1131,9 @@
     "id": "st-05",
     "slug": "gold-stickers",
     "name": "Gold Metallic Stickers",
-    "shortDescription": "Waterproof & tear-proof reflective metallic gold vinyl stickers in 1\"×1\" to 6\"×6\" custom shapes.",
-    "description": "Waterproof tear-proof gold metallic foil stickers that give products an instant luxury appearance. Precision cut in 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", and 6\"×6\" sizes.",
-    "basePrice": 555,
+    "shortDescription": "Waterproof & tear-proof reflective metallic gold vinyl stickers on 13\" × 19\" half-cut sheets.",
+    "description": "Waterproof tear-proof gold metallic foil stickers that give products an instant luxury appearance. Precision half-cut on 13\" × 19\" sheets (12\" × 18\" print area, hand pluck) across standard square and round packaging sizes. For customisable shapes & sizes, talk to us for the best price.",
+    "basePrice": 354,
     "turnaround": "Same-day",
     "image": "/fastprintsweb_photos/golsstickersingle.png",
     "gallery": [
@@ -1109,42 +1143,50 @@
     "category": "packaging",
     "popular": true,
     "highlights": [
-      "Waterproof Tear-Proof Gold Metallic Vinyl",
-      "Water & Scratch Resistant",
-      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
+      "13\" × 19\" Sheet Size (12\" × 18\" Print Area) · Sticker Half-Cut (Hand Pluck)",
+      "Waterproof Tear-Proof Gold Metallic Finish",
+      "For customisable shapes & sizes — Talk to us for the best price"
     ],
     "options": {
       "sizes": [
-        "1\" x 1\"",
-        "1.5\" x 1.5\"",
-        "2\" x 2\"",
-        "2\" x 3\"",
-        "4\" x 4\"",
-        "5\" x 5\"",
-        "6\" x 6\""
+        "Square 1\" × 1\" (216 Stickers / Sheet)",
+        "Square 1.5\" × 1.5\" (96 Stickers / Sheet)",
+        "Rectangle 2\" × 1\" (102 Stickers / Sheet)",
+        "Square 2\" × 2\" (36 Stickers / Sheet)",
+        "Square 2.5\" × 2.5\" (21 Stickers / Sheet)",
+        "Square 3\" × 3\" (24 Stickers / Sheet)",
+        "Square 3.5\" × 3.5\" (15 Stickers / Sheet)",
+        "Square 4\" × 4\" (12 Stickers / Sheet)",
+        "Round 0.5\" (551 Stickers / Sheet)",
+        "Round 0.75\" (295 Stickers / Sheet)",
+        "Round 1\" × 1\" (176 Stickers / Sheet)",
+        "Round 1.5\" (77 Stickers / Sheet)",
+        "Round 1.75\" (54 Stickers / Sheet)",
+        "Round 2\" × 2\" (40 Stickers / Sheet)",
+        "Round 2.25\" (35 Stickers / Sheet)",
+        "Round 2.5\" (24 Stickers / Sheet)",
+        "Round 3\" × 3\" (15 Stickers / Sheet)"
       ],
       "finishes": [
         "Waterproof Mirror Shiny Gold",
         "Waterproof Brushed Matte Gold"
       ],
       "quantities": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        11,
+        15,
+        20,
+        21,
+        25,
         30,
+        31,
         40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        41,
+        50
       ]
     }
   },
@@ -1152,9 +1194,9 @@
     "id": "st-06",
     "slug": "silver-stickers",
     "name": "Silver Metallic Stickers",
-    "shortDescription": "Waterproof & tear-proof chrome silver metallic stickers in 1\"×1\" to 6\"×6\" custom sizes.",
-    "description": "Stunning waterproof tear-proof silver metallic stickers with ultra-smooth reflection. Widely used on electronics, appliances, artisan jars, and luxury packaging across 1\"×1\" to 6\"×6\" sizes.",
-    "basePrice": 555,
+    "shortDescription": "Waterproof & tear-proof chrome silver metallic stickers on 13\" × 19\" half-cut sheets.",
+    "description": "Stunning waterproof tear-proof silver metallic stickers with ultra-smooth reflection. Precision half-cut on 13\" × 19\" sheets (12\" × 18\" print area, hand pluck) for electronics, jars, and luxury packaging. For customisable shapes & sizes, talk to us for the best price.",
+    "basePrice": 354,
     "turnaround": "Same-day",
     "image": "/images/products/silver-metallic-stickers-pro.jpg",
     "gallery": [
@@ -1162,42 +1204,50 @@
     ],
     "category": "packaging",
     "highlights": [
-      "Waterproof Tear-Proof Chrome Silver Vinyl",
-      "High-Bond Synthetic Adhesive",
-      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
+      "13\" × 19\" Sheet Size (12\" × 18\" Print Area) · Sticker Half-Cut (Hand Pluck)",
+      "Waterproof Tear-Proof Chrome Silver Finish",
+      "For customisable shapes & sizes — Talk to us for the best price"
     ],
     "options": {
       "sizes": [
-        "1\" x 1\"",
-        "1.5\" x 1.5\"",
-        "2\" x 2\"",
-        "2\" x 3\"",
-        "4\" x 4\"",
-        "5\" x 5\"",
-        "6\" x 6\""
+        "Square 1\" × 1\" (216 Stickers / Sheet)",
+        "Square 1.5\" × 1.5\" (96 Stickers / Sheet)",
+        "Rectangle 2\" × 1\" (102 Stickers / Sheet)",
+        "Square 2\" × 2\" (36 Stickers / Sheet)",
+        "Square 2.5\" × 2.5\" (21 Stickers / Sheet)",
+        "Square 3\" × 3\" (24 Stickers / Sheet)",
+        "Square 3.5\" × 3.5\" (15 Stickers / Sheet)",
+        "Square 4\" × 4\" (12 Stickers / Sheet)",
+        "Round 0.5\" (551 Stickers / Sheet)",
+        "Round 0.75\" (295 Stickers / Sheet)",
+        "Round 1\" × 1\" (176 Stickers / Sheet)",
+        "Round 1.5\" (77 Stickers / Sheet)",
+        "Round 1.75\" (54 Stickers / Sheet)",
+        "Round 2\" × 2\" (40 Stickers / Sheet)",
+        "Round 2.25\" (35 Stickers / Sheet)",
+        "Round 2.5\" (24 Stickers / Sheet)",
+        "Round 3\" × 3\" (15 Stickers / Sheet)"
       ],
       "finishes": [
         "Waterproof Mirror Shiny Silver",
         "Waterproof Brushed Matte Silver"
       ],
       "quantities": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        11,
+        15,
+        20,
+        21,
+        25,
         30,
+        31,
         40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        41,
+        50
       ]
     }
   },
@@ -1205,9 +1255,9 @@
     "id": "st-07",
     "slug": "transparent-stickers",
     "name": "Transparent Clear Stickers",
-    "shortDescription": "Waterproof crystal clear transparent vinyl stickers in 1\"×1\" to 6\"×6\" labeling sizes.",
-    "description": "Invisible-edge waterproof transparent clear vinyl stickers that look directly printed onto glass jars, cosmetic bottles, and plastic containers across 1\"×1\" to 6\"×6\" labeling sizes.",
-    "basePrice": 460,
+    "shortDescription": "Waterproof crystal clear transparent vinyl stickers on 13\" × 19\" half-cut sheets.",
+    "description": "Invisible-edge waterproof transparent clear vinyl stickers delivered on 13\" × 19\" sheets (12\" × 18\" print area, half-cut hand pluck) for glass jars, cosmetic bottles, and containers. For customisable shapes & sizes, talk to us for the best price.",
+    "basePrice": 354,
     "turnaround": "Same-day",
     "image": "/images/products/transparent-logo.jpg",
     "gallery": [
@@ -1215,42 +1265,50 @@
     ],
     "category": "packaging",
     "highlights": [
+      "13\" × 19\" Sheet Size (12\" × 18\" Print Area) · Sticker Half-Cut (Hand Pluck)",
       "100% Waterproof & Tear-Proof Clear Vinyl",
-      "Seamless No-Label Look",
-      "Sizes: 1\"×1\", 1.5\"×1.5\", 2\"×2\", 2\"×3\", 4\"×4\", 5\"×5\", 6\"×6\""
+      "For customisable shapes & sizes — Talk to us for the best price"
     ],
     "options": {
       "sizes": [
-        "1\" x 1\"",
-        "1.5\" x 1.5\"",
-        "2\" x 2\"",
-        "2\" x 3\"",
-        "4\" x 4\"",
-        "5\" x 5\"",
-        "6\" x 6\""
+        "Square 1\" × 1\" (216 Stickers / Sheet)",
+        "Square 1.5\" × 1.5\" (96 Stickers / Sheet)",
+        "Rectangle 2\" × 1\" (102 Stickers / Sheet)",
+        "Square 2\" × 2\" (36 Stickers / Sheet)",
+        "Square 2.5\" × 2.5\" (21 Stickers / Sheet)",
+        "Square 3\" × 3\" (24 Stickers / Sheet)",
+        "Square 3.5\" × 3.5\" (15 Stickers / Sheet)",
+        "Square 4\" × 4\" (12 Stickers / Sheet)",
+        "Round 0.5\" (551 Stickers / Sheet)",
+        "Round 0.75\" (295 Stickers / Sheet)",
+        "Round 1\" × 1\" (176 Stickers / Sheet)",
+        "Round 1.5\" (77 Stickers / Sheet)",
+        "Round 1.75\" (54 Stickers / Sheet)",
+        "Round 2\" × 2\" (40 Stickers / Sheet)",
+        "Round 2.25\" (35 Stickers / Sheet)",
+        "Round 2.5\" (24 Stickers / Sheet)",
+        "Round 3\" × 3\" (15 Stickers / Sheet)"
       ],
       "finishes": [
         "Waterproof Clear Gloss Vinyl",
         "Waterproof Frosted Clear Vinyl"
       ],
       "quantities": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        11,
+        15,
+        20,
+        21,
+        25,
         30,
+        31,
         40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        41,
+        50
       ]
     }
   },
@@ -1653,9 +1711,9 @@
   {
     "id": "bs-01",
     "slug": "flex-banners",
-    "name": "Custom Printed Banners (Flex / Fabric)",
-    "shortDescription": "Weatherproof outdoor Black Back banners, glossy Star Flex & Fabric banners with corner eyelets.",
-    "description": "Grab attention for store launches, events, and promotions with crisp eco-solvent outdoor & indoor banners matched to Printo specifications. Printed on light-blocking Black Back Flex, glossy Star Flex, or matte Fabric with hemmed edges and optional brass eyelets.",
+    "name": "Custom Printed Banners",
+    "shortDescription": "Weatherproof Normal Flex and Black Back Star Flex solvent banners with complimentary corner eyelets.",
+    "description": "Grab attention for store launches, events, and promotions with crisp solvent outdoor & indoor banners printed on durable Normal Flex or light-blocking Star Flex Black Back material with complimentary corner eyelets.",
     "basePrice": 637,
     "turnaround": "Same-day",
     "image": "/images/products/banners-eyelets-pro.jpg",
@@ -1669,8 +1727,8 @@
     "bestseller": true,
     "highlights": [
       "Available from 1 Banner · Sizes from 2×3 ft up to 10×4 ft",
-      "Materials: Black Back Banner Flex, Star Flex Glossy & Eco-Solvent Fabric",
-      "Finishing: Brass Corner Eyelets, Every 2 Feet Eyelets, or Plain Trimmed"
+      "Materials: Normal Flex (Solvent Print) & Star Flex — Black Back (Solvent Print)",
+      "Eyelets in Corners — Complimentary"
     ],
     "options": {
       "sizes": [
@@ -1684,14 +1742,12 @@
         "10 x 4 ft (40 sq.ft)"
       ],
       "finishes": [
-        "Black Back Banner (per sq.ft)",
-        "Star Flex Glossy (per sq.ft)",
-        "Eco-Solvent Matte Fabric Banner (per sq.ft)"
+        "Normal Flex (Solvent Print)",
+        "Star Flex — Black Back (Solvent Print)"
       ],
       "bindingsLabel": "Finishing & Eyelets",
       "bindings": [
-        "Eyelets in Corners (Included)",
-        "Eyelets Every 2 Feet (+₹50/banner)",
+        "Eyelets in Corners (Complimentary)",
         "Trimmed Without Eyelets"
       ],
       "quantities": [
@@ -1726,9 +1782,9 @@
     "id": "bs-02",
     "slug": "vinyl-stickers-large",
     "name": "Large Format Vinyl Stickers",
-    "shortDescription": "Wide-format 3M Greyback eco-solvent vinyl prints (2×3 ft to 6×4 ft) with Matte or Gloss lamination.",
-    "description": "Transform storefronts, glass partitions, walls, and counter panels with wide-format 1440DPI eco-solvent self-adhesive 3M Greyback Vinyl prints. Waterproof and anti-scratch laminated for long-lasting indoor or outdoor branding (for small 1\"×1\"–6\"×6\" packaging stickers, see Waterproof White PVC Stickers).",
-    "basePrice": 920,
+    "shortDescription": "Wide-format weatherproof vinyl wall & glass prints in 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft & 8×4 ft.",
+    "description": "Transform storefronts, glass partitions, walls, and counter panels with wide-format weatherproof self-adhesive vinyl prints across 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft, and 8×4 ft sizes with protective Matte or Gloss lamination.",
+    "basePrice": 1062,
     "turnaround": "Same-day",
     "image": "/images/products/vinyl-sticker.jpg",
     "gallery": [
@@ -1736,22 +1792,21 @@
     ],
     "category": "large-format",
     "highlights": [
-      "3M IJ1220 Greyback Bubble-Free Adhesive Vinyl (Eco-Solvent)",
-      "Standard Wall Sizes from 2×3 ft to 6×4 ft",
+      "Standard Wall & Glass Sizes: 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft & 8×4 ft",
+      "Self-Adhesive Wide-Format Vinyl Print",
       "Protective Matte / Gloss Lamination for Zero Scratches"
     ],
     "options": {
       "sizes": [
         "2 x 3 ft (6 sq.ft)",
         "3 x 4 ft (12 sq.ft)",
-        "4 x 4 ft (16 sq.ft)",
         "5 x 3 ft (15 sq.ft)",
-        "6 x 4 ft (24 sq.ft)"
+        "6 x 4 ft (24 sq.ft)",
+        "8 x 4 ft (32 sq.ft)"
       ],
       "finishes": [
-        "3M Greyback Vinyl + Gloss Lamination",
-        "3M Greyback Vinyl + Matte Lamination",
-        "Eco-Solvent White Back Vinyl (No Lamination)"
+        "Self-Adhesive Vinyl + Gloss Lamination",
+        "Self-Adhesive Vinyl + Matte Lamination"
       ],
       "quantities": [
         1,
@@ -1784,10 +1839,10 @@
   {
     "id": "bs-03",
     "slug": "frosted-stickers",
-    "name": "Frosted Vinyl Decals & Glass Stickers",
-    "shortDescription": "3M sandblast frosted glass vinyl, clear vinyl & plotter logo cutouts matched to Printo.",
-    "description": "Upgrade office cabins, conference rooms, and storefront glass with Printo-grade 3M Frosted Vinyl Decals. Order by exact decal dimensions (6×4 in to 48×36 in) across Rectangle, Square, and Circle shapes in Plain Sandblast, Plotter-Cut Logo/Stripes, Printed Frosted, or Clear Vinyl.",
-    "basePrice": 152,
+    "name": "Frosted Glass Stickers",
+    "shortDescription": "Privacy sandblast frosted glass window films in 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft & 8×4 ft panels.",
+    "description": "Upgrade office cabins, conference rooms, and storefront glass panels with sandblast frosted glass stickers in 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft, and 8×4 ft sheets. Choose plain sandblast frost, plotter logo cutout, or colour graphic print.",
+    "basePrice": 1062,
     "turnaround": "Same-day",
     "image": "/images/products/frosted-sticker.jpg",
     "gallery": [
@@ -1795,36 +1850,27 @@
     ],
     "category": "large-format",
     "highlights": [
-      "Precision Glass Branding Decals · Minimum Order 1 Unit",
-      "Sizes: Fixed Decal Dimensions from 6×4 in up to 48×36 in",
-      "Shapes: Rectangle, Square & Circle Cut",
-      "3M Frosted Vinyl, Plotter Stripes, Printed Frosted & Clear Vinyl"
+      "Glass Partition Panel Sizes: 2×3 ft, 3×4 ft, 5×3 ft, 6×4 ft & 8×4 ft",
+      "Same Large-Format Rates & Sizes Across All Panels",
+      "Sandblast Frosted, Plotter Cutout & Printed Frosted Options"
     ],
     "options": {
       "sizes": [
-        "6 x 4 in",
-        "6 x 6 in",
-        "8 x 6 in",
-        "8 x 8 in",
-        "10 x 8 in",
-        "12 x 12 in (1 x 1 ft)",
-        "18 x 12 in",
-        "24 x 18 in",
-        "36 x 24 in (3 x 2 ft)",
-        "48 x 36 in (4 x 3 ft)"
+        "2 x 3 ft (6 sq.ft)",
+        "3 x 4 ft (12 sq.ft)",
+        "5 x 3 ft (15 sq.ft)",
+        "6 x 4 ft (24 sq.ft)",
+        "8 x 4 ft (32 sq.ft)"
       ],
       "finishes": [
-        "3M Frosted Glass Vinyl (Plain / Sandblast)",
+        "Sandblast Frosted Glass Film",
         "Plotter-Cut Frosted Stripes & Logo",
-        "Printed Color Graphic on Frosted Vinyl",
-        "Premium Clear Vinyl Decal",
-        "Photomatt PP / White Back Vinyl Decal"
+        "Printed Color Graphic on Frosted Film"
       ],
-      "bindingsLabel": "Decal Shape",
+      "bindingsLabel": "Application Style",
       "bindings": [
-        "Rectangle",
-        "Square",
-        "Circle"
+        "Full Panel Sheet",
+        "Logo / Privacy Stripes Cut"
       ],
       "quantities": [
         1,
@@ -1857,9 +1903,9 @@
   {
     "id": "bs-04",
     "slug": "sunboard-prints",
-    "name": "Sunboard Display Signs (5mm)",
-    "shortDescription": "Rigid 5mm Premium PVC foam board mounted with wide-format white vinyl · Tape, SS Chain or Studs.",
-    "description": "Versatile indoor and point-of-sale display signs built on rigid 5mm Premium PVC Sunboard with crisp wide-format white vinyl mounting matched to Printo 5mm rates (4×6 in to 20×30 in & large panels). Choose Double-Side Tape, SS Hanging Chain, or Stainless Steel Studs mounting.",
+    "name": "Sunboard Display Signs (5mm Small Sizes)",
+    "shortDescription": "Rigid 5mm Sunboard with eco-solvent print vinyl sticker in compact Printo display sizes (no lamination).",
+    "description": "Versatile indoor and point-of-sale display signs built on rigid 5mm Sunboard with eco-solvent print vinyl sticker across compact 4×6 in to 20×30 in sizes (for large 2×3 ft to 8×4 ft Office Name Boards, see Sunboard Office Name Boards). Small sizes ship unlaminated with Tape, SS Chain, or Studs mounting.",
     "basePrice": 251,
     "turnaround": "Same-day",
     "image": "/images/products/sunboard-display-pro.jpg",
@@ -1870,10 +1916,9 @@
     "category": "large-format",
     "popular": true,
     "highlights": [
-      "Rigid 5mm Premium Sunboard · Indoor & Retail Display Signage",
-      "Wide-Format Laminated White Vinyl Print · Minimum Order 1 Unit",
-      "Mounting: Double-Side Tape, SS Hanging Chain or Stainless Steel Studs",
-      "Full Printo 5mm Size Range from 4×6 in to 20×30 in & 2×3 / 4×6 ft Panels"
+      "5mm Sunboard + Eco-Solvent Print Vinyl Sticker (No Lamination on Small Sizes)",
+      "Compact Display Sizes from 4×6 in up to 12×18 in & 20×30 in",
+      "Mounting: Double-Side Tape, SS Hanging Chain or Stainless Steel Studs"
     ],
     "options": {
       "sizes": [
@@ -1887,21 +1932,79 @@
         "12 x 18 in (1 x 1.5 ft)",
         "15 x 20 in",
         "18 x 24 in (1.5 x 2 ft)",
-        "20 x 30 in",
-        "24 x 36 in (2 x 3 ft)",
-        "4 x 2 ft (8 sq.ft)",
-        "4 x 6 ft (24 sq.ft)"
+        "20 x 30 in"
       ],
       "finishes": [
-        "5mm Premium Sunboard + White Vinyl (Matte Lamination)",
-        "5mm Premium Sunboard + White Vinyl (Gloss Lamination)"
+        "5mm Sunboard + Eco-Solvent Vinyl Sticker (No Lamination)"
       ],
       "bindingsLabel": "Mounting & Accessories",
       "bindings": [
         "Double Side Tape (Included · No Holes)",
-        "SS Hanging Chain + 2 Corner Holes (+₹92 + GST)",
-        "Stainless Steel Studs Wall Mount (+₹192–₹472 + GST)",
+        "SS Hanging Chain + 2 Corner Holes",
+        "Stainless Steel Studs Wall Mount",
         "4 Corner Mounting Holes (No Hardware)"
+      ],
+      "quantities": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900,
+        1000
+      ]
+    }
+  },
+  {
+    "id": "bs-05",
+    "slug": "sunboard-office-boards",
+    "name": "5mm Sunboard Office Name Boards & Large Panels",
+    "shortDescription": "Highlighted 2×3 ft Office Name Boards up to 8×4 ft 5mm Sunboard with laminated eco-solvent vinyl.",
+    "description": "Bold office name boards and large retail display signs built on rigid 5mm Sunboard with eco-solvent printed vinyl sticker and protective lamination. Features highlighted 2×3 ft Office Name Board format plus 3×4 ft, 5×3 ft, 6×4 ft, and 8×4 ft large display panels.",
+    "basePrice": 1416,
+    "turnaround": "Same-day",
+    "image": "/images/products/sunboard-prints-5mm.jpg",
+    "gallery": [
+      "/images/products/sunboard-prints-5mm.jpg",
+      "/images/products/sun-board-5mm.jpg"
+    ],
+    "category": "large-format",
+    "popular": true,
+    "bestseller": true,
+    "badge": "Office Name Board",
+    "highlights": [
+      "Highlighted 2×3 ft Office Name Board + 3×4 ft, 5×3 ft, 6×4 ft & 8×4 ft Sizes",
+      "5mm Sunboard + Eco-Solvent Print Vinyl Sticker",
+      "Protective Matte or Gloss Lamination Included for Big Sizes"
+    ],
+    "options": {
+      "sizes": [
+        "2 x 3 ft (Office Name Board — Highlighted)",
+        "3 x 4 ft (Large Display)",
+        "5 x 3 ft (Wide Panel)",
+        "6 x 4 ft (Shopfront Panel)",
+        "8 x 4 ft (Full Sheet Panel)"
+      ],
+      "finishes": [
+        "5mm Sunboard Eco-Solvent Vinyl + Matte Lamination",
+        "5mm Sunboard Eco-Solvent Vinyl + Gloss Lamination"
       ],
       "quantities": [
         1,
@@ -1935,8 +2038,8 @@
     "id": "bs-08",
     "slug": "easel-stands",
     "name": "Wooden Easel Stands (5ft Tripod)",
-    "shortDescription": "5ft wooden tripod easel stand for 2×3 ft or 4×3 ft displays (stand only or complete with 5mm Sunboard).",
-    "description": "Classic 5ft adjustable natural pinewood tripod easel stand for events, welcome boards, and storefront displays. Choose the 5ft wooden tripod for 2×3 ft or 4×3 ft size — order the natural wooden stand alone or complete with a printed 5mm Sunboard panel.",
+    "shortDescription": "5ft wooden tripod easel stand for 2×3 ft or 4×3 ft displays · online orders up to 10 units.",
+    "description": "Classic 5ft adjustable natural pinewood tripod easel stand for events, welcome boards, and storefront displays. Choose the 5ft wooden tripod for 2×3 ft or 4×3 ft size — order online up to 10 units (for 10+ bulk quantities, request an instant quotation).",
     "basePrice": 1298,
     "turnaround": "Same-day",
     "image": "/images/products/easel-stand.jpg",
@@ -1947,7 +2050,7 @@
     "highlights": [
       "5ft Natural Seasoned Pinewood Tripod Stand (No Metal)",
       "Available for 2×3 ft & 4×3 ft Display Sizes",
-      "Order Stand Alone or Complete with 5mm Sunboard Mounted Print"
+      "Online Orders 1–10 Units · 10+ Bulk Quantities via Instant Quotation"
     ],
     "options": {
       "sizes": [
@@ -1964,35 +2067,21 @@
         3,
         4,
         5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        6,
+        7,
+        8,
+        9,
+        10
       ]
     }
   },
   {
     "id": "bs-09",
     "slug": "canopy-tents",
-    "name": "Canopy Tents (6x6ft / 4x4ft)",
-    "shortDescription": "Heavy-duty outdoor pop-up promotional canopy tents with 4 printed walls & roof.",
-    "description": "All-weather outdoor pop-up promotional gazebos for field sales, marketing activations, and brand campaigns. Hex-steel collapsible accordion frame with heavy waterproof PVC canopy roof.",
-    "basePrice": 3500,
+    "name": "Canopy Tents (4×4×7 ft / 6×6×7 ft)",
+    "shortDescription": "Heavy-duty Star Flex (Black Back) outdoor promotional canopy tents · multi-unit orders via quote.",
+    "description": "All-weather outdoor pop-up promotional gazebos for field sales, marketing activations, and brand campaigns. Hex-steel collapsible frame wrapped with heavy waterproof Star Flex (Black Back) canopy branding. Order 1 unit online or request a quotation for multi-unit bulk requirements.",
+    "basePrice": 7670,
     "turnaround": "2–3 days",
     "image": "/images/products/canopy-tent-6-6-7.jpg",
     "gallery": [
@@ -2001,45 +2090,20 @@
     ],
     "category": "large-format",
     "highlights": [
-      "4x4x7ft & 6x6x7ft Sizes",
-      "Collapsible Heavy Steel Frame",
-      "Waterproof UV-Coated Flex/Fabric Top"
+      "Sizes: 4 × 4 × 7 ft & 6 × 6 × 7 ft",
+      "Printed on Durable Light-Blocking Star Flex (Black Back)",
+      "Single Unit Online Order · More Than 1 Qty via Instant Quotation"
     ],
     "options": {
       "sizes": [
-        "4 x 4 x 7 ft Compact",
-        "6 x 6 x 7 ft Standard"
+        "4 x 4 x 7 ft",
+        "6 x 6 x 7 ft"
       ],
       "finishes": [
-        "Canopy Roof Only",
-        "Canopy Roof + Back Wall",
-        "Full 4-Sided Branding Package"
+        "Star Flex (Black Back)"
       ],
       "quantities": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        1
       ]
     }
   },
@@ -2047,9 +2111,9 @@
     "id": "bs-10",
     "slug": "promo-table-stands",
     "name": "Promo Table Stands",
-    "shortDescription": "Portable printed demonstration counter table with overhead header banner & storage shelf.",
-    "description": "Portable exhibition & retail demonstration counter table for product sampling, mall kiosks, registration desks, and roadshows. Includes full-color printed front/side wrap, overhead printed header board, internal storage shelf, and padded carry bag.",
-    "basePrice": 2200,
+    "shortDescription": "Portable printed demonstration counter table with overhead header & bag · 1+ qty via quote.",
+    "description": "Portable exhibition & retail demonstration counter table for product sampling, mall kiosks, registration desks, and roadshows. Includes full-color printed wrap, overhead header sign, inner shelf, and carry bag. Order 1 unit online or contact us for multi-unit quotations.",
+    "basePrice": 3540,
     "turnaround": "2–3 days",
     "image": "/images/products/promo-table-stand-pro.jpg",
     "gallery": [
@@ -2057,9 +2121,9 @@
     ],
     "category": "large-format",
     "highlights": [
-      "Lightweight Collapsible Demo Counter",
-      "Inner Shelf for Stock Storage",
-      "Includes Overhead Printed Header Sign & Carry Bag"
+      "Lightweight Collapsible Demo Counter with Carry Bag",
+      "Inner Shelf for Stock Storage + Overhead Header Board",
+      "Single Unit Online Order · More Than 1 Qty via Contact / Quotation"
     ],
     "options": {
       "sizes": [
@@ -2069,40 +2133,17 @@
         "Complete Printed Table + Header + Carry Bag"
       ],
       "quantities": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        1
       ]
     }
   },
   {
     "id": "bs-11",
     "slug": "rollup-standees",
-    "name": "Roll-Up Standees (6x3ft, 5x2ft)",
-    "shortDescription": "Aluminum pull-up banner standees with Photomatt PP Film Matte Finish graphic & carry bag.",
-    "description": "The quintessential exhibition display. Pulls up smoothly from a weighted aluminum cassette base and locks into place with an aluminum tension pole, printed on glare-free Photomatt PP Film with Matte Finish. Includes padded zip carry bag.",
-    "basePrice": 1980,
+    "name": "Roll-Up Standees (6×3 ft, 5×2 ft)",
+    "shortDescription": "Aluminum pull-up banner standees with Star Flex (Black Back) banner & carry bag.",
+    "description": "Essential exhibition pull-up banner standee printed on weatherproof light-blocking Star Flex Banner (Black Back) in 6×3 ft and 5×2 ft formats. Pulls up smoothly from a weighted aluminum cassette base and includes a padded zip carry bag.",
+    "basePrice": 1805,
     "turnaround": "Same-day (Under 4 hrs)",
     "image": "/images/products/rollup-standees-pro.jpg",
     "gallery": [
@@ -2114,18 +2155,17 @@
     "bestseller": true,
     "badge": "Express 4hr",
     "highlights": [
-      "6x3ft (Standard) & 5x2ft (Compact)",
-      "Photomatt PP Film with Smooth Matte Finish (Zero Glare)",
-      "Includes padded zipper travel bag"
+      "6 × 3 ft & 5 × 2 ft Standard Sizes",
+      "Printed on Star Flex Banner (Black Back)",
+      "Weighted Aluminum Cassette Base + Padded Travel Bag"
     ],
     "options": {
       "sizes": [
-        "6 x 3 ft (Most Popular)",
+        "6 x 3 ft (Standard)",
         "5 x 2 ft (Compact)"
       ],
       "finishes": [
-        "Photomatt PP Film with Matte Finish",
-        "Non-Curl PET Greyback Media"
+        "Star Flex Banner (Black Back)"
       ],
       "quantities": [
         1,
@@ -2158,10 +2198,10 @@
   {
     "id": "bs-12",
     "slug": "luxury-rollup-standees",
-    "name": "Luxury Roll-Up Standees",
-    "shortDescription": "Heavyweight teardrop chrome base executive roll-up displays for VIP corporate events.",
-    "description": "Ultra-sleek teardrop chrome-plated aluminum cassette standee. Offers superior floor stability without protruding stabilizer feet, ideal for luxury automotive, real estate, and hotel lobbies.",
-    "basePrice": 1850,
+    "name": "Premium Photo PP Film Standees",
+    "shortDescription": "Economical, Standard Chrome & Premium Outdoor standees with Photo PP Film matte/gloss media.",
+    "description": "Printo-grade Photo PP Film roll-up standees for corporate lobbies, expos, and showrooms. Available across Economical Photomatt PP (180gsm), Standard Chrome Teardrop Photomatt PP (180gsm), and Premium Outdoor Photogloss PP Film (270 mic).",
+    "basePrice": 1980,
     "turnaround": "Same-day",
     "image": "/images/products/luxury-rollup-standy.jpg",
     "gallery": [
@@ -2170,140 +2210,19 @@
     ],
     "category": "large-format",
     "highlights": [
-      "Wide Solid Teardrop Base (No Swivel Feet needed)",
-      "Chrome Mirror End Caps",
-      "Printed on Flat Non-Curl Greyback Fabric"
+      "Economical, Standard Chrome & Premium Outdoor Stand Options",
+      "High-Definition Photo PP Film (180gsm Matte / 270 mic Outdoor Gloss)",
+      "Heavy Aluminum Base with Padded Zippered Carry Case"
     ],
     "options": {
       "sizes": [
-        "6 x 3 ft Luxury Base",
-        "6.5 x 3.2 ft Wide Luxury Base"
+        "6 x 3 ft (Standard)",
+        "5 x 2 ft (Compact)"
       ],
       "finishes": [
-        "Chrome Teardrop Base + Non-Curl Graphic"
-      ],
-      "quantities": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
-    "id": "bs-14",
-    "slug": "3d-led-boards",
-    "name": "3D LED Sign Boards",
-    "shortDescription": "Illuminated 3D Acrylic, Backlit SS Halo & Neon Flex storefront/reception boards (2×1 ft to 8×3 ft).",
-    "description": "Architectural 3D illuminated sign boards for shop facades, office receptions, clinics, and commercial buildings. Built on weatherproof 3mm/4mm ACP backing with laser-cut Acrylic frontlit 3D letters, brushed Stainless Steel (SS) backlit halo letters, or custom LED Neon Flex powered by IP67 Samsung/LG LED modules.",
-    "basePrice": 3540,
-    "turnaround": "3–5 days (Site measurement available)",
-    "image": "/images/products/3d-boards.jpg",
-    "gallery": [
-      "/images/products/3d-boards.jpg"
-    ],
-    "category": "large-format",
-    "popular": true,
-    "badge": "Signage",
-    "highlights": [
-      "Board Sizes: 2×1 ft, 3×1.5 ft, 4×2 ft, 6×2 ft & 8×3 ft",
-      "Materials: ACP Base + 3D Acrylic Frontlit, Brushed SS Backlit Halo & LED Neon Flex",
-      "Waterproof IP67 Samsung/LG LED Modules + 12V Power Driver Included"
-    ],
-    "options": {
-      "sizes": [
-        "2 x 1 ft (24 x 12 in · Header Sign)",
-        "3 x 1.5 ft (36 x 18 in · Clinic / Office)",
-        "4 x 2 ft (48 x 24 in · Shopfront Sign)",
-        "6 x 2 ft (72 x 24 in · Showroom Fascia)",
-        "8 x 3 ft (96 x 36 in · Commercial Facade)"
-      ],
-      "finishes": [
-        "ACP Base + 3D Acrylic Frontlit LED Letters (Samsung LED)",
-        "3mm Cast Acrylic + Stainless Steel Backlit Halo Letters",
-        "Stainless Steel Brushed Gold / Silver 3D Letters",
-        "LED Neon Flex Sign on Clear Cast Acrylic Backing"
-      ],
-      "bindingsLabel": "Power & Mounting Build",
-      "bindings": [
-        "Heavy Aluminum / MS Wall Frame + 12V LED Driver (Included)",
-        "Stainless Steel Floating Studs Interior Mount (+₹350)"
-      ],
-      "quantities": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
-    "id": "bs-15",
-    "slug": "2d-boards",
-    "name": "2D Boards",
-    "shortDescription": "Flat backlit glow sign boards & non-lit ACP sheet storefront boards.",
-    "description": "Cost-effective 2D flat illuminated storefront signs. Welded MS tubular frame with translucent Star Flex banner or acrylic sheet face and high-efficiency LED tubes.",
-    "basePrice": 8985,
-    "turnaround": "2–4 days",
-    "image": "/images/products/2d-boards.jpg",
-    "gallery": [
-      "/images/products/2d-boards.jpg"
-    ],
-    "category": "large-format",
-    "highlights": [
-      "Weatherproof Powder-Coated Metal Casing",
-      "Even Light Diffusion with No Hotspots",
-      "Standard Shopfront Sizes: 6×3 ft, 8×3 ft & 10×4 ft"
-    ],
-    "options": {
-      "sizes": [
-        "6 x 3 ft",
-        "8 x 3 ft",
-        "10 x 4 ft"
-      ],
-      "finishes": [
-        "Backlit Flex Glow Sign",
-        "Acrylic Face 2D Box"
+        "Economical Standee — Photomatt PP Film (180gsm)",
+        "Standard Chrome Standee — Photomatt PP Film (180gsm)",
+        "Premium Outdoor Standee — Photogloss PP Film (270 mic)"
       ],
       "quantities": [
         1,
@@ -2578,8 +2497,8 @@
     "id": "gm-05",
     "slug": "ceramic-mug-print",
     "name": "Custom Photo & Magic Mugs",
-    "shortDescription": "11oz glossy white, inside-colour two-tone, magic heat-reveal, 6oz mini & 16oz glass beer mugs.",
-    "description": "Custom-printed ceramic and glass mugs with crisp wraparound sublimation printing. Choose from 11oz (325 ml) Standard Glossy White mugs, Inside-Colour Two-Tone mugs, heat-reactive Black Magic mugs, compact 6oz Mini Coffee mugs, or 16oz Frosted / Clear Glass Beer mugs.",
+    "shortDescription": "11oz glossy white, inside-colour two-tone, magic heat-reveal, 6oz mini & 16oz clear glass beer mugs.",
+    "description": "Custom-printed ceramic and glass mugs with crisp wraparound sublimation printing. Choose from 11oz (325 ml) Standard Glossy White mugs, Inside-Colour Two-Tone mugs, heat-reactive Black Magic mugs, compact 6oz Mini Coffee mugs, or 16oz Clear Glass Beer mugs.",
     "basePrice": 315,
     "turnaround": "Same-day (Under 2 hrs)",
     "image": "/images/products/gift-mugs-luxury.jpg",
@@ -2592,7 +2511,7 @@
     "popular": true,
     "bestseller": true,
     "highlights": [
-      "11oz Standard, 2-Tone, Magic, 6oz Mini & 16oz Beer Mugs",
+      "11oz Standard, 2-Tone, Magic, 6oz Mini & 16oz Clear Beer Mugs",
       "Microwave & Dishwasher Safe AAA Ceramic Coating",
       "Protective Individual Gift Box included"
     ],
@@ -2602,7 +2521,7 @@
         "Inside Colour Two-Tone Mug — 11oz (325 ml)",
         "Magic Mug (Heat-Sensitive Color Changing) — 11oz",
         "Mini Coffee Mug — 6oz (180 ml)",
-        "Frosted / Clear Glass Beer Mug — 16oz (470 ml)"
+        "Clear Glass Beer Mug — 16oz (470 ml)"
       ],
       "finishes": [
         "Standard White",
@@ -2611,7 +2530,6 @@
         "Yellow",
         "Green",
         "Black & White",
-        "Frosted Glass (Beer Mug)",
         "Clear Glass (Beer Mug)"
       ],
       "quantities": [
@@ -2646,9 +2564,9 @@
     "id": "gm-06",
     "slug": "tshirt-printing",
     "name": "Custom T-Shirt Printing",
-    "shortDescription": "180–240 GSM bio-wash cotton round neck, collared polo & dry-fit t-shirts · S–3XL.",
-    "description": "Custom branded corporate, event, and team t-shirts. Breathable 180GSM bio-wash combed cotton round neck, 240GSM collared polo, or moisture-wicking dry-fit with stretch-resistant DTF, embroidery, or screen print.",
-    "basePrice": 499,
+    "shortDescription": "Round Neck Jersey, Collar Jersey, Round Neck Cotton & Collar Cotton T-Shirts · MOQ 20 pcs.",
+    "description": "Custom branded corporate, event, and team t-shirts across Round Neck Jersey, Collared Jersey, Round Neck Cotton, and Collared Cotton styles with full-color DTF, screen print, or embroidery.",
+    "basePrice": 8260,
     "turnaround": "Same-day",
     "image": "/images/products/printed-t-shirt.jpg",
     "gallery": [
@@ -2657,15 +2575,16 @@
     "category": "apparel",
     "popular": true,
     "highlights": [
-      "180GSM Round Neck, 240GSM Polo & Sports Dry-Fit",
-      "Full-Color DTF Print or High-Density Logo Embroidery",
-      "Unisex Sizes XS to 3XL · Front, Back or Sleeve Print"
+      "Round Neck Jersey, Collar Jersey, Round Neck Cotton & Collar Cotton",
+      "Minimum Order 20 T-Shirts · Front, Back or Pocket Logo Print",
+      "Unisex Sizes S to XXL"
     ],
     "options": {
       "sizes": [
-        "Round Neck T-Shirt (180GSM Cotton)",
-        "Collared Polo T-Shirt (240GSM Pique)",
-        "Sports Dry-Fit T-Shirt"
+        "Round Neck Jersey T-Shirt",
+        "Collar Jersey T-Shirt",
+        "Round Neck Cotton T-Shirt",
+        "Collar Cotton T-Shirt"
       ],
       "finishes": [
         "Black",
@@ -2675,29 +2594,15 @@
         "Heather Grey"
       ],
       "quantities": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        10,
         20,
         30,
         40,
         50,
-        60,
-        70,
-        80,
-        90,
+        75,
         100,
         200,
         300,
-        400,
         500,
-        600,
-        700,
-        800,
-        900,
         1000
       ]
     }
@@ -2706,9 +2611,9 @@
     "id": "gm-07",
     "slug": "cap-printing",
     "name": "Custom Cap Printing",
-    "shortDescription": "Branded cotton baseball caps with embroidered or heat-transfer company logo.",
-    "description": "Structured 5-panel and 6-panel cotton baseball caps. Features adjustable brass buckle strap and high-density 3D embroidery or vinyl transfer logo on front.",
-    "basePrice": 308,
+    "shortDescription": "Black structured cotton baseball caps with embroidered or heat-transfer company logo.",
+    "description": "Structured black cotton baseball caps with adjustable buckle strap and crisp front embroidery or heat-transfer logo.",
+    "basePrice": 354,
     "turnaround": "Same-day",
     "image": "/images/products/gift-caps-luxury.jpg",
     "gallery": [
@@ -2716,19 +2621,16 @@
     ],
     "category": "apparel",
     "highlights": [
-      "100% Heavy Brushed Cotton",
+      "Classic Solid Black Cotton Cap",
       "Adjustable Metal Buckle Strap",
-      "High-Density Embroidery or Heat Transfer"
+      "Front Logo Embroidery or Heat Transfer"
     ],
     "options": {
       "sizes": [
         "Free Size Adjustable"
       ],
       "finishes": [
-        "Solid Black",
-        "Navy Blue",
-        "White",
-        "Red"
+        "Black Only"
       ],
       "quantities": [
         1,
@@ -3103,225 +3005,37 @@
   {
     "id": "gm-09",
     "slug": "satin-keychains",
-    "name": "Satin Ribbon Keychains",
-    "shortDescription": "Custom dye-sublimation printed fabric ribbon keychains with steel split ring.",
-    "description": "Double-sided full color satin fabric keychains. Soft on motorcycle and car ignitions, highly durable, and washable with vivid photographic branding.",
-    "basePrice": 45,
+    "name": "Satin Ribbon Keychains (6 Inches)",
+    "shortDescription": "6-inch custom dye-sublimation printed satin fabric keychains · MOQ 100 pcs.",
+    "description": "6-inch double-sided full-color satin fabric ribbon keychains. Soft on motorcycle and car ignitions, washable, and finished with a durable metal rivet and steel split ring or snap hook.",
+    "basePrice": 2950,
     "turnaround": "Same-day",
     "image": "/images/products/satin-keychain.jpg",
     "gallery": [
       "/images/products/satin-keychain.jpg"
     ],
     "category": "photo-gifts",
+    "popular": true,
     "highlights": [
-      "Durable Silky Satin Fabric",
-      "Double-Sided Continuous Sublimation",
-      "Heavy-duty steel split ring & rivet"
+      "6 Inches Standard Satin Ribbon Length · Minimum Order 100 Keychains",
+      "Double-Sided Full-Colour Dye Sublimation Print",
+      "Heavy-Duty Steel Split Ring or Swivel Trigger Snap Hook"
     ],
     "options": {
       "sizes": [
-        "Standard (120 x 25 mm)"
+        "6 inches (Satin Ribbon Keychain)"
       ],
       "finishes": [
         "Steel Split Ring",
         "Swivel Trigger Snap Hook"
       ],
       "quantities": [
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
         100,
         200,
         300,
         400,
         500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
-    "id": "gm-14",
-    "slug": "metal-keychains",
-    "name": "Metal Engraved Keychains",
-    "shortDescription": "Premium brushed metal & PU-leather keychains (Loop, Ace, Hut, Divagate, Pulse & Vintage) with laser engraving.",
-    "description": "Heavy-duty corporate metal keychains precision-engraved with your company logo, employee name, or brand mark. Available in Loop, Ace, Hut, Divagate, Pulse/Glimmer, and Vintage leather-accented frames.",
-    "basePrice": 316,
-    "turnaround": "Same-day",
-    "image": "/images/products/metal-keychains-pro.jpg",
-    "gallery": [
-      "/images/products/metal-keychains-pro.jpg"
-    ],
-    "category": "photo-gifts",
-    "popular": true,
-    "bestseller": false,
-    "highlights": [
-      "Permanent Fiber-Laser Logo Engraving",
-      "Loop, Ace, Hut, Divagate, Pulse & Vintage Styles",
-      "Ideal for Corporate Welcome Kits & Car Deliveries"
-    ],
-    "options": {
-      "sizes": [
-        "Loop / Ace / Hut / Divagate (Standard Metal)",
-        "Pulse / Glimmer Dual-Finish Metal",
-        "Vintage Brown Leather-Metal"
-      ],
-      "finishes": [
-        "Laser Engraved — Front Side",
-        "Laser Engraved — Both Sides"
-      ],
-      "quantities": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
-    "id": "gm-15",
-    "slug": "acrylic-keychains",
-    "name": "Acrylic Shape Keychains",
-    "shortDescription": "Laser-cut custom acrylic keychains in Square, Circle, Heart, Oval, Rectangle, Star & Octagon shapes.",
-    "description": "Shatter-resistant crystal-clear acrylic keychains UV-printed with vivid full-color photos or brand artwork and precision laser-cut into 7 geometric shapes with heavy-duty split rings.",
-    "basePrice": 229,
-    "turnaround": "Same-day",
-    "image": "/images/products/acrylic-keychains-pro.jpg",
-    "gallery": [
-      "/images/products/acrylic-keychains-pro.jpg"
-    ],
-    "category": "photo-gifts",
-    "popular": true,
-    "bestseller": false,
-    "highlights": [
-      "Square, Circle, Heart, Oval, Rectangle, Star & Octagon",
-      "Scratch-Resistant Full-Colour UV Photo Print",
-      "Stainless Steel Split Ring & Chain"
-    ],
-    "options": {
-      "sizes": [
-        "Square Shape (50 x 50 mm)",
-        "Circle Shape (50 mm Dia)",
-        "Heart Shape (50 mm)",
-        "Oval Shape (40 x 60 mm)",
-        "Rectangle Shape (35 x 55 mm)",
-        "Star Shape (55 mm)",
-        "Octagon Shape (50 mm)"
-      ],
-      "finishes": [
-        "2mm Clear Acrylic — UV Printed",
-        "3mm Thick Crystal Acrylic — UV Printed"
-      ],
-      "quantities": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
-      ]
-    }
-  },
-  {
-    "id": "gm-16",
-    "slug": "alphabet-keychains",
-    "name": "Alphabet Cut & Photo Keychains (A–Z)",
-    "shortDescription": "Personalised A–Z monogram acrylic keychains with UV photo print or custom name cutout.",
-    "description": "Custom A–Z initial letter keychains cut from polished 3mm cast acrylic — personalise with a UV-printed portrait inside your letter or a custom cut-out name script.",
-    "basePrice": 458,
-    "turnaround": "Same-day",
-    "image": "/images/products/alphabet-keychains-pro.jpg",
-    "gallery": [
-      "/images/products/alphabet-keychains-pro.jpg"
-    ],
-    "category": "photo-gifts",
-    "popular": false,
-    "bestseller": false,
-    "highlights": [
-      "All A–Z Monogram Letters Available",
-      "UV Photo Inside Letter or Custom Name Cutout",
-      "Polished Laser-Cut Edges & Steel Keyring"
-    ],
-    "options": {
-      "sizes": [
-        "Alphabet A–Z with UV Photo Print",
-        "Alphabet A–Z with Custom Name Cutout"
-      ],
-      "finishes": [
-        "Frost White Acrylic — UV Printed",
-        "3mm Gold Mirror Acrylic Accent"
-      ],
-      "quantities": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
+        750,
         1000
       ]
     }
@@ -3329,55 +3043,36 @@
   {
     "id": "gm-10",
     "slug": "round-pin-badges",
-    "name": "Round Badges (44mm, 58mm, 70mm)",
-    "shortDescription": "Glossy button pin badges for election campaigns, college fests & events.",
-    "description": "High-shine button badges with stainless steel safety pin back. Available in 44mm, 58mm, and 70mm diameter with waterproof mylar protective film.",
-    "basePrice": 366,
+    "name": "Round Badges (Standard Size)",
+    "shortDescription": "Standard size button pin badges for events, colleges & campaigns · MOQ 10 pcs (10–50 online).",
+    "description": "High-shine Standard Size round button pin badges with stainless steel safety pin back and protective waterproof mylar film. Online orders from 10 to 50 badges (for 50+ bulk quantities, contact us for quotation).",
+    "basePrice": 500,
     "turnaround": "Same-day",
     "image": "/images/products/round-badge-58mm.jpg",
     "gallery": [
-      "/images/products/round-badge-58mm.jpg",
-      "/images/products/round-badge-44mm.jpg",
-      "/images/products/round-badge-70mm.jpg"
+      "/images/products/round-badge-58mm.jpg"
     ],
     "category": "events",
     "bestseller": true,
     "highlights": [
-      "44mm, 58mm & 70mm Sizes",
-      "Waterproof Mylar High-Gloss Coating",
-      "Rust-Proof Stainless Steel Pin"
+      "Standard Size Round Badge · Minimum Order 10 Badges",
+      "Waterproof Mylar High-Gloss Coating & Rust-Proof Pin",
+      "Online Orders 10–50 Badges · Bulk Qty Above 50 via Contact / Quotation"
     ],
     "options": {
       "sizes": [
-        "44mm (Medium)",
-        "58mm (Popular Standard)",
-        "70mm (Large)"
+        "Standard Size (58mm)"
       ],
       "finishes": [
         "Glossy Finish",
         "Soft Matte Finish"
       ],
       "quantities": [
-        5,
         10,
         20,
         30,
         40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        50
       ]
     }
   },
@@ -3387,7 +3082,7 @@
     "name": "Name Badges",
     "shortDescription": "Metallic corporate employee name badges with magnetic backing or pin.",
     "description": "Brushed gold or silver metal name badges for hotel staff, corporate executives, doctors, and bank employees. Magnetic backing prevents cloth tearing on formal shirts and blazers.",
-    "basePrice": 120,
+    "basePrice": 236,
     "turnaround": "Same-day",
     "image": "/images/products/name-badge.jpg",
     "gallery": [
@@ -3410,25 +3105,17 @@
         "White Resin Dome"
       ],
       "quantities": [
+        1,
         5,
         10,
         20,
         30,
         40,
         50,
-        60,
-        70,
-        80,
-        90,
         100,
         200,
         300,
-        400,
         500,
-        600,
-        700,
-        800,
-        900,
         1000
       ]
     }
@@ -3439,7 +3126,7 @@
     "name": "Pillow Print",
     "shortDescription": "Personalized satin photo cushion pillows with soft micro-fiber filling.",
     "description": "Plush 16x16 inch square cushion pillows with edge-to-edge color sublimation photo print. Includes premium soft velvet/satin removable zip cover and hypoallergenic fiber filling.",
-    "basePrice": 350,
+    "basePrice": 531,
     "turnaround": "Same-day",
     "image": "/images/products/printed-pillow.jpg",
     "gallery": [
@@ -3491,9 +3178,9 @@
     "id": "gm-13",
     "slug": "mouse-pad-print",
     "name": "Mouse Pad Print",
-    "shortDescription": "9.25 x 7.5 in & desk-sized 3mm anti-slip rubber base mousepads · full-color sublimation.",
-    "description": "Custom printed mousepads with company logo, calendars, shortcut guides, or photo artwork. 3mm thick non-slip vulcanized rubber base with micro-textured precision cloth top for smooth optical and laser tracking.",
-    "basePrice": 267,
+    "shortDescription": "Standard 9.25 x 7.5 in 3mm anti-slip rubber base mousepads · 1–10 online, bulk via quote.",
+    "description": "Custom printed standard mousepads with company logo, calendars, shortcut guides, or photo artwork. 3mm thick non-slip vulcanized rubber base with micro-textured cloth top. Order 1–10 pieces online or request a quotation for bulk quantities.",
+    "basePrice": 295,
     "turnaround": "Same-day",
     "image": "/images/products/printed-mouse-pad.jpg",
     "gallery": [
@@ -3501,14 +3188,13 @@
     ],
     "category": "photo-gifts",
     "highlights": [
-      "3mm Anti-Skid Vulcanized Rubber Base",
-      "9.25 x 7.5 in Standard & Large Desk Pad",
-      "Fade-Proof Full-Bleed Sublimation Print"
+      "3mm Anti-Skid Vulcanized Rubber Base · Standard 9.25 × 7.5 in Size",
+      "Fade-Proof Full-Bleed Sublimation Print",
+      "Online Orders 1–10 Units · Bulk Quantities via Instant Quotation"
     ],
     "options": {
       "sizes": [
-        "Standard (9.25 x 7.5 in / 235 x 190 mm)",
-        "Large Desk Pad (300 x 250 mm)"
+        "Standard (9.25 x 7.5 in / 235 x 190 mm)"
       ],
       "finishes": [
         "Standard Precision Edge",
@@ -3520,25 +3206,11 @@
         3,
         4,
         5,
-        10,
-        20,
-        30,
-        40,
-        50,
-        60,
-        70,
-        80,
-        90,
-        100,
-        200,
-        300,
-        400,
-        500,
-        600,
-        700,
-        800,
-        900,
-        1000
+        6,
+        7,
+        8,
+        9,
+        10
       ]
     }
   },
