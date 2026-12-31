@@ -5,10 +5,8 @@ import { useRequireCustomerLogin } from "@/context/customer-auth-context";
 import { useOptionalStoreData } from "@/context/store-data-context";
 import { formatINR } from "@/lib/currency";
 import {
-  HEAVY_DISPLAY_DELIVERY_SLUGS,
   calculateConfiguratorPrice,
   getStandardDeliveryCharge,
-  isPriorityDeliveryPincode,
 } from "@/lib/pricing-calculator";
 import type { Product } from "@/types/product";
 import {
@@ -179,7 +177,6 @@ export function ProductConfigurator({ product }: { product: Product }) {
 
   const isBulkQuoteMode = selectedUnits > productMaxOnlineQty;
   const cleanPincode = deliveryPincode.replace(/\D/g, "").slice(0, 6);
-  const isHeavyDisplayDelivery = HEAVY_DISPLAY_DELIVERY_SLUGS.has(product.slug);
   const deliveryChargePreview = getStandardDeliveryCharge(
     product.slug,
     selectedUnits,
@@ -296,7 +293,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
     if (isBulkQuoteMode || uploadingDesign) return;
     if (uploadMethod === "upload" && designFile && !aiQualityAccepted) {
       setUploadError(
-        "Please read the artwork quality & margin note and tick the acceptance box above before adding to cart.",
+        "Please read the AI-generated / uploaded design quality notice and tick the acceptance box above before adding to cart.",
       );
       return;
     }
@@ -821,17 +818,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   >
                     Delivery PIN Code
                   </label>
-                  <span
-                    className={`text-[11px] font-semibold ${
-                      cleanPincode.length === 6 && !isPriorityDeliveryPincode(cleanPincode)
-                        ? "text-amber-700"
-                        : "text-emerald-700"
-                    }`}
-                  >
+                  <span className="text-[11px] font-semibold text-ink-700">
                     {cleanPincode.length === 6
-                      ? isPriorityDeliveryPincode(cleanPincode)
-                        ? `Local PIN (${cleanPincode}) · ${formatINR(deliveryChargePreview)}`
-                        : `Extended PIN (${cleanPincode}) · ${formatINR(deliveryChargePreview)}`
+                      ? `Delivery: ${formatINR(deliveryChargePreview)}`
                       : "Enter 6-digit PIN"}
                   </span>
                 </div>
@@ -842,14 +831,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   maxLength={6}
                   value={deliveryPincode}
                   onChange={(e) => setDeliveryPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  placeholder="Enter 6-digit PIN code (e.g. 560076)"
+                  placeholder="Enter 6-digit PIN code"
                   className="w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-xs font-bold text-ink-950 focus:border-ink-900 focus:outline-none"
                 />
-                <p className="text-[10.5px] leading-snug text-ink-500">
-                  {isHeavyDisplayDelivery
-                    ? "560068, 560076, 560034, 560029, 560102, 560100 & 560078: ₹200 · Other PINs: ₹250"
-                    : "560068, 560076, 560034, 560029, 560102, 560100 & 560078: ₹150 · Other PINs: ₹200"}
-                </p>
               </div>
             )}
           </div>
@@ -963,10 +947,10 @@ export function ProductConfigurator({ product }: { product: Product }) {
 
             <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/75 p-3.5 space-y-2.5 text-xs">
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-900">
-                Note on AI-Generated &amp; Uploaded Artwork
+                Note on AI-Generated &amp; Uploaded Design Quality
               </p>
               <p className="text-[11px] leading-relaxed text-amber-950/90">
-                AI-generated images often do not include required print margins (bleed/safe print area) or print-ready resolution, and may still require design edits. We cannot assure identical final print quality or edge safety on unformatted AI-generated images.
+                Design and final print quality are not guaranteed for AI-generated or unformatted images. AI-generated images may contain blurry graphics/text, low resolution, or missing print margins/safe area, and often require editing before printing.
               </p>
               <label className="flex items-start gap-2.5 cursor-pointer select-none pt-1 border-t border-amber-200/80">
                 <input
@@ -979,7 +963,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   className="mt-0.5 h-4 w-4 shrink-0 rounded border-amber-400 text-ink-950 focus:ring-amber-500 cursor-pointer"
                 />
                 <span className="text-[11px] font-bold text-ink-900 leading-snug">
-                  I accept that AI-generated or unformatted files without proper print margins may affect print quality / cropping, and Fast Prints does not assure output quality for unedited AI images.
+                  I understand and accept that design and print quality are not guaranteed for AI-generated or unformatted uploaded images, and edits may be required.
                 </span>
               </label>
             </div>
@@ -1087,7 +1071,7 @@ export function ProductConfigurator({ product }: { product: Product }) {
 
             {uploadMethod === "upload" && designFile && !aiQualityAccepted && (
               <p className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-                Please tick the AI-generated / uploaded artwork acceptance box above before adding to cart.
+                Please tick the AI-generated / uploaded design quality confirmation box above before adding to cart.
               </p>
             )}
 

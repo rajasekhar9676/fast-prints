@@ -5,7 +5,7 @@ import { useCart } from "@/context/cart-context";
 import { useCustomerAuth } from "@/context/customer-auth-context";
 import { formatINR } from "@/lib/currency";
 import { isValidGstNumber, normalizeGstNumber } from "@/lib/orders/helpers";
-import { getStandardDeliveryCharge, isPriorityDeliveryPincode } from "@/lib/pricing-calculator";
+import { getStandardDeliveryCharge } from "@/lib/pricing-calculator";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -494,18 +494,12 @@ export default function CheckoutPage() {
                     placeholder="e.g. 560076"
                     className={inputClass}
                   />
-                  <p
-                    className={`mt-1.5 text-[11px] font-semibold ${
-                      cleanPin.length === 6 && !isPriorityDeliveryPincode(cleanPin)
-                        ? "text-amber-700"
-                        : "text-ink-500"
-                    }`}
-                  >
+                  <p className="mt-1.5 text-[11px] font-medium text-ink-600">
                     {cleanPin.length === 6
-                      ? isPriorityDeliveryPincode(cleanPin)
-                        ? `Local PIN (${cleanPin}): ₹150 standard · ₹200 canopy/promo/standees`
-                        : `Extended PIN (${cleanPin}): ₹200 standard · ₹250 canopy/promo/standees`
-                      : "560068/76/34/29/102/100/78: ₹150 (₹200 heavy) · Others: ₹200 (₹250 heavy)"}
+                      ? totalDelivery > 0
+                        ? `Delivery charge for ${cleanPin}: ${formatINR(totalDelivery)}`
+                        : "BTM Store Pickup (Free)"
+                      : "Enter 6-digit PIN code to calculate delivery charge"}
                   </p>
                 </div>
               </div>
