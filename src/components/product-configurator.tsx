@@ -107,7 +107,12 @@ export function ProductConfigurator({ product }: { product: Product }) {
   const productMaxOnlineQty =
     product.slug === "canopy-tents" || product.slug === "promo-table-stands"
       ? 1
-      : product.slug === "easel-stands" || product.slug === "mouse-pad-print"
+      : product.slug === "easel-stands" ||
+          product.slug === "mouse-pad-print" ||
+          product.slug === "rollup-standees" ||
+          product.slug === "luxury-rollup-standees" ||
+          product.slug === "vinyl-stickers-large" ||
+          product.slug === "frosted-stickers"
         ? 10
         : product.slug === "round-pin-badges" ||
             product.slug === "normal-stickers" ||
@@ -610,7 +615,9 @@ export function ProductConfigurator({ product }: { product: Product }) {
                   : isSheetStickerProduct
                     ? "13\"×19\" Sheets (1 – 50) · 50+ via Quote"
                     : allowCustomNumericQty
-                      ? `Order 1 – ${maxOrderLabel} online`
+                      ? productMaxOnlineQty < MAX_ONLINE_ORDER_QTY
+                        ? `Order 1 – ${maxOrderLabel} online · ${maxOrderLabel}+ via Quote`
+                        : `Order 1 – ${maxOrderLabel} online`
                       : `Fixed packs (${effectiveMinQty.toLocaleString("en-IN")} – ${maxOrderLabel}) · ${maxOrderLabel}+ via Quote`}
               </span>
             </div>
