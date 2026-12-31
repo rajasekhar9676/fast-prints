@@ -2,7 +2,6 @@ import { ProductConfigurator } from "@/components/product-configurator";
 import { ProductImageGallery } from "@/components/product-image-gallery";
 import { ProductInfoTabs } from "@/components/product-info-tabs";
 import { getProductBySlug } from "@/lib/cms/queries";
-import { formatINR } from "@/lib/currency";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@/lib/seo";
 import { resolvePageMetadata } from "@/lib/seo-metadata";
 import type { Product } from "@/types/product";
@@ -196,10 +195,10 @@ export function ProductDetailView({ product }: { product: Product }) {
             <div className="grid grid-cols-2 gap-3 rounded-2xl border border-ink-200/80 bg-[#faf8f4] p-4 text-xs">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-ink-500">
-                  Starting Price
+                  Turnaround Time
                 </p>
                 <p className="mt-0.5 font-extrabold text-ink-950">
-                  {formatINR(product.basePrice)} (incl. GST)
+                  {product.turnaround || "2–3 working days"}
                 </p>
               </div>
               <div>
