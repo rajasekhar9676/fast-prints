@@ -109,7 +109,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "presentation-envelopes" }, select: { gallery: true } }),
       prisma.product.findUnique({ where: { slug: "flex-banners" }, select: { image: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "vinyl-stickers-large" }, select: { basePrice: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "rollup-standees" }, select: { basePrice: true, image: true, gallery: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "rollup-standees" }, select: { name: true, basePrice: true, image: true, gallery: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "luxury-rollup-standees" }, select: { basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "canopy-tents" }, select: { basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "promo-table-stands" }, select: { image: true, basePrice: true } }),
@@ -258,8 +258,10 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       staleSilverStickers?.image !== "/images/products/silver-metallic-stickers-pro.jpg" ||
       staleSilverStickers?.basePrice !== 354 ||
       staleRollup?.image !== "/images/products/rollup-standees-pro.jpg" ||
+      staleRollup?.name !== "Event Standees (Roll-Up 6×3 ft, 5×2 ft)" ||
       staleRollup?.basePrice !== 1805 ||
-      !((staleRollup?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Photomatt PP/i.test(f)) ||
+      !((staleRollup?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Photomatt PP Film \(180gsm\)/i.test(f)) ||
+      ((staleRollup?.options as { finishes?: string[] } | null)?.finishes ?? []).some((f) => /Standard Chrome/i.test(f)) ||
       ((staleRollup?.options as { quantities?: number[] } | null)?.quantities ?? []).includes(100) ||
       ((staleRollup?.gallery as string[] | null) ?? []).includes("/images/products/roll-up-standy.jpg") ||
       staleLuxuryRollup?.basePrice !== 8207 ||
