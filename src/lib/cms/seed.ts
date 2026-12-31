@@ -81,7 +81,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       prisma.product.findUnique({ where: { slug: "letterheads" }, select: { basePrice: true } }),
       prisma.product.findUnique({ where: { slug: "envelopes" }, select: { basePrice: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "id-cards-pvc" }, select: { name: true, gallery: true, options: true } }),
-      prisma.product.findUnique({ where: { slug: "table-calendars" }, select: { basePrice: true, gallery: true, options: true } }),
+      prisma.product.findUnique({ where: { slug: "table-calendars" }, select: { basePrice: true, gallery: true, options: true, shortDescription: true } }),
       prisma.product.findUnique({ where: { slug: "diaries-planners" }, select: { name: true, options: true } }),
       prisma.product.findUnique({ where: { slug: "table-top-calendar-3x6" }, select: { id: true } }),
       prisma.product.findUnique({ where: { slug: "a3-wall-calendar" }, select: { id: true } }),
@@ -158,6 +158,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       hasRounded.image !== "/images/products/rounded-visiting-cards-studio.jpg" ||
       hasPremium.image !== "/images/products/premium-visiting-cards-studio.jpg" ||
       staleNormal?.basePrice !== 316 ||
+      /₹/.test(staleCalendars?.shortDescription ?? "") ||
       staleEasel?.basePrice !== 1298 ||
       !((staleEasel?.options as { sizes?: string[] } | null)?.sizes ?? []).some((s) => s.includes("4 x 3")) ||
       staleSunboard?.image !== "/images/products/sunboard-display-pro.jpg" ||
